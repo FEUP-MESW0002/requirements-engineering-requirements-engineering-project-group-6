@@ -20,7 +20,7 @@ body:
       description: "Unambiguous, testable requirement statement"
   - type: textarea
     attributes:
-      label: Rationale[cite: 6]
+      label: Rationale
   - type: textarea
     attributes:
       label: Acceptance Criteria
