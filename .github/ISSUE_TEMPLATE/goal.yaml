@@ -1,0 +1,18 @@
+name: Goal
+description: Capture business/product goal and sub-goals
+title: "G-<NNN>: <goal statement>"
+labels: ["type: goal", "status: proposed"]
+body:
+  - type: input
+    attributes:
+      label: ID
+  - type: textarea
+    attributes:
+      label: Goal Statement
+  - type: textarea
+    attributes:
+      label: Success Criteria / KPIs
+  - type: textarea
+    attributes:
+      label: Related Requirements
+      description: "Issues that operationalize this goal"

@@ -1,0 +1,18 @@
+name: Task
+description: Implementation or analysis task
+title: "TASK-<NNN>: <actionable verb + object>"
+labels: ["type: task", "status: proposed"]
+body:
+  - type: input
+    attributes:
+      label: ID
+  - type: textarea
+    attributes:
+      label: Description
+  - type: textarea
+    attributes:
+      label: Definition of Done
+  - type: textarea
+    attributes:
+      label: References
+      description: "Trace to requirements or scenarios (e.g., Implements #REQ-SYS-010)"

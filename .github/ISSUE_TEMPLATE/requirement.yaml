@@ -1,0 +1,39 @@
+name: Requirement
+description: Create or update a stakeholder/system/quality requirement
+title: "REQ-<TYPE>-<NNN>: <short statement>"
+labels: ["type: req-<type>", "status: proposed"]
+body:
+  - type: input
+    attributes:
+      label: ID
+      description: "Unique identifier (e.g., REQ-STK-001)"
+  - type: input
+    attributes:
+      label: Type
+      description: "stakeholder | system | quality"
+  - type: input
+    attributes:
+      label: Source / Author / Responsible
+  - type: textarea
+    attributes:
+      label: Statement
+      description: "Unambiguous, testable requirement statement"
+  - type: textarea
+    attributes:
+      label: Rationale[cite: 6]
+  - type: textarea
+    attributes:
+      label: Acceptance Criteria
+      description: "Bullet points; define verification conditions"
+  - type: textarea
+    attributes:
+      label: Dependencies / Related Links
+      description: "References to issues (e.g., #12, #34) and external links"
+  - type: input
+    attributes:
+      label: Wiki Link
+      description: "Optional canonical page for details"
+  - type: dropdown
+    attributes:
+      label: Priority
+      options: ["critical", "high", "medium", "low"]

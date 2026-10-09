@@ -1,0 +1,22 @@
+name: Scenario
+description: Capture a usage scenario supporting or validating requirements
+title: "SCN-<NNN>: <actor + goal>"
+labels: ["type: scenario", "status: proposed"]
+body:
+  - type: input
+    attributes:
+      label: ID
+  - type: textarea
+    attributes:
+      label: Narrative
+      description: "Concise story of the interaction"
+  - type: textarea
+    attributes:
+      label: Pre-Conditions / Triggers
+  - type: textarea
+    attributes:
+      label: Main Flow / Alternate Flows
+  - type: textarea
+    attributes:
+      label: References
+      description: "Trace to goals/requirements (e.g., #REQ-SYS-010)"
