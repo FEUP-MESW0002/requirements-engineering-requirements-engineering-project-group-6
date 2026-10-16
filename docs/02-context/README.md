@@ -10,18 +10,27 @@ Platform connecting students who need help (moving, grocery runs, pet sitting) w
 
 > Record of three things we believe about the problem. Each labeled as supported by existing evidence or assumed.
 
+1. There are[^1] students who need help (E)
+2. Some[^1] of the students who need help are willing to use a software application to get that help ()
+3. There are[^1] peers willing to offer these services for small fees or favors
+4. These peers[^1] are willing to use a software application to provide those services
+
+Labels:
+
+- (A): Assumed
+- (E): Supported by existing evidence
+
+[^1]: All these are qualified by "a significant enough group of"
+
 ## Most needed learning outcome
 
 > One thing we most need to learn today (fri 16, oct, 2026)
 
-## Our current understanding
+Our main learning goal is to find out if our beliefs are valid.
 
-| Initial belief | Existing evidence or assumption? |
-| --- | --- |
-| 1. |  |
-| 2. |  |
-| 3. |  |
+Later we can explore this important issue:
 
-## Main goal
+Find the opinion of seekers and providers on:
 
-Our main learning goal is 
+1. Posting requests
+2. Posting services
