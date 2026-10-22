@@ -11,23 +11,17 @@ Students at FEUP often have practical everyday tasks, such as moving furniture, 
 
 | # | Initial belief | Existing evidence or assumption? |
 |---|---|---|
-| 1 | There are students who need help. | (A) Assumed |
-| 2 | Some of the students who need help are willing to use a software application to get that help. | (A) Assumed |
-| 3 | There are peers willing to offer these services for small fees or favors. | (A) Assumed |
-| 4 | These peers are willing to use a software application to provide those services. | (A) Assumed |
+| 1 | There are students who need help with everyday tasks. | (A) Assumed |
+| 2 | Students who need help are willing to use a software application to get that help. | (A) Assumed |
+| 3 | There are peers willing to offer these services for small fees or favors, and to use a software application to do so. | (A) Assumed |
 
 Labels: (A) = Assumed · (E) = Supported by existing evidence.
 
-*Note: all four beliefs are qualified by "a significant enough group of" (for example, "a significant enough group of students need help").*
+*Note: all three beliefs are qualified by "a significant enough group of" (for example, "a significant enough group of students need help").*
 
 ### Most needed learning outcome
 
-Our main learning goal is to find out if our beliefs are valid.
 Understand how students currently arrange this kind of help and what goes wrong when it fails.
-
-These can come later, find out the opinion of seekers and providers on:
-1. Posting requests
-2. Posting services
 
 ---
 
@@ -60,9 +54,11 @@ This persona is a university student who needs help with everyday tasks such as 
 
 ### Persona 2 (provider)
 
-This persona is a university student who offers help to other students for small fees or favors. They are the provider and a primary user of the platform. They live near an urban campus and seek extra income or favors. (A) They have limited time between classes, internship, and studies. (A) They have done informal gigs for peers, arranged through WhatsApp, and have sometimes faced late payment, cancellation, or unclear tasks. (A) They want clear tasks and fair compensation, and they value flexibility. (A) They worry about safety, non-payment, last-minute cancellation, liability, time, and travel. (A) They communicate directly, pragmatically, and cautiously.
+This persona is a university student who has helped other students with everyday tasks a few times per month. (A) They are on the helping side and a potential primary user. They live in a shared apartment close to an urban campus and have limited time between classes, studying and an internship. (A) They have helped peers before, arranged through messaging groups. (A) Their reasons for helping are not stated in advance and are explored in the interview (assumed to be mixed, not only money). (A) Their main concerns are limited time and travel to the task location. (A) They communicate directly, practically and cautiously, with short answers.
 
 *(A) = assumption.*
+
+*Both interviews were run in ChatGPT, using a fresh chat for each persona.*
 
 ### Chatbot setup prompt - Persona 1 (seeker)
 
@@ -225,7 +221,9 @@ I messaged a couple of friends, but they were either in class or busy. In the en
 | Leading question | M2 | We named our own task categories (moving, groceries, pet sitting), framing the answer. Better: "What everyday tasks are hardest for you to fit into your week?" |
 | Missed opportunity | M5, M15 | Did not probe how long a wait is acceptable, or how often cancellations happen. |
 
-### Debrief (Interview 1)
+---
+
+## 5. Debrief and revise (after Interview 1)
 
 **What surprised us / which belief we questioned:**
 
@@ -238,24 +236,15 @@ Yes. In M2 we named our three task types. The prompt also described our platform
 
 **Question before:** "Could you tell us a bit about what kind of tasks you usually need help with?" (after listing moving, groceries, pet sitting, M2)
 
-**Revised question:** "What everyday tasks are hardest for you to fit into your week?"
+**Revised question (used in Interview 2, M2):** "To start, what everyday tasks have you helped other students with recently?" It no longer names our own task categories.
+
+**Change to the second prompt:** we kept the same structure but rewrote the project description in neutral terms. Prompt 1 described "a platform connecting university students [...] with peers offering these services for small fees or favors"; prompt 2 only says the project is about how students help each other with everyday tasks, without mentioning a platform or fees. We did this because the platform description in prompt 1 may have induced P1's "university profile" and reviews answer (M9).
 
 **Topic to investigate next (stakeholder 2):** Compensation and reliability from the provider's side: what they expect in return for small vs. larger tasks, and why they sometimes cancel.
 
-### Findings log - Interview 1 only (simulated, unvalidated)
-
-| Finding and category | Persona + message | Implication for problem understanding | How to validate |
-|---|---|---|---|
-| Small tasks done for free, only cost reimbursed. **Need / challenges Belief 3** | P1, M13 | "Small fees" may not fit small tasks | Short survey of FEUP students on what they gave/received last time |
-| Trust depends on familiarity and task risk. **Constraint** | P1, M7, M9, M11 | A platform between strangers must address trust, especially for high-risk tasks | Interview 3-5 real students about the last time they accepted help |
-| Wants a university profile and others' experiences. **Requested solution** | P1, M9 | Underlying need: confidence the helper is legitimate and reliable | Ask real students what made them trust a helper, without suggesting features |
-| Last-minute cancellations disrupt plans. **Need** | P1, M15 | Reliability may matter more than finding someone fast | Ask real students how often cancellations happen |
-| Same-day help is hard to find; messaging many people takes too long. **Need** | P1, M19 | The problem may be quick availability, not finding helpers at all | Ask real students how long they spent finding help last time |
-| Keeps using WhatsApp because everyone is there. **Constraint / open question** | P1, M17 | The free, already-adopted alternative makes the platform's value unclear | Observe how help is requested in real student WhatsApp groups |
-
 ---
 
-## 5. Interview 2 - Stakeholder 2 (student helping others)
+## 6. Interview 2 - Stakeholder 2 (student helping others)
 
 ### Transcript
 
@@ -329,15 +318,15 @@ Yes. In M2 we named our three task types. The prompt also described our platform
 | Compound question | M26 | Thanks plus two questions at once. Better: ask "What have we missed?" and "Who else should we talk to?" separately. |
 | Missed opportunity | M3 | Cat-sitting was mentioned and not explored (keys, trust, duration). |
 | Missed opportunity | Whole interview | Safety and trust (a topic of our guide) were never asked, although they were central in Interview 1. |
-| Missed opportunity | M9 | "I probably would've said no" was not probed (how often she declines, and how). |
+| Missed opportunity | M9 | "I probably would've said no" was not probed (how often they decline, and how). |
 | Missed opportunity | M17, M19 | Did not ask how often tasks turn out bigger than described, nor how the mismatch became clear. |
-| Missed opportunity | Whole interview | We never asked whether she would take or offer payment for any task, so the "fees" part of Belief 3 remains untested. |
+| Missed opportunity | Whole interview | We never asked whether they would take or offer payment for any task, so the "fees" part of Belief 3 remains untested. |
 
 ---
 
-## 6. Synthesize and reflect
+## 7. Synthesize and reflect
 
-### Findings log (merged, Interviews 1 and 2)
+### Findings log (Interviews 1 and 2)
 
 - P1 = Persona 1 (seeker, Interview 1) 
 - P2 = Persona 2 (provider, Interview 2)
@@ -346,7 +335,7 @@ Yes. In M2 we named our three task types. The prompt also described our platform
 | Finding and category | Persona + message / excerpt | Implication for problem understanding | How to validate |
 |---|---|---|---|
 | 1. Help given in both simulations was reimbursement or a thank-you, never a fee, and the helper expected nothing more. **Open question** (Belief 3) | P1 M13; P2 M9, M11, M23, M25 | The "small fees" part of the idea is not supported so far; reciprocity between friends appears instead. We never asked if they would accept or offer payment. | Short survey of FEUP students on what they gave and received the last time they helped or were helped, and in which situations they would accept payment |
-| 2. Vague scope at request time leads to wasted time and frustration. **Need** | P2 M17, M19, M21 | Both sides need to share what the task is and how long it takes before agreeing; the helper already works around it by asking. | Ask real helpers and seekers about the last task that turned out different from what was agreed, without suggesting solutions |
+| 2. Vague scope at request time leads to wasted time and frustration. **Need** | P2 M17, M19, M21 | Both sides need to share what the task is and how long it takes before agreeing; the helper already works around it by asking. Caution: this concern was seeded in rule 11 of our P2 prompt, so the simulation only shows that our probing surfaced it, not that it happens. | Ask real helpers and seekers about the last task that turned out different from what was agreed, without suggesting solutions |
 | 3. Whether a helper says yes depends on free time, distance and effort, and last-minute cancellations or same-day needs are hard. **Constraint** | P2 M7, M9, M13, M15, M23; P1 M15, M19 | Helper availability is variable, so reliable same-day help cannot be assumed. | Ask real students how often they decline or cancel and why; ask seekers how long they spent finding help last time |
 | 4. Trust depends on knowing the person and on the task's risk (groceries vs keys); strangers are helped mainly for small tasks. **Constraint** | P1 M7, M9, M11; P2 M13, M15 | Helping strangers may be acceptable for low-risk tasks and not for high-risk ones. P1's wish for a "university profile" and reviews (M9) is a requested solution, possibly induced by our prompt; the underlying need is confidence that the helper is reliable. P2 was never asked about trust. | Interview 3-5 real students about the last time they accepted or offered help to someone they did not know |
 | 5. Both personas use WhatsApp because everyone is already there. **Open question** | P1 M17; P2 M3, M7, M13, M15 | The value of a new channel is unclear. Weak evidence: our persona descriptions already mentioned WhatsApp. | Observe how requests appear in real student WhatsApp groups (with permission) and ask what works and what does not |
@@ -354,21 +343,19 @@ Yes. In M2 we named our three task types. The prompt also described our platform
 
 ### Revised problem statement
 
-Students at FEUP who need or offer practical help with everyday tasks (such as moving or grocery runs) experience wasted time, unreliable availability and mismatched expectations when requests are arranged informally, through messaging groups, and the scope, timing or availability are not clear. This leads to postponed tasks, last-minute cancellations, and helpers spending more time than they expected, with frustration on both sides. The outcome to investigate is whether students can arrange this kind of help with clear expectations and dependable availability, at a cost in time that both sides consider acceptable, subject to trust needs that vary with the risk of the task, helpers' limited and variable free time, help being exchanged mostly as favours rather than fees, and an existing free channel (WhatsApp) that everyone already uses.
+Students at FEUP who need or offer practical help with everyday tasks (such as moving or grocery runs) experience wasted time, unreliable availability and mismatched expectations when requests are arranged informally, through messaging groups, and the scope, timing or availability are not clear. This leads to postponed tasks, last-minute cancellations, and helpers spending more time than they expected. The outcome to investigate is whether students can arrange this kind of help with clear expectations and dependable availability, at a cost in time that both sides consider acceptable, subject to trust needs that vary with the risk of the task, helpers' limited and variable free time, help being exchanged mostly as favours rather than fees, and an existing free channel (WhatsApp) that everyone already uses.
 
 ### Explain what changed
 
-Before the interviews we assumed that a significant group of students would offer help for small fees or favours and would prefer an app to their current channels. The simulations questioned this: helpers received only reimbursement or a thank-you (P1 M13; P2 M23, M25), helped mainly out of reciprocity (P2 M9, M11), and WhatsApp stayed because everyone is already there (P1 M17). The sharpest new problem was vague scope: a few boxes became a couple of hours (P2 M17, M19). Our paraphrases worked best when they drew corrections (M12 -> M13, M24 -> M25), and the neutral exception question M16 exposed that mismatch. Some answers may reflect our design: the university profile and reviews (P1 M9) followed our hypothetical question M8 and a prompt describing our platform, and P2 M3 repeated the task examples from our prompt. Each persona is also one invented person, and P2 noted we heard mostly the helper's side (M27). Our highest-risk unresolved assumption is that students would accept fees or move away from WhatsApp; we will test it with a short survey of real FEUP students and by observing real student WhatsApp groups.
+Before the interviews we assumed that a significant group of students would offer help for small fees or favours and would prefer an app to their current channels. The simulations questioned this: helpers received only reimbursement or a thank-you (P1 M13; P2 M23, M25), helped mainly out of reciprocity (P2 M9, M11), and WhatsApp stayed because everyone is already there (P1 M17). Vague scope also appeared: a few boxes became a couple of hours (P2 M17, M19). Our paraphrases worked best when they drew corrections (M12 -> M13, M24 -> M25), and the neutral exception question M16 exposed that mismatch. Some answers may reflect our design: the university profile and reviews (P1 M9) followed our hypothetical question M8 and a prompt describing our platform, P2 M3 repeated the task examples from our prompt, and the scope mismatch was seeded by our own rule 11. Each persona is also one invented person, and P2 noted we heard mostly the helper's side (M27). Our highest-risk unresolved assumption is that students would accept fees or move away from WhatsApp; we will test it with a short survey of real FEUP students and by observing real student WhatsApp groups.
 
 ### Plan the next real elicitation step
 
 | Question / assumption to validate | Person, document, or observation | Owner | Target date |
 |---|---|---|---|
 | Do students accept or offer fees, or only favours, and in which situations? (Finding 1, Belief 3) | Short survey of real FEUP students on what they gave and received the last time they helped or were helped | Daniel Marques | Fri 13 Nov 2026 |
-| Do students want to use an app instead of messaging groups? (Finding 5, Beliefs 2 and 4) | Observation of real student WhatsApp groups (with permission) and interviews asking what works and what does not | Alef Keuffer | Fri 20 Nov 2026 |
+| Do students want to use an app instead of messaging groups? (Finding 5, Beliefs 2 and 3) | Observation of real student WhatsApp groups (with permission) and interviews asking what works and what does not | Alef Keuffer | Fri 20 Nov 2026 |
 | How often do tasks turn out different from what was agreed, and how often do helpers cancel or decline? (Findings 2 and 3) | Interviews with 3-5 real students about the last task that did not go as agreed | João Cordeiro | Fri 20 Nov 2026 |
 | What makes students trust someone they do not know, and for which tasks? (Finding 4) | Interviews with 3-5 real students about the last time they accepted or offered help to a stranger | Pedro Monteiro | Fri 20 Nov 2026 |
 | Do students outside our simulations (frequent requesters with few friends nearby, recent movers, helpers of strangers) experience the problem differently? (Finding 6) | Interviews with real students from these groups, and with AEFEUP as a representative | Nádia Silva | Fri 27 Nov 2026 |
 | Which findings are confirmed, revised or rejected after real elicitation? | Review of all real evidence collected, updating the findings log | All five members | Fri 4 Dec 2026 |
-
-
