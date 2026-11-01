@@ -16,4 +16,4 @@ Rules:
 - A finding is defined once: as a `### F-...` heading, or as a findings-log row starting `| **F-...** |`. Everything else cites it.
 - Each finding cites the beliefs it bears on and the messages it rests on.
 - IDs are never reused. If a finding is dropped, its ID stays retired.
-- The [frozen lab report](../10-deliverables/2026-10-22-stakeholder-interview-lab.md) predates these IDs and keeps its own numbering. Its belief 3 is now B3 and B4.
+- The [frozen lab report](../10-deliverables/2026-10-22-stakeholder-interview-lab.md) predates these IDs and keeps its own numbering. Its belief 3 is now B3 (favors), B5 (small fees) and B4 (using software to offer either).

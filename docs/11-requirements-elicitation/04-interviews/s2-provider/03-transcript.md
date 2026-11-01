@@ -78,4 +78,4 @@ Interview ID **I2**. Messages are cited elsewhere as I2-M<n>, e.g. I2-M13.
 | Missed opportunity | Whole interview | Safety and trust (a topic of our guide) were never asked, although they were central in Interview 1. |
 | Missed opportunity | M9 | "I probably would've said no" was not probed (how often they decline, and how). |
 | Missed opportunity | M17, M19 | Did not ask how often tasks turn out bigger than described, nor how the mismatch became clear. |
-| Missed opportunity | Whole interview | We never asked whether they would take or offer payment for any task, so the "fees" part of B3 remains untested. |
+| Missed opportunity | Whole interview | We never asked whether they would take or offer payment for any task, so B5 (small fees) remains untested. |

@@ -2,7 +2,7 @@
 
 **What surprised us / which belief we questioned:**
 
-- The helper received nothing beyond reimbursement (I1-M13). This questions B3 (small fees or favors).
+- The helper received nothing beyond reimbursement (I1-M13). This fits B3 (favors) but gives no support to B5 (small fees).
 - The persona still uses WhatsApp because "everyone is already there" (I1-M17). This questions B2 (willingness to use an app).
 - Trust depends on familiarity and on the risk of the task (I1-M7, I1-M9, I1-M11).
 

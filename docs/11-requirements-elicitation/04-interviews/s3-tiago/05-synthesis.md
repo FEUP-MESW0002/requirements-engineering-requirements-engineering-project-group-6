@@ -28,7 +28,7 @@ The help Tiago gives inside his circle is unpaid: as he put it, "you kind of pas
 
 #### Category
 
-Open question (B3, B4)
+Open question (B3, B4, B5)
 
 #### Persona
 
@@ -42,7 +42,7 @@ Tiago Moreira, generic FEUP student (stakeholder 3, simulated)
 
 #### Implication for problem understanding
 
-This is the third persona where help is a favor, not a fee (see F-I12-01 in the [synthesis across interviews](../../05-synthesis.md)), and this time the persona had no role assigned. The "small fees" part of B3 still has no support. We never asked about payment directly, and we didn't follow up on "they don't ask" [I3-28], so we can't tell whether strangers don't ask because they have no need, no channel, or no trust.
+This is the third persona where help is a favor, not a fee (see F-I12-01 in the [synthesis across interviews](../../05-synthesis.md)), and this time the persona had no role assigned. The favors in B3 hold inside his circle, but the small fees of B5 still have no support. We never asked about payment directly, and we didn't follow up on "they don't ask" [I3-28], so we can't tell whether strangers don't ask because they have no need, no channel, or no trust.
 
 ### F-I3-02
 
@@ -161,13 +161,13 @@ FEUP students, possibly more so those living away from their family (not yet est
 > - Critical assessment: Which answers may reflect your prompt, leading wording, or the chatbot’s inventions rather than stakeholder reality?
 > - Next action: What is your highest-risk unresolved assumption, and how will you validate it outside this simulation
 
-Before this interview we believed that many students need practical help and that peers would offer it for small fees or favours. Tiago's own problems were bureaucracy and information timing [I3-6], [I3-16]. Help in his circle was unpaid ("you kind of pass it on" [I3-26]), and "people outside your circle don't really ask" [I3-28]. We now see the "small fees" part of B3 as unsupported, and need as possibly concentrated in students away from family, like Diogo [I3-18], [I3-42]. Our paraphrases clarified the most: FL1 [I3-11] → [I3-12] showed he paid the tickets himself first, and FL2 [I3-29] → [I3-30] showed the workbench was not a return. The follow-up [I3-21] showed that open posts get buried [I3-22]. Some answers may reflect our setup: the persona prompt mentions living with family, an allowance and hunting for power outlets [I3-28]; Diogo's story is a chatbot invention told secondhand; the interviewer was also an AI agent; and [I3-7] and [I3-17] were leading. Our highest-risk unresolved assumption is that students would pay, or be paid by, peers they don't know. We will test it by interviewing real FEUP students who rent away from home and by observing real student channels.
+Before this interview we believed that many students need practical help and that peers would offer it for small fees or favours. Tiago's own problems were bureaucracy and information timing [I3-6], [I3-16]. Help in his circle was unpaid ("you kind of pass it on" [I3-26]), and "people outside your circle don't really ask" [I3-28]. We now see the small fees of B5 as unsupported, and need as possibly concentrated in students away from family, like Diogo [I3-18], [I3-42]. Our paraphrases clarified the most: FL1 [I3-11] → [I3-12] showed he paid the tickets himself first, and FL2 [I3-29] → [I3-30] showed the workbench was not a return. The follow-up [I3-21] showed that open posts get buried [I3-22]. Some answers may reflect our setup: the persona prompt mentions living with family, an allowance and hunting for power outlets [I3-28]; Diogo's story is a chatbot invention told secondhand; the interviewer was also an AI agent; and [I3-7] and [I3-17] were leading. Our highest-risk unresolved assumption is that students would pay, or be paid by, peers they don't know. We will test it by interviewing real FEUP students who rent away from home and by observing real student channels.
 
 ## Next real elicitation step
 
 ### Question/assumption to validate 1
 
-Do students who live away from family pay, or get paid by, peers they didn't already know for practical help, and how do they find them? (F-I3-01, F-I3-02, F-I3-04; B1, B2, B3)
+Do students who live away from family pay, or get paid by, peers they didn't already know for practical help, and how do they find them? (F-I3-01, F-I3-02, F-I3-04; B1, B2, B3, B5)
 
 #### Person, document or observation
 
