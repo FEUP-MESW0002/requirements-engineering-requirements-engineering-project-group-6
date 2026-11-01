@@ -36,15 +36,6 @@ The interview serves the learning goal in [context](../../01-context.md): **find
 6. **At least two follow-ups prompted by his answers** (see the trigger table). The follow-ups listed under each question are a bank to draw from, not a script.
 7. **Accept "no".** "I don't really need help" is evidence against B1. Follow it with a question about people he knows.
 
-### Lessons from the earlier rehearsal
-
-An earlier simulated session with the same persona ([interview-results-tiago.md](../../../interview-results-tiago.md)) showed:
-
-- Several questions were double-barrelled. → Rule 1 above.
-- The "most packed week" warm-up drifted into coursework and ate time. → The warm-up now asks about life outside classes.
-- Trust with people he doesn't know was never asked directly. → It now has its own core question (Q5).
-- The closing summary put words in his mouth ("taking money from a colleague feels off"). → Paraphrases below use his words and describe what he did, not how he felt.
-
 ### Agenda
 
 | # | Block | Time | Goal |
