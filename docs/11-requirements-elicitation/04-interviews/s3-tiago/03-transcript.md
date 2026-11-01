@@ -243,7 +243,7 @@ Okay, I really have to go now, sorry. Good luck with the project!
 **What goes wrong and what it costs:**
 
 - FEUP counters are open only during class hours, and queues form in September. Cost: 30–40 min in a queue, a missed lunch, an extra trip, and a week of single tickets [6].
-- He missed the melhoria enrolment window: he expected it later, didn't see any notice (he doesn't read FEUP email during exams) and only heard about it in the year's WhatsApp group after it closed. Cost: he kept the 11 on his record [16], [40].
+- He missed the melhoria enrolment window: he expected it later, doesn't remember seeing any notice (he doesn't read FEUP email during exams) and only heard about it in the year's WhatsApp group after it closed. Cost: he kept the 11 on his record [16], [40].
 - A verbal room deal fell through. Cost: 2–3 weeks on a couch, a missed meeting, a more expensive and further room, and a daily metro trip [18].
 - Listings go fast, landlords don't reply, and some ask for three months' deposit up front [20].
 - Open-channel posts get buried within a day, and reposting feels like spamming [22].
