@@ -4,7 +4,7 @@
 
 > Record [...] significant findings. Classify each as a need, requested solution, constraint, conflict, or open question. All interview-derived entries remain simulated and unvalidated; distinguish them from any separately documented real-world evidence.
 
-All findings below come from one simulated interview ([11.04.03](11.04.03-tiago-transcript.md)). None of them is real-world evidence, and no belief moves from (A) to (E).
+All findings below come from one simulated interview ([transcript](03-transcript.md)). None of them is real-world evidence, and no belief moves from (A) to (E).
 
 ### Categories
 
@@ -116,7 +116,7 @@ Tiago Moreira, generic FEUP student (stakeholder 3, simulated). Diogo's story wa
 
 #### Implication for problem understanding
 
-Belief 1 may hold for a segment (students away from family, renters, first-years like Martim [42]) rather than for students in general. Our stakeholder map treats "student seeking help" as one group. This agrees with Finding 6 of Interviews 1 and 2. Both sides of the contrast are weak: living with family and the allowance were seeded by the persona prompt ([11.04.01](11.04.01-tiago-setup-prompt.md)), and Diogo's story came out because question [17] named the profile ("someone who rents or comes from outside Porto"). We also missed the follow-up "What happens when your family can't?" [8], [12].
+Belief 1 may hold for a segment (students away from family, renters, first-years like Martim [42]) rather than for students in general. Our stakeholder map treats "student seeking help" as one group. This agrees with Finding 6 of Interviews 1 and 2. Both sides of the contrast are weak: living with family and the allowance were seeded by the persona prompt ([the setup prompt](01-setup-prompt.md)), and Diogo's story came out because question [17] named the profile ("someone who rents or comes from outside Porto"). We also missed the follow-up "What happens when your family can't?" [8], [12].
 
 ### Finding 5
 
@@ -171,7 +171,7 @@ Do students who live away from family pay, or get paid by, peers they didn't alr
 
 #### Person, document or observation
 
-Interviews with 3 real FEUP students who rent away from home. Diogo and Martim are part of the simulation, so we can't interview them; we look for real students with a similar profile. Use the revised question from [11.04.04](11.04.04-tiago-debrief.md): "Who else was involved in getting it done?", then "Was anything given in return?" as a separate message. Also ask about the last time something practical didn't work out and who or what helped, if anyone, to check whether the help they needed was information or labour (Finding 3).
+Interviews with 3 real FEUP students who rent away from home. Diogo and Martim are part of the simulation, so we can't interview them; we look for real students with a similar profile. Use the revised question from [the debrief](04-debrief.md): "Who else was involved in getting it done?", then "Was anything given in return?" as a separate message. Also ask about the last time something practical didn't work out and who or what helped, if anyone, to check whether the help they needed was information or labour (Finding 3).
 
 #### Owner
 

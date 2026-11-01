@@ -2,11 +2,11 @@
 
 ### Purpose
 
-Tiago Moreira is our **generic FEUP student** (see [11.02](11.02-stakeholders.md)). We don't know in advance whether he asks for help, gives it, or both, and we must not push him into either role.
+Tiago Moreira is our **generic FEUP student** (see [stakeholders](../../02-stakeholders.md)). We don't know in advance whether he asks for help, gives it, or both, and we must not push him into either role.
 
-The interview serves the learning goal in [11.01](11.01-context.md): **find out whether our four beliefs hold**. A secondary goal is to understand how students arrange this kind of help today and what goes wrong when it fails.
+The interview serves the learning goal in [context](../../01-context.md): **find out whether our four beliefs hold**. A secondary goal is to understand how students arrange this kind of help today and what goes wrong when it fails.
 
-> Tiago is a simulated stakeholder (chatbot set up with [11.04.01](11.04.01-tiago-setup-prompt.md)). His answers are hypotheses to test with real students, not evidence that moves a belief from (A) to (E).
+> Tiago is a simulated stakeholder (chatbot set up with [the setup prompt](01-setup-prompt.md)). His answers are hypotheses to test with real students, not evidence that moves a belief from (A) to (E).
 
 ### What counts as evidence for each belief
 
@@ -20,13 +20,13 @@ The interview serves the learning goal in [11.01](11.01-context.md): **find out 
 ### Logistics
 
 - **Duration:** 20–25 minutes. Tiago has a practical class in DEI right after, so the core questions (Q2–Q5) come first and the warm-up is kept short.
-- **Setup:** Fresh chat with the system prompt from [11.04.01](11.04.01-tiago-setup-prompt.md). Don't paste anything from earlier rehearsals into it.
+- **Setup:** Fresh chat with the system prompt from [the setup prompt](01-setup-prompt.md). Don't paste anything from earlier rehearsals into it.
 - **Roles:**
   - **Interviewer:** asks the questions, one per message.
   - **Observer:** fills in the observer's record (below) with message numbers. Does not interrupt.
 - **Materials:** This plan, the observer's record, a timer.
 
-### Ground rules (from [11.03](11.03-interview-prep.md))
+### Ground rules (from [interview prep](../../03-interview-prep.md))
 
 1. **One question per message.** No compound questions. If a follow-up needs two parts, ask the first, wait, then ask the second.
 2. **No solutions.** Don't mention an app, platform, marketplace or "matching" at any point, including the wrap-up.
@@ -38,7 +38,7 @@ The interview serves the learning goal in [11.01](11.01-context.md): **find out 
 
 ### Lessons from the earlier rehearsal
 
-An earlier simulated session with the same persona ([interview-results-tiago.md](../interview-results-tiago.md)) showed:
+An earlier simulated session with the same persona ([interview-results-tiago.md](../../../interview-results-tiago.md)) showed:
 
 - Several questions were double-barrelled. → Rule 1 above.
 - The "most packed week" warm-up drifted into coursework and ate time. → The warm-up now asks about life outside classes.
@@ -170,7 +170,7 @@ Fill in during the interview. Evaluate the interviewer, not how good Tiago's ans
 
 ### Debrief (right after the session)
 
-Answer the questions from [11.03](11.03-interview-prep.md):
+Answer the questions from [interview prep](../../03-interview-prep.md):
 
 - What surprised us? Which initial belief did we question?
 - Where did we paraphrase well, and where did we miss a follow-up?
