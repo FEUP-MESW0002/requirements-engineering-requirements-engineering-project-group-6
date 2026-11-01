@@ -10,9 +10,10 @@ out="${1:-$root/build/elicitation-report.md}"
 mkdir -p "$(dirname "$out")"
 
 # Stage files first (00-, 01-, ...), with each interview folder expanded where 04-interviews sorts.
+# The folder README is only an index for browsing, so it stays out.
 files=()
 while IFS= read -r f; do files+=("$f"); done < <(
-  cd "$src" && find . -name '*.md' | sed 's|^\./||' | LC_ALL=C sort
+  cd "$src" && find . -name '*.md' -not -name README.md | sed 's|^\./||' | LC_ALL=C sort
 )
 
 # Each file gets an anchor named after its path; a link to another included file becomes a link
