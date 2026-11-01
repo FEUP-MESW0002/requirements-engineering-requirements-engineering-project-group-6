@@ -13,6 +13,7 @@ All three interview stakeholders were simulated, so their answers are hypotheses
    - [I2](04-interviews/s2-provider/README.md), student providing help
    - [I3](04-interviews/s3-tiago/README.md), generic FEUP student (Tiago Moreira)
 6. [Synthesis across interviews](05-synthesis.md)
+7. [Elicitation workshop](06-workshop/)
 
 ## Building the report
 
