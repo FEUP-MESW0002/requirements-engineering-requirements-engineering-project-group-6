@@ -1,6 +1,6 @@
 # Stakeholder Interview Lab
 
-> **Frozen snapshot.** This is the lab report as it stood on 22 Oct 2026. Don't edit it. The current version of this work lives in [11-requirements-elicitation](../11-requirements-elicitation/), split by stage and by interview. It uses four beliefs where this report uses three: the old belief 3 is now beliefs 3 and 4. Its learning outcome was the second of our two goals; the working copy puts testing the beliefs first.
+> **Frozen snapshot.** This is the lab report as it stood on 22 Oct 2026. Don't edit it. The current version of this work lives in [11-requirements-elicitation](../11-requirements-elicitation/), split by stage and by interview. It uses four beliefs where this report uses three: the old belief 3 is now beliefs 3 and 4. Its learning outcome was one of the later goals in our context; the working copy's main goal is to test the beliefs.
 
 
 ## 1. Frame the problem
