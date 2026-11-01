@@ -20,7 +20,7 @@ The interview serves the learning goal in [context](../../01-context.md): **find
 ### Logistics
 
 - **Duration:** 20–25 minutes. Tiago has a practical class in DEI right after, so the core questions (Q2–Q5) come first and the warm-up is kept short.
-- **Setup:** Fresh chat with the system prompt from [the setup prompt](01-setup-prompt.md). Don't paste anything from earlier rehearsals into it.
+- **Setup:** Fresh chat with the system prompt from [the setup prompt](01-setup-prompt.md). Don't paste anything from earlier chats into it.
 - **Roles:**
   - **Interviewer:** asks the questions, one per message.
   - **Observer:** fills in the observer's record (below) with message numbers. Does not interrupt.
