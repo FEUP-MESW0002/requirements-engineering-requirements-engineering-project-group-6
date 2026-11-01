@@ -1,5 +1,7 @@
 # Stakeholder Interview Lab
 
+> **Frozen snapshot.** This is the lab report as it stood on 22 Oct 2026. Don't edit it. The current version of this work lives in [11-requirements-elicitation](../11-requirements-elicitation/), split by stage and by interview. It uses four beliefs where this report uses three: the old belief 3 is now beliefs 3 and 4.
+
 
 ## 1. Frame the problem
 
