@@ -1,6 +1,6 @@
 # Traceability IDs
 
-Every belief, interview, finding and piece of evidence has a stable ID. Cite the ID, not "Finding 3" or "message 13", so references still work when files are merged or renamed. `scripts/trace.sh` reads these IDs and builds the trace matrix (belief → finding → evidence) and fails if an ID points at nothing.
+Every belief, interview, finding and piece of evidence has a stable ID. Cite the ID, not "Finding 3" or "message 13", so references still work when files are merged or renamed. `scripts/trace.sh` reads these IDs and builds the trace matrix (belief → finding → evidence) from the findings in the `05-synthesis.md` files, and fails if a finding cites a belief, message or finding that doesn't exist. IDs cited outside the findings (debriefs, next steps, plans, indexes) are not checked.
 
 | ID | What it names | Defined in | Example |
 |---|---|---|---|
