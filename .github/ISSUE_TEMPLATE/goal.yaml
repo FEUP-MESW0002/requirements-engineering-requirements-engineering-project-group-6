@@ -11,7 +11,7 @@ body:
       label: Goal Statement
   - type: textarea
     attributes:
-      label: Derived From
+      label: Source
       description: "Beliefs, findings or stakeholders this goal comes from (e.g. B1, F-I12-04, F-I3-02). See docs/11-requirements-elicitation/00-ids.md"
   - type: textarea
     attributes:
