@@ -4,7 +4,7 @@
 
 - **Date:** 2026-10-31
 - **Interviewee:** Tiago Moreira, 3rd-year L.EIC student, lives with family in Ermesinde (simulated stakeholder, set up with [the setup prompt](01-setup-prompt.md))
-- **Interviewer:** AI agent following [the interview plan](02-plan.md). It had no access to Tiago's persona prompt.
+- **Interviewer:** AI agent following [the interview plan](02-plan.md). It didn't see Tiago's setup prompt, but the plan includes some persona details: his PL class in DEI (Logistics) and the hint about friends who "rent or come from outside Porto" (Q3), which it read out at [17].
 - **Observer:** AI agent that filled in the observer's record from the transcript after the session. It did not interrupt.
 - **Length:** 43 messages (22 from the interviewer). The session wasn't timed. Tiago had to leave for a PL in DEI, so wrap-up step 2 was skipped.
 
