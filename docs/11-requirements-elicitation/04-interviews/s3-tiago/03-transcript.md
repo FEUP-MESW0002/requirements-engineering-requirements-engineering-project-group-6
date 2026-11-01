@@ -236,8 +236,8 @@ Okay, I really have to go now, sorry. Good luck with the project!
 - He asks a specific friend who has already done it, by WhatsApp DM ("he was the obvious person") [10].
 - The year's WhatsApp group is where he gets tips and warnings, and also where he learns about deadlines, sometimes too late [8], [16], [40].
 - Family covers costs after the fact. He pays first and his mother makes it up in his allowance [12].
-- Bigger problems (housing) are solved by "telling everyone", and the answer comes from a friend of a friend. Websites and Discord posts don't help much [20], [22].
-- Within a group like the Space Team, help goes through Discord DMs and a person with authority (the team lead). Help is "passed on" with no exchange [24], [26].
+- Bigger problems (housing) are solved by telling people: Diogo "basically told everyone he knew", and the answer comes from a friend of a friend. Websites and Discord posts don't help much [20], [22].
+- Within a group like the Space Team, help goes through Discord DMs and a person with authority (the team lead). Help is passed on with no exchange ("you kind of pass it on") [24], [26].
 - Dealing with strangers happens through an open Discord channel, is paid by MB Way, and takes a meeting arranged in chat [34].
 
 **What goes wrong and what it costs:**

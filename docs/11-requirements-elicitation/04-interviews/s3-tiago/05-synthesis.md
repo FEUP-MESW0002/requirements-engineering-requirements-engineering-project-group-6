@@ -42,7 +42,7 @@ Tiago Moreira, generic FEUP student (stakeholder 3, simulated)
 
 #### Implication for problem understanding
 
-This is the third persona where help is a favor, not a fee (see F-I12-01 in the [synthesis across interviews](../../05-synthesis.md)), and this time the persona had no role assigned. The favors in B3 hold inside his circle, but the small fees of B5 still have no support. We never asked about payment directly, and we didn't follow up on "they don't ask" [I3-28], so we can't tell whether strangers don't ask because they have no need, no channel, or no trust.
+This is the third persona where help is a favor, not a fee (see F-I12-01 in the [synthesis across interviews](../../05-synthesis.md)), and this time the persona had no role assigned. The favors in B3 hold inside his circle, but the small fees of B5 still have no support. We never asked about payment directly, and we didn't follow up on "people outside your circle don't really ask" [I3-28], so we can't tell whether strangers don't ask because they have no need, no channel, or no trust.
 
 ### F-I3-02
 
