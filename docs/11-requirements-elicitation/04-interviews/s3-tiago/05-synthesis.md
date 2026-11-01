@@ -54,7 +54,7 @@ The one bigger problem we heard about (Diogo's room, told secondhand) was solved
 
 Constraint (B2, B4)
 
-Nobody is complaining about going through people they know. It's simply how students behave today, and we can't make them stop. They did post: Diogo in the year's WhatsApp group [I3-20], and Tiago in the off-topic channel of his team's Discord, where the post got buried [I3-22]. But the room came through a friend of a friend [I3-20], and the only open request for something practical that we heard a stranger answer was a sale [I3-34]. Our idea has to live with this: it can't count on strangers answering open requests for practical help.
+Nobody is complaining about going through people they know. It's simply how students behave today, and we can't make them stop. They did post: Diogo in the year's WhatsApp group [I3-20], and Tiago in the off-topic channel of his team's Discord, where the two replies didn't fit and the post got buried [I3-22]. The room came through a friend of a friend [I3-20]. When asked about the last thing he arranged with someone he didn't know, Tiago described a sale, where he was the one offering [I3-34]. Our idea has to live with this: it can't count on strangers answering open requests for practical help.
 
 #### Persona
 
