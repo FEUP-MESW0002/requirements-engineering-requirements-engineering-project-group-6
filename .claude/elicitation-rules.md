@@ -17,7 +17,7 @@ Everything under `docs/11-requirements-elicitation/`, plus the root `README.md` 
 
 Raise something only if it is one of these:
 
-1. A claim the cited messages don't support, or a quote that isn't word for word.
+1. A claim the cited messages don't support, or a quote that isn't word for word. Check every clause of a synthesis implication on its own, including what it says about each persona or interview: each one needs a cited message that supports it.
 2. Two docs that contradict each other.
 3. A broken or dangling ID, link, anchor, count in words ("four beliefs") or numbered row.
 4. A note or index that misdescribes a file or folder.
@@ -34,6 +34,7 @@ Each ruling: date, what was settled, and where. Newest last.
 - 2026-11-01: "Don't rewrite transcripts" protects only the conversation. Direct edits to the analyst's sections (Observer's record, Evidence capture) are allowed.
 - 2026-11-01: The 4 Dec 2026 "All five members" review of all findings is still planned and is listed in `05-synthesis.md`'s next steps, citing F-I12-01..06 and F-I3-01..05. It is not listed in `s3-tiago/05-synthesis.md`.
 - 2026-11-01: The submitted deliverables in `docs/10-deliverables/` are out of scope. They are never edited (the lab report was restored to exactly what was submitted, and its former header note replaced by a fixed `docs/10-deliverables/README.md`), never audited, and the working copies are never compared with them. Differences between the two are expected.
+- 2026-11-01: Rule 1 now asks for every clause of a synthesis implication to be checked against its citations, after a full audit missed an unsupported clause in F-I12-06 that a later re-audit caught.
 
 ## Deferred
 
