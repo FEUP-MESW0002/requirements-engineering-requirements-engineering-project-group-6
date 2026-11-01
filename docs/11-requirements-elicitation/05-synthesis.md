@@ -32,7 +32,7 @@ Before the interviews we assumed that a significant group of students would offe
 
 | Question / assumption to validate | Person, document, or observation | Owner | Target date |
 |---|---|---|---|
-| Do students accept or offer fees, or only favours, and in which situations? (F-I12-01, B3) | Short survey of real FEUP students on what they gave and received the last time they helped or were helped | Daniel Marques | Fri 13 Nov 2026 |
+| Do students accept or offer fees, or only favours, and in which situations? (F-I12-01, F-I3-01, B3) | Short survey of real FEUP students on what they gave and received the last time they helped or were helped | Daniel Marques | Fri 13 Nov 2026 |
 | Do students want to use an app instead of messaging groups? (F-I12-05, B2, B4) | Observation of real student WhatsApp groups (with permission) and interviews asking what works and what does not | Alef Keuffer | Fri 20 Nov 2026 |
 | How often do tasks turn out different from what was agreed, and how often do helpers cancel or decline? (F-I12-02, F-I12-03) | Interviews with 3-5 real students about the last task that did not go as agreed | João Cordeiro | Fri 20 Nov 2026 |
 | What makes students trust someone they do not know, for which tasks, and is anything paid? (F-I12-04, F-I3-01, F-I3-04) | Interviews with 3-5 real students who rent away from home about the last time they accepted or offered help to a stranger | Pedro Monteiro | Fri 20 Nov 2026 |
