@@ -171,7 +171,7 @@ Do students who live away from family pay, or get paid by, peers they didn't alr
 
 #### Person, document or observation
 
-Interviews with 3 real FEUP students who rent away from home. Diogo and Martim are part of the simulation, so we can't interview them; we look for real students with a similar profile. Use the revised question from [the debrief](04-debrief.md): "Who else was involved in getting it done?", then "Was anything given in return?" as a separate message. Also ask about the last time something practical didn't work out and who or what helped, if anyone, to check whether the help they needed was information or labour (F-I3-03).
+The same interviews as the stranger-trust row in the [synthesis across interviews](../../05-synthesis.md): 3-5 real FEUP students who rent away from home, with these questions added. Diogo and Martim are part of the simulation, so we can't interview them; we look for real students with a similar profile. Use the revised question from [the debrief](04-debrief.md): "Who else was involved in getting it done?", then "Was anything given in return?" as a separate message. Also ask about the last time something practical didn't work out and who or what helped, if anyone, to check whether the help they needed was information or labour (F-I3-03).
 
 #### Owner
 
