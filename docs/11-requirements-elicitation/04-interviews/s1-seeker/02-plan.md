@@ -11,7 +11,7 @@ Ask questions, follow the answers:
 
 ## Problems found after Interview 1
 
-Q1 names our three task categories (see I1-M2 in the [debrief](04-debrief.md)). Q2, Q3 and Q6 ask two questions at once. Q5 offers a list of answers. Revised for future interviews, one question per message:
+Q1 names our three task categories (see I1-M2 in the [debrief](04-debrief.md)). Q2, Q3, Q4 and Q6 ask two questions at once. Q5 offers a list of answers. Revised for future interviews, one question per message:
 
 1. "Walk me through the last time you needed help with something practical outside classes. What happened, step by step?"
 2. "What was the hardest part of that?" Then: "What did you do next?"
