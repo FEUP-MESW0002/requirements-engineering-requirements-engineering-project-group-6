@@ -28,7 +28,10 @@ SCOPE = sorted(ELIC.rglob("*.md")) + sorted((ROOT / "docs/10-deliverables").glob
 MSG_HEAD = re.compile(r"^\*\*(?:\[(\d+)\]|M(\d+) -)")
 CITE = re.compile(r"\[(I\d+-M?\d+|\d+)\]|\(?\b(I\d+-M?\d+)\b")
 _C = r"(?:\[(?:I\d+-M?\d+|\d+)\]|\(I\d+-M?\d+\)|I\d+-M?\d+\b)"
+# A quote immediately followed by its citations. A quote whose citation comes later can't be
+# matched reliably (the citation may belong to something else), so --units lists it for an auditor.
 QUOTE = re.compile(rf'"([^"\n]{{4,}}?)"(\s*{_C}(?:\s*(?:,|/|and)\s*{_C})*)')
+ANY_QUOTE = re.compile(r'"([^"\n]{4,}?)"')
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 NUM_WORDS = r"(?:two|three|four|five|six|seven|eight|nine|ten|all (?:two|three|four|five|six)|both|\d+)"
 COUNT = re.compile(rf"\b{NUM_WORDS} (?:beliefs?|findings?|interviews?|members?|stakeholders?|messages?|categories|questions?|clusters?|personas?|sessions?)\b", re.I)
@@ -185,12 +188,16 @@ def units(only):
             continue
         frozen = "10-deliverables" in rel(path)
         lines = path.read_text().splitlines()
-        for ln, line in (analyst_lines(path) if not frozen else enumerate(lines[:12], 1)):
+        for ln, line in (analyst_lines(path) if not frozen else enumerate(lines, 1)):
+            if frozen and ln > 12 and not line.startswith("#"):
+                continue  # the frozen body is audited section by section, from its headings
             if not line.strip():
                 continue
             kinds = []
             if not frozen and [c for c in CITE.findall(line) if resolve(c[0] or c[1], path)]:
                 kinds.append("claim")
+                if len(ANY_QUOTE.findall(line)) > len(QUOTE.findall(line)):
+                    kinds.append("quote")
             if re.search(r"\bF-I\d+-\d+\b|\bB\d+\b", line):
                 kinds.append("id")
             if LINK.search(line) and (path.name == "README.md" or frozen or "00-ids" in path.name):
@@ -199,6 +206,8 @@ def units(only):
                 kinds.append("count")
             if re.match(r"#+ F-I\d+-\d+|\| \*\*F-I\d+-\d+\*\*", line):
                 kinds.append("finding")
+            if frozen and re.match(r"#{2,3} ", line):
+                kinds.append("frozen-section")
             if kinds:
                 out.append({"id": f"{rel(path)}:{ln}", "kinds": kinds, "text": line.strip()[:300]})
     return out
@@ -209,11 +218,13 @@ def batches(us, n):
     by_file = {}
     for u in us:
         by_file.setdefault(u["id"].rsplit(":", 1)[0], []).append(u)
-    target, out = max(1, -(-len(us) // max(1, n))), [[]]
+    out, left = [[]], len(us)
     for group in by_file.values():
-        if out[-1] and len(out[-1]) + len(group) > target and len(out) < n:
+        target = (left + sum(map(len, out[-1:]))) / max(1, n - len(out) + 1)
+        if out[-1] and len(out[-1]) + len(group) / 2 > target and len(out) < n:
             out.append([])
         out[-1].extend(group)
+        left -= len(group)
     return [b for b in out if b]
 
 
