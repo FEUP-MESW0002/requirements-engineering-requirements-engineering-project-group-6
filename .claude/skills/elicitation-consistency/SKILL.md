@@ -30,9 +30,7 @@ Adapt the patterns to the change. Also search for:
 - notes that describe other files (README indexes, the header note of each frozen deliverable, `00-ids.md`);
 - the observer's records, debriefs, both synthesis files and their "What changed" and "Next real elicitation step" sections.
 
-Read the text around each hit. Fix it, or make it state explicitly which version it uses. Historical files (plans, setup prompts, transcripts) record what was used at the time, so add a note rather than rewriting them.
-
-Files in `docs/10-deliverables/` are frozen snapshots. Only their header note may change, never the report body.
+Read the text around each hit. Fix it, or make it state explicitly which version it uses. What may be edited, and how, is set out in `.claude/elicitation-rules.md`: frozen deliverables only in their header note, transcripts never in the recorded conversation, plans and setup prompts only by adding a note. Its rulings record what the authors already settled.
 
 ## 3. Check claims against evidence
 
@@ -41,27 +39,20 @@ For every finding or debrief sentence the change touched, open the cited message
 ## 4. Run the mechanical checks
 
 ```bash
-bash scripts/trace.sh -
+python3 -I scripts/check-elicitation.py
 ```
 
-It must exit 0. Then check the word limits of every "What changed" section you touched (150–200 words):
-
-```bash
-awk '/^### What changed/{f=1;next} f&&/^###/{f=0} f' docs/11-requirements-elicitation/05-synthesis.md | wc -w
-awk '/^## What changed/{f=1;next} f&&/^## /{f=0} f&&!/^>/' docs/11-requirements-elicitation/04-interviews/s3-tiago/05-synthesis.md | wc -w
-```
-
-Also confirm that relative links in the changed files still resolve.
+It runs `scripts/trace.sh` and also checks that cited quotes are word for word, that relative links and anchors resolve, and that every "What changed" section is 150–200 words. Nothing it reports may come from your change.
 
 ## 5. Independent review
 
 Give the diff to a fresh agent, not one that saw your reasoning. Brief it with:
 
 - the repo path and how to see the change (`git diff main`);
-- the ID scheme (`00-ids.md`), `scripts/trace.sh`, and the frozen-deliverable rule;
+- the ID scheme (`00-ids.md`), `scripts/check-elicitation.py`, and `.claude/elicitation-rules.md`;
 - the task: find inconsistencies the change introduces or leaves behind anywhere in the repo, citing file:line and quoting both sides, and skip problems that already existed on `main` and weren't made worse;
 - a request to also list what it checked and found fine.
 
 Don't pass on your own conclusion about whether the change is consistent.
 
-Fix what it reports and review again until it reports nothing new. Only then commit. The commit message explains the problem, why it needed fixing and how it was fixed, and says that the trace check and the review passed.
+Fix what it reports and review again until it reports nothing new. Only then commit. The commit message explains the problem, why it needed fixing and how it was fixed, and says that `check-elicitation.py` and the review passed.
