@@ -8,7 +8,7 @@ Students at FEUP often have practical everyday tasks, such as moving furniture, 
 
 ## Beliefs
 
-> Record of three things we believe about the problem. Each labeled as supported by existing evidence or assumed.
+> Record of [...] things we believe about the problem. Each labeled as supported by existing evidence or assumed.
 
 - **B1.** There is a significant enough number of students who need help (A)
 - **B2.** There is a significant portion of the students who need help are willing to use a software application to get that help (A)
