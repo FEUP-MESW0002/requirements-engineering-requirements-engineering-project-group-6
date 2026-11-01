@@ -4,6 +4,8 @@ Simulated stakeholder, set up with [the setup prompt](01-setup-prompt.md) and in
 
 ## Transcript
 
+Interview ID **I1**. Messages are cited elsewhere as I1-M<n>, e.g. I1-M13.
+
 **M1 - Persona:** I'm a university student living in a shared apartment near campus, and between classes, assignments and my internship, I don't always have time to handle everything myself. Usually, I ask friends or post in WhatsApp groups when I need help, but it can be unreliable.
 
 **M2 - Interviewer:** Hi, thanks for your time. We're a group of students studying how university students get help with everyday tasks like moving, groceries or pet sitting. We'd like to understand your experience. There are no right or wrong answers. To start, could you tell us a bit about what kind of tasks you usually need help with?

@@ -4,6 +4,8 @@ Simulated stakeholder, set up with [the setup prompt](01-setup-prompt.md) and in
 
 ## Transcript
 
+Interview ID **I2**. Messages are cited elsewhere as I2-M<n>, e.g. I2-M13.
+
 **M1 - Persona:** I'm a university student living in a shared apartment near campus, and I've helped other students with everyday tasks a few times through messaging groups. I usually fit these things around my classes and other commitments, so I'm fairly practical about what I agree to do.
 
 **M2 - Interviewer:** Hi, thanks for your time. We're students studying how university students help each other with everyday tasks. There are no right or wrong answers, we just want to understand your experience. To start, what everyday tasks have you helped other students with recently?
@@ -76,4 +78,4 @@ Simulated stakeholder, set up with [the setup prompt](01-setup-prompt.md) and in
 | Missed opportunity | Whole interview | Safety and trust (a topic of our guide) were never asked, although they were central in Interview 1. |
 | Missed opportunity | M9 | "I probably would've said no" was not probed (how often they decline, and how). |
 | Missed opportunity | M17, M19 | Did not ask how often tasks turn out bigger than described, nor how the mismatch became clear. |
-| Missed opportunity | Whole interview | We never asked whether they would take or offer payment for any task, so the "fees" part of Belief 3 remains untested. |
+| Missed opportunity | Whole interview | We never asked whether they would take or offer payment for any task, so the "fees" part of B3 remains untested. |

@@ -10,10 +10,10 @@ Students at FEUP often have practical everyday tasks, such as moving furniture, 
 
 > Record of three things we believe about the problem. Each labeled as supported by existing evidence or assumed.
 
-1. There is a significant enough number of students who need help (A)
-2. There is a significant portion of the students who need help are willing to use a software application to get that help (A)
-3. There is a significant enough number of peers willing to offer these services for small fees or favors (A)
-4. There is a significant enough portion of these peers who are willing to use a software application to provide those services (A)
+- **B1.** There is a significant enough number of students who need help (A)
+- **B2.** There is a significant portion of the students who need help are willing to use a software application to get that help (A)
+- **B3.** There is a significant enough number of peers willing to offer these services for small fees or favors (A)
+- **B4.** There is a significant enough portion of these peers who are willing to use a software application to provide those services (A)
 
 Labels:
 

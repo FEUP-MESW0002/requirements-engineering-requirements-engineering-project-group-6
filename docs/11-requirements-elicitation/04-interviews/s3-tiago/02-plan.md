@@ -34,7 +34,7 @@ The interview serves the learning goal in [context](../../01-context.md): **find
 4. **Go concrete quickly.** If an answer is general, ask for a specific recent example.
 5. **At least two feedback loops** (marked **[FL]**): paraphrase, ask for confirmation, and act on any correction.
 6. **At least two follow-ups prompted by his answers** (see the trigger table). The follow-ups listed under each question are a bank to draw from, not a script.
-7. **Accept "no".** "I don't really need help" is evidence against belief 1. Follow it with a question about people he knows.
+7. **Accept "no".** "I don't really need help" is evidence against B1. Follow it with a question about people he knows.
 
 ### Lessons from the earlier rehearsal
 
@@ -51,9 +51,9 @@ An earlier simulated session with the same persona ([interview-results-tiago.md]
 | --- | --- | --- | --- |
 | 0 | Opening | 1 min | Purpose, consent to take notes, confirm time |
 | 1 | Warm-up (Q1) | 2 min | Find non-academic hooks |
-| 2 | Recent scenario (Q2) + exception (Q3) | 8 min | Beliefs 1, 2. Current workflow and failures |
-| 3 | Helping others (Q4) | 5 min | Beliefs 3, 4 |
-| 4 | People he doesn't know (Q5) | 4 min | Beliefs 2, 4. Trust and channels |
+| 2 | Recent scenario (Q2) + exception (Q3) | 8 min | B1, B2. Current workflow and failures |
+| 3 | Helping others (Q4) | 5 min | B3, B4 |
+| 4 | People he doesn't know (Q5) | 4 min | B2, B4. Trust and channels |
 | 5 | Wrap-up | 3 min | Final feedback loop, missed topics, referrals |
 
 If time runs short, cut block 1 first and the follow-ups in block 3 second. Protect block 4.

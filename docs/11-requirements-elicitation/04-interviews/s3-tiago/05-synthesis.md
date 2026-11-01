@@ -20,15 +20,15 @@ To tell a constraint from a need, ask whether the stakeholder is trying to get r
 
 No finding below is a requested solution or a conflict. Tiago never asked for a fix (the plan forbade mentioning one), and he never contradicted himself.
 
-### Finding 1
+### F-I3-01
 
 #### Finding
 
-The help Tiago gives inside his circle is unpaid: as he put it, "you kind of pass it on" [26]. With people he doesn't know, he has only done small things, and he says they don't ask. Paid help between peers never appeared.
+The help Tiago gives inside his circle is unpaid: as he put it, "you kind of pass it on" [I3-26]. With people he doesn't know, he has only done small things, and he says they don't ask. Paid help between peers never appeared.
 
 #### Category
 
-Open question (beliefs 3 and 4)
+Open question (B3, B4)
 
 #### Persona
 
@@ -36,15 +36,15 @@ Tiago Moreira, generic FEUP student (stakeholder 3, simulated)
 
 #### Message excerpt
 
-- "I wasn't expecting anything… Nobody keeps score." [26]
-- "I wouldn't say it was in return for the door, it's more like he's getting into the team." [30]
-- "people outside your circle don't really ask you for things like that. They don't know you, so they wouldn't think to." [28]
+- "I wasn't expecting anything… Nobody keeps score." [I3-26]
+- "I wouldn't say it was in return for the door, it's more like he's getting into the team." [I3-30]
+- "people outside your circle don't really ask you for things like that. They don't know you, so they wouldn't think to." [I3-28]
 
 #### Implication for problem understanding
 
-This is the third persona where help is a favor, not a fee (see Finding 1 of Interviews 1 and 2 in the [synthesis across interviews](../../05-synthesis.md)), and this time the persona had no role assigned. The "small fees" part of belief 3 still has no support. We never asked about payment directly, and we didn't follow up on "they don't ask" [28], so we can't tell whether strangers don't ask because they have no need, no channel, or no trust.
+This is the third persona where help is a favor, not a fee (see F-I12-01 in the [synthesis across interviews](../../05-synthesis.md)), and this time the persona had no role assigned. The "small fees" part of B3 still has no support. We never asked about payment directly, and we didn't follow up on "they don't ask" [I3-28], so we can't tell whether strangers don't ask because they have no need, no channel, or no trust.
 
-### Finding 2
+### F-I3-02
 
 #### Finding
 
@@ -52,7 +52,7 @@ The one bigger problem we heard about (Diogo's room, told secondhand) was solved
 
 #### Category
 
-Constraint (beliefs 2 and 4)
+Constraint (B2, B4)
 
 Nobody is complaining about this. It's simply how students behave today, and we can't make them stop. It limits our idea: if it relies on students posting requests in an open space and strangers answering, it goes against how Tiago and Diogo behaved.
 
@@ -62,15 +62,15 @@ Tiago Moreira, generic FEUP student (stakeholder 3, simulated). The housing stor
 
 #### Message excerpt
 
-- "Through people, in the end, not the websites." [20]
-- "Most of them found their rooms through someone they knew." [20]
-- "after a day nobody scrolls back up. I didn't post it again because it felt a bit weird to keep spamming the team server" [22]
+- "Through people, in the end, not the websites." [I3-20]
+- "Most of them found their rooms through someone they knew." [I3-20]
+- "after a day nobody scrolls back up. I didn't post it again because it felt a bit weird to keep spamming the team server" [I3-22]
 
 #### Implication for problem understanding
 
-Students already use digital channels, but mainly to reach people they know (Rui by WhatsApp DM in about ten minutes [10]). Belief 2 is supported, if at all, only in this narrow form. The FLUP lead that worked looks partly like luck ("The FLUP thing happened separately" [22]), and we didn't ask what Diogo would have done without it.
+Students already use digital channels, but mainly to reach people they know (Rui by WhatsApp DM in about ten minutes [I3-10]). B2 is supported, if at all, only in this narrow form. The FLUP lead that worked looks partly like luck ("The FLUP thing happened separately" [I3-22]), and we didn't ask what Diogo would have done without it.
 
-### Finding 3
+### F-I3-03
 
 #### Finding
 
@@ -78,7 +78,7 @@ Tiago's own costly problems were FEUP bureaucracy and seeing information in time
 
 #### Category
 
-Need, outside the current scope of our idea (evidence on belief 1)
+Need, outside the current scope of our idea (evidence on B1)
 
 #### Persona
 
@@ -86,15 +86,15 @@ Tiago Moreira, generic FEUP student (stakeholder 3, simulated)
 
 #### Message excerpt
 
-- "Their counter hours are basically the same hours I'm in class." [6]
-- "There probably was an email or a notice somewhere, I honestly don't remember seeing one." [16]
-- "the group chat isn't only where I ask things, it's also kind of where I find out stuff, sometimes late." [40]
+- "Their counter hours are basically the same hours I'm in class." [I3-6]
+- "There probably was an email or a notice somewhere, I honestly don't remember seeing one." [I3-16]
+- "the group chat isn't only where I ask things, it's also kind of where I find out stuff, sometimes late." [I3-40]
 
 #### Implication for problem understanding
 
-His most lasting cost, a permanent 11 on his record [16], is not something a peer could have done for him. The help he got was knowing which form to print [10] and when not to queue [8]. Our idea covers tasks such as moving or grocery runs, so it may miss the kind of help Tiago received. We need to check whether this holds for real students before changing the scope.
+His most lasting cost, a permanent 11 on his record [I3-16], is not something a peer could have done for him. The help he got was knowing which form to print [I3-10] and when not to queue [I3-8]. Our idea covers tasks such as moving or grocery runs, so it may miss the kind of help Tiago received. We need to check whether this holds for real students before changing the scope.
 
-### Finding 4
+### F-I3-04
 
 #### Finding
 
@@ -102,7 +102,7 @@ How much practical help a student needs seems to depend on where they live. For 
 
 #### Category
 
-Open question (belief 1)
+Open question (B1)
 
 #### Persona
 
@@ -110,15 +110,15 @@ Tiago Moreira, generic FEUP student (stakeholder 3, simulated). Diogo's story wa
 
 #### Message excerpt
 
-- "I live with my parents, so a lot of things just get taken care of at home." [42]
-- "she said she'd make up for it in my allowance at the end of the month" [12]
-- "for the first two, maybe three weeks of the semester he was on a friend's couch in Paranhos" [18]
+- "I live with my parents, so a lot of things just get taken care of at home." [I3-42]
+- "she said she'd make up for it in my allowance at the end of the month" [I3-12]
+- "for the first two, maybe three weeks of the semester he was on a friend's couch in Paranhos" [I3-18]
 
 #### Implication for problem understanding
 
-Belief 1 may hold for a segment (students away from family, renters, first-years like Martim [42]) rather than for students in general. Our stakeholder map treats "student seeking help" as one group. This agrees with Finding 6 of Interviews 1 and 2 ([synthesis across interviews](../../05-synthesis.md)). Both sides of the contrast are weak: living with family and the allowance were seeded by the persona prompt ([the setup prompt](01-setup-prompt.md)), and Diogo's story came out because question [17] named the profile ("someone who rents or comes from outside Porto"). We also missed the follow-up "What happens when your family can't?" [8], [12].
+B1 may hold for a segment (students away from family, renters, first-years like Martim [I3-42]) rather than for students in general. Our stakeholder map treats "student seeking help" as one group. This agrees with F-I12-06 ([synthesis across interviews](../../05-synthesis.md)). Both sides of the contrast are weak: living with family and the allowance were seeded by the persona prompt ([the setup prompt](01-setup-prompt.md)), and Diogo's story came out because question [I3-17] named the profile ("someone who rents or comes from outside Porto"). We also missed the follow-up "What happens when your family can't?" [I3-8], [I3-12].
 
-### Finding 5
+### F-I3-05
 
 #### Finding
 
@@ -126,7 +126,7 @@ The one arrangement with someone he didn't know (selling books on the L.EIC Disc
 
 #### Category
 
-Constraint (belief 4)
+Constraint (B4)
 
 This isn't a problem we're asked to fix. It's a limit: if each exchange is worth around €15, the hassle of arranging it with someone you don't know may stop people from bothering.
 
@@ -136,13 +136,13 @@ Tiago Moreira, generic FEUP student (stakeholder 3, simulated)
 
 #### Message excerpt
 
-- "That Tuesday I carried the book all morning, and she didn't show up." [34]
-- "It's always a bit awkward when you don't know the person, like how will I recognize her?" [34]
-- "It's not worth the hassle for 15 euros." [38]
+- "That Tuesday I carried the book all morning, and she didn't show up." [I3-34]
+- "It's always a bit awkward when you don't know the person, like how will I recognize her?" [I3-34]
+- "It's not worth the hassle for 15 euros." [I3-38]
 
 #### Implication for problem understanding
 
-A no-show meant carrying the book around and arranging a second meeting. The second book got no replies, and he decided it was "not worth the hassle for 15 euros" [38]. If exchanges between peers are worth little, the hassle of arranging them may stop people from trying. This was a sale, not help, and we never asked what made him go ahead with someone he didn't know, so the trust side is still unexplored.
+A no-show meant carrying the book around and arranging a second meeting. The second book got no replies, and he decided it was "not worth the hassle for 15 euros" [I3-38]. If exchanges between peers are worth little, the hassle of arranging them may stop people from trying. This was a sale, not help, and we never asked what made him go ahead with someone he didn't know, so the trust side is still unexplored.
 
 ## Revised problem statement
 
@@ -161,17 +161,17 @@ FEUP students, possibly more so those living away from their family (not yet est
 > - Critical assessment: Which answers may reflect your prompt, leading wording, or the chatbot’s inventions rather than stakeholder reality?
 > - Next action: What is your highest-risk unresolved assumption, and how will you validate it outside this simulation
 
-Before this interview we believed that many students need practical help and that peers would offer it for small fees or favours. Tiago's own problems were bureaucracy and information timing [6], [16]. Help in his circle was unpaid ("you kind of pass it on" [26]), and "people outside your circle don't really ask" [28]. We now see the "small fees" part of belief 3 as unsupported, and need as possibly concentrated in students away from family, like Diogo [18], [42]. Our paraphrases clarified the most: FL1 [11] → [12] showed he paid the tickets himself first, and FL2 [29] → [30] showed the workbench was not a return. The follow-up [21] showed that open posts get buried [22]. Some answers may reflect our setup: the persona prompt mentions living with family, an allowance and hunting for power outlets [28]; Diogo's story is a chatbot invention told secondhand; the interviewer was also an AI agent; and [7] and [17] were leading. Our highest-risk unresolved assumption is that students would pay, or be paid by, peers they don't know. We will test it by interviewing real FEUP students who rent away from home and by observing real student channels.
+Before this interview we believed that many students need practical help and that peers would offer it for small fees or favours. Tiago's own problems were bureaucracy and information timing [I3-6], [I3-16]. Help in his circle was unpaid ("you kind of pass it on" [I3-26]), and "people outside your circle don't really ask" [I3-28]. We now see the "small fees" part of B3 as unsupported, and need as possibly concentrated in students away from family, like Diogo [I3-18], [I3-42]. Our paraphrases clarified the most: FL1 [I3-11] → [I3-12] showed he paid the tickets himself first, and FL2 [I3-29] → [I3-30] showed the workbench was not a return. The follow-up [I3-21] showed that open posts get buried [I3-22]. Some answers may reflect our setup: the persona prompt mentions living with family, an allowance and hunting for power outlets [I3-28]; Diogo's story is a chatbot invention told secondhand; the interviewer was also an AI agent; and [I3-7] and [I3-17] were leading. Our highest-risk unresolved assumption is that students would pay, or be paid by, peers they don't know. We will test it by interviewing real FEUP students who rent away from home and by observing real student channels.
 
 ## Next real elicitation step
 
 ### Question/assumption to validate 1
 
-Do students who live away from family pay, or get paid by, peers they didn't already know for practical help, and how do they find them? (Findings 1, 2 and 4; beliefs 1 and 3)
+Do students who live away from family pay, or get paid by, peers they didn't already know for practical help, and how do they find them? (F-I3-01, F-I3-02, F-I3-04; B1, B3)
 
 #### Person, document or observation
 
-Interviews with 3 real FEUP students who rent away from home. Diogo and Martim are part of the simulation, so we can't interview them; we look for real students with a similar profile. Use the revised question from [the debrief](04-debrief.md): "Who else was involved in getting it done?", then "Was anything given in return?" as a separate message. Also ask about the last time something practical didn't work out and who or what helped, if anyone, to check whether the help they needed was information or labour (Finding 3).
+Interviews with 3 real FEUP students who rent away from home. Diogo and Martim are part of the simulation, so we can't interview them; we look for real students with a similar profile. Use the revised question from [the debrief](04-debrief.md): "Who else was involved in getting it done?", then "Was anything given in return?" as a separate message. Also ask about the last time something practical didn't work out and who or what helped, if anyone, to check whether the help they needed was information or labour (F-I3-03).
 
 #### Owner
 
@@ -183,7 +183,7 @@ Fri 20 Nov 2026
 
 ### Question/assumption to validate 2
 
-Do students post practical-help requests in open student channels, and are those requests answered by people they don't know, or paid? (Findings 2 and 5; beliefs 2 and 4)
+Do students post practical-help requests in open student channels, and are those requests answered by people they don't know, or paid? (F-I3-02, F-I3-05; B2, B4)
 
 #### Person, document or observation
 
