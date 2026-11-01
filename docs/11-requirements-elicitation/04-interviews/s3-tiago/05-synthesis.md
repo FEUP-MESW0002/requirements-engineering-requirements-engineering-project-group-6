@@ -42,7 +42,7 @@ Tiago Moreira, generic FEUP student (stakeholder 3, simulated)
 
 #### Implication for problem understanding
 
-This is the third persona where help is a favor, not a fee (see Finding 1 of Interviews 1 and 2 in the lab handout), and this time the persona had no role assigned. The "small fees" part of belief 3 still has no support. We never asked about payment directly, and we didn't follow up on "they don't ask" [28], so we can't tell whether strangers don't ask because they have no need, no channel, or no trust.
+This is the third persona where help is a favor, not a fee (see Finding 1 of Interviews 1 and 2 in the [synthesis across interviews](../../05-synthesis.md)), and this time the persona had no role assigned. The "small fees" part of belief 3 still has no support. We never asked about payment directly, and we didn't follow up on "they don't ask" [28], so we can't tell whether strangers don't ask because they have no need, no channel, or no trust.
 
 ### Finding 2
 
@@ -116,7 +116,7 @@ Tiago Moreira, generic FEUP student (stakeholder 3, simulated). Diogo's story wa
 
 #### Implication for problem understanding
 
-Belief 1 may hold for a segment (students away from family, renters, first-years like Martim [42]) rather than for students in general. Our stakeholder map treats "student seeking help" as one group. This agrees with Finding 6 of Interviews 1 and 2. Both sides of the contrast are weak: living with family and the allowance were seeded by the persona prompt ([the setup prompt](01-setup-prompt.md)), and Diogo's story came out because question [17] named the profile ("someone who rents or comes from outside Porto"). We also missed the follow-up "What happens when your family can't?" [8], [12].
+Belief 1 may hold for a segment (students away from family, renters, first-years like Martim [42]) rather than for students in general. Our stakeholder map treats "student seeking help" as one group. This agrees with Finding 6 of Interviews 1 and 2 ([synthesis across interviews](../../05-synthesis.md)). Both sides of the contrast are weak: living with family and the allowance were seeded by the persona prompt ([the setup prompt](01-setup-prompt.md)), and Diogo's story came out because question [17] named the profile ("someone who rents or comes from outside Porto"). We also missed the follow-up "What happens when your family can't?" [8], [12].
 
 ### Finding 5
 

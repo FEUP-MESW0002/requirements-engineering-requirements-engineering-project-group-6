@@ -4,7 +4,7 @@
 
 > Description of the current problem and context in 2–3 sentences, without listing proposed features.
 
-Platform connecting students who need help (moving, grocery runs, pet sitting) with peers offering these services for small fees or favors.
+Students at FEUP often have practical everyday tasks, such as moving furniture, grocery runs or pet sitting, that are hard to fit around classes, assignments and internships. They seem to arrange help informally through friends and messaging groups, but we do not know how well this works, how often it fails, or what peers who help receive in return.
 
 ## Beliefs
 
@@ -13,7 +13,7 @@ Platform connecting students who need help (moving, grocery runs, pet sitting) w
 1. There is a significant enough number of students who need help (A)
 2. There is a significant portion of the students who need help are willing to use a software application to get that help (A)
 3. There is a significant enough number of peers willing to offer these services for small fees or favors (A)
-4. There is a significant enough portion of these peers who are willing to use a software application to provide those services
+4. There is a significant enough portion of these peers who are willing to use a software application to provide those services (A)
 
 Labels:
 
