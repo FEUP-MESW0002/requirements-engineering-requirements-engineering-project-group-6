@@ -6,7 +6,7 @@ This persona is a university student who needs help with everyday tasks such as 
 
 *(A) = assumption.*
 
-*Both interviews were run in ChatGPT, using a fresh chat for each persona.*
+*Interviews 1 and 2 were run in ChatGPT, using a fresh chat for each persona.*
 
 ## Prompt
 
