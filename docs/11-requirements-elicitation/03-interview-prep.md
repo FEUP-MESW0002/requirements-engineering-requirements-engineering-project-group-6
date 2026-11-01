@@ -19,7 +19,7 @@ Stakeholder 3 (Tiago) has his own plan, which follows these guidelines: [intervi
 
 ### Observer's record
 
-The table below is the template. The filled records are at the end of each transcript: [I1](04-interviews/s1-seeker/03-transcript.md#observers-record), [I2](04-interviews/s2-provider/03-transcript.md#observers-record), [I3](04-interviews/s3-tiago/03-transcript.md#observers-record).
+The table below is the template. The filled records are in each transcript: [I1](04-interviews/s1-seeker/03-transcript.md#observers-record), [I2](04-interviews/s2-provider/03-transcript.md#observers-record), [I3](04-interviews/s3-tiago/03-transcript.md#observers-record).
 
 > Record message numbers or brief excerpts. Evaluate the interviewers, not how impressive the chatbot’s answers sound.
 
