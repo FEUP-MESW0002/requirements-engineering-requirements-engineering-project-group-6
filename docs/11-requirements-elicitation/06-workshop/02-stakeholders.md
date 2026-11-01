@@ -17,5 +17,5 @@ Participants play their stakeholder from their own experience as FEUP students w
 | Stakeholder | Why it matters | Why it is not in the workshop |
 |---|---|---|
 | Local service providers | Paid alternative for moving, deliveries or pet sitting; sets a reference price | Outside our focus on agreements between peers |
-| WhatsApp student group admins | Run the channel where most requests are posted today (F-I12-05) | Agreeing a task happens in private messages after the post, which the seeker and helper already cover |
+| WhatsApp student group admins | Run a channel where both simulated personas arranged help (F-I12-05) | Agreeing a task happens in private messages after the post, which the seeker and helper already cover |
 | FEUP student (generic) | Used for the simulated interview I3 so the persona would not assume a role | In a live workshop it would repeat what the seeker or the helper say |
