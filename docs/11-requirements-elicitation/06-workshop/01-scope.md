@@ -2,29 +2,36 @@
 
 ## Focus
 
-How a student who needs practical help and a peer who can help agree on a task: from the request to both sides knowing what the task is, when it happens and what, if anything, is given in return.
+How a student who needs help with an everyday task and a peer who could help **agree on the task**: what it involves, when it happens, what happens if plans change, and what (if anything) is given in return.
+
+**Why this focus:** it covers our three most connected findings, vague scope (F-I12-02), availability and cancellations (F-I12-03) and favours vs. fees (F-I12-01), and the core of the [revised problem statement](../05-synthesis.md) ("mismatched expectations … scope, timing or availability are not clear"). Trust (F-I12-04) appears only as far as it affects agreeing a task.
 
 ## Objective
 
-Understand how students agree on a practical task today and what both sides need to know before saying yes. The simulated interviews pointed to vague scope (F-I12-02), uncertain availability (F-I12-03) and unclear exchange (F-I12-01) as the main problems at this step; we want stakeholders to confirm, correct or reject them.
+Understand how students currently agree everyday tasks with peers, what goes wrong (scope, timing, cancellations, exchange), and which needs and constraints any solution would have to respect.
 
 ## In scope
 
-- How a request is made: what is said, where, and to whom.
-- What the helper needs to know before accepting (task, duration, place, time).
-- How time and place are agreed, and what happens when they change.
-- What is given in return (nothing, reimbursement, a favour, money) and how that is decided.
-- What happens when the agreement fails: cancellation, no-show, task bigger than described.
+- Finding help or a task.
+- Describing the task.
+- Agreeing time, place and effort.
+- Changes and cancellations.
+- What is given in return (favour, reimbursement, fee).
+- How the task is closed.
 
 ## Out of scope (exclusions)
 
-- Finding a helper in the first place (who sees the request, matching).
-- Trust and safety with strangers (F-I12-04): too big for this workshop, kept for the real interviews.
-- Payments, ratings and reviews.
-- Any interface or app design.
+- UI and screen design.
+- Payment processing and pricing models.
+- Technical identity verification.
+- Marketing and adoption strategy.
+- Legal liability and insurance.
+- Tasks outside everyday errands (for example, tutoring).
 
 ## Expected outcome
 
-- A list of candidate goals, requirements, rules and assumptions about agreeing a task, each classified and with a validation status.
-- Conflicts between the seeker's and the helper's needs, recorded neutrally.
-- Open questions to take to the real interviews planned in the [synthesis](../05-synthesis.md).
+A classified list of candidate goals, requirements, rules, assumptions, conflicts and open questions about agreeing a task, each with a validation status (confirmed / corrected / rejected / open) given by the role-playing stakeholders.
+
+## Alternative focus
+
+If the professor wants something narrower: "trusting a peer you don't know for a task". Keep the same structure and swap the questions.
