@@ -167,7 +167,7 @@ Before this interview we believed that many students need practical help and tha
 
 ### Question/assumption to validate 1
 
-Do students who live away from family pay, or get paid by, peers they didn't already know for practical help, and how do they find them? (F-I3-01, F-I3-02, F-I3-04; B1, B3)
+Do students who live away from family pay, or get paid by, peers they didn't already know for practical help, and how do they find them? (F-I3-01, F-I3-02, F-I3-04; B1, B2, B3)
 
 #### Person, document or observation
 

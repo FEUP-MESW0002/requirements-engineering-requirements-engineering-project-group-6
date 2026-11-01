@@ -6,4 +6,4 @@
 
 - **Question before:** [I3-7] "During that week or so, did you turn to anyone for any part of it?"
 - **Revised question:** "Who else was involved in getting it done?" (then, as a separate message, "Was anything given in return?")
-- **Topic to investigate next:** with Diogo (the referral, from outside Porto and renting), the last time he asked someone he didn't already know for practical help: how he found them, what made him go ahead, and whether anything was paid. This tests B2, B3 with a student who has no family at home to fall back on.
+- **Topic to investigate next:** with real students like Diogo (from outside Porto and renting; Diogo himself is simulated, so we can't interview him), the last time they asked someone they didn't already know for practical help: how they found them, what made them go ahead, and whether anything was paid. This tests B1, B2, B3 with students who have no family at home to fall back on.
