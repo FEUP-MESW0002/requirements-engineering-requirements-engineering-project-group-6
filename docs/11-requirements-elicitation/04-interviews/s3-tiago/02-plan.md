@@ -17,6 +17,8 @@ The interview serves the learning goal in [context](../../01-context.md): **find
 | 3. Enough peers will help for small fees or favors | He recently did something practical for a peer and something was exchanged (money, a favor, a coffee). | He only helps close friends, refuses payment, or ignores requests from people he doesn't know. |
 | 4. Providers are willing to use software to offer help | He has offered something to others through a website/app or an open channel (Discord, OLX, a group post). | He never answers open requests, or only helps when asked directly by friends. |
 
+> This plan used the four beliefs in force when it was written. Belief 3 has since been split into B3 (favors) and B5 (small fees), see [context](../../01-context.md). Belief 3 in this plan, in the agenda and in the evidence-capture template covers both. The observer's record and the filled-in evidence capture in the [transcript](03-transcript.md) use the split.
+
 ### Logistics
 
 - **Duration:** 20–25 minutes. Tiago has a practical class in DEI right after, so the warm-up is kept short and the core questions (Q2–Q5) get most of the time.

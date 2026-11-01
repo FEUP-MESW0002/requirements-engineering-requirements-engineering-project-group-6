@@ -13,7 +13,7 @@ Students at FEUP often have practical everyday tasks, such as moving furniture, 
 - **B1.** There is a significant enough number of students who need help (A)
 - **B2.** There is a significant enough portion of the students who need help who are willing to use a software application to get that help (A)
 - **B3.** There is a significant enough number of peers willing to offer these services as favors (A)
-- **B4.** There is a significant enough portion of the peers in B3 and B5 who are willing to use a software application to provide those services (A)
+- **B4.** There is a significant enough portion of the peers who would help, as favors or for small fees, who are willing to use a software application to provide those services (A)
 - **B5.** There is a significant enough number of peers willing to offer these services for small fees (A)
 
 Labels:
