@@ -34,6 +34,7 @@ Each ruling: date, what was settled, and where. Newest last.
 - 2026-11-01: The frozen lab report keeps its own numbering (its belief 3 is now B3, B5 and B4). Not an inconsistency. See `00-ids.md`.
 - 2026-11-01: "Don't rewrite transcripts" protects only the conversation. Direct edits to the analyst's sections (Observer's record, Evidence capture) are allowed.
 - 2026-11-01: The 4 Dec 2026 "All five members" review of all findings is still planned and is listed in `05-synthesis.md`'s next steps, citing F-I12-01..06 and F-I3-01..05. It is not listed in `s3-tiago/05-synthesis.md`.
+- 2026-11-01: The frozen report's header note must explain every change to or removal of the frozen content in the working copies. Additions that contradict nothing (new notes such as "Problems found after Interview 1" in `s1-seeker/02-plan.md`, extra evidence or belief tags on F-I12-01..06) need not be listed.
 
 ## Deferred
 

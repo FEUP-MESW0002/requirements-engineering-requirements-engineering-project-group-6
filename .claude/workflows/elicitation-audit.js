@@ -56,7 +56,7 @@ const KINDS = `Each unit is one line of a doc, with the kinds of check it needs:
 - count: the count in words matches what it counts.
 - finding: the finding's category fits the definitions, and its cited beliefs and evidence support it.
 - quote: the line has a quote whose citation isn't right after it, so no script checked it. Every quoted phrase attributed to someone must be word for word in the message it comes from; a phrase quoted from a document (a setup prompt, a plan) must match that document.
-- frozen-section: a heading of the frozen report. Compare that section's body with its counterpart in the working copies under docs/11; every difference must be explained in the report's header note or a ruling, unless it is only the ID renaming 00-ids.md describes.`
+- frozen-section: a heading of the frozen report. Compare that section's body with its counterpart in the working copies under docs/11; every change to or removal of the frozen content must be explained in the report's header note or a ruling, unless it is only the ID renaming 00-ids.md describes. Additions that contradict nothing need not be.`
 const VERDICTS = {
   type: 'object',
   properties: {
