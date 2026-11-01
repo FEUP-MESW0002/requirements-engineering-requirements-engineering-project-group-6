@@ -11,9 +11,15 @@ body:
     attributes:
       label: Type
       description: "stakeholder | system | quality"
+  - type: textarea
+    attributes:
+      label: Source
+      description: "Findings, beliefs or stakeholders this requirement comes from (e.g. F-I12-04, F-I3-02, B3, Stakeholder 2). See docs/11-requirements-elicitation/00-ids.md"
+    validations:
+      required: true
   - type: input
     attributes:
-      label: Source / Author / Responsible
+      label: Author / Responsible
   - type: textarea
     attributes:
       label: Statement
