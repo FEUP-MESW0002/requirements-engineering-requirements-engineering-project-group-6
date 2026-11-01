@@ -55,8 +55,7 @@ const KINDS = `Each unit is one line of a doc, with the kinds of check it needs:
 - describes: open what the line links to or describes; the description must be accurate and current.
 - count: the count in words matches what it counts.
 - finding: the finding's category fits the definitions, and its cited beliefs and evidence support it.
-- quote: the line has a quote whose citation isn't right after it, so no script checked it. Every quoted phrase attributed to someone must be word for word in the message it comes from; a phrase quoted from a document (a setup prompt, a plan) must match that document.
-- frozen-section: a heading of the frozen report. Compare that section's body with its counterpart in the working copies under docs/11; every change to or removal of the frozen content must be explained in the report's header note or a ruling, unless it is only the ID renaming 00-ids.md describes. Additions that contradict nothing need not be.`
+- quote: the line has a quote whose citation isn't right after it, so no script checked it. Every quoted phrase attributed to someone must be word for word in the message it comes from; a phrase quoted from a document (a setup prompt, a plan) must match that document.`
 const VERDICTS = {
   type: 'object',
   properties: {
@@ -89,7 +88,6 @@ const unitAudits = sizes.map((n, i) => async () => {
 })
 
 const CROSS = [
-  'The frozen report in docs/10-deliverables/ against the working copies under docs/11: section by section, is everything it has either still present, deliberately changed (and explained in its header note or a ruling), or listed in a ruling? Is its header note accurate?',
   'Every README.md and index: does it list every file and folder that exists next to it, and nothing that does not?',
   'The two synthesis files (05-synthesis.md and 04-interviews/s3-tiago/05-synthesis.md), the debriefs and the workshop docs: do they agree on each finding, belief, next step, owner and date?',
   '00-ids.md and 01-context.md: is every ID kind and belief used in the docs defined, and does every definition match how it is used?',
@@ -144,7 +142,7 @@ const triage = await agent(
   `${CONTEXT}\n\nCandidate issues:\n${JSON.stringify(raw, null, 2)}\n
 1. Verify each one by reading the cited files. Drop it (listing it in "dropped" with a reason) if it is a false positive, a duplicate, not one of the kinds in "What counts as an issue", or already settled by a ruling or deferred item. Problems from scripts/check-elicitation.py are real unless the script is wrong; fill in a proposed fix for them.
 2. For each survivor that needs an author decision, make sure it has a clear question and 2-4 concrete options. Everything else needs a concrete proposed fix that obeys "What may change".
-3. Group every survivor into clusters of issues that touch the same IDs, files or concept, so one agent can fix a cluster in one coherent commit. No limit on the number of clusters; never drop an issue to keep clusters few. Order clusters so upstream definitions (00-ids, findings) come before downstream mentions (syntheses, READMEs, deliverable header notes).
+3. Group every survivor into clusters of issues that touch the same IDs, files or concept, so one agent can fix a cluster in one coherent commit. No limit on the number of clusters; never drop an issue to keep clusters few. Order clusters so upstream definitions (00-ids, findings) come before downstream mentions (syntheses, READMEs).
 4. Write the result as a Markdown checklist to ${ISSUES} (outside the repo; do NOT create it inside the repo): one "## <id> <title>" section per cluster, each issue as "- [ ] location — problem — proposed fix", prefixed "[NEEDS DECISION]" where applicable, then a "## Dropped" section.
 Do not edit any repo file.`,
   { label: 'triage', phase: 'Triage', schema: TRIAGE },

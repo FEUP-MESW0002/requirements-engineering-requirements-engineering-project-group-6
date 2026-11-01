@@ -1,6 +1,6 @@
 ---
 name: elicitation-consistency
-description: Check that a change to the requirements elicitation docs doesn't leave anything inconsistent, before committing it. Use after editing any file under docs/11-requirements-elicitation/ or docs/10-deliverables/, and always before committing such a change, especially when a belief, finding, category or message citation is added, split, renamed, retagged or reworded. Also use when the user asks whether a change introduced inconsistencies.
+description: Check that a change to the requirements elicitation docs doesn't leave anything inconsistent, before committing it. Use after editing any file under docs/11-requirements-elicitation/, and always before committing such a change, especially when a belief, finding, category or message citation is added, split, renamed, retagged or reworded. Also use when the user asks whether a change introduced inconsistencies.
 ---
 
 # Elicitation consistency check
@@ -20,17 +20,17 @@ Diff against the base branch (`git diff main`, plus staged and unstaged changes)
 For each item from step 1, search the whole repo, not only the changed files:
 
 ```bash
-grep -rn -e "B3" -e "elief 3" -e "3\. " docs README.md .github
+grep -rn -e "B3" -e "elief 3" -e "3\. " docs/11-requirements-elicitation README.md .github
 ```
 
 Adapt the patterns to the change. Also search for:
 
 - counts in words ("four beliefs", "three interviews", "all three");
-- numbered table rows that stand for beliefs (plans, evidence-capture tables, the frozen report);
-- notes that describe other files (README indexes, the header note of each frozen deliverable, `00-ids.md`);
+- numbered table rows that stand for beliefs (plans, evidence-capture tables);
+- notes that describe other files (README indexes, `00-ids.md`);
 - the observer's records, debriefs, both synthesis files and their "What changed" and "Next real elicitation step" sections.
 
-Read the text around each hit. Fix it, or make it state explicitly which version it uses. What may be edited, and how, is set out in `.claude/elicitation-rules.md`: frozen deliverables only in their header note, transcripts never in the recorded conversation, plans and setup prompts only by adding a note. Its rulings record what the authors already settled.
+Read the text around each hit. Fix it, or make it state explicitly which version it uses. What may be edited, and how, is set out in `.claude/elicitation-rules.md`: submitted deliverables in `docs/10-deliverables/` never (and they are out of scope, so don't search or compare them), transcripts never in the recorded conversation, plans and setup prompts only by adding a note. Its rulings record what the authors already settled.
 
 ## 3. Check claims against evidence
 
