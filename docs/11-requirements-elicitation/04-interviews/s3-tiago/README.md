@@ -10,4 +10,4 @@ Generic FEUP student, interviewed on 2026-10-31.
 4. [Debrief](04-debrief.md)
 5. [Synthesis and reflection](05-synthesis.md): findings F-I3-&lt;n&gt;
 
-Its synthesis compares the findings with I1 and I2 (F-I12-01, F-I12-06). The [synthesis across interviews](../../05-synthesis.md) links to it and uses F-I3-01 and F-I3-04 in its next steps.
+Its synthesis compares the findings with I1 and I2 (F-I12-01, F-I12-06). The [synthesis across interviews](../../05-synthesis.md) links to it and uses F-I3-01 and F-I3-04 in its survey and stranger-trust next steps, and all five F-I3 findings in the team-wide review of 4 Dec.

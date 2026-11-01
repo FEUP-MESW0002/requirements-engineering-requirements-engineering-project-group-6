@@ -37,6 +37,7 @@ Before the interviews we assumed that a significant group of students would offe
 | How often do tasks turn out different from what was agreed, and how often do helpers cancel or decline? (F-I12-02, F-I12-03) | Interviews with 3-5 real students about the last task that did not go as agreed | João Cordeiro | Fri 20 Nov 2026 |
 | What makes students trust someone they do not know, for which tasks, and is anything paid? (F-I12-04, F-I3-01, F-I3-04) | Interviews with 3-5 real students who rent away from home about the last time they accepted or offered help to a stranger | Pedro Monteiro | Fri 20 Nov 2026 |
 | Do students outside our simulations (frequent requesters with few friends nearby, recent movers, helpers of strangers) experience the problem differently? (F-I12-06) | Interviews with real students from these groups, and with AEFEUP as a representative | Nádia Silva | Fri 27 Nov 2026 |
+| Which findings are confirmed, revised or rejected after real elicitation? (F-I12-01, F-I12-02, F-I12-03, F-I12-04, F-I12-05, F-I12-06, F-I3-01, F-I3-02, F-I3-03, F-I3-04, F-I3-05) | Review of all real evidence collected, updating the findings logs of Interviews 1 and 2 and of [Interview 3](04-interviews/s3-tiago/05-synthesis.md) | All five members | Fri 4 Dec 2026 |
 
 ## Interview 3 (Tiago)
 
