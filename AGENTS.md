@@ -1,4 +1,4 @@
-# Claude Code instructions
+# Instructions for coding agents
 
 ## Git
 
