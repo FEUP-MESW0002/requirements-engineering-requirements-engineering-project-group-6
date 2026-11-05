@@ -35,9 +35,9 @@
 - What do people usually ask you before they agree to help?
 
 **Student providing help (Provider):**
-- What details do you need to know before you decide whether to help?
+- Can you walk us through how you usually ask someone for help?
 - Tell us about a time when a task turned out much bigger or longer than what was described. What happened?
-- How do you make sure helping someone doesn't clash with your classes or study time?
+- What goes through your mind when someone asks you to help with something?
 
 **AEFEUP:**
 - From what you see at FEUP, what kinds of everyday tasks cause the most confusion or misunderstandings between students?
@@ -48,14 +48,14 @@
 ### Block 2: Handling Cancellations & Exceptions (10 min)
 
 **Student seeking help (Seeker):**
-- Tell us about a time someone agreed to help you and cancelled last minute. What did you do?
+- Have you ever experienced a situation where an agreed arrangement changed unexpectedly? Can you tell us about it?
 - How much advance notice do you expect if someone can't make it?
 - What happens if someone starts helping you but has to leave before the task is finished?
 
 **Student providing help (Provider):**
 - What usually makes you decline or cancel a task you previously agreed to do?
 - When you realize you can't make it, how and when do you let the other person know?
-- What do you do if you arrive and find out the task is unsafe or much harder than agreed (e.g., no elevator, heavy furniture)?
+- Have you ever encountered unexpected difficulties when helping someone (e.g., no elevator, heavy furniture)? What happened?
 
 **AEFEUP:**
 - What happens when an informal arrangement between students goes badly wrong (e.g., damaged property or someone gets hurt)? Do students turn to AEFEUP or anyone at FEUP?
@@ -67,12 +67,12 @@
 
 **Student seeking help (Seeker):**
 - When you ask for help, when and how do you bring up what you'll give in return?
-- How do you decide whether to offer a favor (like lunch or coffee) versus money?
+- Can you describe how you and the other person usually agree on what, if anything, is exchanged in return?
 - For tasks where the helper buys something for you (like groceries), how do you agree on costs and pay them back?
 
 **Student providing help (Provider):**
-- What makes helping someone feel like a fair favor versus feeling taken advantage of?
-- In what situations do you expect just a thank-you, when do you expect a favor back, and when would you expect money?
+- What makes an arrangement feel fair to you?
+- What are your expectations, if any, when helping another student?
 - Have you ever had an awkward moment about money, reimbursement, or favors after helping someone?
 
 **AEFEUP:**
