@@ -11,8 +11,8 @@
 
 ## Stakeholders
 
-| Stakeholder | 
-|---|---|
-| Student seeking help |
-| Student providing help |
-| AEFEUP |
+Stakeholder
+
+- Student seeking help
+- Student providing help
+- AEFEUP
