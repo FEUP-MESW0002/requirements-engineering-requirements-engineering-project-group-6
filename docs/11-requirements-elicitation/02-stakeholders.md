@@ -24,6 +24,6 @@ Why these two? They represent the two main sides of the platform.
 
 Interviewing both helps identify their needs and expectations and understand what would encourage them to use the platform
 
-Additionally, we decided to interview a third generic student because it helps to take into account an unbiased view.
+Additionally, we decided to interview a third generic student because it gives a view that doesn't assume the student seeks or provides help.
 
 - **Stakeholder 3**: FEUP student (generic)
