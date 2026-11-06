@@ -92,4 +92,4 @@ This is an interesting point that we hadn't thought about during our initial dis
 
 ### Alef
 
-I think R1, R2, R3 are a bit telling in what they omit. I prompted the two students two recall times they needed or provided help, if that happened in the past (say last 3 months). If they couldn't recall anything they could try to remember if they heard of other people in that situation. The fact that the conversation went this way challenges our assumptions that we have the market for our platform, or that our platform is addressing a big pain point for our stakeholders.
+I think R1, R2, R3 are a bit telling in what they omit. I prompted the two students to recall times they needed or provided help, if that happened in the past (say last 3 months). If they couldn't recall anything they could try to remember if they heard of other people in that situation. The fact that the conversation went this way challenges our assumptions that we have the market for our platform, or that our platform is addressing a big pain point for our stakeholders.
