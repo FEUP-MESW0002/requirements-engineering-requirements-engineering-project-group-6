@@ -8,7 +8,7 @@ How a student who needs help with an everyday task and a peer who could help **a
 
 ## Objective
 
-Understand how students currently agree everyday tasks with peers, what goes wrong (scope, timing, cancellations, exchange), and which needs and constraints any solution would have to respect.
+Understand whether and how students currently agree everyday tasks with peers, what goes wrong (scope, timing, cancellations, exchange), and which needs and constraints any solution would have to respect.
 
 ## In scope
 
@@ -30,7 +30,7 @@ Understand how students currently agree everyday tasks with peers, what goes wro
 
 ## Expected outcome
 
-A classified list of candidate goals, requirements, rules, assumptions, conflicts and open questions about agreeing a task, each with a validation status (confirmed / corrected / rejected / open) given by the role-playing stakeholders.
+A classified list of candidate goals, requirements, rules, assumptions, conflicts and open questions about agreeing a task, plus evidence for or against B1, B3 and B5, each with a validation status (confirmed / corrected / rejected / open) given by the stakeholders.
 
 ## Alternative focus
 

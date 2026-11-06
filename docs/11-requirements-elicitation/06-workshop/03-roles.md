@@ -16,3 +16,4 @@ Stakeholder
 - Student seeking help
 - Student providing help
 - AEFEUP
+- FEUP student (generic)
