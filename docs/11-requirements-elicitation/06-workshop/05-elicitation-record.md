@@ -38,6 +38,12 @@ Students offering services, such as private tutoring, may struggle to promote th
 
 Finding reliable people is particularly important for tasks involving homes or personal belongings, due to concerns about damage, theft and safety.
 
+### Commentary
+
+#### Alef
+
+This followed nicely into R5 because the review and rating suggestion came from this concern.
+
 ## R5
 
 - **Stakeholder:** Student Seeking Help
@@ -45,6 +51,12 @@ Finding reliable people is particularly important for tasks involving homes or p
 - **Recorded by:** Nádia Silva
 
 Reviews, ratings and task history could help students assess the reliability of potential helpers.
+
+### Commentary
+
+#### Alef
+
+After I got this feedback from them, I used it as a hook to ask the Student Providing Help how they felt about it. I remember them saying that it could work, but the idea of getting rated for help they provided for free (not exchanging for anything) felt distasteful. That's an angle we can explore in the future.
 
 ## R6
 
@@ -69,3 +81,15 @@ Payments could be released only after task completion and confirmation from the 
 - **Recorded by:** Nádia Silva
 
 Filters should prevent illegal or inappropriate activities from being requested or offered. Moderation could be handled by members of the FEUP community.
+
+### Commentary
+
+#### Alef
+
+This is an interesting point that we hadn't thought about during our initial discussions. Our AI discussions also didn't surface this. And it's true, moderation is tricky but should exist at some level in the platform I think.
+
+## Broad commentary
+
+### Alef
+
+I think R1, R2, R3 are a bit telling in what they omit. I prompted the two students two recall times they needed or provided help, if that happened in the past (say last 3 months). If they couldn't recall anything they could try to remember if they heard of other people in that situation. The fact that the conversation went this way challenges our assumptions that we have the market for our platform, or that our platform is addressing a big pain point for our stakeholders.
