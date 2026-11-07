@@ -3,8 +3,6 @@
 > Filled in by the recorder during the workshop.
 
 - **Date:** 06/11/2026
-- **Facilitator / analyst / recorder / observer:** TODO
-- **Stakeholders present:** TODO
 
 ## R1
 
@@ -87,6 +85,38 @@ Filters should prevent illegal or inappropriate activities from being requested 
 #### Alef
 
 This is an interesting point that we hadn't thought about during our initial discussions. Our AI discussions also didn't surface this. And it's true, moderation is tricky but should exist at some level in the platform I think.
+
+## R9
+
+- **Stakeholder:** Student Providing Help
+- **Classification:** Usability & Priorities
+- **Recorded by:** Daniel Marques
+
+Since the platform is primarily aimed at students seeking help, requesting help should be prioritised over offering help. This would better reflect the products' main purpose and make its intended use clearer to users.
+
+## R10
+
+- **Stakeholder:** Student Providing Help
+- **Classification:** Reputation System
+- **Recorded by:** Daniel Marques
+
+Reviews and ratings should apply to both students offering help and students requesting it, allowing both parties to assess each other's reliability and behaviour. However, a rating system may be more appropriate when monetary compensation is involved, as evaluating informal or voluntary acts of help could feel less comfortable for students.
+
+## R11
+
+- **Stakeholder:** AEFEUP
+- **Classification:** Community & Accessibility
+- **Recorded by:** Daniel Marques
+
+Students joining FEUP later or coming from abroad may struggle to build connections and find help. The stakeholder showed interest in the platform as a way to make existing support initiatives more accessible.
+
+## R12
+
+- **Stakeholder:** AEFEUP
+- **Classification:** Compensation
+- **Recorded by:** Daniel Marques
+
+Voluntary peer help encourages solidarity, while monetary compensation may motivate students to offer more time-consuming or specialised services. 
 
 ## Broad commentary
 
