@@ -9,6 +9,8 @@ Every belief, interview, finding and piece of evidence has a stable ID. Cite the
 | `I<n>-M<k>` | Message *k* of Interviews 1 and 2 | that interview's `03-transcript.md` | `I1-M13` |
 | `I<n>-<k>` | Message *k* of Interview 3 onwards, written `[I3-28]` | that interview's `03-transcript.md` | `[I3-28]` |
 | `F-I<n>-<kk>` | Finding *kk* from the synthesis of interview(s) *n* | the synthesis that defines it | `F-I12-01` (Interviews 1 and 2), `F-I3-02` |
+| `R<n>` | Record *n* of the elicitation workshop | [workshop elicitation record](06-workshop/05-elicitation-record.md) | `R5` |
+| `W-<kk>` | Candidate finding *kk* from the elicitation workshop  | [workshop findings](06-workshop/06-findings.md) | `W-04` |
 | `G-<NNN>`, `REQ-<TYPE>-<NNN>`, `SCN-<NNN>`, `TASK-<NNN>` | Goals, requirements, scenarios, tasks | GitHub issues | `G-001` |
 
 Rules:
