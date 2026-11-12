@@ -1,6 +1,6 @@
 # Requirements elicitation
 
-The working copy of our elicitation work, in reading order. Snapshots we submitted are frozen in [deliverables](../10-deliverables/).
+Our elicitation work, in reading order.
 
 All three interview stakeholders were simulated, so their answers are hypotheses, not evidence.
 

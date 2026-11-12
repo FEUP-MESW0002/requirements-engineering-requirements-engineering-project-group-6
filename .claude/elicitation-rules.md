@@ -4,11 +4,10 @@ Read by the `elicitation-audit` and `elicitation-fix` workflows and the `elicita
 
 ## Scope
 
-Everything under `docs/11-requirements-elicitation/`, plus the root `README.md` where it describes it. `docs/10-deliverables/` is out of scope: the submitted deliverables are never edited and never audited, and nothing is compared against them. Lines elsewhere that link to that folder are checked only as pointers: the target exists and the line describes it correctly, without opening the reports. IDs are defined in `docs/11-requirements-elicitation/00-ids.md`; finding categories in `docs/11-requirements-elicitation/04-interviews/s3-tiago/05-synthesis.md`.
+Everything under `docs/11-requirements-elicitation/`, plus the root `README.md` where it describes it. IDs are defined in `docs/11-requirements-elicitation/00-ids.md`; finding categories in `docs/11-requirements-elicitation/04-interviews/s3-tiago/05-synthesis.md`.
 
 ## What may change
 
-- **Submitted deliverables** (`docs/10-deliverables/`): never, not even a note. Its `README.md` is a fixed note about them and doesn't change either. `scripts/check-elicitation.py` fails if one changes.
 - **Transcripts** (`03-transcript.md`): never change the recorded conversation (what the interviewer, persona or interviewee said). The analyst's sections after it (Observer's record, Evidence capture) may be edited directly, with no correction note.
 - **Plans and setup prompts** (`01-setup-prompt.md`, `02-plan.md`): they record what was used at the time. Add a note rather than rewriting them.
 - Everything else may be edited directly.
@@ -35,6 +34,7 @@ Each ruling: date, what was settled, and where. Newest last.
 - 2026-11-01: The 4 Dec 2026 "All five members" review of all findings is still planned and is listed in `05-synthesis.md`'s next steps, citing F-I12-01..06 and F-I3-01..05. It is not listed in `s3-tiago/05-synthesis.md`.
 - 2026-11-01: The submitted deliverables in `docs/10-deliverables/` are out of scope. They are never edited (the lab report was restored to exactly what was submitted, and its former header note replaced by a fixed `docs/10-deliverables/README.md`), never audited, and the working copies are never compared with them. Differences between the two are expected.
 - 2026-11-01: Rule 1 now asks for every clause of a synthesis implication to be checked against its citations, after a full audit missed an unsupported clause in F-I12-06 that a later re-audit caught.
+- 2026-11-12: `docs/10-deliverables/` has been removed. The repo itself is the deliverable; the current elicitation work lives in `docs/11-requirements-elicitation/`. The exact 22 Oct 2026 submitted lab report remains in git history. This supersedes the 2026-11-01 ruling that treated that folder as a frozen, never-edited snapshot.
 
 ## Deferred
 
