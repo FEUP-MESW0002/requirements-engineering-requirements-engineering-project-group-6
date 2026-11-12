@@ -29,6 +29,8 @@ GLOSSARY.md                      domain language
 AGENTS.md                        instructions for coding agents
 ```
 
+The [scripts README](scripts/README.md) explains how to build the elicitation report and check the docs.
+
 ## Team
 
 | Name | Email |
@@ -38,13 +40,3 @@ AGENTS.md                        instructions for coding agents
 | Daniel Tavares da Silva Marques | up202306365@up.pt |
 | Pedro André Freitas Monteiro | up202307242@up.pt |
 | Nádia Vieira da Silva | up202305685@up.pt |
-
-## Scripts
-
-| Command | What it does |
-|---|---|
-| `scripts/build-elicitation-report.sh` | Joins the elicitation docs into one report, `build/elicitation-report.md`, with the trace matrix appended. |
-| `scripts/trace.sh` | Builds the belief → finding → evidence trace matrix, `build/trace-matrix.md`, and fails if a cited ID doesn't exist. |
-| `scripts/check-elicitation.py` | Checks that quotes match the transcripts and that links resolve. Exits 1 on any problem. |
-
-They need bash, perl, awk and Python 3, and run from any directory. `build/` is not tracked.
