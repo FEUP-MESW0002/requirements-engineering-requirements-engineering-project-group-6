@@ -30,7 +30,7 @@ Understand whether and how students currently agree everyday tasks with peers, w
 
 ## Expected outcome
 
-A classified list of candidate goals, requirements, rules, assumptions, conflicts and open questions about agreeing a task, plus evidence for or against B1, B3 and B5, each with a validation status (confirmed / corrected / rejected / open) given by the stakeholders.
+A classified list of candidate goals, requirements, rules, assumptions, conflicts, open questions, requested solutions and out-of-scope items about agreeing a task, plus evidence for or against B1, B3 and B5, each with a validation status (confirmed / corrected / rejected / open) given by the stakeholders.
 
 ## Alternative focus
 
