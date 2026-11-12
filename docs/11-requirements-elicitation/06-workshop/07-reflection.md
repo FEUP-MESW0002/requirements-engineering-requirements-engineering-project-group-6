@@ -30,3 +30,9 @@ The overall workshop went well. We were able to confirm some of our initial assu
 
 I think we could have managed our time better. The time available forced us to improvise during certain parts of the workshop, which may have prevented us from gathering more information and exploring some topics in greater depth. With better time management, we could have asked more follow-up questions and had more meaningful discussions with each stakeholder group.
 
+### Pedro (facilitator)
+
+As facilitator, my main focus was keeping everyone engaged and moving through our agenda within the 35-minute limit. Giving each stakeholder group dedicated time to think worked well to get everyone contributing meaningfully, and coordinating the handoffs with Alef kept the discussion moving between groups.
+
+However, our approach to the questions didn't work as planned. Instead of following structured topic blocks together, we went to each stakeholder individually and tried to ask all of our prepared questions for that group. This consumed far too much time, and with only 35 minutes, we simply couldn't get through all the questions or explore topics in depth. Next time, I would prioritize a much shorter list of essential questions per stakeholder and enforce stricter time limits per round so we don't run out of time.
+
