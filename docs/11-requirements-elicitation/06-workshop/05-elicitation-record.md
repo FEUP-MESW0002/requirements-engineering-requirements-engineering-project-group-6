@@ -1,6 +1,6 @@
 # Elicitation record
 
-> Filled in by the recorder during the workshop.
+> Filled in by the recorders during the workshop; the analyst's commentary and the observer's record follow the records.
 
 - **Date:** 06/11/2026
 
@@ -123,3 +123,24 @@ Voluntary peer help encourages solidarity, while monetary compensation may motiv
 ### Alef
 
 I think R1, R2, R3 are a bit telling in what they omit. I prompted the two students to recall times they needed or provided help, if that happened in the past (say last 3 months). If they couldn't recall anything they could try to remember if they heard of other people in that situation. The fact that the conversation went this way challenges our assumptions that we have the market for our platform, or that our platform is addressing a big pain point for our stakeholders.
+
+## Observer's record
+
+- **Recorded by:** João
+
+My live notes are timed from the session start at 09:30; times are approximate, and the session ran a few minutes past its planned 35.
+
+- **Overall, good.** Stakeholders had time to think before answering, which gave more considered answers.
+- **~09:41, generic student.** We opened with "have you ever needed help?", using groceries as an example. A more open question, without the example, might have let them pick their own.
+- **~09:43, AEFEUP.** "Is there friction in mutual help, and is there a way to do tasks faster?" combined two questions; we could have asked what "friction" and "faster" meant to them.
+- **~09:44, seeker.** We gave Craigslist and house moving as examples of where and how to ask for help.
+- **~09:45.** A stakeholder asked whether "any type of help" counts (a dog, plants), so the scope could have been clearer in the opening.
+- **~09:46, provider.** We gave pet sitting and travel as examples. Around this point we had introduced the topic to all four stakeholders, which took about half the session.
+- **~09:46, good.** "How do you help, what's the usual workflow?" was an open question about the current process.
+- **~09:53, seeker.** Safety and high price came up; these would have been worth exploring further, including with the provider.
+- **~09:55, AEFEUP.** They shared a useful story of joining a platform and getting no confirmation for two months, told from personal experience rather than as the association. The seeker was then asked "is there a way to increase trust?".
+- **~10:00, provider.** Asked how they would show their availability, Alef replied "that's what we want to know", handing the question back (good), then suggested two options. Alef also linked the other stakeholders' trust concern and asked the provider "would you feel comfortable?" (good cross-linking). The provider accepted reviews when paid, not for favours; asking why would be a good follow-up.
+- **~10:02, seeker.** Suggested reviews, payment only after a good review, and a ticket or credit system for people who have built up favours. These are solution ideas, and payments are outside our scope.
+- **~10:03, AEFEUP.** Mentioned moderation and tutoring; tutoring is outside our scope.
+- **~10:07, good.** We read a summary back and the stakeholders agreed with it. Time was short, so it didn't cover every topic.
+- **Provider, overall.** Concluded that answering requests for help matters more than advertising availability, and wants to review the people they help too.
