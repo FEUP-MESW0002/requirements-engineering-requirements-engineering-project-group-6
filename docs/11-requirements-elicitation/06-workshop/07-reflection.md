@@ -23,3 +23,10 @@ I think the workshop went well overall. We were able to validate some of our ass
 Watching the session, what worked best was when we turned a question back to the stakeholders or linked their concerns: when the provider asked how they would show availability, Alef answered “that’s what we want to know”, and putting the seeker’s trust worries to the provider showed they accept reviews when paid but not for favours.
 
 What I’d change is how we asked. We often gave an example first (groceries, Craigslist, pet sitting), which shaped the answers, and words like “safety” and “high price” came up without us exploring them. The introductions also took about half the time, so the wrap-up was rushed.
+
+### Daniel
+
+The overall workshop went well. We were able to confirm some of our initial assumptions, such as users primarily posting requests for help that other users would then answer. Initially, we had envisioned the platform working in both directions, allowing users to both ask for and offer help. We also identified new requirements that we had not previously considered, such as user ratings and moderation.
+
+I think we could have managed our time better. The time available forced us to improvise during certain parts of the workshop, which may have prevented us from gathering more information and exploring some topics in greater depth. With better time management, we could have asked more follow-up questions and had more meaningful discussions with each stakeholder group.
+
