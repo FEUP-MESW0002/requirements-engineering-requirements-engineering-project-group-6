@@ -29,8 +29,6 @@ GLOSSARY.md                      domain language
 AGENTS.md                        instructions for coding agents
 ```
 
-The [scripts README](scripts/README.md) explains how to build the elicitation report and check the docs.
-
 ## Team
 
 | Name | Email |
