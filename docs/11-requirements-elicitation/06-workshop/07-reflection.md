@@ -19,3 +19,7 @@ I would've liked to maybe integrate everyone into a group conversation after the
 I think the workshop went well overall. We were able to validate some of our assumptions with the stakeholders and identify concerns we had not considered before, such as moderation and whether favours should be rated. However, I think we could have managed the time better by giving stakeholders less time to reflect before answering. Although it is important to allow them to provide a coherent and complete answer, we may have given them more time than necessary. In a future session, we should also promote a more open discussion between the stakeholders, while asking more follow-up questions to explore their needs in greater depth.
 
 ### João (observer)
+
+Watching the session, what worked best was when we turned a question back to the stakeholders or linked their concerns: when the provider asked how they would show availability, Alef answered “that’s what we want to know”, and putting the seeker’s trust worries to the provider showed they accept reviews when paid but not for favours.
+
+What I’d change is how we asked. We often gave an example first (groceries, Craigslist, pet sitting), which shaped the answers, and words like “safety” and “high price” came up without us exploring them. The introductions also took about half the time, so the wrap-up was rushed.
