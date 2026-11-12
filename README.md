@@ -16,19 +16,6 @@ The project is in requirements elicitation: we have run three stakeholder interv
 - **Our terms:** the [glossary](GLOSSARY.md) defines the words we use, such as the stakeholder roles.
 - **Assets:** our [project presentation](docs/00.01-assets/group-6-project-presentation.pdf) and the [stakeholder interview lab brief](docs/00.01-assets/Stakeholder_Interview_Lab.pdf).
 
-## Repository layout
-
-```text
-docs/
-  00.01-assets/                  course briefs and our presentation (PDF)
-  11-requirements-elicitation/   the elicitation docs
-  agents/                        conventions for coding agents
-scripts/                         build and check the elicitation docs
-.github/ISSUE_TEMPLATE/          goal, requirement, scenario and task issues
-GLOSSARY.md                      domain language
-AGENTS.md                        instructions for coding agents
-```
-
 ## Team
 
 | Name | Email |
