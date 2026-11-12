@@ -14,4 +14,8 @@ I really liked that I allowed the groups to think and discuss while I went to th
 
 I would've liked to maybe integrate everyone into a group conversation after the initial individual group discussions. Some stakeholders would naturally be able to communicate their concerns to others, for example, the students seeking help with their concerns of trust and suggesting reviewing and rating their peers, while the students providing help could oppose on the idea of being rated when not given anything in exchange. This would be more dynamic. However we had limited time (35 minutes) and I liked the way we structured the session.
 
+### Nádia
+
+I think the workshop went well overall. We were able to validate some of our assumptions with the stakeholders and identify concerns we had not considered before, such as moderation and whether favours should be rated. However, I think we could have managed the time better by giving stakeholders less time to reflect before answering. Although it is important to allow them to provide a coherent and complete answer, we may have given them more time than necessary. In a future session, we should also promote a more open discussion between the stakeholders, while asking more follow-up questions to explore their needs in greater depth.
+
 ### João (observer)
