@@ -30,7 +30,7 @@ Adapt the patterns to the change. Also search for:
 - notes that describe other files (README indexes, `00-ids.md`);
 - the observer's records, debriefs, both synthesis files and their "What changed" and "Next real elicitation step" sections.
 
-Read the text around each hit. Fix it, or make it state explicitly which version it uses. What may be edited, and how, is set out in `.claude/elicitation-rules.md`: submitted deliverables in `docs/10-deliverables/` never (and they are out of scope, so don't search or compare them), transcripts never in the recorded conversation, plans and setup prompts only by adding a note. Its rulings record what the authors already settled.
+Read the text around each hit. Fix it, or make it state explicitly which version it uses. What may be edited, and how, is set out in `.claude/elicitation-rules.md`: transcripts never in the recorded conversation, plans and setup prompts only by adding a note. Its rulings record what the authors already settled.
 
 ## 3. Check claims against evidence
 

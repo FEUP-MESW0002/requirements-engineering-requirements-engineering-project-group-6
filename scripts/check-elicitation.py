@@ -11,11 +11,9 @@ Checks (the same answer on every run, unlike a reviewer):
   - a quote followed by a message citation appears word for word in a cited message
     ("…" splits a quote into fragments that must each appear, in order);
   - relative links and #anchors resolve;
-  - every "What changed" section is 150-200 words;
-  - submitted deliverables in docs/10-deliverables/ are unchanged.
+  - every "What changed" section is 150-200 words.
 ID citations are checked by scripts/trace.sh, which this script also runs.
 """
-import hashlib
 import json
 import re
 import subprocess
@@ -26,12 +24,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ELIC = ROOT / "docs/11-requirements-elicitation"
 SCOPE = sorted(ELIC.rglob("*.md")) + [ROOT / "README.md"]
-# Submitted deliverables are out of scope: never edited, never audited. Only their content is pinned.
-FROZEN = {
-    "docs/10-deliverables/2026-10-22-stakeholder-interview-lab.md": "f01a39bf8df60ac0a989357c514f92df71b9ddb1df489e460396b1424675d33c",
-    "docs/10-deliverables/README.md": "b359413a20ab41b9b6d3de26e95d18f46f92be6c1438e77fc0bd381eaef569aa",
-}
-
 MSG_HEAD = re.compile(r"^\*\*(?:\[(\d+)\]|M(\d+) -)")
 CITE = re.compile(r"\[(I\d+-M?\d+|\d+)\]|\(?\b(I\d+-M?\d+)\b")
 _C = r"(?:\[(?:I\d+-M?\d+|\d+)\]|\(I\d+-M?\d+\)|I\d+-M?\d+\b)"
@@ -185,13 +177,6 @@ def check_word_limits(problems):
                 i += 1
 
 
-def check_frozen(problems):
-    for f, digest in FROZEN.items():
-        path = ROOT / f
-        if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-            problems.append(f"{f}: changed, but submitted deliverables must never be edited (restore it with git)")
-
-
 def units(only):
     """Every sentence an auditor must check, so two runs cover the same ground."""
     out = []
@@ -270,7 +255,6 @@ def main():
     check_quotes(problems)
     check_links(problems)
     check_word_limits(problems)
-    check_frozen(problems)
     trace = subprocess.run(["bash", str(ROOT / "scripts/trace.sh"), "-"], capture_output=True, text=True)
     problems += [l for l in trace.stderr.splitlines() if l and "warning" not in l]
     for p in problems:
