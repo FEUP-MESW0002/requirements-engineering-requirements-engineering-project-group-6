@@ -4,7 +4,7 @@
 
 Simulated elicitation workshop for our project, following the *Requirements Elicitation Simulation Workshop* lab guide (Gil Gonçalves & Jorge Melegati). Fellow students from other groups play our stakeholders. Unlike the interviews, the people playing the stakeholders are real FEUP students, but they are still playing a role (except the generic student, who answers as themselves), so findings are candidates until validated.
 
-Files are in the order we produce them: 01–04 before the workshop, 05–07 during and after it. The workshop ran on 6 Nov 2026 (see the [elicitation record](05-elicitation-record.md)). Where the session departed from the prepared [agenda and questions](04-agenda-and-questions.md), that is listed under [Deviations from plan](04-agenda-and-questions.md#deviations-from-plan).
+Files are in the order we produce them: 01–04 before the workshop, 05–07 during and after it. The workshop ran on 6 Nov 2026 (see the [elicitation record](05-elicitation-record.md)).
 
 | # | File | Stage |
 |---|---|---|
