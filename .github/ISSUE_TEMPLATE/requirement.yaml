@@ -1,7 +1,7 @@
 name: Requirement
 description: Create or update a stakeholder/system/quality requirement
 title: "REQ-<TYPE>-<NNN>: <short statement>"
-labels: ["type: req-<type>", "status: proposed"]
+labels: ["status:proposed"]
 body:
   - type: input
     attributes:
