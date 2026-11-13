@@ -1,7 +1,7 @@
 name: Scenario
 description: Capture a usage scenario supporting or validating requirements
 title: "SCN-<NNN>: <actor + goal>"
-labels: ["type: scenario", "status: proposed"]
+labels: ["type:scenario", "status:proposed"]
 body:
   - type: input
     attributes:
