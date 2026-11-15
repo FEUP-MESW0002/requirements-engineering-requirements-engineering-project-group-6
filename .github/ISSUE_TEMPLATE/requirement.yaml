@@ -1,16 +1,17 @@
 name: Requirement
-description: Create or update a stakeholder/system/quality requirement
-title: "REQ-<TYPE>-<NNN>: <short statement>"
+description: Create or update a functional, quality or constraint requirement
+title: "REQ-<F|Q|C>-<NNN>: <short statement>"
 labels: ["status:proposed"]
 body:
   - type: input
     attributes:
       label: ID
-      description: "Unique identifier (e.g., REQ-STK-001)"
-  - type: input
+      description: "Unique identifier: REQ-F (functional), REQ-Q (quality) or REQ-C (constraint), e.g. REQ-F-301"
+  - type: dropdown
     attributes:
       label: Type
-      description: "stakeholder | system | quality"
+      description: "Also add the matching label: type:req-functional, type:req-quality or type:req-constraint"
+      options: ["functional", "quality", "constraint"]
   - type: textarea
     attributes:
       label: Source
@@ -23,7 +24,7 @@ body:
   - type: textarea
     attributes:
       label: Statement
-      description: "Unambiguous, testable requirement statement"
+      description: "Unambiguous, testable statement. Use \"shall\" for a requirement and \"may\" for a wish. One requirement per issue; no magic numbers (state a limit once and refer to it)"
   - type: textarea
     attributes:
       label: Rationale
