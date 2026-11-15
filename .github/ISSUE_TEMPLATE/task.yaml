@@ -15,4 +15,4 @@ body:
   - type: textarea
     attributes:
       label: References
-      description: "Trace to requirements or scenarios (e.g., Implements #REQ-SYS-010)"
+      description: "Trace to requirements or scenarios (e.g., Implements #10 REQ-F-301)"

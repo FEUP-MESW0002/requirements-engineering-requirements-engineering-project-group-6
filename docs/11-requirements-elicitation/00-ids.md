@@ -11,7 +11,7 @@ Every belief, interview, finding and piece of evidence has a stable ID. Cite the
 | `F-I<n>-<kk>` | Finding *kk* from the synthesis of interview(s) *n* | the synthesis that defines it | `F-I12-01` (Interviews 1 and 2), `F-I3-02` |
 | `R<n>` | Record *n* of the elicitation workshop | [workshop elicitation record](06-workshop/05-elicitation-record.md) | `R5` |
 | `W-<kk>` | Candidate finding *kk* from the elicitation workshop  | [workshop findings](06-workshop/06-findings.md) | `W-04` |
-| `G-<NNN>`, `REQ-<TYPE>-<NNN>`, `SCN-<NNN>`, `TASK-<NNN>` | Goals, requirements, scenarios, tasks | GitHub issues | `G-001` |
+| `G-<NNN>`, `REQ-<T>-<NNN>`, `SCN-<NNN>`, `TASK-<NNN>`, `BL-<NN>` | Goals, requirements (`<T>` is `F` functional, `Q` quality or `C` constraint), scenarios, tasks, baselines | GitHub issues | `G-301`, `REQ-F-301` |
 
 Rules:
 

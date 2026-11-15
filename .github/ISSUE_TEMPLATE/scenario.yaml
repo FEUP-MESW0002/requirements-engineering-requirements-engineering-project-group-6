@@ -6,17 +6,39 @@ body:
   - type: input
     attributes:
       label: ID
+  - type: dropdown
+    attributes:
+      label: Kind
+      description: "main: most common way to satisfy the goal; alternative: another way that still satisfies it; exception: a special event makes the goal fail; negative: the goal is not satisfied; misuse: someone uses the system against a stakeholder's intention"
+      options: ["main", "alternative", "exception", "negative", "misuse"]
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Goal satisfied
+      description: "The goal this scenario satisfies (or fails / violates, for exception, negative and misuse), e.g. #9 G-301"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Actors
+      description: "Everyone who takes part, named explicitly (e.g. Ana, a student seeking help; the system)"
   - type: textarea
     attributes:
       label: Narrative
-      description: "Concise story of the interaction"
+      description: "Concise story of the interaction, seen from outside"
   - type: textarea
     attributes:
       label: Pre-Conditions / Triggers
   - type: textarea
     attributes:
-      label: Main Flow / Alternate Flows
+      label: Steps
+      description: "Numbered steps, one interaction per step. Present tense, active voice, subject-verb-object, no modal verbs (shall, should, can). One interaction sequence per scenario: write alternatives and exceptions as their own scenarios, or as numbered variations (e.g. 2a)"
+  - type: textarea
+    attributes:
+      label: Post-Conditions
+      description: "What is true when the scenario ends"
   - type: textarea
     attributes:
       label: References
-      description: "Trace to goals/requirements (e.g., #REQ-SYS-010)"
+      description: "Trace to goals/requirements and sources (e.g., #10 REQ-F-301, W-16)"
