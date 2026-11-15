@@ -1,0 +1,26 @@
+name: Baseline
+description: Record a version (baseline) of the requirements and what changed since the last one
+title: "BL-<NN>: v<X.Y>, <short description>"
+labels: ["type:baseline"]
+body:
+  - type: input
+    attributes:
+      label: Version
+      description: "Must match the milestone (e.g., v0.1)"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Date
+  - type: textarea
+    attributes:
+      label: Changes since previous version
+      description: "Issues added, changed or rejected, and the type:change issues included (e.g., #12 added, #9 reworded, #15 rejected). Minor wording fixes don't need a new version"
+  - type: textarea
+    attributes:
+      label: Snapshot
+      description: "Goals, requirements and scenarios in this version: ID, title, status. The file docs/baselines/v<X.Y>.md holds the committed copy"
+  - type: textarea
+    attributes:
+      label: Approval
+      description: "Who reviewed it and when. Close this issue once the version is approved"
