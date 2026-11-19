@@ -12,8 +12,9 @@ body:
   - type: dropdown
     attributes:
       label: Refinement
-      description: "How this goal's sub-goals combine: AND = all must be met, OR = any one is enough. Add sub-goals as sub-issues. Leave as 'none' for a goal without sub-goals"
-      options: ["none", "AND", "OR"]
+      description: "How this goal's sub-goals combine: AND = all must be met, OR = any one is enough. Add sub-goals as sub-issues. Keep 'leaf' for a goal without sub-goals"
+      options: ["leaf", "AND", "OR"]
+      default: 0
   - type: textarea
     attributes:
       label: Source
