@@ -16,3 +16,11 @@ body:
     attributes:
       label: References
       description: "Trace to requirements or scenarios (e.g., Implements #10 REQ-F-301)"
+  - type: textarea
+    attributes:
+      label: Changelog
+      description: "One row per change to the agreed content. Version is the milestone the change belongs to (e.g. v0.1). Minor wording fixes don't need a row; the issue's edit history keeps those"
+      value: |
+        | Version | Date | Change | Author |
+        |---|---|---|---|
+        | v0.1 | YYYY-MM-DD | Created | |
