@@ -26,14 +26,14 @@ body:
   - type: textarea
     attributes:
       label: Narrative
-      description: "Concise story of the interaction, seen from outside"
+      description: "High-level story of how the goal is (or is not) met, seen from outside, in a short paragraph. Describe what happens, not each click or screen"
   - type: textarea
     attributes:
       label: Pre-Conditions / Triggers
   - type: textarea
     attributes:
-      label: Steps
-      description: "Numbered steps, one interaction per step. Present tense, active voice, subject-verb-object, no modal verbs (shall, should, can). One interaction sequence per scenario: write alternatives and exceptions as their own scenarios, or as numbered variations (e.g. 2a)"
+      label: Steps (optional)
+      description: "Only if the narrative needs it: a few high-level numbered steps, one interaction per step. Present tense, active voice, subject-verb-object, no modal verbs (shall, should, can). One interaction sequence per scenario: write alternatives and exceptions as their own scenarios, or as numbered variations (e.g. 2a)"
   - type: textarea
     attributes:
       label: Post-Conditions
@@ -41,7 +41,7 @@ body:
   - type: textarea
     attributes:
       label: References
-      description: "Trace to goals/requirements and sources (e.g., #10 REQ-F-301, W-16)"
+      description: "Trace to goals/requirements and sources (e.g., #<n> REQ-SYS-301, W-16)"
   - type: textarea
     attributes:
       label: Changelog

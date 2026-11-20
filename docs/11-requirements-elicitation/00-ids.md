@@ -11,10 +11,12 @@ Every belief, interview, finding and piece of evidence has a stable ID. Cite the
 | `F-I<n>-<kk>` | Finding *kk* from the synthesis of interview(s) *n* | the synthesis that defines it | `F-I12-01` (Interviews 1 and 2), `F-I3-02` |
 | `R<n>` | Record *n* of the elicitation workshop | [workshop elicitation record](06-workshop/05-elicitation-record.md) | `R5` |
 | `W-<kk>` | Candidate finding *kk* from the elicitation workshop  | [workshop findings](06-workshop/06-findings.md) | `W-04` |
-| `G-<NNN>`, `REQ-<T>-<NNN>`, `SCN-<NNN>`, `TASK-<NNN>`, `BL-<NN>` | Goals, requirements (`<T>` is `F` functional, `Q` quality or `C` constraint), scenarios, tasks, baselines | GitHub issues | `G-301`, `REQ-F-301` |
+| `G-<NNN>`, `REQ-<T>-<NNN>`, `SCN-<NNN>`, `TASK-<NNN>`, `BL-<NN>` | Goals, requirements (`<T>` is `STK` stakeholder, `SYS` system or `QLT` quality), scenarios, tasks, baselines | GitHub issues | `G-301`, `REQ-SYS-301` |
 
 Rules:
 
 - A finding is defined once: as a `### F-...` heading, or as a findings-log row starting `| **F-...** |`. Everything else cites it.
 - Each finding cites the beliefs it bears on and the messages it rests on.
 - IDs are never reused. If a finding is dropped, its ID stays retired.
+- Requirements are numbered separately per type, so `REQ-STK-301` and `REQ-SYS-301` are different requirements. A `REQ-SYS` or `REQ-QLT` is linked to its `REQ-STK` as a sub-issue, not by sharing a number.
+- Requirements created before 20 Nov 2026 used `REQ-F` (functional), `REQ-Q` (quality) and `REQ-C` (constraint). When one is moved to the new types it gets a new ID, and its old ID stays retired; the issue number (`#n`) still links to it.

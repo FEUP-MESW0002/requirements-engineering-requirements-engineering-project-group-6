@@ -15,7 +15,7 @@ body:
   - type: textarea
     attributes:
       label: References
-      description: "Trace to requirements or scenarios (e.g., Implements #10 REQ-F-301)"
+      description: "Trace to requirements or scenarios (e.g., Implements #<n> REQ-SYS-301)"
   - type: textarea
     attributes:
       label: Changelog
