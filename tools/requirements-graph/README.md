@@ -1,0 +1,30 @@
+# Requirements graph
+
+A read-only graph of the goals, requirements and scenarios kept as GitHub Issues ([ADR-0001](../../docs/adr/0001-issues-are-the-requirements-store.md)). Item kinds, colours and link kinds come from [`requirements-model.json`](../../requirements-model.json), read at startup from the repo's default branch through the GitHub API. The page holds no data.
+
+## Open it
+
+- **Online:** the repo's GitHub Pages URL, deployed by `.github/workflows/requirements-graph-pages.yml` on every push to `main` that touches this folder. Pages must be set to **Source: GitHub Actions** in the repo settings (once).
+- **Locally:** browsers don't load JavaScript modules from `file://`, so serve this folder:
+
+  ```sh
+  python3 -m http.server -d tools/requirements-graph 8000
+  ```
+
+  and open <http://localhost:8000>. It reads the model from `main` on GitHub, not your local copy.
+
+## Make a token
+
+GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token:
+
+- **Resource owner:** `FEUP-MESW0002`
+- **Repository access:** only this repository
+- **Permissions:** Issues: Read and write; Contents: Read and write (read is enough to view; editing comes later)
+
+Paste it into the page. It is kept in the browser's `localStorage`; **Sign out** removes it.
+
+## Tests
+
+```sh
+node --test tools/requirements-graph/
+```

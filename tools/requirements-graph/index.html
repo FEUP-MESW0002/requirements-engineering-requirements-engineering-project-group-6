@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Requirements graph</title>
+  <style>
+    body { margin: 0; font: 14px system-ui, sans-serif; display: flex; height: 100vh; }
+    #graph { flex: 1; }
+    aside { width: 340px; overflow: auto; padding: 12px; border-left: 1px solid #ccc; }
+    aside h3 { margin: 12px 0 4px; font-size: 13px; }
+    aside pre { white-space: pre-wrap; margin: 0; font: inherit; }
+    #legend span { display: inline-block; margin-right: 8px; }
+    #legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 3px; }
+    form { margin: 40px auto; max-width: 420px; }
+    form input { width: 100%; box-sizing: border-box; }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+</head>
+<body>
+  <form id="signin" hidden>
+    <h1>Requirements graph</h1>
+    <p>Paste a fine-grained personal access token for this repo (see the README). It stays in this browser.</p>
+    <p id="signin-error" role="alert"></p>
+    <label>Token <input id="token" type="password" autocomplete="off" required></label>
+    <p><button>Sign in</button></p>
+  </form>
+  <div id="graph" hidden></div>
+  <aside id="panel" hidden>
+    <p id="legend"></p>
+    <p><button id="signout">Sign out</button></p>
+    <div id="details"><p>Select a node to see its fields.</p></div>
+  </aside>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
