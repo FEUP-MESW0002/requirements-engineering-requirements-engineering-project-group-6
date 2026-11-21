@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildGraph } from './graph.js';
-import { nextId, newLabels, newBody, planCreate } from './create.js';
+import { nextId, newLabels, newBody, planCreate, creatableRules } from './create.js';
 
 const titled = (...titles) => titles.map((title, i) => ({ number: i + 1, title }));
 
@@ -19,6 +19,15 @@ test('nextId refuses when the ID block is full', () => {
 });
 
 const model = JSON.parse(readFileSync(new URL('../../requirements-model.json', import.meta.url)));
+
+test('creatableRules offers each subkind, and a kind itself only when it has its own label', () => {
+  const withSub = structuredClone(model);
+  withSub.itemKinds[0].subkinds = [{ name: 'soft', idPrefix: 'SG', label: 'type:goal-soft' }];
+  const rules = creatableRules(withSub);
+  assert.ok(rules.includes('goal') && rules.includes('goal/soft') && rules.includes('requirement/system'));
+  assert.ok(!rules.includes('requirement'), 'requirement has no label of its own');
+  assert.ok(!rules.includes('belief'), 'read-only kinds have no template');
+});
 
 test('newLabels are the kind or subkind label, the template defaults and the areas', () => {
   assert.deepEqual(newLabels(model, 'requirement/system', { labels: ['status:proposed'] }, ['matching']), ['type:req-system', 'status:proposed', 'area:matching']);

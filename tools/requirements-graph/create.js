@@ -20,6 +20,10 @@ export function kindEntry(model, rule) {
   return sub ? entry?.subkinds?.find((s) => s.name === sub) : entry;
 }
 
+// The rules a new item can be created as: each subkind, and a kind itself when it has its own label.
+export const creatableRules = (model) =>
+  model.itemKinds.filter((k) => k.template).flatMap((k) => [...(k.label ? [k.name] : []), ...(k.subkinds ?? []).map((s) => `${k.name}/${s.name}`)]);
+
 // Labels for a new item: its kind or subkind label, the template's default labels, and `area:` ones.
 export const newLabels = (model, rule, template, areas) => [
   ...new Set([kindEntry(model, rule).label, ...template.labels, ...areas.map((a) => `area:${a}`)]),

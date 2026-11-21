@@ -63,6 +63,14 @@ test('a kind and link kind added to the model show up without code changes', () 
   assert.deepEqual(edges, [{ source: 60, target: 42, linkKind: 'Threatens' }]);
 });
 
+test('a subkind added to a kind with its own label shows on items carrying both labels', () => {
+  const withSub = structuredClone(model);
+  withSub.itemKinds[0].subkinds = [{ name: 'soft', idPrefix: 'SG', label: 'type:goal-soft' }];
+  const soft = { ...issue(50, 'type:goal', ''), labels: [{ name: 'type:goal' }, { name: 'type:goal-soft' }] };
+  const { nodes } = buildGraph(withSub, [issue(42, 'type:goal', ''), soft]);
+  assert.deepEqual(nodes.map((n) => [n.id, n.kind, n.subkind]), [[42, 'goal', undefined], [50, 'goal', 'soft']]);
+});
+
 test('buildGraph records the area: labels of each node', () => {
   const tagged = { ...issue(42, 'type:goal', ''), labels: ['type:goal', { name: 'area:alerts' }, { name: 'area:map' }] };
   const { nodes } = buildGraph(model, [tagged, issue(43, 'type:scenario', '')]);

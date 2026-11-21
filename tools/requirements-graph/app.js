@@ -7,7 +7,7 @@ import { traceGaps, isShown } from './gaps.js';
 import { parseSections } from './sections.js';
 import { parseTemplate } from './template.js';
 import { showEditor, showCreator } from './edit-panel.js';
-import { nextId, kindEntry, newLabels, newBody, planCreate } from './create.js';
+import { nextId, kindEntry, newLabels, newBody, planCreate, creatableRules } from './create.js';
 import { planChange, MODEL_PATH } from './model-edit.js';
 import { allowedLinkKinds, planLink, planUnlink, applyWrites } from './links.js';
 import { planBulk, runBulk } from './bulk.js';
@@ -182,7 +182,7 @@ async function createItem(selected, role) {
       localStorage.setItem(BLOCK_KEY, block);
     }
     const linksFor = (rule) => (role === 'child' ? allowedLinkKinds(model, stub(rule), selected) : allowedLinkKinds(model, selected, stub(rule)));
-    const rules = model.itemKinds.filter((k) => k.template).flatMap((k) => (k.subkinds ? k.subkinds.map((s) => `${k.name}/${s.name}`) : [k.name]));
+    const rules = creatableRules(model);
     const fitting = selected ? rules.filter((r) => linksFor(r).length) : rules;
     if (!fitting.length) return say(`Not created: no kind can be a ${role} of ${ref(selected.id)}.`);
     const rule = pick('Which kind', fitting);

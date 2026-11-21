@@ -2,13 +2,15 @@
 import { parseSections, issueRefs, labelNames } from './sections.js';
 
 // The kind (and subkind) an issue belongs to, from its `type:` label, or undefined.
+// A subkind label wins: items of a subkind added to a labelled kind (e.g. goal) carry both labels.
 function kindOf(model, issue) {
   const labels = new Set(labelNames(issue.labels));
   for (const kind of model.itemKinds) {
-    if (kind.label && labels.has(kind.label)) return { kind: kind.name, colour: kind.colour };
     const sub = kind.subkinds?.find((s) => labels.has(s.label));
     if (sub) return { kind: kind.name, subkind: sub.name, colour: kind.colour };
   }
+  const kind = model.itemKinds.find((k) => k.label && labels.has(k.label));
+  if (kind) return { kind: kind.name, colour: kind.colour };
 }
 
 // The names after `area:` in the issue's labels.
