@@ -20,6 +20,8 @@ const TOKEN_KEY = 'requirements-graph-token';
 const $ = (id) => document.getElementById(id);
 let github, model, issuesById; // set by start(); used by the editor
 let shownGraph, linking; // the rendered graph; the node a "Link to…" started from
+let cy; // the Cytoscape instance, replaced on every render
+let hidden, selected; // filter state, kept across re-renders
 
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 
@@ -59,7 +61,8 @@ function render(model, { nodes, edges }) {
     }),
   );
   const byId = new Map(nodes.map((n) => [String(n.id), n]));
-  const cy = cytoscape({
+  cy?.destroy();
+  cy = cytoscape({
     container: $('graph'),
     elements: [
       ...nodes.map((n) => ({ data: { id: String(n.id), label: n.title, colour: n.colour }, classes: gaps.has(n.id) ? 'gap' : '' })),
@@ -85,8 +88,8 @@ function render(model, { nodes, edges }) {
 // Checkboxes per facet and the local-graph depth; each change re-applies visibleGraph to the Cytoscape elements.
 function setupFilters(model, graph, cy, byId, gaps) {
   // Read-only kinds (beliefs, findings) start hidden.
-  const hidden = { kind: new Set(model.itemKinds.filter((k) => k.readOnly).map((k) => k.name)) };
-  let selected;
+  hidden ??= { kind: new Set(model.itemKinds.filter((k) => k.readOnly).map((k) => k.name)) };
+  if (!byId.has(String(selected))) selected = undefined; // gone after a reload
   const edgeKey = (e) => `${e.source}-${e.target}-${e.linkKind}`;
   const apply = () => {
     const depth = Number($('local-depth').value);
@@ -121,8 +124,7 @@ function setupFilters(model, graph, cy, byId, gaps) {
         return set;
       }),
   );
-  $('local-depth').addEventListener('change', apply);
-  $('gaps-only').addEventListener('change', apply);
+  $('local-depth').onchange = $('gaps-only').onchange = apply; // assigned, so re-renders don't stack listeners
   cy.on('tap', 'node', (evt) => {
     selected = byId.get(evt.target.id()).id;
     apply();
@@ -285,10 +287,10 @@ async function openEditor(node, path) {
     template: await templates.get(path),
     labels: await labels,
     github,
-    onSaved(issue) {
-      issuesById.set(issue.number, issue);
-      node.sections = parseSections(issue.body);
-      showDetails(node);
+    async onSaved() {
+      await start(localStorage.getItem(TOKEN_KEY)); // reload, so edges and gaps follow the new sections
+      const fresh = shownGraph.nodes.find((n) => n.id === node.id);
+      if (fresh) showDetails(fresh);
     },
   });
 }
