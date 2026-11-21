@@ -3,7 +3,6 @@ name: Deploy requirements graph to Pages
 on:
   push:
     branches: [main]
-    paths: ["tools/requirements-graph/**", ".github/workflows/requirements-graph-pages.yml"]
   workflow_dispatch:
 
 permissions:
