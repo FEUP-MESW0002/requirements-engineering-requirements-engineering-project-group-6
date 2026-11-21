@@ -1,12 +1,17 @@
 // DOM and Cytoscape wiring. Logic lives in graph.js, sections.js and github.js.
 import { createClient } from './github.js';
 import { buildGraph } from './graph.js';
+import { parseSections } from './sections.js';
+import { parseTemplate } from './template.js';
+import { showEditor } from './edit-panel.js';
 
 const REPO = 'FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6';
 const MODEL_PATH = 'requirements-model.json';
 const TOKEN_KEY = 'requirements-graph-token';
 
 const $ = (id) => document.getElementById(id);
+let github, model, issuesById; // set by start(); used by the editor
+
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 
 function showSignin(message = '') {
@@ -16,10 +21,12 @@ function showSignin(message = '') {
 }
 
 async function start(token) {
-  const github = createClient({ repo: REPO, token });
+  github = createClient({ repo: REPO, token });
   try {
     // The model is read from the repo's default branch through the API, so Pages and local copies see the same file.
-    const [model, issues] = await Promise.all([github.readFile(MODEL_PATH).then(JSON.parse), github.listIssues()]);
+    let issues;
+    [model, issues] = await Promise.all([github.readFile(MODEL_PATH).then(JSON.parse), github.listIssues()]);
+    issuesById = new Map(issues.map((i) => [i.number, i]));
     render(model, buildGraph(model, issues));
   } catch (err) {
     if (/GitHub 401/.test(err.message)) localStorage.removeItem(TOKEN_KEY);
@@ -68,6 +75,31 @@ function showDetails(node) {
     link,
     ...node.sections.flatMap((s) => [el('h3', s.name), el('pre', s.text || '—')]),
   );
+  const template = model.itemKinds.find((k) => k.name === node.kind)?.template;
+  if (template) {
+    const edit = el('button', 'Edit');
+    edit.addEventListener('click', () => openEditor(node, template).catch((err) => edit.after(el('p', `Could not open the editor: ${err.message}`))));
+    $('details').append(edit);
+  }
+}
+
+const templates = new Map();
+let labels;
+async function openEditor(node, path) {
+  if (!templates.has(path)) templates.set(path, github.readFile(path).then(parseTemplate));
+  labels ??= github.listLabels();
+  showEditor({
+    container: $('details'),
+    issue: issuesById.get(node.id),
+    template: await templates.get(path),
+    labels: await labels,
+    github,
+    onSaved(issue) {
+      issuesById.set(issue.number, issue);
+      node.sections = parseSections(issue.body);
+      showDetails(node);
+    },
+  });
 }
 
 $('signin').addEventListener('submit', (evt) => {

@@ -40,6 +40,8 @@ export function createClient({ repo, token, fetch = globalThis.fetch.bind(global
       }
       return json(`/issues/${number}`, { method: 'PATCH', body: patch });
     },
+    // shortcut: first 100 labels only, page if the repo ever has more.
+    listLabels: () => json('/labels?per_page=100'),
     login: async () => (await json(`${API}/user`)).login,
     // The open milestone due first (the version changes belong to), or undefined.
     currentMilestone: async () => (await json('/milestones?state=open&sort=due_on&direction=asc'))[0]?.title,
