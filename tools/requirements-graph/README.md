@@ -1,6 +1,6 @@
 # Requirements graph
 
-A read-only graph of the goals, requirements and scenarios kept as GitHub Issues ([ADR-0001](../../docs/adr/0001-issues-are-the-requirements-store.md)). Item kinds, colours and link kinds come from [`requirements-model.json`](../../requirements-model.json), read at startup from the repo's default branch through the GitHub API. The page holds no data.
+A graph of the goals, requirements and scenarios kept as GitHub Issues ([ADR-0001](../../docs/adr/0001-issues-are-the-requirements-store.md)). Item kinds, colours and link kinds come from [`requirements-model.json`](../../requirements-model.json), read at startup from the repo's default branch through the GitHub API. The page holds no data. **Edit** on a selected item opens a form generated from its issue template; saving rewrites only the changed sections and is refused if someone else changed the issue first.
 
 ## Open it
 
@@ -19,7 +19,7 @@ GitHub → Settings → Developer settings → Personal access tokens → Fine-g
 
 - **Resource owner:** `FEUP-MESW0002`
 - **Repository access:** only this repository
-- **Permissions:** Issues: Read and write; Contents: Read and write (read is enough to view; editing comes later)
+- **Permissions:** Issues: Read and write; Contents: Read and write (read is enough to view; Issues write is needed to edit an item)
 
 Paste it into the page. It is kept in the browser's `localStorage`; **Sign out** removes it.
 
