@@ -139,7 +139,7 @@ export function planBulk(model, templates, issues, change) {
     const [, subName] = change.to.split('/');
     const typeLabels = new Set(model.itemKinds.flatMap((k) => [k.label, ...(k.subkinds ?? []).map((s) => s.label)]));
     const moved = change.items.map((n) => nodes.find((node) => node.id === n));
-    if (moved.includes(undefined)) throw new Error('Only open items of a kind can be moved');
+    if (moved.includes(undefined)) throw new Error('Only items of a kind can be moved');
     for (const node of moved) {
       const e = edits.get(node.id);
       e.labels = [...e.labels.filter((l) => !typeLabels.has(l)), target.label];

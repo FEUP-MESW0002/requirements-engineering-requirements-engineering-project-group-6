@@ -370,7 +370,7 @@ $('bulk-edit').addEventListener('submit', async (evt) => {
     const latest = JSON.parse(await github.readFile(MODEL_PATH));
     const paths = (await github.listFiles(TEMPLATE_DIR)).filter((p) => /\.ya?ml$/.test(p));
     const texts = Object.fromEntries(await Promise.all(paths.map(async (p) => [p, await github.readFile(p)])));
-    bulkPlan = planBulk(latest, texts, await github.listIssues(), change);
+    bulkPlan = planBulk(latest, texts, await github.listIssues('all'), change); // closed items too: rewritten, counted, and their IDs taken
     const ul = el('ul');
     ul.append(
       ...bulkPlan.issues.map((i) => el('li', `#${i.number} ${i.title}: ${Object.keys(i.patch).join(', ')}`)),
