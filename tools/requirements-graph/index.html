@@ -17,8 +17,8 @@
     form input { width: 100%; box-sizing: border-box; }
     .editor { margin: 0; } .editor label { display: block; } .editor small { display: block; color: #555; }
     .editor input, .editor textarea, .editor select { width: 100%; box-sizing: border-box; font: inherit; }
-    #model-edit { margin: 0; }
-    #model-edit label { display: block; margin-bottom: 4px; }
+    #model-edit, #bulk-edit { margin: 0; }
+    #model-edit label, #bulk-edit label { display: block; margin-bottom: 4px; }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
 </head>
@@ -62,6 +62,30 @@
         <label>Required (link kind): yes, no, or the kinds it is required for <input name="required" value="no"></label>
         <p id="model-edit-status" role="status"></p>
         <p><button>Commit</button></p>
+      </form>
+    </details>
+    <details>
+      <summary>Bulk edit the model</summary>
+      <form id="bulk-edit">
+        <p>Preview lists the issues it rewrites. Run rewrites them, then commits the model once every issue is done; if some are skipped, preview and run again.</p>
+        <label><select name="type">
+          <option value="renameItemKind">rename item kind</option>
+          <option value="renameSubkind">rename subkind</option>
+          <option value="renameIdPrefix">rename ID prefix</option>
+          <option value="renameLinkKind">rename link kind</option>
+          <option value="renameField">rename field</option>
+          <option value="deleteLinkKind">delete link kind</option>
+          <option value="deleteItemKind">delete item kind</option>
+          <option value="moveItems">move items</option>
+          <option value="linkTargets">set link kind targets</option>
+        </select></label>
+        <label>Name (item kind, subkind, link kind, field) <input name="name"></label>
+        <label>Of kind (subkind, field; ID prefix: kind or kind/subkind) <input name="kind"></label>
+        <label>New name / prefix, or kind/subkind to move to <input name="to"></label>
+        <label>Issues to move, e.g. 12, 14 <input name="items"></label>
+        <label>Targets <select name="targets"><option>one</option><option>many</option></select></label>
+        <div id="bulk-preview" role="status"></div>
+        <p><button value="preview">Preview</button> <button value="run" id="bulk-run" disabled>Run</button></p>
       </form>
     </details>
   </aside>
