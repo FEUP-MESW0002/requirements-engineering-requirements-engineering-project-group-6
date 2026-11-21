@@ -51,3 +51,8 @@
 22. **One-target links.** Creating a parent for an item that has one inserts the new item between them. Drawing a new link of a one-target kind on an item that has one moves it, after confirmation.
 23. **Goal refinement.** When a `leaf` goal gets its first sub-goal, ask AND or OR (default AND); when its last sub-goal goes, set it back to `leaf`. Requirements don't count.
 24. **IDs.** The app asks once for the user's ID block and remembers it in the browser. A new item gets the next free number for its kind or subkind in that block, computed from live issues at save time; overridable. The `area:` label is copied from the selected item, or asked for.
+
+### Follow-up
+
+25. **Migration stays.** Reading links where they are today (sub-issues and the old text fields) was considered and rejected: links move to body sections as in decision 10. The old text and sub-issues disagree in a few issues (scenarios whose "Goal satisfied" names a REQ-STK, unfilled placeholders, unlinked REQ-F); the migration reports these for their authors instead of guessing (#44).
+26. **Labels outside the model** (`traces:*`, `type:req-constraint`) stay in the repo and the editor ignores them.
