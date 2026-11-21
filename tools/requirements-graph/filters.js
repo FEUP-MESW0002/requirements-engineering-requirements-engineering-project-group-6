@@ -10,7 +10,7 @@ const NODE_FACETS = [
     values: (model) => model.itemKinds.flatMap((k) => (k.subkinds ?? []).map((s) => `${k.name}/${s.name}`)),
     of: (n) => (n.subkind ? [`${n.kind}/${n.subkind}`] : []),
   },
-  { name: 'area', title: 'Areas', values: (model, nodes) => [...new Set(nodes.flatMap((n) => n.areas))].sort(), of: (n) => n.areas },
+  { name: 'area', title: 'Areas', values: (model, nodes) => [...new Set(nodes.flatMap((n) => n.areas ?? []))].sort(), of: (n) => n.areas ?? [] },
 ];
 
 // [{ name, title, values }] for every facet, link kinds last.

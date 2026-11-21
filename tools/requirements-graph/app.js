@@ -2,6 +2,8 @@
 import { createClient } from './github.js';
 import { buildGraph } from './graph.js';
 import { filterFacets, visibleGraph } from './filters.js';
+import { readOnlyItems } from './readonly.js';
+import { traceGaps, isShown } from './gaps.js';
 
 const REPO = 'FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6';
 const MODEL_PATH = 'requirements-model.json';
@@ -21,7 +23,9 @@ async function start(token) {
   try {
     // The model is read from the repo's default branch through the API, so Pages and local copies see the same file.
     const [model, issues] = await Promise.all([github.readFile(MODEL_PATH).then(JSON.parse), github.listIssues()]);
-    render(model, buildGraph(model, issues));
+    const paths = model.itemKinds.flatMap((k) => k.definedIn ?? []);
+    const docs = Object.fromEntries(await Promise.all(paths.map(async (p) => [p, await github.readFile(p)])));
+    render(model, buildGraph(model, issues, readOnlyItems(model, docs, `https://github.com/${REPO}/blob/HEAD/`)));
   } catch (err) {
     if (/GitHub 401/.test(err.message)) localStorage.removeItem(TOKEN_KEY);
     showSignin(`Could not load the graph: ${err.message}`);
@@ -29,6 +33,7 @@ async function start(token) {
 }
 
 function render(model, { nodes, edges }) {
+  const gaps = traceGaps(model, { nodes, edges });
   $('signin').hidden = true;
   $('graph').hidden = $('panel').hidden = false;
   $('legend').replaceChildren(
@@ -44,23 +49,25 @@ function render(model, { nodes, edges }) {
   const cy = cytoscape({
     container: $('graph'),
     elements: [
-      ...nodes.map((n) => ({ data: { id: String(n.id), label: n.title, colour: n.colour } })),
+      ...nodes.map((n) => ({ data: { id: String(n.id), label: n.title, colour: n.colour }, classes: gaps.has(n.id) ? 'gap' : '' })),
       ...edges.map((e) => ({ data: { source: String(e.source), target: String(e.target), linkKind: e.linkKind } })),
     ],
     style: [
       { selector: 'node', style: { 'background-color': 'data(colour)', label: 'data(label)', 'font-size': 8, 'text-wrap': 'ellipsis', 'text-max-width': 120 } },
+      { selector: 'node.gap', style: { 'border-width': 3, 'border-color': '#d62728' } },
       { selector: 'node:selected', style: { 'border-width': 3, 'border-color': '#000' } },
       { selector: 'edge', style: { width: 1, 'curve-style': 'bezier', 'target-arrow-shape': 'triangle', 'line-color': '#aaa', 'target-arrow-color': '#aaa' } },
     ],
     layout: { name: 'cose', animate: false },
   });
   cy.on('tap', 'node', (evt) => showDetails(byId.get(evt.target.id())));
-  setupFilters(model, { nodes, edges }, cy);
+  setupFilters(model, { nodes, edges }, cy, byId, gaps);
 }
 
 // Checkboxes per facet and the local-graph depth; each change re-applies visibleGraph to the Cytoscape elements.
-function setupFilters(model, graph, cy) {
-  const hidden = {};
+function setupFilters(model, graph, cy, byId, gaps) {
+  // Read-only kinds (beliefs, findings) start hidden.
+  const hidden = { kind: new Set(model.itemKinds.filter((k) => k.readOnly).map((k) => k.name)) };
   let selected;
   const edgeKey = (e) => `${e.source}-${e.target}-${e.linkKind}`;
   const apply = () => {
@@ -68,7 +75,11 @@ function setupFilters(model, graph, cy) {
     const v = visibleGraph(graph, hidden, depth && selected ? { id: selected, depth } : undefined);
     const edges = new Set(v.edges.map(edgeKey));
     cy.batch(() => {
-      cy.nodes().forEach((n) => n.style('display', v.nodes.has(Number(n.id())) ? 'element' : 'none'));
+      const gapsOnly = $('gaps-only').checked;
+      cy.nodes().forEach((n) => {
+        const node = byId.get(n.id());
+        n.style('display', v.nodes.has(node.id) && isShown(node, { readOnly: true, gapsOnly }, gaps) ? 'element' : 'none');
+      });
       cy.edges().forEach((e) => e.style('display', edges.has(edgeKey(e.data())) ? 'element' : 'none'));
     });
   };
@@ -76,11 +87,11 @@ function setupFilters(model, graph, cy) {
     ...filterFacets(model, graph.nodes)
       .filter((f) => f.values.length)
       .map((f) => {
-        hidden[f.name] = new Set();
+        hidden[f.name] ??= new Set();
         const set = el('fieldset');
         set.append(el('legend', f.title));
         for (const value of f.values) {
-          const box = Object.assign(el('input'), { type: 'checkbox', checked: true });
+          const box = Object.assign(el('input'), { type: 'checkbox', checked: !hidden[f.name].has(value) });
           box.addEventListener('change', () => {
             hidden[f.name][box.checked ? 'delete' : 'add'](value);
             apply();
@@ -93,14 +104,16 @@ function setupFilters(model, graph, cy) {
       }),
   );
   $('local-depth').addEventListener('change', apply);
+  $('gaps-only').addEventListener('change', apply);
   cy.on('tap', 'node', (evt) => {
-    selected = Number(evt.target.id());
+    selected = byId.get(evt.target.id()).id;
     apply();
   });
+  apply();
 }
 
 function showDetails(node) {
-  const link = el('a', `Open #${node.id} on GitHub`);
+  const link = el('a', `Open ${node.readOnly ? '' : '#'}${node.id} on GitHub`);
   link.href = node.url;
   link.target = '_blank';
   link.rel = 'noopener';

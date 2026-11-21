@@ -76,3 +76,9 @@ test('showing one link kind shows that hierarchy on its own', () => {
   assert.deepEqual(ids(v), [1, 2]);
   assert.deepEqual(links(v), ['2-1']);
 });
+
+test('read-only nodes without areas are filtered without error and add no area', () => {
+  const g = { nodes: [...graph.nodes, { id: 'B1', kind: 'belief', readOnly: true }], edges: graph.edges };
+  assert.deepEqual(filterFacets(model, g.nodes)[2].values, ['alerts', 'map']);
+  assert.ok(visibleGraph(g, { area: new Set(['map']) }).nodes.has('B1'));
+});
