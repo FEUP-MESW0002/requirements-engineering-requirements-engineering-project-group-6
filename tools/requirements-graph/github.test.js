@@ -123,3 +123,22 @@ test('listFiles lists the file paths in a repo folder', async () => {
   const { fetch } = fakeApi({ [`GET ${api}/contents/.github/ISSUE_TEMPLATE`]: [200, [{ path: '.github/ISSUE_TEMPLATE/goal.yaml', type: 'file' }]] });
   assert.deepEqual(await createClient({ repo: 'o/r', token: 'T', fetch }).listFiles('.github/ISSUE_TEMPLATE'), ['.github/ISSUE_TEMPLATE/goal.yaml']);
 });
+
+test('renameLabel renames a label in place (issues keep it); a label already renamed is ignored', async () => {
+  const { fetch, calls } = fakeApi({ [`PATCH ${api}/labels/type%3Agoal`]: [200, {}] });
+  await createClient({ repo: 'o/r', token: 'T', fetch }).renameLabel('type:goal', 'type:objective');
+  assert.deepEqual(calls[0].body, { new_name: 'type:objective' });
+  await createClient({ repo: 'o/r', token: 'T', fetch: fakeApi({}).fetch }).renameLabel('type:gone', 'type:x');
+});
+
+test('commitFiles deletes a file given as null', async () => {
+  const { fetch, calls } = fakeApi({
+    [`GET ${api}/git/ref/heads/main`]: [200, { object: { sha: 'c1' } }],
+    [`GET ${api}/git/commits/c1`]: [200, { tree: { sha: 't1' } }],
+    [`POST ${api}/git/trees`]: [201, { sha: 't2' }],
+    [`POST ${api}/git/commits`]: [201, { sha: 'c2' }],
+    [`PATCH ${api}/git/refs/heads/main`]: [200, {}],
+  });
+  await createClient({ repo: 'o/r', token: 'T', fetch }).commitFiles('m', { 'x.yaml': null });
+  assert.deepEqual(calls[2].body.tree, [{ path: 'x.yaml', mode: '100644', type: 'blob', sha: null }]);
+});

@@ -9,6 +9,7 @@ import { parseTemplate } from './template.js';
 import { showEditor } from './edit-panel.js';
 import { planChange } from './model-edit.js';
 import { allowedLinkKinds, planLink, planUnlink, applyWrites } from './links.js';
+import { planBulk, runBulk } from './bulk.js';
 
 const TEMPLATE_DIR = '.github/ISSUE_TEMPLATE';
 
@@ -270,6 +271,47 @@ $('model-edit').addEventListener('submit', async (evt) => {
     start(localStorage.getItem(TOKEN_KEY));
   } catch (err) {
     status.textContent = `Not committed: ${err.message}`;
+  }
+});
+
+// Bulk edits (#52): Preview plans from live data; Run applies that plan.
+let bulkPlan;
+$('bulk-edit').addEventListener('input', () => ($('bulk-run').disabled = true));
+$('bulk-edit').addEventListener('submit', async (evt) => {
+  evt.preventDefault();
+  const out = $('bulk-preview');
+  const v = Object.fromEntries(new FormData(evt.target));
+  const change = { ...v, items: list(v.items).map((n) => Number(n.replace('#', ''))) };
+  $('bulk-run').disabled = true;
+  try {
+    if (evt.submitter.value === 'run') {
+      out.textContent = 'Running…';
+      const { skipped, committed } = await runBulk(github, bulkPlan, `refactor(model): ${change.type} ${change.name || change.kind}`);
+      if (committed) {
+        out.textContent = 'Done: every issue rewritten and the model committed.';
+        templates.clear();
+        labels = undefined;
+        start(localStorage.getItem(TOKEN_KEY));
+      } else out.textContent = `Changed since the preview, so skipped: ${skipped.map((n) => `#${n}`).join(', ')}. The model is unchanged; preview and run again to finish.`;
+      return;
+    }
+    out.textContent = 'Planning…';
+    const latest = JSON.parse(await github.readFile(MODEL_PATH));
+    const paths = (await github.listFiles(TEMPLATE_DIR)).filter((p) => /\.ya?ml$/.test(p));
+    const texts = Object.fromEntries(await Promise.all(paths.map(async (p) => [p, await github.readFile(p)])));
+    bulkPlan = planBulk(latest, texts, await github.listIssues(), change);
+    const ul = el('ul');
+    ul.append(
+      ...bulkPlan.issues.map((i) => el('li', `#${i.number} ${i.title}: ${Object.keys(i.patch).join(', ')}`)),
+      ...bulkPlan.labels.map((l) => el('li', `label ${l.from} → ${l.to} (on ${l.issues.map((n) => `#${n}`).join(', ') || 'no issues'})`)),
+      ...Object.keys(bulkPlan.files).map((p) => el('li', `commit ${p}`)),
+    );
+    out.replaceChildren(el('p', `${bulkPlan.issues.length} issues to rewrite:`), ul);
+    $('bulk-run').disabled = false;
+  } catch (err) {
+    const ul = el('ul');
+    ul.append(...(err.items ?? []).map((i) => el('li', `#${i.number} ${i.title}`)));
+    out.replaceChildren(el('p', `Not run: ${err.message}`), ul);
   }
 });
 

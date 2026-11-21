@@ -52,11 +52,20 @@ export function createClient({ repo, token, fetch = globalThis.fetch.bind(global
     async commitFiles(message, files) {
       const parent = (await json('/git/ref/heads/main')).object.sha;
       const baseTree = (await json(`/git/commits/${parent}`)).tree.sha;
-      const tree = Object.entries(files).map(([path, content]) => ({ path, mode: '100644', type: 'blob', content }));
+      // content null deletes the file.
+      const tree = Object.entries(files).map(([path, content]) => ({ path, mode: '100644', type: 'blob', ...(content === null ? { sha: null } : { content }) }));
       const { sha: treeSha } = await json('/git/trees', { method: 'POST', body: { base_tree: baseTree, tree } });
       const { sha } = await json('/git/commits', { method: 'POST', body: { message, tree: treeSha, parents: [parent] } });
       await json('/git/refs/heads/main', { method: 'PATCH', body: { sha, force: false } });
       return sha;
+    },
+    // Renames in place, so every issue keeps the label. 404: already renamed by an earlier run.
+    async renameLabel(from, to) {
+      try {
+        await request(`/labels/${encodeURIComponent(from)}`, { method: 'PATCH', body: { new_name: to } });
+      } catch (err) {
+        if (err.status !== 404) throw err;
+      }
     },
     async createLabel({ name, color }) {
       try {
