@@ -62,3 +62,20 @@ test('a kind and link kind added to the model show up without code changes', () 
   assert.deepEqual(nodes.map((n) => [n.id, n.kind, n.colour]), [[42, 'goal', '#1f77b4'], [60, 'risk', '#d62728']]);
   assert.deepEqual(edges, [{ source: 60, target: 42, linkKind: 'Threatens' }]);
 });
+
+test('comes-from edges reach belief and finding nodes; unknown sources stay text, not nodes', () => {
+  const readOnly = [
+    { id: 'B1', kind: 'belief', readOnly: true },
+    { id: 'W-16', kind: 'finding', readOnly: true },
+  ];
+  const { nodes, edges } = buildGraph(
+    model,
+    [issue(42, 'type:goal', '### Comes from\n\n- W-16\n- B1, B12\n- Stakeholder 2')],
+    readOnly,
+  );
+  assert.deepEqual(nodes.map((n) => n.id), [42, 'B1', 'W-16']);
+  assert.deepEqual(edges, [
+    { source: 42, target: 'W-16', linkKind: 'Comes from' },
+    { source: 42, target: 'B1', linkKind: 'Comes from' },
+  ]);
+});

@@ -15,20 +15,25 @@ function kindOf(model, issue) {
 const ruleMatches = (rule, node) => rule === node.kind || rule === `${node.kind}/${node.subkind}`;
 
 // nodes: [{ id, title, url, kind, subkind, colour, sections }]
-// edges: [{ source, target, linkKind }], one per #NN in a link section, kept only if the target is a node.
-export function buildGraph(model, issues) {
+// edges: [{ source, target, linkKind }], one per #NN or read-only ID (e.g. B1) in a link section, kept only if the target is a node.
+// readOnly: belief and finding nodes from readOnlyItems, added as they are.
+export function buildGraph(model, issues, readOnly = []) {
   const nodes = [];
   for (const issue of issues) {
     const kind = kindOf(model, issue);
     if (kind) nodes.push({ id: issue.number, title: issue.title, url: issue.html_url, ...kind, sections: parseSections(issue.body) });
   }
+  nodes.push(...readOnly);
   const ids = new Set(nodes.map((n) => n.id));
+  const patterns = model.itemKinds.filter((k) => k.readOnly).map((k) => k.idPattern);
+  const readOnlyId = new RegExp(`\\b(?:${patterns.join('|') || '(?!)'})\\b`, 'g');
   const edges = [];
   for (const node of nodes) {
     for (const linkKind of model.linkKinds) {
       if (!linkKind.from.some((rule) => ruleMatches(rule, node))) continue;
       const section = node.sections.find((s) => s.name === linkKind.name);
-      for (const target of issueRefs(section?.text ?? '')) {
+      const text = section?.text ?? '';
+      for (const target of new Set([...issueRefs(text), ...(text.match(readOnlyId) ?? [])])) {
         if (ids.has(target)) edges.push({ source: node.id, target, linkKind: linkKind.name });
       }
     }
