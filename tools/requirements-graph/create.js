@@ -1,13 +1,12 @@
 // Pure helpers for creating an item: its ID, its labels, and the link writes that place it in the graph.
 import { planLink } from './links.js';
 import { ruleMatches } from './graph.js';
-
-const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+import { escapeRegExp } from './sections.js';
 
 // The next free ID for `prefix` in an ID block (block 3 = numbers 300-399), from the issues' titles.
 // Pass closed issues too: IDs are never reused.
 export function nextId(prefix, block, issues) {
-  const pattern = new RegExp(`^${escape(prefix)}-(\\d+)(?!\\d)`);
+  const pattern = new RegExp(`^${escapeRegExp(prefix)}-(\\d+)(?!\\d)`);
   const used = issues.map((i) => Number(pattern.exec(i.title)?.[1])).filter((n) => Math.floor(n / 100) === block);
   const n = used.length ? Math.max(...used) + 1 : block * 100 + 1;
   if (Math.floor(n / 100) !== block) throw new Error(`ID block ${block} is full for ${prefix}`);

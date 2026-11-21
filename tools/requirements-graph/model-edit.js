@@ -1,6 +1,8 @@
 // Pure edits of the requirements model and the issue templates it implies (#51).
 // planChange returns the new model, the files to commit as one commit, and the labels to create.
 
+import { escapeRegExp } from './sections.js';
+
 export const MODEL_PATH = 'requirements-model.json';
 const q = JSON.stringify; // a JSON string is a valid YAML double-quoted scalar
 
@@ -51,9 +53,10 @@ function checkNew({ name, idPrefix }) {
   if (!idPrefix?.trim()) throw new Error(`Missing ID prefix for ${name}`);
 }
 
-function findKind(model, name) {
+// editable: refuse read-only kinds (beliefs, findings), which have no template to change.
+export function findKind(model, name, editable = false) {
   const kind = model.itemKinds.find((k) => k.name === name);
-  if (!kind || kind.readOnly) throw new Error(`No editable item kind ${name}`);
+  if (!kind || (editable && kind.readOnly)) throw new Error(`No ${editable ? 'editable ' : ''}item kind ${name}`);
   return kind;
 }
 
@@ -65,7 +68,7 @@ function templateOf(templates, kind) {
 // Template edits work on the text so comments, quoting and order elsewhere survive.
 // A template body is a list of items each starting with "  - type: ".
 export const splitItems = (text) => text.split(/(?=^ {2}- type: )/m);
-export const hasLabel = (item, name) => new RegExp(`^ {6}label: "?${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"?$`, 'm').test(item);
+export const hasLabel = (item, name) => new RegExp(`^ {6}label: "?${escapeRegExp(name)}"?$`, 'm').test(item);
 
 function insertBeforeChangelog(text, item) {
   const items = splitItems(text);
@@ -110,7 +113,7 @@ export function planChange(model, templates, change) {
     for (const l of kind.subkinds?.map((s) => s.label) ?? [kind.label]) label(l, colour);
   } else if (change.type === 'subkind') {
     checkNew(change);
-    const kind = findKind(next, change.kind);
+    const kind = findKind(next, change.kind, true);
     if (kind.subkinds?.some((s) => s.name === change.name)) throw new Error(`Subkind ${change.name} already exists`);
     // Follow the siblings' label style (type:req-stakeholder -> type:req-legal).
     const base = kind.subkinds?.[0].label.replace(/[^-]+$/, '') ?? `type:${kind.name}-`;
@@ -126,13 +129,13 @@ export function planChange(model, templates, change) {
     const description = targets === 'one' ? `Link to one ${to.join(' or ')}, e.g. #12` : `Links to ${to.join(' or ')}, one per line, e.g. #12`;
     // A template can't require a field for some subkinds only, so GitHub enforces it only when the whole kind must have it.
     for (const kindName of new Set(from.map((r) => r.split('/')[0]))) {
-      const kind = findKind(next, kindName);
+      const kind = findKind(next, kindName, true);
       const section = textarea(name, description, required === true && from.includes(kindName));
       files[kind.template] = insertBeforeChangelog(files[kind.template] ?? templateOf(templates, kind), section);
     }
   } else if (change.type === 'field') {
     // Fields live only in the kind's template, not in the model file.
-    const kind = findKind(model, change.kind);
+    const kind = findKind(model, change.kind, true);
     const text = templateOf(templates, kind);
     if (splitItems(text).some((it) => hasLabel(it, change.name))) throw new Error(`Field ${change.name} already exists`);
     return { model, files: { [kind.template]: insertBeforeChangelog(text, textarea(change.name)) }, labels };

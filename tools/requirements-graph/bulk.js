@@ -1,13 +1,11 @@
 // Bulk edits of the requirements model (#52). planBulk is pure: from live data it computes the new
 // model, the template files and the issue rewrites. runBulk rewrites the issues first and commits last.
-import { MODEL_PATH, splitItems, hasLabel, checkName, yamlList } from './model-edit.js';
-import { buildGraph, ruleMatches } from './graph.js';
-import { issueRefs } from './sections.js';
+import { MODEL_PATH, splitItems, hasLabel, checkName, yamlList, findKind } from './model-edit.js';
+import { buildGraph, ruleMatches, readOnlyIdPattern } from './graph.js';
+import { issueRefs, escapeRegExp as esc, labelNames } from './sections.js';
 import { replaceSections } from './edit.js';
 
-const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const q = JSON.stringify;
-const labelNames = (issue) => issue.labels.map((l) => (typeof l === 'string' ? l : l.name));
 
 const renameHeading = (body, from, to) => body.replace(new RegExp(`^### ${esc(from)}[ \\t]*(?=\\r?$)`, 'gm'), `### ${to}`);
 // Drops the `### name` section up to the next heading; a last section also takes the blank lines before it.
@@ -19,12 +17,6 @@ const renameFieldLabel = (text, from, to) => text.replace(new RegExp(`^( {6}labe
 // A refused edit throws with the offending items, so the preview can list them.
 function refuse(message, nodes) {
   if (nodes.length) throw Object.assign(new Error(message), { items: nodes.map((n) => ({ number: n.id, title: n.title })) });
-}
-
-function findKind(model, name) {
-  const kind = model.itemKinds.find((k) => k.name === name);
-  if (!kind) throw new Error(`No item kind ${name}`);
-  return kind;
 }
 
 function findLink(model, name) {
@@ -54,7 +46,7 @@ export function planBulk(model, templates, issues, change) {
   const next = structuredClone(model);
   const nodes = buildGraph(model, issues).nodes;
   const files = { ...templates };
-  const original = (i) => ({ title: i.title, body: i.body ?? '', labels: labelNames(i) });
+  const original = (i) => ({ title: i.title, body: i.body ?? '', labels: labelNames(i.labels) });
   const edits = new Map(issues.map((i) => [i.number, original(i)]));
   // Applies fn to the templates and issues of the kinds the rules name.
   const forKinds = (rules, onTemplate, onIssue) => {
@@ -68,7 +60,7 @@ export function planBulk(model, templates, issues, change) {
   const labels = [];
   // Renamed on GitHub (issues keep it) and in every template that mentions it.
   const renameLabel = (from, to) => {
-    labels.push({ from, to, issues: issues.filter((i) => labelNames(i).includes(from)).map((i) => i.number) });
+    labels.push({ from, to, issues: issues.filter((i) => labelNames(i.labels).includes(from)).map((i) => i.number) });
     for (const path of Object.keys(templates)) files[path] = files[path].replace(new RegExp(`(?<![\\w:-])${esc(from)}(?![\\w-])`, 'g'), to);
   };
   const mapRules = (fn) => {
@@ -136,7 +128,7 @@ export function planBulk(model, templates, issues, change) {
   } else if (change.type === 'linkTargets') {
     const link = findLink(next, change.name);
     if (change.targets === 'one') {
-      const readOnlyId = new RegExp(`\\b(?:${model.itemKinds.filter((k) => k.readOnly).map((k) => k.idPattern).join('|') || '(?!)'})\\b`, 'g');
+      const readOnlyId = readOnlyIdPattern(model);
       const count = (text = '') => issueRefs(text).length + new Set(text.match(readOnlyId)).size;
       const several = nodes.filter((n) => link.from.some((r) => ruleMatches(r, n)) && count(n.sections.find((s) => s.name === link.name)?.text) > 1);
       refuse(`These items have more than one ${link.name} link`, several);

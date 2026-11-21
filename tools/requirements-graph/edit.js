@@ -1,4 +1,5 @@
 // Pure helpers for editing an item: issue body sections, changelog rows, scoped labels.
+import { escapeRegExp, labelNames } from './sections.js';
 
 // values: { <Field>: text }. Rewrites only sections whose trimmed text differs; every other byte
 // is kept. An empty value becomes GitHub's `_No response_`; a field with no section is appended.
@@ -6,7 +7,7 @@ export function replaceSections(body, values) {
   let out = body ?? '';
   for (const [name, value] of Object.entries(values)) {
     const text = value.replace(/\r\n/g, '\n').trim() || '_No response_';
-    const heading = new RegExp(`^### ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[ \\t]*\\r?$`, 'm').exec(out);
+    const heading = new RegExp(`^### ${escapeRegExp(name)}[ \\t]*\\r?$`, 'm').exec(out);
     if (!heading) {
       if (text !== '_No response_') out = `${out ? out.replace(/\s*$/, '\n\n') : ''}### ${name}\n\n${text}\n`;
       continue;
@@ -34,6 +35,6 @@ export function appendChangelogRow(text, { version, date, change, author }) {
 
 // Label names with every `<scope>:` label replaced by `<scope>:<value>` (none if value is empty).
 export function setScopedLabel(labels, scope, value) {
-  const names = labels.map((l) => (typeof l === 'string' ? l : l.name)).filter((n) => !n.startsWith(`${scope}:`));
+  const names = labelNames(labels).filter((n) => !n.startsWith(`${scope}:`));
   return value ? [...names, `${scope}:${value}`] : names;
 }

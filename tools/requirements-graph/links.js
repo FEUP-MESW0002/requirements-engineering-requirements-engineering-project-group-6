@@ -1,6 +1,6 @@
 // Pure helpers for editing trace links: which link kinds fit, and the section writes a link change needs.
 import { ruleMatches } from './graph.js';
-import { issueRefs } from './sections.js';
+import { issueRefs, escapeRegExp } from './sections.js';
 import { replaceSections } from './edit.js';
 
 // The link kinds the model allows from one node to another. Read-only items have no body to write to.
@@ -12,7 +12,7 @@ export const allowedLinkKinds = (model, from, to) =>
 // A reference as written in a section: `#42` for an issue, the ID itself (`B1`) for a read-only item.
 const refText = (ref) => (typeof ref === 'number' ? `#${ref}` : ref);
 const refPattern = (ref) =>
-  typeof ref === 'number' ? `(?<![\\w&])#${ref}\\b` : `\\b${ref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`;
+  typeof ref === 'number' ? `(?<![\\w&])#${ref}\\b` : `\\b${escapeRegExp(ref)}\\b`;
 
 // Section text with the reference added, in the style already there: a list item, or after a comma.
 export function addRef(text, ref) {

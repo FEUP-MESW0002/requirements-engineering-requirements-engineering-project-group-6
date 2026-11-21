@@ -1,4 +1,9 @@
-// Issue bodies written by GitHub issue forms: one `### <Field>` heading per field.
+// Issue bodies written by GitHub issue forms: one `### <Field>` heading per field. Also the small text helpers the other modules share.
+
+export const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// An issue's labels come as objects from the API and as names in patches.
+export const labelNames = (labels) => labels.map((l) => (typeof l === 'string' ? l : l.name));
 
 // Returns [{ name, text }] in body order; GitHub's "_No response_" placeholder becomes ''.
 export function parseSections(body) {

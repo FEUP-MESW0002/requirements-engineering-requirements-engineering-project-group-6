@@ -1,9 +1,9 @@
 // Builds the requirements graph from the requirements model and the repo's issues.
-import { parseSections, issueRefs } from './sections.js';
+import { parseSections, issueRefs, labelNames } from './sections.js';
 
 // The kind (and subkind) an issue belongs to, from its `type:` label, or undefined.
 function kindOf(model, issue) {
-  const labels = new Set(issue.labels.map((l) => (typeof l === 'string' ? l : l.name)));
+  const labels = new Set(labelNames(issue.labels));
   for (const kind of model.itemKinds) {
     if (kind.label && labels.has(kind.label)) return { kind: kind.name, colour: kind.colour };
     const sub = kind.subkinds?.find((s) => labels.has(s.label));
@@ -13,9 +13,13 @@ function kindOf(model, issue) {
 
 // The names after `area:` in the issue's labels.
 const areasOf = (issue) =>
-  issue.labels.map((l) => (typeof l === 'string' ? l : l.name)).filter((l) => l.startsWith('area:')).map((l) => l.slice(5));
+  labelNames(issue.labels).filter((l) => l.startsWith('area:')).map((l) => l.slice(5));
 
 // A link rule names a kind ("requirement", any subkind) or one subkind ("requirement/system").
+// Matches the IDs of read-only items (e.g. B1) anywhere in a text.
+export const readOnlyIdPattern = (model) =>
+  new RegExp(`\\b(?:${model.itemKinds.filter((k) => k.readOnly).map((k) => k.idPattern).join('|') || '(?!)'})\\b`, 'g');
+
 export const ruleMatches = (rule, node) => rule === node.kind || rule === `${node.kind}/${node.subkind}`;
 
 // nodes: [{ id, title, url, kind, subkind, colour, sections }]
@@ -29,8 +33,7 @@ export function buildGraph(model, issues, readOnly = []) {
   }
   nodes.push(...readOnly);
   const ids = new Set(nodes.map((n) => n.id));
-  const patterns = model.itemKinds.filter((k) => k.readOnly).map((k) => k.idPattern);
-  const readOnlyId = new RegExp(`\\b(?:${patterns.join('|') || '(?!)'})\\b`, 'g');
+  const readOnlyId = readOnlyIdPattern(model);
   const edges = [];
   for (const node of nodes) {
     for (const linkKind of model.linkKinds) {

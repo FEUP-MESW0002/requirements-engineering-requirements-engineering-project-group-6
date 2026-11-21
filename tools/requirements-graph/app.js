@@ -8,14 +8,13 @@ import { parseSections } from './sections.js';
 import { parseTemplate } from './template.js';
 import { showEditor, showCreator } from './edit-panel.js';
 import { nextId, kindEntry, newLabels, newBody, planCreate } from './create.js';
-import { planChange } from './model-edit.js';
+import { planChange, MODEL_PATH } from './model-edit.js';
 import { allowedLinkKinds, planLink, planUnlink, applyWrites } from './links.js';
 import { planBulk, runBulk } from './bulk.js';
 
 const TEMPLATE_DIR = '.github/ISSUE_TEMPLATE';
 
 const REPO = 'FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6';
-const MODEL_PATH = 'requirements-model.json';
 const TOKEN_KEY = 'requirements-graph-token';
 
 const $ = (id) => document.getElementById(id);

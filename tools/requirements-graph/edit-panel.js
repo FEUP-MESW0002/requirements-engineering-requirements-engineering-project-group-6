@@ -1,5 +1,5 @@
 // Edit form for one item, generated from its issue template. Logic lives in template.js, edit.js and github.js.
-import { parseSections } from './sections.js';
+import { parseSections, labelNames } from './sections.js';
 import { replaceSections, appendChangelogRow, setScopedLabel } from './edit.js';
 
 const el = (tag, props = {}, ...children) => {
@@ -54,7 +54,7 @@ export function showEditor({ container, issue, template, labels, github, onSaved
   const scoped = (scope) => {
     const names = labels.map((l) => l.name).filter((n) => n.startsWith(`${scope}:`));
     const select = el('select', {}, el('option', { value: '', textContent: '—' }), ...names.map((n) => el('option', { value: n.slice(scope.length + 1), textContent: n.slice(scope.length + 1) })));
-    select.value = issue.labels.map((l) => l.name ?? l).find((n) => n.startsWith(`${scope}:`))?.slice(scope.length + 1) ?? '';
+    select.value = labelNames(issue.labels).find((n) => n.startsWith(`${scope}:`))?.slice(scope.length + 1) ?? '';
     return select;
   };
   const statusSelect = scoped('status');
@@ -88,7 +88,7 @@ export function showEditor({ container, issue, template, labels, github, onSaved
       }
       if ('Changelog' in values) body = replaceSections(body, { Changelog: values.Changelog });
       const newLabels = setScopedLabel(setScopedLabel(issue.labels, 'status', statusSelect.value), 'priority', prioritySelect.value);
-      const oldLabels = issue.labels.map((l) => l.name ?? l);
+      const oldLabels = labelNames(issue.labels);
       const patch = {
         ...(body !== (issue.body ?? '') && { body }),
         ...(newLabels.join() !== oldLabels.join() && { labels: newLabels }),
