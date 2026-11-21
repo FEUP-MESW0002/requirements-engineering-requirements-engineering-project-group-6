@@ -7,6 +7,9 @@ import { traceGaps, isShown } from './gaps.js';
 import { parseSections } from './sections.js';
 import { parseTemplate } from './template.js';
 import { showEditor } from './edit-panel.js';
+import { planChange } from './model-edit.js';
+
+const TEMPLATE_DIR = '.github/ISSUE_TEMPLATE';
 
 const REPO = 'FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6';
 const MODEL_PATH = 'requirements-model.json';
@@ -164,6 +167,49 @@ $('signin').addEventListener('submit', (evt) => {
   localStorage.setItem(TOKEN_KEY, token);
   start(token);
 });
+
+const list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
+
+function formChange(f) {
+  const v = Object.fromEntries(new FormData(f));
+  const req = v.required.trim();
+  return {
+    itemKind: () => ({
+      type: v.type, name: v.name, colour: v.colour, fields: list(v.fields),
+      ...(v.subkinds.trim()
+        ? { subkinds: list(v.subkinds).map((s) => ({ name: s.split(':')[0].trim(), idPrefix: s.split(':')[1]?.trim() })) }
+        : { idPrefix: v.idPrefix }),
+    }),
+    subkind: () => ({ type: v.type, kind: v.kind, name: v.name, idPrefix: v.idPrefix }),
+    linkKind: () => ({
+      type: v.type, name: v.name, from: list(v.from), to: list(v.to), targets: v.targets,
+      required: req === 'yes' ? true : req === 'no' || !req ? false : list(req),
+    }),
+    field: () => ({ type: v.type, kind: v.kind, name: v.name }),
+  }[v.type]();
+}
+
+$('model-edit').addEventListener('submit', async (evt) => {
+  evt.preventDefault();
+  const status = $('model-edit-status');
+  try {
+    const change = formChange(evt.target);
+    status.textContent = 'Committing…';
+    const latest = JSON.parse(await github.readFile(MODEL_PATH)); // fresh, so another editor's change isn't reverted
+    const paths = (await github.listFiles(TEMPLATE_DIR)).filter((p) => /\.ya?ml$/.test(p));
+    const texts = Object.fromEntries(await Promise.all(paths.map(async (p) => [p, await github.readFile(p)])));
+    const plan = planChange(latest, texts, change);
+    for (const label of plan.labels) await github.createLabel(label);
+    await github.commitFiles(`feat(model): add ${change.type} ${change.name}`, plan.files);
+    status.textContent = `Committed: added ${change.type} ${change.name}.`;
+    templates.clear(); // the item editor must see new fields and labels
+    labels = undefined;
+    start(localStorage.getItem(TOKEN_KEY));
+  } catch (err) {
+    status.textContent = `Not committed: ${err.message}`;
+  }
+});
+
 $('signout').addEventListener('click', () => {
   localStorage.removeItem(TOKEN_KEY);
   location.reload();

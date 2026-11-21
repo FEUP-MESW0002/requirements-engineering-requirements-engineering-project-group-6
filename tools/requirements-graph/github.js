@@ -14,7 +14,7 @@ export function createClient({ repo, token, fetch = globalThis.fetch.bind(global
       headers: { Accept: accept, Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28' },
       ...(body && { body: JSON.stringify(body) }),
     });
-    if (!res.ok) throw new Error(`GitHub ${res.status} ${res.statusText} for ${path}`);
+    if (!res.ok) throw Object.assign(new Error(`GitHub ${res.status} ${res.statusText} for ${method} ${path}`), { status: res.status });
     return res;
   }
   const json = async (path, init) => (await request(path, init)).json();
@@ -45,5 +45,25 @@ export function createClient({ repo, token, fetch = globalThis.fetch.bind(global
     login: async () => (await json(`${API}/user`)).login,
     // The open milestone due first (the version changes belong to), or undefined.
     currentMilestone: async () => (await json('/milestones?state=open&sort=due_on&direction=asc'))[0]?.title,
+    async listFiles(dir) {
+      return (await json(`/contents/${dir}`)).filter((e) => e.type === 'file').map((e) => e.path);
+    },
+    // One commit on main with every file in { path: text }; fails (no force) if main moved meanwhile.
+    async commitFiles(message, files) {
+      const parent = (await json('/git/ref/heads/main')).object.sha;
+      const baseTree = (await json(`/git/commits/${parent}`)).tree.sha;
+      const tree = Object.entries(files).map(([path, content]) => ({ path, mode: '100644', type: 'blob', content }));
+      const { sha: treeSha } = await json('/git/trees', { method: 'POST', body: { base_tree: baseTree, tree } });
+      const { sha } = await json('/git/commits', { method: 'POST', body: { message, tree: treeSha, parents: [parent] } });
+      await json('/git/refs/heads/main', { method: 'PATCH', body: { sha, force: false } });
+      return sha;
+    },
+    async createLabel({ name, color }) {
+      try {
+        await request('/labels', { method: 'POST', body: { name, color } });
+      } catch (err) {
+        if (err.status !== 422) throw Object.assign(err, { message: `${err.message} (label ${name})` }); // 422: already exists
+      }
+    },
   };
 }
