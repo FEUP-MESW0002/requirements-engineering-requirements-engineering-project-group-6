@@ -1,28 +1,47 @@
 // Minimal GitHub REST client for one repo, authenticated with the user's PAT.
 
-export function createClient({ repo, token, fetch = globalThis.fetch.bind(globalThis) }) {
-  const base = `https://api.github.com/repos/${repo}`;
+const API = 'https://api.github.com';
 
-  async function get(path, accept = 'application/vnd.github+json') {
-    const res = await fetch(base + path, {
+export function createClient({ repo, token, fetch = globalThis.fetch.bind(globalThis) }) {
+  const base = `${API}/repos/${repo}`;
+
+  // path: relative to the repo (`/issues`) or the API root (`https://...`).
+  async function request(path, { method = 'GET', accept = 'application/vnd.github+json', body } = {}) {
+    const res = await fetch(path.startsWith('http') ? path : base + path, {
+      method,
+      // GitHub sends max-age=60; a stale cached issue would defeat the conflict check.
+      cache: 'no-store',
       headers: { Accept: accept, Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28' },
+      ...(body && { body: JSON.stringify(body) }),
     });
     if (!res.ok) throw new Error(`GitHub ${res.status} ${res.statusText} for ${path}`);
     return res;
   }
+  const json = async (path, init) => (await request(path, init)).json();
 
   return {
     // Open issues only (closed items are out of the graph); the issues endpoint also returns PRs.
     async listIssues() {
       const issues = [];
       for (let page = 1; ; page++) {
-        const batch = await (await get(`/issues?state=open&per_page=100&page=${page}`)).json();
+        const batch = await json(`/issues?state=open&per_page=100&page=${page}`);
         issues.push(...batch.filter((i) => !i.pull_request));
         if (batch.length < 100) return issues;
       }
     },
     async readFile(path) {
-      return (await get(`/contents/${path}`, 'application/vnd.github.raw+json')).text();
+      return (await request(`/contents/${path}`, { accept: 'application/vnd.github.raw+json' })).text();
     },
+    // Re-reads the issue first; if it changed since `expectedUpdatedAt`, throws { conflict: true, latest }.
+    async updateIssue(number, expectedUpdatedAt, patch) {
+      const latest = await json(`/issues/${number}`);
+      if (latest.updated_at !== expectedUpdatedAt) {
+        throw Object.assign(new Error(`#${number} was changed on GitHub since you opened it`), { conflict: true, latest });
+      }
+      return json(`/issues/${number}`, { method: 'PATCH', body: patch });
+    },
+    login: async () => (await json(`${API}/user`)).login,
+    // The open milestone due first (the version changes belong to), or undefined.
+    currentMilestone: async () => (await json('/milestones?state=open&sort=due_on&direction=asc'))[0]?.title,
   };
 }
