@@ -141,10 +141,15 @@ test('moving items swaps their type: label, ID prefix and Type field; the model 
 });
 
 // A fake GitHub holding live issues; `edited` issues were changed by someone else since the preview.
-function fakeGithub(live, edited = new Set()) {
+// `models`: the model file's text on main at each read, the unchanged model once they run out.
+function fakeGithub(live, edited = new Set(), models = []) {
   const calls = [];
   return {
     calls,
+    async readFile(path) {
+      assert.equal(path, 'requirements-model.json');
+      return models.shift() ?? JSON.stringify(model);
+    },
     async updateIssue(number, expected, patch) {
       calls.push(`update #${number}`);
       const i = live.findIndex((x) => x.number === number);
@@ -178,4 +183,20 @@ test('a run renames labels after the issues and before the commit', async () => 
   const gh = fakeGithub(structuredClone(issues));
   await runBulk(gh, planBulk(model, templates, issues, { type: 'renameItemKind', name: 'goal', to: 'objective' }), 'm');
   assert.deepEqual(gh.calls, ['label type:goal -> type:objective', 'commit .github/ISSUE_TEMPLATE/goal.yaml requirements-model.json']);
+});
+
+test('a run refuses to write anything if the model on main changed since the preview', async () => {
+  const changed = JSON.stringify({ ...model, linkKinds: model.linkKinds.slice(1) });
+  const gh = fakeGithub(structuredClone(issues), new Set(), [changed]);
+  const plan = planBulk(model, templates, issues, { type: 'renameLinkKind', name: 'Refines', to: 'Parent' });
+  assert.deepEqual(await runBulk(gh, plan, 'm'), { skipped: [], committed: false, modelChanged: true });
+  assert.deepEqual(gh.calls, []);
+});
+
+test('a run refuses the commit if the model on main changed while it rewrote the issues', async () => {
+  const changed = JSON.stringify({ ...model, linkKinds: model.linkKinds.slice(1) });
+  const gh = fakeGithub(structuredClone(issues), new Set(), [JSON.stringify(model), changed]);
+  const plan = planBulk(model, templates, issues, { type: 'renameItemKind', name: 'goal', to: 'objective' });
+  assert.deepEqual(await runBulk(gh, plan, 'm'), { skipped: [], committed: false, modelChanged: true });
+  assert.ok(!gh.calls.some((c) => c.startsWith('commit') || c.startsWith('label')), 'no label rename or commit');
 });

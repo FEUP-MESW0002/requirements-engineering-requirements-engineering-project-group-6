@@ -356,13 +356,14 @@ $('bulk-edit').addEventListener('submit', async (evt) => {
   try {
     if (evt.submitter.value === 'run') {
       out.textContent = 'Running…';
-      const { skipped, committed } = await runBulk(github, bulkPlan, `refactor(model): ${change.type} ${change.name || change.kind}`);
+      const { skipped, committed, modelChanged } = await runBulk(github, bulkPlan, `refactor(model): ${change.type} ${change.name || change.kind}`);
       if (committed) {
         out.textContent = 'Done: every issue rewritten and the model committed.';
         templates.clear();
         labels = undefined;
         start(localStorage.getItem(TOKEN_KEY));
-      } else out.textContent = `Changed since the preview, so skipped: ${skipped.map((n) => `#${n}`).join(', ')}. The model is unchanged; preview and run again to finish.`;
+      } else if (modelChanged) out.textContent = 'The model on main changed since the preview, so it was not committed. Preview and run again.';
+      else out.textContent = `Changed since the preview, so skipped: ${skipped.map((n) => `#${n}`).join(', ')}. The model is unchanged; preview and run again to finish.`;
       return;
     }
     out.textContent = 'Planning…';

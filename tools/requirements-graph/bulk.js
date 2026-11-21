@@ -159,13 +159,16 @@ export function planBulk(model, templates, issues, change) {
     const patch = Object.fromEntries(Object.entries(edits.get(i.number)).filter(([k, v]) => q(v) !== q(before[k])));
     if (Object.keys(patch).length) rewrites.push({ number: i.number, title: i.title, updated_at: i.updated_at, patch });
   }
-  return { model: next, files, labels, issues: rewrites };
+  return { base: model, model: next, files, labels, issues: rewrites };
 }
 
 // Rewrites the issues, skipping any changed since the plan; then, only if none was skipped,
 // renames the labels and commits the model and templates. Re-plan from live data to finish a partial run.
+// If the model on main is no longer the one planned from, stops before the issues or before the commit.
 export async function runBulk(github, plan, message) {
+  const modelChanged = async () => q(JSON.parse(await github.readFile(MODEL_PATH))) !== q(plan.base);
   const skipped = [];
+  if (await modelChanged()) return { skipped, committed: false, modelChanged: true };
   for (const { number, updated_at, patch } of plan.issues) {
     try {
       await github.updateIssue(number, updated_at, patch);
@@ -175,6 +178,7 @@ export async function runBulk(github, plan, message) {
     }
   }
   if (skipped.length) return { skipped, committed: false };
+  if (await modelChanged()) return { skipped, committed: false, modelChanged: true };
   for (const { from, to } of plan.labels) await github.renameLabel(from, to);
   if (Object.keys(plan.files).length) await github.commitFiles(message, plan.files);
   return { skipped, committed: true };
