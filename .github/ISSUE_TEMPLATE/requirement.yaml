@@ -1,17 +1,21 @@
 name: Requirement
-description: Create or update a functional, quality or constraint requirement
-title: "REQ-<F|Q|C>-<NNN>: <short statement>"
+description: Create or update a stakeholder, system or quality requirement
+title: "REQ-<STK|SYS|QLT>-<NNN>: <short statement>"
 labels: ["status:proposed"]
 body:
   - type: input
     attributes:
       label: ID
-      description: "Unique identifier: REQ-F (functional), REQ-Q (quality) or REQ-C (constraint), e.g. REQ-F-301"
+      description: "Unique identifier: REQ-STK (stakeholder), REQ-SYS (system) or REQ-QLT (quality), e.g. REQ-STK-301"
   - type: dropdown
     attributes:
       label: Type
-      description: "Also add the matching label: type:req-functional, type:req-quality or type:req-constraint"
-      options: ["functional", "quality", "constraint"]
+      description: "stakeholder: a concrete need of a stakeholder, in their terms (\"A student needs ...\"), validated with them; make it a sub-issue of the goal it refines. system: what the system does to meet a stakeholder requirement (\"The system shall ...\"); make it a sub-issue of that REQ-STK. quality: how well the system does it (performance, usability, security...). Also add the matching label: type:req-stakeholder, type:req-system or type:req-quality"
+      options: ["stakeholder", "system", "quality"]
+  - type: textarea
+    attributes:
+      label: Derives from
+      description: "Parent issue: the goal (for REQ-STK) or the REQ-STK (for REQ-SYS and REQ-QLT), e.g. #31. Also add it as a sub-issue of that parent"
   - type: textarea
     attributes:
       label: Source
@@ -24,7 +28,7 @@ body:
   - type: textarea
     attributes:
       label: Statement
-      description: "Unambiguous, testable statement. Use \"shall\" for a requirement and \"may\" for a wish. One requirement per issue; no magic numbers (state a limit once and refer to it)"
+      description: "Unambiguous, testable statement. Stakeholder: \"A <stakeholder> needs ...\". System and quality: use \"shall\" for a requirement and \"may\" for a wish. One requirement per issue; no magic numbers (state a limit once and refer to it)"
   - type: textarea
     attributes:
       label: Rationale
@@ -44,3 +48,11 @@ body:
     attributes:
       label: Priority
       options: ["critical", "high", "medium", "low"]
+  - type: textarea
+    attributes:
+      label: Changelog
+      description: "One row per change to the agreed content. Version is the milestone the change belongs to (e.g. v0.1). Minor wording fixes don't need a row; the issue's edit history keeps those"
+      value: |
+        | Version | Date | Change | Author |
+        |---|---|---|---|
+        | v0.1 | YYYY-MM-DD | Created | |
