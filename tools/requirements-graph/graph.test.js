@@ -62,3 +62,9 @@ test('a kind and link kind added to the model show up without code changes', () 
   assert.deepEqual(nodes.map((n) => [n.id, n.kind, n.colour]), [[42, 'goal', '#1f77b4'], [60, 'risk', '#d62728']]);
   assert.deepEqual(edges, [{ source: 60, target: 42, linkKind: 'Threatens' }]);
 });
+
+test('buildGraph records the area: labels of each node', () => {
+  const tagged = { ...issue(42, 'type:goal', ''), labels: ['type:goal', { name: 'area:alerts' }, { name: 'area:map' }] };
+  const { nodes } = buildGraph(model, [tagged, issue(43, 'type:scenario', '')]);
+  assert.deepEqual(nodes.map((n) => n.areas), [['alerts', 'map'], []]);
+});

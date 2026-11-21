@@ -12,6 +12,7 @@
     aside pre { white-space: pre-wrap; margin: 0; font: inherit; }
     #legend span { display: inline-block; margin-right: 8px; }
     #legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 3px; }
+    fieldset label { display: block; }
     form { margin: 40px auto; max-width: 420px; }
     form input { width: 100%; box-sizing: border-box; }
   </style>
@@ -29,6 +30,10 @@
   <aside id="panel" hidden>
     <p id="legend"></p>
     <p><button id="signout">Sign out</button></p>
+    <p><label>Local graph of the selected item <select id="local-depth">
+      <option value="0">off</option><option value="1">depth 1</option><option value="2">depth 2</option>
+    </select></label></p>
+    <div id="filters"></div>
     <div id="details"><p>Select a node to see its fields.</p></div>
   </aside>
   <script type="module" src="app.js"></script>

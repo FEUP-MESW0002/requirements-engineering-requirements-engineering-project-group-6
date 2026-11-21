@@ -11,6 +11,10 @@ function kindOf(model, issue) {
   }
 }
 
+// The names after `area:` in the issue's labels.
+const areasOf = (issue) =>
+  issue.labels.map((l) => (typeof l === 'string' ? l : l.name)).filter((l) => l.startsWith('area:')).map((l) => l.slice(5));
+
 // A link rule names a kind ("requirement", any subkind) or one subkind ("requirement/system").
 const ruleMatches = (rule, node) => rule === node.kind || rule === `${node.kind}/${node.subkind}`;
 
@@ -20,7 +24,7 @@ export function buildGraph(model, issues) {
   const nodes = [];
   for (const issue of issues) {
     const kind = kindOf(model, issue);
-    if (kind) nodes.push({ id: issue.number, title: issue.title, url: issue.html_url, ...kind, sections: parseSections(issue.body) });
+    if (kind) nodes.push({ id: issue.number, title: issue.title, url: issue.html_url, ...kind, sections: parseSections(issue.body), areas: areasOf(issue) });
   }
   const ids = new Set(nodes.map((n) => n.id));
   const edges = [];

@@ -1,6 +1,7 @@
 // DOM and Cytoscape wiring. Logic lives in graph.js, sections.js and github.js.
 import { createClient } from './github.js';
 import { buildGraph } from './graph.js';
+import { filterFacets, visibleGraph } from './filters.js';
 
 const REPO = 'FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6';
 const MODEL_PATH = 'requirements-model.json';
@@ -54,6 +55,48 @@ function render(model, { nodes, edges }) {
     layout: { name: 'cose', animate: false },
   });
   cy.on('tap', 'node', (evt) => showDetails(byId.get(evt.target.id())));
+  setupFilters(model, { nodes, edges }, cy);
+}
+
+// Checkboxes per facet and the local-graph depth; each change re-applies visibleGraph to the Cytoscape elements.
+function setupFilters(model, graph, cy) {
+  const hidden = {};
+  let selected;
+  const edgeKey = (e) => `${e.source}-${e.target}-${e.linkKind}`;
+  const apply = () => {
+    const depth = Number($('local-depth').value);
+    const v = visibleGraph(graph, hidden, depth && selected ? { id: selected, depth } : undefined);
+    const edges = new Set(v.edges.map(edgeKey));
+    cy.batch(() => {
+      cy.nodes().forEach((n) => n.style('display', v.nodes.has(Number(n.id())) ? 'element' : 'none'));
+      cy.edges().forEach((e) => e.style('display', edges.has(edgeKey(e.data())) ? 'element' : 'none'));
+    });
+  };
+  $('filters').replaceChildren(
+    ...filterFacets(model, graph.nodes)
+      .filter((f) => f.values.length)
+      .map((f) => {
+        hidden[f.name] = new Set();
+        const set = el('fieldset');
+        set.append(el('legend', f.title));
+        for (const value of f.values) {
+          const box = Object.assign(el('input'), { type: 'checkbox', checked: true });
+          box.addEventListener('change', () => {
+            hidden[f.name][box.checked ? 'delete' : 'add'](value);
+            apply();
+          });
+          const label = el('label', ` ${value}`);
+          label.prepend(box);
+          set.append(label);
+        }
+        return set;
+      }),
+  );
+  $('local-depth').addEventListener('change', apply);
+  cy.on('tap', 'node', (evt) => {
+    selected = Number(evt.target.id());
+    apply();
+  });
 }
 
 function showDetails(node) {
