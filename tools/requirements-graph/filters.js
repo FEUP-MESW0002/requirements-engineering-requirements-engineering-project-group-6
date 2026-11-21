@@ -28,7 +28,7 @@ export function visibleGraph(graph, hidden, local) {
   const shown = (facet, values) => !values.length || values.some((v) => !hidden[facet]?.has(v));
   let nodes = new Set(graph.nodes.filter((n) => NODE_FACETS.every((f) => shown(f.name, f.of(n)))).map((n) => n.id));
   let edges = graph.edges.filter((e) => shown('linkKind', [e.linkKind]) && nodes.has(e.source) && nodes.has(e.target));
-  // With a link kind hidden, only nodes in the shown hierarchies stay.
+  // With a link kind hidden, only nodes with a shown link stay.
   if (hidden.linkKind?.size) nodes = new Set(edges.flatMap((e) => [e.source, e.target]));
   if (local) {
     nodes = new Set([local.id]);

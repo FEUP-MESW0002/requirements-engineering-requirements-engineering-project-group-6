@@ -71,7 +71,7 @@ test('the local graph follows only the links the filters show', () => {
   assert.deepEqual(ids(v), [1, 4]);
 });
 
-test('showing one link kind shows that hierarchy on its own', () => {
+test('showing one link kind shows only the items it links', () => {
   const v = visibleGraph(graph, { linkKind: new Set(['Derives from', 'Satisfies', 'Traces to', 'Comes from']) });
   assert.deepEqual(ids(v), [1, 2]);
   assert.deepEqual(links(v), ['2-1']);
