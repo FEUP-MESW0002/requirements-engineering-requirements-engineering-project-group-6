@@ -12,7 +12,7 @@ function kindOf(model, issue) {
 }
 
 // A link rule names a kind ("requirement", any subkind) or one subkind ("requirement/system").
-const ruleMatches = (rule, node) => rule === node.kind || rule === `${node.kind}/${node.subkind}`;
+export const ruleMatches = (rule, node) => rule === node.kind || rule === `${node.kind}/${node.subkind}`;
 
 // nodes: [{ id, title, url, kind, subkind, colour, sections }]
 // edges: [{ source, target, linkKind }], one per #NN or read-only ID (e.g. B1) in a link section, kept only if the target is a node.
