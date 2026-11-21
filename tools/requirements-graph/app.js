@@ -6,7 +6,8 @@ import { readOnlyItems } from './readonly.js';
 import { traceGaps, isShown } from './gaps.js';
 import { parseSections } from './sections.js';
 import { parseTemplate } from './template.js';
-import { showEditor } from './edit-panel.js';
+import { showEditor, showCreator } from './edit-panel.js';
+import { nextId, kindEntry, newLabels, newBody, planCreate } from './create.js';
 import { planChange } from './model-edit.js';
 import { allowedLinkKinds, planLink, planUnlink, applyWrites } from './links.js';
 import { planBulk, runBulk } from './bulk.js';
@@ -155,6 +156,74 @@ function showDetails(node) {
       say(`Tap the item ${ref(node.id)} should link to.`);
     });
     $('details').append(linkButton);
+  }
+  for (const role of node.readOnly ? ['child'] : ['child', 'parent']) {
+    const button = el('button', `New ${role}…`);
+    button.addEventListener('click', () => createItem(node, role));
+    $('details').append(button);
+  }
+}
+
+// Creating items (#50): pure planning in create.js; here prompts, the form and the writes.
+const BLOCK_KEY = 'requirements-graph-id-block';
+const stub = (rule, id = 0) => {
+  const [kind, subkind] = rule.split('/');
+  return { id, kind, subkind, sections: [] };
+};
+const pick = (what, options) => (options.length === 1 ? options[0] : options.find((o) => o === prompt(`${what}? ${options.join(', ')}`, options[0])?.trim()));
+
+async function createItem(selected, role) {
+  try {
+    let block = Number(localStorage.getItem(BLOCK_KEY));
+    if (!block) {
+      block = Number(prompt('Your ID block: the hundreds you number your items in, e.g. 3 for 300–399.'));
+      if (!Number.isInteger(block) || block < 1) return say('Not created: no ID block.');
+      localStorage.setItem(BLOCK_KEY, block);
+    }
+    const linksFor = (rule) => (role === 'child' ? allowedLinkKinds(model, stub(rule), selected) : allowedLinkKinds(model, selected, stub(rule)));
+    const rules = model.itemKinds.filter((k) => k.template).flatMap((k) => (k.subkinds ? k.subkinds.map((s) => `${k.name}/${s.name}`) : [k.name]));
+    const fitting = selected ? rules.filter((r) => linksFor(r).length) : rules;
+    if (!fitting.length) return say(`Not created: no kind can be a ${role} of ${ref(selected.id)}.`);
+    const rule = pick('Which kind', fitting);
+    if (!rule) return say('Not created: no kind chosen.');
+    let linkKind, areas;
+    if (selected) {
+      const kinds = linksFor(rule);
+      linkKind = kinds.find((k) => k.name === pick('Which link kind', kinds.map((k) => k.name)));
+      if (!linkKind) return say('Not created: no link kind chosen.');
+      const dry = planCreate(shownGraph, stub(rule), selected, role, linkKind); // throws if it can't go in between
+      if (dry.moves.length && !confirm(`${ref(selected.id)} already ${linkKind.name} ${dry.moves.map(ref).join(', ')}. Move it to the new item?`)) return say('Not created.');
+      areas = selected.areas ?? [];
+    } else {
+      labels ??= github.listLabels();
+      const names = (await labels).map((l) => l.name).filter((n) => n.startsWith('area:')).map((n) => n.slice(5));
+      const area = prompt(`Area (empty for none)? ${names.join(', ')}`, '')?.trim();
+      if (area === undefined || (area && !names.includes(area))) return say('Not created: unknown area.');
+      areas = area ? [area] : [];
+    }
+    const path = model.itemKinds.find((k) => k.name === stub(rule).kind).template;
+    if (!templates.has(path)) templates.set(path, github.readFile(path).then(parseTemplate));
+    const template = await templates.get(path);
+    const prefix = kindEntry(model, rule).idPrefix;
+    const suggested = nextId(prefix, block, await github.listIssues('all'));
+    showCreator({
+      container: $('details'),
+      heading: `New ${rule}${selected ? `, ${role} of ${ref(selected.id)}` : ''}`,
+      template,
+      values: { ID: suggested, ...(stub(rule).subkind && { Type: stub(rule).subkind }) },
+      async onSubmit({ title, values }) {
+        // Decision 24: recomputed from live issues at save time, unless overridden.
+        if (values.ID === suggested) values.ID = nextId(prefix, block, await github.listIssues('all'));
+        const issue = await github.createIssue({ title: `${values.ID}: ${title}`, body: newBody(template, values), labels: newLabels(model, rule, template, areas) });
+        say(`Created #${issue.number}.`);
+        if (!selected) return start(localStorage.getItem(TOKEN_KEY));
+        issuesById.set(issue.number, issue);
+        const plan = planCreate(shownGraph, { ...stub(rule, issue.number), sections: parseSections(issue.body) }, selected, role, linkKind);
+        await write(plan).catch((err) => say(`Created #${issue.number}, but not linked: ${err.message}`));
+      },
+    });
+  } catch (err) {
+    say(`Not created: ${err.message}`);
   }
 }
 
@@ -314,6 +383,8 @@ $('bulk-edit').addEventListener('submit', async (evt) => {
     out.replaceChildren(el('p', `Not run: ${err.message}`), ul);
   }
 });
+
+$('new-item').addEventListener('click', () => createItem(undefined));
 
 $('signout').addEventListener('click', () => {
   localStorage.removeItem(TOKEN_KEY);

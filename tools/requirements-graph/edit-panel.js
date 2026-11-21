@@ -8,12 +8,10 @@ const el = (tag, props = {}, ...children) => {
   return node;
 };
 
-// template: parseTemplate() result; labels: the repo's labels; onSaved(issue) after a successful save.
-export function showEditor({ container, issue, template, labels, github, onSaved }) {
-  const current = new Map(parseSections(issue.body).map((s) => [s.name, s.text]));
+// A labelled control per template field, filled from `current` (Map field -> text). Returns { rows, controls }.
+function fieldForm(template, current) {
   const controls = new Map();
-
-  const fieldRows = template.fields.map((f) => {
+  const rows = template.fields.map((f) => {
     const value = current.get(f.label) ?? '';
     let control;
     if (f.type === 'dropdown') {
@@ -25,6 +23,33 @@ export function showEditor({ container, issue, template, labels, github, onSaved
     controls.set(f.label, control);
     return el('label', {}, el('h3', { textContent: f.label + (f.required ? ' *' : '') }), f.description ? el('small', { textContent: f.description }) : '', control);
   });
+  return { rows, controls };
+}
+
+// Form for a new item: a title and the template's fields, prefilled from `values`. onSubmit({ title, values }) creates it.
+export function showCreator({ container, heading, template, values, onSubmit }) {
+  const { rows, controls } = fieldForm(template, new Map(Object.entries(values)));
+  const title = el('input', { type: 'text', required: true });
+  const message = el('p', { role: 'alert' });
+  const save = el('button', { type: 'submit', textContent: 'Create' });
+  const form = el('form', { className: 'editor' }, el('h2', { textContent: heading }), el('label', {}, el('h3', { textContent: 'Title *' }), title), ...rows, message, save);
+  form.addEventListener('submit', async (evt) => {
+    evt.preventDefault();
+    save.disabled = true;
+    message.textContent = 'Creating…';
+    try {
+      await onSubmit({ title: title.value.trim(), values: Object.fromEntries([...controls].map(([name, c]) => [name, c.value])) });
+    } catch (err) {
+      message.textContent = `Not created: ${err.message}`;
+      save.disabled = false;
+    }
+  });
+  container.replaceChildren(form);
+}
+
+// template: parseTemplate() result; labels: the repo's labels; onSaved(issue) after a successful save.
+export function showEditor({ container, issue, template, labels, github, onSaved }) {
+  const { rows: fieldRows, controls } = fieldForm(template, new Map(parseSections(issue.body).map((s) => [s.name, s.text])));
 
   const scoped = (scope) => {
     const names = labels.map((l) => l.name).filter((n) => n.startsWith(`${scope}:`));
