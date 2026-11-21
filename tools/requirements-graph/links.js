@@ -82,9 +82,11 @@ export function planUnlink(graph, edge) {
 // shortcut: not atomic, earlier writes stay if a later one conflicts; the reloaded graph shows what landed.
 export async function applyWrites(github, issuesById, writes) {
   const updated = [];
+  const latest = new Map(); // a second write to an issue starts from the first one's result
   for (const { id, sections } of writes) {
-    const issue = issuesById.get(id);
-    updated.push(await github.updateIssue(id, issue.updated_at, { body: replaceSections(issue.body, sections) }));
+    const issue = latest.get(id) ?? issuesById.get(id);
+    latest.set(id, await github.updateIssue(id, issue.updated_at, { body: replaceSections(issue.body, sections) }));
+    updated.push(latest.get(id));
   }
   return updated;
 }

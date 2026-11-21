@@ -20,11 +20,11 @@ export function createClient({ repo, token, fetch = globalThis.fetch.bind(global
   const json = async (path, init) => (await request(path, init)).json();
 
   return {
-    // Open issues only (closed items are out of the graph); the issues endpoint also returns PRs.
-    async listIssues() {
+    // Open issues by default (closed items are out of the graph); 'all' for IDs. The issues endpoint also returns PRs.
+    async listIssues(state = 'open') {
       const issues = [];
       for (let page = 1; ; page++) {
-        const batch = await json(`/issues?state=open&per_page=100&page=${page}`);
+        const batch = await json(`/issues?state=${state}&per_page=100&page=${page}`);
         issues.push(...batch.filter((i) => !i.pull_request));
         if (batch.length < 100) return issues;
       }
@@ -40,6 +40,7 @@ export function createClient({ repo, token, fetch = globalThis.fetch.bind(global
       }
       return json(`/issues/${number}`, { method: 'PATCH', body: patch });
     },
+    createIssue: ({ title, body, labels }) => json('/issues', { method: 'POST', body: { title, body, labels } }),
     // shortcut: first 100 labels only, page if the repo ever has more.
     listLabels: () => json('/labels?per_page=100'),
     login: async () => (await json(`${API}/user`)).login,

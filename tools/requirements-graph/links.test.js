@@ -107,3 +107,11 @@ test('applyWrites patches each issue body with the conflict check, and returns t
   assert.deepEqual(calls, [[2, 't2', { body: '### Refinement\n\nleaf\n\n### Refines\n\n#3\n' }]]);
   assert.deepEqual(updated, [{ number: 2, body: '### Refinement\n\nleaf\n\n### Refines\n\n#3\n', updated_at: 'new' }]);
 });
+
+test('applyWrites builds a second write to the same issue on the first one', async () => {
+  const calls = [];
+  const github = { updateIssue: async (n, at, patch) => (calls.push([n, at, patch.body]), { number: n, body: patch.body, updated_at: `${at}+` }) };
+  const issues = new Map([[2, { number: 2, body: '### Refinement\n\nleaf\n\n### Refines\n\n#1\n', updated_at: 't2' }]]);
+  await applyWrites(github, issues, [{ id: 2, sections: { Refines: '#3' } }, { id: 2, sections: { Refinement: 'AND' } }]);
+  assert.deepEqual(calls.at(-1), [2, 't2+', '### Refinement\n\nAND\n\n### Refines\n\n#3\n']);
+});

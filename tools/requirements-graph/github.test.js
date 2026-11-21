@@ -142,3 +142,15 @@ test('commitFiles deletes a file given as null', async () => {
   await createClient({ repo: 'o/r', token: 'T', fetch }).commitFiles('m', { 'x.yaml': null });
   assert.deepEqual(calls[2].body.tree, [{ path: 'x.yaml', mode: '100644', type: 'blob', sha: null }]);
 });
+
+test('createIssue posts the title, body and labels and returns the new issue', async () => {
+  const { fetch, calls } = fakeApi({ [`POST ${api}/issues`]: [201, { number: 77 }] });
+  const issue = await createClient({ repo: 'o/r', token: 'T', fetch }).createIssue({ title: 'G-301: x', body: 'b', labels: ['type:goal'] });
+  assert.equal(issue.number, 77);
+  assert.deepEqual(calls[0].body, { title: 'G-301: x', body: 'b', labels: ['type:goal'] });
+});
+
+test('listIssues can list closed issues too', async () => {
+  const { fetch } = fakeApi({ [`GET ${api}/issues?state=all&per_page=100&page=1`]: [200, [{ number: 1 }]] });
+  assert.deepEqual(await createClient({ repo: 'o/r', token: 'T', fetch }).listIssues('all'), [{ number: 1 }]);
+});
