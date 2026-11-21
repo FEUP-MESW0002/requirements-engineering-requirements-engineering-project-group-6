@@ -88,10 +88,12 @@ test('a new link kind adds one section before Changelog to each from kind templa
     attributes:
       label: Changelog
 `;
-  for (const k of ['goal', 'requirement']) {
-    const path = `.github/ISSUE_TEMPLATE/${k}.yaml`;
-    assert.equal(plan.files[path], templates[path].replace('  - type: textarea\n    attributes:\n      label: Changelog\n', section));
-  }
+  const changelog = '  - type: textarea\n    attributes:\n      label: Changelog\n';
+  const goal = '.github/ISSUE_TEMPLATE/goal.yaml';
+  assert.equal(plan.files[goal], templates[goal].replace(changelog, section));
+  // From some requirement subkinds only, so GitHub can't require it on every requirement.
+  const req = '.github/ISSUE_TEMPLATE/requirement.yaml';
+  assert.equal(plan.files[req], templates[req].replace(changelog, section.replace('    validations:\n      required: true\n', '')));
   assert.equal(Object.keys(plan.files).length, 3);
 });
 
@@ -118,6 +120,12 @@ test('a new field adds a textarea before Changelog and leaves the model file alo
     templates[path].replace('  - type: textarea\n    attributes:\n      label: Changelog\n', '  - type: textarea\n    attributes:\n      label: "Risks"\n  - type: textarea\n    attributes:\n      label: Changelog\n'),
   );
   assert.throws(() => planChange(model, templates, { type: 'field', kind: 'scenario', name: 'Actors' }), /Actors/);
+});
+
+test('kind and subkind names must be lowercase words and ID prefixes are required', () => {
+  assert.throws(() => planChange(model, templates, { type: 'itemKind', name: '../../evil', idPrefix: 'E', colour: '#000000' }), /name/);
+  assert.throws(() => planChange(model, templates, { type: 'itemKind', name: 'risk', idPrefix: '', colour: '#000000' }), /prefix/);
+  assert.throws(() => planChange(model, templates, { type: 'subkind', kind: 'requirement', name: 'Le gal', idPrefix: 'REQ-L' }), /name/);
 });
 
 test('a kind whose name or template file already exists is rejected', () => {

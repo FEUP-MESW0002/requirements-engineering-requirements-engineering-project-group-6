@@ -41,6 +41,16 @@ body:
 ${kind.subkinds ? typeDropdown(kind.subkinds.map((s) => s.name)) : ''}${fields.map((f) => textarea(f)).join('')}${CHANGELOG}`;
 }
 
+// Kind names become file paths and labels, so keep them to plain lowercase words.
+function checkName(name) {
+  if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error(`Invalid name ${q(name)}: use lowercase letters, digits and -`);
+}
+
+function checkNew({ name, idPrefix }) {
+  checkName(name);
+  if (!idPrefix?.trim()) throw new Error(`Missing ID prefix for ${name}`);
+}
+
 function findKind(model, name) {
   const kind = model.itemKinds.find((k) => k.name === name);
   if (!kind || kind.readOnly) throw new Error(`No editable item kind ${name}`);
@@ -87,6 +97,8 @@ export function planChange(model, templates, change) {
   const label = (name, colour) => labels.push({ name, color: colour.replace('#', '') });
   if (change.type === 'itemKind') {
     const { name, idPrefix, colour, subkinds, fields = [] } = change;
+    for (const k of subkinds ?? [change]) checkNew(k);
+    checkName(name);
     const template = `.github/ISSUE_TEMPLATE/${name}.yaml`;
     if (model.itemKinds.some((k) => k.name === name)) throw new Error(`Item kind ${name} already exists`);
     if (template in templates) throw new Error(`${template} already exists`);
@@ -97,6 +109,7 @@ export function planChange(model, templates, change) {
     files[template] = kindTemplate(kind, fields);
     for (const l of kind.subkinds?.map((s) => s.label) ?? [kind.label]) label(l, colour);
   } else if (change.type === 'subkind') {
+    checkNew(change);
     const kind = findKind(next, change.kind);
     if (kind.subkinds?.some((s) => s.name === change.name)) throw new Error(`Subkind ${change.name} already exists`);
     // Follow the siblings' label style (type:req-stakeholder -> type:req-legal).
@@ -111,10 +124,10 @@ export function planChange(model, templates, change) {
     for (const rule of [...from, ...to]) checkRule(model, rule);
     next.linkKinds.push({ name, from, to, targets, required });
     const description = targets === 'one' ? `Link to one ${to.join(' or ')}, e.g. #12` : `Links to ${to.join(' or ')}, one per line, e.g. #12`;
-    // A template can't require a field for some subkinds only, so only required: true is enforced by GitHub.
-    const section = textarea(name, description, required === true);
+    // A template can't require a field for some subkinds only, so GitHub enforces it only when the whole kind must have it.
     for (const kindName of new Set(from.map((r) => r.split('/')[0]))) {
       const kind = findKind(next, kindName);
+      const section = textarea(name, description, required === true && from.includes(kindName));
       files[kind.template] = insertBeforeChangelog(files[kind.template] ?? templateOf(templates, kind), section);
     }
   } else if (change.type === 'field') {
