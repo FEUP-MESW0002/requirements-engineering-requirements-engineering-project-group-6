@@ -5,6 +5,7 @@ export function createClient({ repo, token, fetch = globalThis.fetch.bind(global
 
   async function get(path, accept = 'application/vnd.github+json') {
     const res = await fetch(base + path, {
+      cache: 'no-store', // GitHub sends max-age=60; a stale model would make the next edit revert the last one
       headers: { Accept: accept, Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28' },
     });
     if (!res.ok) throw new Error(`GitHub ${res.status} ${res.statusText} for ${path}`);

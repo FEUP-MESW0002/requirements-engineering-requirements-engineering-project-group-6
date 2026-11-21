@@ -1,6 +1,10 @@
 // DOM and Cytoscape wiring. Logic lives in graph.js, sections.js and github.js.
 import { createClient } from './github.js';
 import { buildGraph } from './graph.js';
+import { planChange } from './model-edit.js';
+
+const TEMPLATE_DIR = '.github/ISSUE_TEMPLATE';
+let loaded; // { github, token } of the last successful load
 
 const REPO = 'FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6';
 const MODEL_PATH = 'requirements-model.json';
@@ -20,6 +24,7 @@ async function start(token) {
   try {
     // The model is read from the repo's default branch through the API, so Pages and local copies see the same file.
     const [model, issues] = await Promise.all([github.readFile(MODEL_PATH).then(JSON.parse), github.listIssues()]);
+    loaded = { github, token };
     render(model, buildGraph(model, issues));
   } catch (err) {
     if (/GitHub 401/.test(err.message)) localStorage.removeItem(TOKEN_KEY);
@@ -76,6 +81,47 @@ $('signin').addEventListener('submit', (evt) => {
   localStorage.setItem(TOKEN_KEY, token);
   start(token);
 });
+const list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
+
+function formChange(f) {
+  const v = Object.fromEntries(new FormData(f));
+  const req = v.required.trim();
+  return {
+    itemKind: () => ({
+      type: v.type, name: v.name, colour: v.colour, fields: list(v.fields),
+      ...(v.subkinds.trim()
+        ? { subkinds: list(v.subkinds).map((s) => ({ name: s.split(':')[0].trim(), idPrefix: s.split(':')[1]?.trim() })) }
+        : { idPrefix: v.idPrefix }),
+    }),
+    subkind: () => ({ type: v.type, kind: v.kind, name: v.name, idPrefix: v.idPrefix }),
+    linkKind: () => ({
+      type: v.type, name: v.name, from: list(v.from), to: list(v.to), targets: v.targets,
+      required: req === 'yes' ? true : req === 'no' || !req ? false : list(req),
+    }),
+    field: () => ({ type: v.type, kind: v.kind, name: v.name }),
+  }[v.type]();
+}
+
+$('model-edit').addEventListener('submit', async (evt) => {
+  evt.preventDefault();
+  const status = $('model-edit-status');
+  const { github, token } = loaded;
+  try {
+    const change = formChange(evt.target);
+    status.textContent = 'Committing…';
+    const model = JSON.parse(await github.readFile(MODEL_PATH)); // fresh, so another editor's change isn't reverted
+    const paths = (await github.listFiles(TEMPLATE_DIR)).filter((p) => /\.ya?ml$/.test(p));
+    const templates = Object.fromEntries(await Promise.all(paths.map(async (p) => [p, await github.readFile(p)])));
+    const plan = planChange(model, templates, change);
+    for (const label of plan.labels) await github.createLabel(label);
+    await github.commitFiles(`feat(model): add ${change.type} ${change.name}`, plan.files);
+    status.textContent = `Committed: added ${change.type} ${change.name}.`;
+    start(token);
+  } catch (err) {
+    status.textContent = `Not committed: ${err.message}`;
+  }
+});
+
 $('signout').addEventListener('click', () => {
   localStorage.removeItem(TOKEN_KEY);
   location.reload();

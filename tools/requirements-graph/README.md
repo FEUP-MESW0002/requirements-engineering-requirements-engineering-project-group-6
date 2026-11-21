@@ -19,7 +19,7 @@ GitHub → Settings → Developer settings → Personal access tokens → Fine-g
 
 - **Resource owner:** `FEUP-MESW0002`
 - **Repository access:** only this repository
-- **Permissions:** Issues: Read and write; Contents: Read and write (read is enough to view; editing comes later)
+- **Permissions:** Issues: Read and write; Contents: Read and write (read is enough to view; **Edit the model** commits to `main` with Contents write and creates `type:` labels with Issues write)
 
 Paste it into the page. It is kept in the browser's `localStorage`; **Sign out** removes it.
 

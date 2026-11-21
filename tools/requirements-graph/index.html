@@ -14,6 +14,8 @@
     #legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 3px; }
     form { margin: 40px auto; max-width: 420px; }
     form input { width: 100%; box-sizing: border-box; }
+    #model-edit { margin: 0; }
+    #model-edit label { display: block; margin-bottom: 4px; }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
 </head>
@@ -30,6 +32,30 @@
     <p id="legend"></p>
     <p><button id="signout">Sign out</button></p>
     <div id="details"><p>Select a node to see its fields.</p></div>
+    <details>
+      <summary>Edit the model</summary>
+      <form id="model-edit">
+        <p>Each change is one commit on main. Lists are comma-separated; kinds are written <code>kind</code> or <code>kind/subkind</code>.</p>
+        <label>Add <select name="type">
+          <option value="itemKind">item kind</option>
+          <option value="subkind">subkind</option>
+          <option value="linkKind">link kind</option>
+          <option value="field">field</option>
+        </select></label>
+        <label>Name <input name="name" required></label>
+        <label>Of kind (subkind, field) <input name="kind"></label>
+        <label>ID prefix (item kind, subkind) <input name="idPrefix"></label>
+        <label>Colour (item kind) <input name="colour" type="color" value="#17becf"></label>
+        <label>Subkinds as name:PREFIX (item kind) <input name="subkinds"></label>
+        <label>Fields (item kind) <input name="fields"></label>
+        <label>From kinds (link kind) <input name="from"></label>
+        <label>To kinds (link kind) <input name="to"></label>
+        <label>Targets (link kind) <select name="targets"><option>one</option><option>many</option></select></label>
+        <label>Required (link kind): yes, no, or the kinds it is required for <input name="required" value="no"></label>
+        <p id="model-edit-status" role="status"></p>
+        <p><button>Commit</button></p>
+      </form>
+    </details>
   </aside>
   <script type="module" src="app.js"></script>
 </body>
