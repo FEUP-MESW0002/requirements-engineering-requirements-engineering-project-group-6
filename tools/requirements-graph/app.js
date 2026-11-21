@@ -8,6 +8,7 @@ import { parseSections } from './sections.js';
 import { parseTemplate } from './template.js';
 import { showEditor } from './edit-panel.js';
 import { planChange } from './model-edit.js';
+import { allowedLinkKinds, planLink, planUnlink, applyWrites } from './links.js';
 
 const TEMPLATE_DIR = '.github/ISSUE_TEMPLATE';
 
@@ -17,6 +18,7 @@ const TOKEN_KEY = 'requirements-graph-token';
 
 const $ = (id) => document.getElementById(id);
 let github, model, issuesById; // set by start(); used by the editor
+let shownGraph, linking; // the rendered graph; the node a "Link to…" started from
 
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 
@@ -70,7 +72,12 @@ function render(model, { nodes, edges }) {
     ],
     layout: { name: 'cose', animate: false },
   });
-  cy.on('tap', 'node', (evt) => showDetails(byId.get(evt.target.id())));
+  shownGraph = { nodes, edges };
+  cy.on('tap', 'node', (evt) => (linking ? linkTo(byId.get(evt.target.id())) : showDetails(byId.get(evt.target.id()))));
+  cy.on('tap', 'edge', (evt) => {
+    const d = evt.target.data();
+    showEdge(edges.find((e) => String(e.source) === d.source && String(e.target) === d.target && e.linkKind === d.linkKind));
+  });
   setupFilters(model, { nodes, edges }, cy, byId, gaps);
 }
 
@@ -139,6 +146,62 @@ function showDetails(node) {
     const edit = el('button', 'Edit');
     edit.addEventListener('click', () => openEditor(node, template).catch((err) => edit.after(el('p', `Could not open the editor: ${err.message}`))));
     $('details').append(edit);
+  }
+  if (!node.readOnly) {
+    const linkButton = el('button', 'Link to…');
+    linkButton.addEventListener('click', () => {
+      linking = node;
+      say(`Tap the item ${ref(node.id)} should link to.`);
+    });
+    $('details').append(linkButton);
+  }
+}
+
+// Trace link editing (#49): pure planning in links.js; here only prompts and the writes.
+const ref = (id) => (typeof id === 'number' ? `#${id}` : id);
+const kindName = (n) => (n.subkind ? `${n.kind}/${n.subkind}` : n.kind);
+const say = (text) => ($('link-status').textContent = text);
+
+async function linkTo(to) {
+  const from = linking;
+  linking = undefined;
+  const kinds = allowedLinkKinds(model, from, to);
+  if (!kinds.length) return say(`Not linked: no link kind goes from ${kindName(from)} to ${kindName(to)}.`);
+  let kind = kinds[0];
+  if (kinds.length > 1) {
+    const pick = prompt(`Which link kind? ${kinds.map((k) => k.name).join(', ')}`, kind.name);
+    kind = kinds.find((k) => k.name === pick?.trim());
+    if (!kind) return say('Not linked: no link kind chosen.');
+  }
+  try {
+    const plan = planLink(shownGraph, from, to, kind);
+    if (plan.moves.length && !confirm(`${ref(from.id)} already ${kind.name} ${plan.moves.map(ref).join(', ')}. Move it to ${ref(to.id)}?`)) {
+      return say('Not linked.');
+    }
+    await write(plan);
+  } catch (err) {
+    say(`Not linked: ${err.message}`);
+  }
+}
+
+function showEdge(edge) {
+  const remove = el('button', 'Remove link');
+  remove.addEventListener('click', () => write(planUnlink(shownGraph, edge)).catch((err) => say(`Not removed: ${err.message}`)));
+  $('details').replaceChildren(el('h2', `${ref(edge.source)} ${edge.linkKind} ${ref(edge.target)}`), remove);
+}
+
+async function write(plan) {
+  for (const id of plan.askRefinement ?? []) {
+    const value = prompt(`${ref(id)} gets its first sub-goal. Refinement: AND or OR?`, 'AND')?.trim().toUpperCase();
+    if (value !== 'AND' && value !== 'OR') return say('Not saved: Refinement must be AND or OR.');
+    plan.writes.push({ id, sections: { Refinement: value } });
+  }
+  say('Saving…');
+  try {
+    await applyWrites(github, issuesById, plan.writes);
+    say('Saved.');
+  } finally {
+    start(localStorage.getItem(TOKEN_KEY)); // reload: shows what landed, also after a conflict
   }
 }
 
