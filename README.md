@@ -13,6 +13,7 @@ The project is in requirements elicitation: we have run three stakeholder interv
 ## Where to start
 
 - **The work so far:** [requirements elicitation](docs/11-requirements-elicitation/), in reading order, from [framing the problem](docs/11-requirements-elicitation/01-context.md) through the interviews and their [synthesis](docs/11-requirements-elicitation/05-synthesis.md) to the [workshop](docs/11-requirements-elicitation/06-workshop/).
+- **Goals, requirements and scenarios** are GitHub Issues. Their item kinds and link kinds are declared in the [requirements model](requirements-model.json), where `kind/subkind` names one subkind and a link kind's `required` is `true`, `false` or the kinds that must have it. Each link is a `### <Link kind>` section in the issue it goes from ([ADR-0001](docs/adr/0001-issues-are-the-requirements-store.md)).
 - **Our terms:** the [glossary](GLOSSARY.md) defines the words we use, such as the stakeholder roles.
 - **Assets:** our [project presentation](docs/00.01-assets/group-6-project-presentation.pdf) and the [stakeholder interview lab brief](docs/00.01-assets/Stakeholder_Interview_Lab.pdf).
 

@@ -1,0 +1,84 @@
+{
+  "itemKinds": [
+    {
+      "name": "goal",
+      "idPrefix": "G",
+      "label": "type:goal",
+      "template": ".github/ISSUE_TEMPLATE/goal.yaml",
+      "colour": "#1f77b4"
+    },
+    {
+      "name": "requirement",
+      "template": ".github/ISSUE_TEMPLATE/requirement.yaml",
+      "colour": "#2ca02c",
+      "subkinds": [
+        { "name": "stakeholder", "idPrefix": "REQ-STK", "label": "type:req-stakeholder" },
+        { "name": "system", "idPrefix": "REQ-SYS", "label": "type:req-system" },
+        { "name": "quality", "idPrefix": "REQ-QLT", "label": "type:req-quality" },
+        { "name": "functional", "idPrefix": "REQ-F", "label": "type:req-functional" }
+      ]
+    },
+    {
+      "name": "scenario",
+      "idPrefix": "SCN",
+      "label": "type:scenario",
+      "template": ".github/ISSUE_TEMPLATE/scenario.yaml",
+      "colour": "#ff7f0e"
+    },
+    {
+      "name": "belief",
+      "readOnly": true,
+      "idPattern": "B\\d+",
+      "definedIn": ["docs/11-requirements-elicitation/01-context.md"],
+      "colour": "#9467bd"
+    },
+    {
+      "name": "finding",
+      "readOnly": true,
+      "idPattern": "F-I\\d+-\\d+|W-\\d+",
+      "definedIn": [
+        "docs/11-requirements-elicitation/05-synthesis.md",
+        "docs/11-requirements-elicitation/04-interviews/s3-tiago/05-synthesis.md",
+        "docs/11-requirements-elicitation/06-workshop/06-findings.md"
+      ],
+      "colour": "#8c564b"
+    }
+  ],
+  "linkKinds": [
+    {
+      "name": "Refines",
+      "from": ["goal", "requirement/stakeholder", "requirement/functional"],
+      "to": ["goal"],
+      "targets": "one",
+      "required": ["requirement/stakeholder"]
+    },
+    {
+      "name": "Derives from",
+      "from": ["requirement/system", "requirement/quality"],
+      "to": ["requirement/stakeholder"],
+      "targets": "one",
+      "required": true
+    },
+    {
+      "name": "Satisfies",
+      "from": ["scenario"],
+      "to": ["goal"],
+      "targets": "one",
+      "required": true
+    },
+    {
+      "name": "Traces to",
+      "from": ["scenario"],
+      "to": ["requirement"],
+      "targets": "many",
+      "required": false
+    },
+    {
+      "name": "Comes from",
+      "from": ["goal", "requirement"],
+      "to": ["belief", "finding"],
+      "targets": "many",
+      "required": true
+    }
+  ]
+}

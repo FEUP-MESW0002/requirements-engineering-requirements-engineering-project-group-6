@@ -15,8 +15,8 @@ body:
       required: true
   - type: textarea
     attributes:
-      label: Goal satisfied
-      description: "The goal this scenario satisfies (or fails / violates, for exception, negative and misuse), e.g. #9 G-301"
+      label: Satisfies
+      description: "The one goal this scenario satisfies (or fails / violates, for exception, negative and misuse), e.g. #42"
     validations:
       required: true
   - type: textarea
@@ -40,8 +40,8 @@ body:
       description: "What is true when the scenario ends"
   - type: textarea
     attributes:
-      label: References
-      description: "Trace to goals/requirements and sources (e.g., #<n> REQ-SYS-301, W-16)"
+      label: Traces to
+      description: "Requirements this scenario exercises, one per line (e.g. #10)"
   - type: textarea
     attributes:
       label: Changelog

@@ -12,20 +12,22 @@ body:
   - type: dropdown
     attributes:
       label: Refinement
-      description: "How this goal's sub-goals combine: AND = all must be met, OR = any one is enough. Add sub-goals and stakeholder requirements (REQ-STK) as sub-issues. Keep 'leaf' for a goal that has no sub-goals"
+      description: "How this goal's sub-goals combine: AND = all must be met, OR = any one is enough. Sub-goals and stakeholder requirements (REQ-STK) link to this goal from their own Refines section. Keep 'leaf' for a goal that has no sub-goals"
       options: ["leaf", "AND", "OR"]
       default: 0
   - type: textarea
     attributes:
-      label: Source
+      label: Refines
+      description: "The parent goal this sub-goal makes more concrete, e.g. #42. Leave empty for a top-level goal"
+  - type: textarea
+    attributes:
+      label: Comes from
       description: "Beliefs, findings or stakeholders this goal comes from (e.g. B1, F-I12-04, F-I3-02). See docs/11-requirements-elicitation/00-ids.md"
+    validations:
+      required: true
   - type: textarea
     attributes:
       label: Success Criteria / KPIs
-  - type: textarea
-    attributes:
-      label: Refined by
-      description: "Sub-goals and stakeholder requirements (REQ-STK) that refine this goal; system and quality requirements sit under those REQ-STK"
   - type: textarea
     attributes:
       label: Changelog

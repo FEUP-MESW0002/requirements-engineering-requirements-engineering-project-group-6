@@ -75,7 +75,7 @@ A directed link between two items of the requirements model, of one link kind. T
 _Avoid_: Dependency, relation
 
 **Refines**:
-The trace link from a sub-goal or stakeholder requirement to the goal it makes more concrete.
+The trace link from a sub-goal, stakeholder requirement or (older) functional requirement to the goal it makes more concrete.
 
 **Derives from**:
 The trace link from a system or quality requirement to the stakeholder requirement it meets.

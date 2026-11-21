@@ -10,15 +10,19 @@ body:
   - type: dropdown
     attributes:
       label: Type
-      description: "stakeholder: a concrete need of a stakeholder, in their terms (\"A student needs ...\"), validated with them; make it a sub-issue of the goal it refines. system: what the system does to meet a stakeholder requirement (\"The system shall ...\"); make it a sub-issue of that REQ-STK. quality: how well the system does it (performance, usability, security...). Also add the matching label: type:req-stakeholder, type:req-system or type:req-quality"
+      description: "stakeholder: a concrete need of a stakeholder, in their terms (\"A student needs ...\"), validated with them; it refines a goal. system: what the system does to meet a stakeholder requirement (\"The system shall ...\"); it derives from that REQ-STK. quality: how well the system does it (performance, usability, security...). Also add the matching label: type:req-stakeholder, type:req-system or type:req-quality"
       options: ["stakeholder", "system", "quality"]
   - type: textarea
     attributes:
-      label: Derives from
-      description: "Parent issue: the goal (for REQ-STK) or the REQ-STK (for REQ-SYS and REQ-QLT), e.g. #31. Also add it as a sub-issue of that parent"
+      label: Refines
+      description: "REQ-STK (and older REQ-F) only: the goal this requirement refines, e.g. #42"
   - type: textarea
     attributes:
-      label: Source
+      label: Derives from
+      description: "REQ-SYS and REQ-QLT only: the stakeholder requirement (REQ-STK) this requirement meets, e.g. #31"
+  - type: textarea
+    attributes:
+      label: Comes from
       description: "Findings, beliefs or stakeholders this requirement comes from (e.g. F-I12-04, F-I3-02, B3, Stakeholder 2). See docs/11-requirements-elicitation/00-ids.md"
     validations:
       required: true
