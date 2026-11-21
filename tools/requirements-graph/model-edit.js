@@ -19,7 +19,7 @@ const textarea = (label, description, required) => `  - type: textarea
       label: ${q(label)}
 ${description ? `      description: ${q(description)}\n` : ''}${required ? '    validations:\n      required: true\n' : ''}`;
 
-const yamlList = (items) => `[${items.map(q).join(', ')}]`;
+export const yamlList = (items) => `[${items.map(q).join(', ')}]`;
 
 const typeDropdown = (names) => `  - type: dropdown
     attributes:
@@ -42,7 +42,7 @@ ${kind.subkinds ? typeDropdown(kind.subkinds.map((s) => s.name)) : ''}${fields.m
 }
 
 // Kind names become file paths and labels, so keep them to plain lowercase words.
-function checkName(name) {
+export function checkName(name) {
   if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error(`Invalid name ${q(name)}: use lowercase letters, digits and -`);
 }
 
@@ -64,8 +64,8 @@ function templateOf(templates, kind) {
 
 // Template edits work on the text so comments, quoting and order elsewhere survive.
 // A template body is a list of items each starting with "  - type: ".
-const splitItems = (text) => text.split(/(?=^ {2}- type: )/m);
-const hasLabel = (item, name) => new RegExp(`^ {6}label: "?${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"?$`, 'm').test(item);
+export const splitItems = (text) => text.split(/(?=^ {2}- type: )/m);
+export const hasLabel = (item, name) => new RegExp(`^ {6}label: "?${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"?$`, 'm').test(item);
 
 function insertBeforeChangelog(text, item) {
   const items = splitItems(text);
@@ -75,7 +75,7 @@ function insertBeforeChangelog(text, item) {
 }
 
 // A rule names a kind ("requirement") or one subkind ("requirement/system").
-function checkRule(model, rule) {
+export function checkRule(model, rule) {
   const [kindName, subName] = rule.split('/');
   const kind = model.itemKinds.find((k) => k.name === kindName);
   if (!kind || (subName && !kind.subkinds?.some((s) => s.name === subName))) throw new Error(`Unknown kind ${rule}`);
