@@ -1,6 +1,6 @@
 # Requirements graph
 
-A graph of the goals, requirements and scenarios kept as GitHub Issues ([ADR-0001](../../docs/adr/0001-issues-are-the-requirements-store.md)). Item kinds, colours and link kinds come from [`requirements-model.json`](../../requirements-model.json), read at startup from the repo's default branch through the GitHub API. The page holds no data. **Edit** on a selected item opens a form generated from its issue template; saving rewrites only the changed sections and is refused if someone else changed the issue first.
+A graph of the goals, requirements and scenarios kept as GitHub Issues ([ADR-0001](../../docs/adr/0001-issues-are-the-requirements-store.md)). Item kinds, colours and link kinds come from [`requirements-model.json`](../../requirements-model.json), read at startup from `main` (or `?branch=`) through the GitHub API. The page holds no data. **Edit** on a selected item opens a form generated from its issue template; saving rewrites only the changed sections and is refused if someone else changed the issue first.
 
 ## Open it
 
@@ -11,7 +11,7 @@ A graph of the goals, requirements and scenarios kept as GitHub Issues ([ADR-000
   python3 -m http.server -d tools/requirements-graph 8000
   ```
 
-  and open <http://localhost:8000>. It reads the model from `main` on GitHub, not your local copy.
+  and open <http://localhost:8000>. It reads the model from `main` on GitHub, not your local copy. To test a branch before merging, push it and open <http://localhost:8000/?branch=your-branch>: files are read from that branch and **Edit the model** commits to it, but issue edits still change the real issues.
 
 ## Make a token
 

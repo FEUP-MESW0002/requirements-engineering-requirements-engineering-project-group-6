@@ -2,8 +2,10 @@
 
 const API = 'https://api.github.com';
 
-export function createClient({ repo, token, fetch = globalThis.fetch.bind(globalThis) }) {
+// branch: where files are read from and model edits are committed to.
+export function createClient({ repo, token, branch = 'main', fetch = globalThis.fetch.bind(globalThis) }) {
   const base = `${API}/repos/${repo}`;
+  const ref = `ref=${encodeURIComponent(branch)}`;
 
   // path: relative to the repo (`/issues`) or the API root (`https://...`).
   async function request(path, { method = 'GET', accept = 'application/vnd.github+json', body } = {}) {
@@ -30,7 +32,7 @@ export function createClient({ repo, token, fetch = globalThis.fetch.bind(global
       }
     },
     async readFile(path) {
-      return (await request(`/contents/${path}`, { accept: 'application/vnd.github.raw+json' })).text();
+      return (await request(`/contents/${path}?${ref}`, { accept: 'application/vnd.github.raw+json' })).text();
     },
     // Re-reads the issue first; if it changed since `expectedUpdatedAt`, throws { conflict: true, latest }.
     async updateIssue(number, expectedUpdatedAt, patch) {
@@ -47,17 +49,17 @@ export function createClient({ repo, token, fetch = globalThis.fetch.bind(global
     // The open milestone due first (the version changes belong to), or undefined.
     currentMilestone: async () => (await json('/milestones?state=open&sort=due_on&direction=asc'))[0]?.title,
     async listFiles(dir) {
-      return (await json(`/contents/${dir}`)).filter((e) => e.type === 'file').map((e) => e.path);
+      return (await json(`/contents/${dir}?${ref}`)).filter((e) => e.type === 'file').map((e) => e.path);
     },
-    // One commit on main with every file in { path: text }; fails (no force) if main moved meanwhile.
+    // One commit on the branch with every file in { path: text }; fails (no force) if the branch moved meanwhile.
     async commitFiles(message, files) {
-      const parent = (await json('/git/ref/heads/main')).object.sha;
+      const parent = (await json(`/git/ref/heads/${branch}`)).object.sha;
       const baseTree = (await json(`/git/commits/${parent}`)).tree.sha;
       // content null deletes the file.
       const tree = Object.entries(files).map(([path, content]) => ({ path, mode: '100644', type: 'blob', ...(content === null ? { sha: null } : { content }) }));
       const { sha: treeSha } = await json('/git/trees', { method: 'POST', body: { base_tree: baseTree, tree } });
       const { sha } = await json('/git/commits', { method: 'POST', body: { message, tree: treeSha, parents: [parent] } });
-      await json('/git/refs/heads/main', { method: 'PATCH', body: { sha, force: false } });
+      await json(`/git/refs/heads/${branch}`, { method: 'PATCH', body: { sha, force: false } });
       return sha;
     },
     // Renames in place, so every issue keeps the label. 404: already renamed by an earlier run.

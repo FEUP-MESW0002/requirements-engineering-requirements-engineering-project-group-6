@@ -30,7 +30,7 @@ test('listIssues pages through open issues and drops pull requests', async () =>
 });
 
 test('readFile returns a repo file as text', async () => {
-  const { fetch, calls } = fakeFetch({ [`${api}/contents/requirements-model.json`]: '{"itemKinds":[]}' });
+  const { fetch, calls } = fakeFetch({ [`${api}/contents/requirements-model.json?ref=main`]: '{"itemKinds":[]}' });
   const text = await createClient({ repo: 'o/r', token: 'T', fetch }).readFile('requirements-model.json');
   assert.equal(text, '{"itemKinds":[]}');
   assert.equal(calls[0].headers.Accept, 'application/vnd.github.raw+json');
@@ -120,7 +120,7 @@ test('createLabel creates a label and ignores one that already exists', async ()
 });
 
 test('listFiles lists the file paths in a repo folder', async () => {
-  const { fetch } = fakeApi({ [`GET ${api}/contents/.github/ISSUE_TEMPLATE`]: [200, [{ path: '.github/ISSUE_TEMPLATE/goal.yaml', type: 'file' }]] });
+  const { fetch } = fakeApi({ [`GET ${api}/contents/.github/ISSUE_TEMPLATE?ref=main`]: [200, [{ path: '.github/ISSUE_TEMPLATE/goal.yaml', type: 'file' }]] });
   assert.deepEqual(await createClient({ repo: 'o/r', token: 'T', fetch }).listFiles('.github/ISSUE_TEMPLATE'), ['.github/ISSUE_TEMPLATE/goal.yaml']);
 });
 
@@ -153,4 +153,20 @@ test('createIssue posts the title, body and labels and returns the new issue', a
 test('listIssues can list closed issues too', async () => {
   const { fetch } = fakeApi({ [`GET ${api}/issues?state=all&per_page=100&page=1`]: [200, [{ number: 1 }]] });
   assert.deepEqual(await createClient({ repo: 'o/r', token: 'T', fetch }).listIssues('all'), [{ number: 1 }]);
+});
+
+test('branch: files are read from it and commits go to it', async () => {
+  const b = 't3/x';
+  const { fetch, calls } = fakeApi({
+    [`GET ${api}/contents/m.json?ref=t3%2Fx`]: [200, '{}'],
+    [`GET ${api}/git/ref/heads/${b}`]: [200, { object: { sha: 'c1' } }],
+    [`GET ${api}/git/commits/c1`]: [200, { tree: { sha: 't1' } }],
+    [`POST ${api}/git/trees`]: [201, { sha: 't2' }],
+    [`POST ${api}/git/commits`]: [201, { sha: 'c2' }],
+    [`PATCH ${api}/git/refs/heads/${b}`]: [200, {}],
+  });
+  const client = createClient({ repo: 'o/r', token: 'T', branch: b, fetch });
+  await client.readFile('m.json');
+  assert.equal(await client.commitFiles('m', { 'a.json': '{}\n' }), 'c2');
+  assert.equal(calls.length, 6);
 });

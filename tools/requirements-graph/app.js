@@ -15,6 +15,8 @@ import { planBulk, runBulk } from './bulk.js';
 const TEMPLATE_DIR = '.github/ISSUE_TEMPLATE';
 
 const REPO = 'FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6';
+// ?branch=<name> tests a branch before merging; issues are shared by every branch.
+const BRANCH = new URLSearchParams(location.search).get('branch') ?? 'main';
 const TOKEN_KEY = 'requirements-graph-token';
 
 const $ = (id) => document.getElementById(id);
@@ -32,15 +34,15 @@ function showSignin(message = '') {
 }
 
 async function start(token) {
-  github = createClient({ repo: REPO, token });
+  github = createClient({ repo: REPO, token, branch: BRANCH });
   try {
-    // The model is read from the repo's default branch through the API, so Pages and local copies see the same file.
+    // The model is read from BRANCH through the API, so Pages and local copies see the same file.
     let issues;
     [model, issues] = await Promise.all([github.readFile(MODEL_PATH).then(JSON.parse), github.listIssues()]);
     issuesById = new Map(issues.map((i) => [i.number, i]));
     const paths = model.itemKinds.flatMap((k) => k.definedIn ?? []);
     const docs = Object.fromEntries(await Promise.all(paths.map(async (p) => [p, await github.readFile(p)])));
-    render(model, buildGraph(model, issues, readOnlyItems(model, docs, `https://github.com/${REPO}/blob/HEAD/`)));
+    render(model, buildGraph(model, issues, readOnlyItems(model, docs, `https://github.com/${REPO}/blob/${BRANCH}/`)));
   } catch (err) {
     if (/GitHub 401/.test(err.message)) localStorage.removeItem(TOKEN_KEY);
     showSignin(`Could not load the graph: ${err.message}`);
