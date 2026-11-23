@@ -1,0 +1,122 @@
+[DOCUMENT]
+TITLE: Requirements
+
+[GRAMMAR]
+IMPORT_FROM_FILE: model.sgra
+
+[[SECTION]]
+TITLE: Stakeholder requirements
+
+[REQ_STK]
+UID: REQ-STK-302
+ISSUE: 28
+STATUS: proposed
+AREA: availability
+TITLE: Seeker and helper need to know what a task involves and when before committing
+STATEMENT: >>>
+Before a helper commits to a task, the seeker and the helper need to know what the task is, when it happens and roughly how long it takes.
+<<<
+RATIONALE: >>>
+When the scope is vague, both sides lose time or the task turns out different from what was agreed ([LINK: F-I12-02]).
+<<<
+ACCEPTANCE: >>>
+- Seekers and helpers we interview confirm that knowing what, when and how long before committing is what they need to avoid mismatched tasks.
+- [LINK: W-12] is answered by the interviews on tasks that didn't go as agreed.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: G-300
+  ROLE: Refines
+- TYPE: Parent
+  VALUE: W-12
+  ROLE: ComesFrom
+- TYPE: Parent
+  VALUE: F-I12-02
+  ROLE: ComesFrom
+
+[REQ_STK]
+UID: REQ-STK-303
+ISSUE: 31
+STATUS: proposed
+AREA: availability
+TITLE: A request needs to reach helpers who are free when the task happens
+STATEMENT: >>>
+A student who asks for help needs the request to reach helpers who are actually free at the time the task happens.
+<<<
+RATIONALE: >>>
+Whether a helper can say yes depends on their free time ([LINK: F-I12-03]); a request seen by people who are never free at that time waits for nothing.
+<<<
+ACCEPTANCE: >>>
+- Seekers we interview confirm that reaching helpers who are free at the time matters to them.
+- Helpers we interview say whether, and how, they would show when they are available ([LINK: W-09]).
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: G-300
+  ROLE: Refines
+- TYPE: Parent
+  VALUE: W-09
+  ROLE: ComesFrom
+- TYPE: Parent
+  VALUE: F-I12-03
+  ROLE: ComesFrom
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: System requirements
+
+[REQ_SYS]
+UID: REQ-SYS-302
+ISSUE: 29
+STATUS: proposed
+PRIORITY: medium
+AREA: availability
+TITLE: A help request shall state what the task is, when it happens and how long it is expected to take
+STATEMENT: >>>
+The system shall require every help request to include a description of the task, a date or time window and an estimated duration, and shall show all three to a helper before they can accept it.
+<<<
+ACCEPTANCE: >>>
+- A request that lacks a description, a date or time window, or an estimated duration cannot be posted.
+- A helper cannot accept a request without having been shown all three.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-STK-302
+  ROLE: DerivesFrom
+- TYPE: Parent
+  VALUE: W-12
+  ROLE: ComesFrom
+- TYPE: Parent
+  VALUE: F-I12-02
+  ROLE: ComesFrom
+
+[REQ_SYS]
+UID: REQ-SYS-303
+ISSUE: 33
+STATUS: proposed
+PRIORITY: low
+AREA: availability
+TITLE: A helper may mark when they are available, and requests shall be shown first to helpers free at that time
+STATEMENT: >>>
+When a help request is posted, the system shall show it first to helpers whose marked available times cover the request's time window, and then to all other helpers.
+<<<
+ACCEPTANCE: >>>
+- A helper who has not marked any times still sees every request.
+- A request whose time window is covered by a helper's marked times is shown to that helper before helpers whose times don't cover it.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-STK-303
+  ROLE: DerivesFrom
+- TYPE: Parent
+  VALUE: W-09
+  ROLE: ComesFrom
+- TYPE: Parent
+  VALUE: F-I12-03
+  ROLE: ComesFrom
+- TYPE: Parent
+  VALUE: W-08
+  ROLE: ComesFrom
+
+[[/SECTION]]

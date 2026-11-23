@@ -1,0 +1,229 @@
+[GRAMMAR]
+ELEMENTS:
+- TAG: TEXT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: SECTION
+  PROPERTIES:
+    IS_COMPOSITE: True
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+- TAG: GOAL
+  PROPERTIES:
+    VIEW_STYLE: Table
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: ISSUE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: SingleChoice(proposed, accepted, rejected)
+    REQUIRED: True
+  - TITLE: AREA
+    TYPE: SingleChoice(availability)
+    REQUIRED: True
+  - TITLE: REFINEMENT
+    TYPE: SingleChoice(AND, OR, leaf)
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: SUCCESS_CRITERIA
+    HUMAN_TITLE: Success criteria
+    TYPE: String
+    REQUIRED: False
+  RELATIONS:
+  - TYPE: Parent
+    ROLE: Refines
+    REVERSE_ROLE: Refined by
+  - TYPE: Parent
+    ROLE: ComesFrom
+    REVERSE_ROLE: Source of
+- TAG: REQ_STK
+  PROPERTIES:
+    VIEW_STYLE: Table
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: ISSUE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: SingleChoice(proposed, accepted, rejected)
+    REQUIRED: True
+  - TITLE: AREA
+    TYPE: SingleChoice(availability)
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: RATIONALE
+    TYPE: String
+    REQUIRED: False
+  - TITLE: ACCEPTANCE
+    HUMAN_TITLE: Acceptance criteria
+    TYPE: String
+    REQUIRED: True
+  RELATIONS:
+  - TYPE: Parent
+    ROLE: Refines
+    REVERSE_ROLE: Refined by
+  - TYPE: Parent
+    ROLE: ComesFrom
+    REVERSE_ROLE: Source of
+- TAG: REQ_SYS
+  PROPERTIES:
+    VIEW_STYLE: Table
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: ISSUE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: SingleChoice(proposed, accepted, rejected)
+    REQUIRED: True
+  - TITLE: PRIORITY
+    TYPE: SingleChoice(low, medium, high)
+    REQUIRED: True
+  - TITLE: AREA
+    TYPE: SingleChoice(availability)
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: ACCEPTANCE
+    HUMAN_TITLE: Acceptance criteria
+    TYPE: String
+    REQUIRED: True
+  RELATIONS:
+  - TYPE: Parent
+    ROLE: DerivesFrom
+    REVERSE_ROLE: Derived into
+  - TYPE: Parent
+    ROLE: ComesFrom
+    REVERSE_ROLE: Source of
+- TAG: REQ_QLT
+  PROPERTIES:
+    VIEW_STYLE: Table
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: ISSUE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: SingleChoice(proposed, accepted, rejected)
+    REQUIRED: True
+  - TITLE: PRIORITY
+    TYPE: SingleChoice(low, medium, high)
+    REQUIRED: True
+  - TITLE: AREA
+    TYPE: SingleChoice(availability)
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: ACCEPTANCE
+    HUMAN_TITLE: Acceptance criteria
+    TYPE: String
+    REQUIRED: True
+  RELATIONS:
+  - TYPE: Parent
+    ROLE: DerivesFrom
+    REVERSE_ROLE: Derived into
+  - TYPE: Parent
+    ROLE: ComesFrom
+    REVERSE_ROLE: Source of
+- TAG: SCENARIO
+  PROPERTIES:
+    VIEW_STYLE: Table
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: ISSUE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: SingleChoice(proposed, accepted, rejected)
+    REQUIRED: True
+  - TITLE: AREA
+    TYPE: SingleChoice(availability)
+    REQUIRED: True
+  - TITLE: KIND
+    TYPE: SingleChoice(main, alternative, negative)
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  RELATIONS:
+  - TYPE: Parent
+    ROLE: Satisfies
+    REVERSE_ROLE: Satisfied by
+  - TYPE: Parent
+    ROLE: TracesTo
+    REVERSE_ROLE: Traced by
+- TAG: BELIEF
+  PROPERTIES:
+    VIEW_STYLE: Table
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: DOC
+    TYPE: String
+    REQUIRED: True
+- TAG: FINDING
+  PROPERTIES:
+    VIEW_STYLE: Table
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: SingleChoice(open, confirmed)
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: DOC
+    TYPE: String
+    REQUIRED: True
+  RELATIONS:
+  - TYPE: Parent
+    ROLE: BearsOn
+    REVERSE_ROLE: Borne on by

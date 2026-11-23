@@ -1,0 +1,5 @@
+.venv/
+_build/
+output/
+_build.log
+__pycache__/

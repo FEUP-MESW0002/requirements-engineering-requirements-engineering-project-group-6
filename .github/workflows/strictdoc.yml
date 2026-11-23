@@ -1,0 +1,27 @@
+# RM tool experiment (#62): checks the StrictDoc port of the availability slice. Branch alef/experiment-rm-tools only.
+name: StrictDoc slice
+on:
+  push:
+    branches: [alef/experiment-rm-tools]
+    paths: [experiments/strictdoc/**, .github/workflows/strictdoc.yml]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: experiments/strictdoc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Self-test (wrong-kind link and missing field must fail)
+        run: ./selftest.sh
+      - name: Check the slice
+        run: ./check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: html
+          path: experiments/strictdoc/_build/html

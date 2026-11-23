@@ -1,0 +1,65 @@
+[DOCUMENT]
+TITLE: Beliefs and findings
+
+[GRAMMAR]
+IMPORT_FROM_FILE: model.sgra
+
+[TEXT]
+STATEMENT: >>>
+Declared by hand, only those the slice cites. Each one links to where the elicitation docs define it; the title is a one-line label, not a copy.
+<<<
+
+[BELIEF]
+UID: B1
+TITLE: Enough students need help.
+DOC: https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/11-requirements-elicitation/01-context.md
+
+[BELIEF]
+UID: B3
+TITLE: Enough peers are willing to help as favours.
+DOC: https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/11-requirements-elicitation/01-context.md
+
+[FINDING]
+UID: F-I12-02
+TITLE: Vague scope at request time
+DOC: https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/11-requirements-elicitation/05-synthesis.md
+RELATIONS:
+- TYPE: Parent
+  VALUE: B3
+  ROLE: BearsOn
+
+[FINDING]
+UID: F-I12-03
+TITLE: Helper's yes depends on free time, distance and effort
+DOC: https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/11-requirements-elicitation/05-synthesis.md
+RELATIONS:
+- TYPE: Parent
+  VALUE: B1
+  ROLE: BearsOn
+- TYPE: Parent
+  VALUE: B3
+  ROLE: BearsOn
+
+[FINDING]
+UID: W-08
+STATUS: confirmed
+TITLE: Requesting help has priority over advertising availability
+DOC: https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/11-requirements-elicitation/06-workshop/06-findings.md
+
+[FINDING]
+UID: W-09
+STATUS: open
+TITLE: How would a helper show when they are available?
+DOC: https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/11-requirements-elicitation/06-workshop/06-findings.md
+
+[FINDING]
+UID: W-12
+STATUS: open
+TITLE: How do students agree a task's scope and timing?
+DOC: https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/11-requirements-elicitation/06-workshop/06-findings.md
+
+[FINDING]
+UID: W-16
+STATUS: open
+TITLE: How long will a student wait for a reply before giving up?
+DOC: https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/11-requirements-elicitation/06-workshop/06-findings.md

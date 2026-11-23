@@ -1,0 +1,35 @@
+[DOCUMENT]
+TITLE: Goals
+
+[GRAMMAR]
+IMPORT_FROM_FILE: model.sgra
+
+[GOAL]
+UID: G-300
+ISSUE: 42
+STATUS: proposed
+AREA: availability
+REFINEMENT: AND
+TITLE: Students get timely help that fits their availability
+STATEMENT: >>>
+A student who asks for help hears back soon enough not to give up, from a helper who is actually free at that time, and both agree what the task involves and when before committing.
+<<<
+SUCCESS_CRITERIA: >>>
+No request is left without any response for longer than the agreed limit (limit still to be set; see [LINK: W-16]). Fewer tasks are reported as "not what was agreed" or cancelled because of time.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: W-16
+  ROLE: ComesFrom
+- TYPE: Parent
+  VALUE: W-12
+  ROLE: ComesFrom
+- TYPE: Parent
+  VALUE: W-09
+  ROLE: ComesFrom
+- TYPE: Parent
+  VALUE: F-I12-02
+  ROLE: ComesFrom
+- TYPE: Parent
+  VALUE: F-I12-03
+  ROLE: ComesFrom
