@@ -1,0 +1,447 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="1053pt" height="951pt" viewBox="0.00 0.00 1053.00 951.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 947.2)">
+<ns0:title>needflow</ns0:title>
+<ns0:polygon fill="white" stroke="none" points="-4,4 -4,-947.2 1048.71,-947.2 1048.71,4 -4,4" />
+
+<ns0:g id="node1" class="node">
+<ns0:title>G-300</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../items/goals.html#G-300" ns1:title="G-300" target="_top">
+<ns0:polygon fill="#f6c177" stroke="black" points="504.37,-292.18 401.63,-292.18 397.63,-288.18 397.63,-198.34 500.37,-198.34 504.37,-202.34 504.37,-292.18" />
+<ns0:polyline fill="none" stroke="black" points="500.37,-288.18 397.63,-288.18" />
+<ns0:polyline fill="none" stroke="black" points="500.37,-288.18 500.37,-198.34" />
+<ns0:polyline fill="none" stroke="black" points="500.37,-288.18 504.37,-292.18" />
+<ns0:text xml:space="preserve" text-anchor="start" x="412.75" y="-273.86" font-family="Times,serif" font-size="12.00">Goal</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="412.75" y="-259.96" font-family="Times,serif" font-weight="bold" font-size="14.00">Students get</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="412.75" y="-245.96" font-family="Times,serif" font-weight="bold" font-size="14.00">timely help</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="412.75" y="-231.96" font-family="Times,serif" font-weight="bold" font-size="14.00">that fits their</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="412.75" y="-217.96" font-family="Times,serif" font-weight="bold" font-size="14.00">availability</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="412.75" y="-207.76" font-family="Times,serif" font-size="10.00">G-300</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>F-I12-02</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../items/sources.html#F-I12-02" ns1:title="F-I12-02" target="_top">
+<ns0:polygon fill="#eeeeee" stroke="black" points="265,-93.84 151,-93.84 147,-89.84 147,-14 261,-14 265,-18 265,-93.84" />
+<ns0:polyline fill="none" stroke="black" points="261,-89.84 147,-89.84" />
+<ns0:polyline fill="none" stroke="black" points="261,-89.84 261,-14" />
+<ns0:polyline fill="none" stroke="black" points="261,-89.84 265,-93.84" />
+<ns0:text xml:space="preserve" text-anchor="start" x="162.12" y="-75.52" font-family="Times,serif" font-size="12.00">Finding</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="162.12" y="-61.62" font-family="Times,serif" font-weight="bold" font-size="14.00">F-I12-02 Vague</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="162.12" y="-47.62" font-family="Times,serif" font-weight="bold" font-size="14.00">scope at</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="162.12" y="-33.62" font-family="Times,serif" font-weight="bold" font-size="14.00">request time</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="162.12" y="-23.42" font-family="Times,serif" font-size="10.00">F-I12-02</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>G-300-&gt;F-I12-02</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M397.23,-202.71C358.26,-172.59 305.56,-131.86 265.35,-100.79" />
+<ns0:polygon fill="black" stroke="black" points="257.68,-94.86 268.34,-97.41 260.67,-97.17 265.59,-100.97 265.59,-100.97 265.59,-100.97 260.67,-97.17 262.84,-104.53 257.68,-94.86" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="375.76" y="-148.04" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>F-I12-03</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../items/sources.html#F-I12-03" ns1:title="F-I12-03" target="_top">
+<ns0:polygon fill="#eeeeee" stroke="black" points="956.87,-107.84 839.13,-107.84 835.13,-103.84 835.13,0 952.87,0 956.87,-4 956.87,-107.84" />
+<ns0:polyline fill="none" stroke="black" points="952.87,-103.84 835.13,-103.84" />
+<ns0:polyline fill="none" stroke="black" points="952.87,-103.84 952.87,0" />
+<ns0:polyline fill="none" stroke="black" points="952.87,-103.84 956.87,-107.84" />
+<ns0:text xml:space="preserve" text-anchor="start" x="850.25" y="-89.52" font-family="Times,serif" font-size="12.00">Finding</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="850.25" y="-75.62" font-family="Times,serif" font-weight="bold" font-size="14.00">F-I12-03</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="850.25" y="-61.62" font-family="Times,serif" font-weight="bold" font-size="14.00">Helper's yes</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="850.25" y="-47.62" font-family="Times,serif" font-weight="bold" font-size="14.00">depends on free</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="850.25" y="-33.62" font-family="Times,serif" font-weight="bold" font-size="14.00">time, distance</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="850.25" y="-19.62" font-family="Times,serif" font-weight="bold" font-size="14.00">and effort</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="850.25" y="-9.42" font-family="Times,serif" font-size="10.00">F-I12-03</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>G-300-&gt;F-I12-03</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M504.8,-230C579.39,-209.05 717.21,-166.05 825,-107.84 825.1,-107.79 825.2,-107.73 825.3,-107.68" />
+<ns0:polygon fill="black" stroke="black" points="833.7,-102.82 827.29,-111.72 830.43,-104.71 825.04,-107.83 825.04,-107.83 825.04,-107.83 830.43,-104.71 822.79,-103.93 833.7,-102.82" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="780.45" y="-148.04" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>W-09</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="../items/sources.html#W-09" ns1:title="W-09" target="_top">
+<ns0:polygon fill="#eeeeee" stroke="black" points="816.12,-100.84 687.88,-100.84 683.88,-96.84 683.88,-7 812.12,-7 816.12,-11 816.12,-100.84" />
+<ns0:polyline fill="none" stroke="black" points="812.12,-96.84 683.88,-96.84" />
+<ns0:polyline fill="none" stroke="black" points="812.12,-96.84 812.12,-7" />
+<ns0:polyline fill="none" stroke="black" points="812.12,-96.84 816.12,-100.84" />
+<ns0:text xml:space="preserve" text-anchor="start" x="699" y="-82.52" font-family="Times,serif" font-size="12.00">Finding</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="699" y="-68.62" font-family="Times,serif" font-weight="bold" font-size="14.00">W-09 How would</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="699" y="-54.62" font-family="Times,serif" font-weight="bold" font-size="14.00">a helper show</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="699" y="-40.62" font-family="Times,serif" font-weight="bold" font-size="14.00">when they are</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="699" y="-26.62" font-family="Times,serif" font-weight="bold" font-size="14.00">available?</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="699" y="-16.42" font-family="Times,serif" font-size="10.00">W-09</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>G-300-&gt;W-09</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M500.12,-197.85C520.27,-180.08 544.39,-160.36 568,-144.84 600.96,-123.17 639.89,-103.26 673.26,-87.71" />
+<ns0:polygon fill="black" stroke="black" points="682.32,-83.54 675.12,-91.81 678.89,-85.12 673.24,-87.73 673.24,-87.73 673.24,-87.73 678.89,-85.12 671.36,-83.64 682.32,-83.54" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="601" y="-148.04" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>W-12</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="../items/sources.html#W-12" ns1:title="W-12" target="_top">
+<ns0:polygon fill="#eeeeee" stroke="black" points="118.75,-100.84 9.25,-100.84 5.25,-96.84 5.25,-7 114.75,-7 118.75,-11 118.75,-100.84" />
+<ns0:polyline fill="none" stroke="black" points="114.75,-96.84 5.25,-96.84" />
+<ns0:polyline fill="none" stroke="black" points="114.75,-96.84 114.75,-7" />
+<ns0:polyline fill="none" stroke="black" points="114.75,-96.84 118.75,-100.84" />
+<ns0:text xml:space="preserve" text-anchor="start" x="20.38" y="-82.52" font-family="Times,serif" font-size="12.00">Finding</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="20.38" y="-68.62" font-family="Times,serif" font-weight="bold" font-size="14.00">W-12 How do</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="20.38" y="-54.62" font-family="Times,serif" font-weight="bold" font-size="14.00">students agree</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="20.38" y="-40.62" font-family="Times,serif" font-weight="bold" font-size="14.00">a task's scope</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="20.38" y="-26.62" font-family="Times,serif" font-weight="bold" font-size="14.00">and timing?</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="20.38" y="-16.42" font-family="Times,serif" font-size="10.00">W-12</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>G-300-&gt;W-12</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M397.18,-225.05C333.38,-201.33 224.76,-157.92 138,-107.84 134.77,-105.97 131.5,-104.01 128.22,-101.99" />
+<ns0:polygon fill="black" stroke="black" points="120.04,-96.79 130.89,-98.35 123.23,-98.82 128.48,-102.15 128.48,-102.15 128.48,-102.15 123.23,-98.82 126.07,-105.95 120.04,-96.79" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="275.35" y="-148.04" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>W-16</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="../items/sources.html#W-16" ns1:title="W-16" target="_top">
+<ns0:polygon fill="#eeeeee" stroke="black" points="512.87,-107.84 395.13,-107.84 391.13,-103.84 391.13,0 508.87,0 512.87,-4 512.87,-107.84" />
+<ns0:polyline fill="none" stroke="black" points="508.87,-103.84 391.13,-103.84" />
+<ns0:polyline fill="none" stroke="black" points="508.87,-103.84 508.87,0" />
+<ns0:polyline fill="none" stroke="black" points="508.87,-103.84 512.87,-107.84" />
+<ns0:text xml:space="preserve" text-anchor="start" x="406.25" y="-89.52" font-family="Times,serif" font-size="12.00">Finding</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="406.25" y="-75.62" font-family="Times,serif" font-weight="bold" font-size="14.00">W-16 How long</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="406.25" y="-61.62" font-family="Times,serif" font-weight="bold" font-size="14.00">will a student</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="406.25" y="-47.62" font-family="Times,serif" font-weight="bold" font-size="14.00">wait for a</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="406.25" y="-33.62" font-family="Times,serif" font-weight="bold" font-size="14.00">reply before</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="406.25" y="-19.62" font-family="Times,serif" font-weight="bold" font-size="14.00">giving up?</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="406.25" y="-9.42" font-family="Times,serif" font-size="10.00">W-16</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>G-300-&gt;W-16</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M451.24,-197.94C451.37,-174.29 451.52,-145.14 451.66,-119.33" />
+<ns0:polygon fill="black" stroke="black" points="451.71,-109.34 456.16,-119.37 451.69,-113.13 451.66,-119.34 451.66,-119.34 451.66,-119.34 451.69,-113.13 447.16,-119.32 451.71,-109.34" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="484.52" y="-148.04" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>REQ-STK-302</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../items/requirements.html#REQ-STK-302" ns1:title="REQ-STK-302" target="_top">
+<ns0:polygon fill="#9ccfd8" stroke="black" points="312.87,-504.52 171.13,-504.52 167.13,-500.52 167.13,-382.68 308.87,-382.68 312.87,-386.68 312.87,-504.52" />
+<ns0:polyline fill="none" stroke="black" points="308.87,-500.52 167.13,-500.52" />
+<ns0:polyline fill="none" stroke="black" points="308.87,-500.52 308.87,-382.68" />
+<ns0:polyline fill="none" stroke="black" points="308.87,-500.52 312.87,-504.52" />
+<ns0:text xml:space="preserve" text-anchor="start" x="182.25" y="-486.2" font-family="Times,serif" font-size="12.00">Stakeholder requirement</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="182.25" y="-472.3" font-family="Times,serif" font-weight="bold" font-size="14.00">Seeker and</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="182.25" y="-458.3" font-family="Times,serif" font-weight="bold" font-size="14.00">helper need to</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="182.25" y="-444.3" font-family="Times,serif" font-weight="bold" font-size="14.00">know what a</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="182.25" y="-430.3" font-family="Times,serif" font-weight="bold" font-size="14.00">task involves</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="182.25" y="-416.3" font-family="Times,serif" font-weight="bold" font-size="14.00">and when before</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="182.25" y="-402.3" font-family="Times,serif" font-weight="bold" font-size="14.00">committing</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="182.25" y="-392.1" font-family="Times,serif" font-size="10.00">REQ-STK-302</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>REQ-STK-302-&gt;G-300</ns0:title>
+<ns0:path fill="none" stroke="black" d="M304.74,-382.36C332.97,-356.09 365.79,-325.55 393.19,-300.06" />
+<ns0:polygon fill="black" stroke="black" points="400.24,-293.5 395.98,-303.6 397.47,-296.07 392.92,-300.31 392.92,-300.31 392.92,-300.31 397.47,-296.07 389.85,-297.01 400.24,-293.5" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="379.65" y="-332.38" font-family="Times,serif" font-size="14.00">refines</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>REQ-STK-302-&gt;F-I12-02</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M234.72,-382.45C228.04,-306.24 216.64,-176.28 210.4,-105.13" />
+<ns0:polygon fill="black" stroke="black" points="209.55,-95.44 214.91,-105.01 209.88,-99.21 210.43,-105.41 210.43,-105.41 210.43,-105.41 209.88,-99.21 205.95,-105.8 209.55,-95.44" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="259.72" y="-240.21" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>REQ-STK-302-&gt;W-12</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M204.18,-382.45C193.85,-365.21 182.53,-346.42 172,-329.18 161.91,-312.65 157.49,-309.58 149,-292.18 119.94,-232.61 94.88,-160.72 79.22,-111.8" />
+<ns0:polygon fill="black" stroke="black" points="76.2,-102.27 83.51,-110.44 77.34,-105.87 79.22,-111.8 79.22,-111.8 79.22,-111.8 77.34,-105.87 74.93,-113.16 76.2,-102.27" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="182" y="-240.21" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>REQ-STK-303</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../items/requirements.html#REQ-STK-303" ns1:title="REQ-STK-303" target="_top">
+<ns0:polygon fill="#9ccfd8" stroke="black" points="878.87,-497.52 737.13,-497.52 733.13,-493.52 733.13,-389.68 874.87,-389.68 878.87,-393.68 878.87,-497.52" />
+<ns0:polyline fill="none" stroke="black" points="874.87,-493.52 733.13,-493.52" />
+<ns0:polyline fill="none" stroke="black" points="874.87,-493.52 874.87,-389.68" />
+<ns0:polyline fill="none" stroke="black" points="874.87,-493.52 878.87,-497.52" />
+<ns0:text xml:space="preserve" text-anchor="start" x="748.25" y="-479.2" font-family="Times,serif" font-size="12.00">Stakeholder requirement</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="748.25" y="-465.3" font-family="Times,serif" font-weight="bold" font-size="14.00">A request needs</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="748.25" y="-451.3" font-family="Times,serif" font-weight="bold" font-size="14.00">to reach</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="748.25" y="-437.3" font-family="Times,serif" font-weight="bold" font-size="14.00">helpers who are</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="748.25" y="-423.3" font-family="Times,serif" font-weight="bold" font-size="14.00">free when the</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="748.25" y="-409.3" font-family="Times,serif" font-weight="bold" font-size="14.00">task happens</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="748.25" y="-399.1" font-family="Times,serif" font-size="10.00">REQ-STK-303</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>REQ-STK-303-&gt;G-300</ns0:title>
+<ns0:path fill="none" stroke="black" d="M766.94,-389.28C749.15,-368.11 726.57,-345.06 702,-329.18 644.4,-291.94 568.51,-269.92 515.31,-258.04" />
+<ns0:polygon fill="black" stroke="black" points="505.84,-255.99 516.57,-253.71 509.54,-256.79 515.62,-258.11 515.62,-258.11 515.62,-258.11 509.54,-256.79 514.66,-262.51 505.84,-255.99" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="741.79" y="-332.38" font-family="Times,serif" font-size="14.00">refines</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>REQ-STK-303-&gt;F-I12-03</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M875.35,-389.42C887.32,-374.68 896,-357.43 896,-338.43 896,-338.43 896,-338.43 896,-152.09 896,-141.4 896,-130.05 896,-119.01" />
+<ns0:polygon fill="black" stroke="black" points="896,-109.34 900.5,-119.34 896,-113.13 896,-119.34 896,-119.34 896,-119.34 896,-113.13 891.5,-119.34 896,-109.34" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="929" y="-240.21" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>REQ-STK-303-&gt;W-09</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M799.96,-389.2C792.59,-326.12 779.2,-218.07 764,-125.84 763.25,-121.31 762.44,-116.63 761.58,-111.93" />
+<ns0:polygon fill="black" stroke="black" points="759.76,-102.2 766.02,-111.2 760.45,-105.92 761.6,-112.03 761.6,-112.03 761.6,-112.03 760.45,-105.92 757.17,-112.86 759.76,-102.2" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="820.99" y="-240.21" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>REQ-SYS-302</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../items/requirements.html#REQ-SYS-302" ns1:title="REQ-SYS-302" target="_top">
+<ns0:polygon fill="#c4a7e7" stroke="black" points="209.75,-744.86 82.25,-744.86 78.25,-740.86 78.25,-595.02 205.75,-595.02 209.75,-599.02 209.75,-744.86" />
+<ns0:polyline fill="none" stroke="black" points="205.75,-740.86 78.25,-740.86" />
+<ns0:polyline fill="none" stroke="black" points="205.75,-740.86 205.75,-595.02" />
+<ns0:polyline fill="none" stroke="black" points="205.75,-740.86 209.75,-744.86" />
+<ns0:text xml:space="preserve" text-anchor="start" x="93.38" y="-726.54" font-family="Times,serif" font-size="12.00">System requirement</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="93.38" y="-712.64" font-family="Times,serif" font-weight="bold" font-size="14.00">A help request</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="93.38" y="-698.64" font-family="Times,serif" font-weight="bold" font-size="14.00">shall state</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="93.38" y="-684.64" font-family="Times,serif" font-weight="bold" font-size="14.00">what the task</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="93.38" y="-670.64" font-family="Times,serif" font-weight="bold" font-size="14.00">is, when it</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="93.38" y="-656.64" font-family="Times,serif" font-weight="bold" font-size="14.00">happens and how</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="93.38" y="-642.64" font-family="Times,serif" font-weight="bold" font-size="14.00">long it is</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="93.38" y="-628.64" font-family="Times,serif" font-weight="bold" font-size="14.00">expected to</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="93.38" y="-614.64" font-family="Times,serif" font-weight="bold" font-size="14.00">take</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="93.38" y="-604.44" font-family="Times,serif" font-size="10.00">REQ-SYS-302</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge12" class="edge">
+<ns0:title>REQ-SYS-302-&gt;REQ-STK-302</ns0:title>
+<ns0:path fill="none" stroke="black" d="M147.88,-594.66C150.63,-576.75 155.09,-558.02 162.25,-541.52 166.33,-532.12 171.57,-522.87 177.4,-514.04" />
+<ns0:polygon fill="black" stroke="black" points="182.97,-506 180.97,-516.79 180.82,-509.11 177.27,-514.22 177.27,-514.22 177.27,-514.22 180.82,-509.11 173.58,-511.66 182.97,-506" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="197.12" y="-544.72" font-family="Times,serif" font-size="14.00">derives from</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge13" class="edge">
+<ns0:title>REQ-SYS-302-&gt;F-I12-02</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M109.12,-594.67C104.88,-580.4 102,-565.36 102,-550.77 102,-550.77 102,-550.77 102,-363.68 102,-327.27 128.27,-325.9 142,-292.18 167.45,-229.68 185.89,-153.83 196.26,-105" />
+<ns0:polygon fill="black" stroke="black" points="198.28,-95.29 200.65,-106 197.51,-98.99 196.24,-105.08 196.24,-105.08 196.24,-105.08 197.51,-98.99 191.84,-104.16 198.28,-95.29" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="147.58" y="-332.38" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge14" class="edge">
+<ns0:title>REQ-SYS-302-&gt;W-12</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M77.9,-643.96C40.05,-624.9 0,-594.43 0,-550.77 0,-550.77 0,-550.77 0,-152.09 0,-137.58 4.97,-123.49 12.11,-110.75" />
+<ns0:polygon fill="black" stroke="black" points="17.29,-102.33 15.88,-113.2 15.31,-105.55 12.05,-110.84 12.05,-110.84 12.05,-110.84 15.31,-105.55 8.22,-108.48 17.29,-102.33" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="33" y="-332.38" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>REQ-SYS-303</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../items/requirements.html#REQ-SYS-303" ns1:title="REQ-SYS-303" target="_top">
+<ns0:polygon fill="#c4a7e7" stroke="black" points="727.75,-744.86 606.25,-744.86 602.25,-740.86 602.25,-595.02 723.75,-595.02 727.75,-599.02 727.75,-744.86" />
+<ns0:polyline fill="none" stroke="black" points="723.75,-740.86 602.25,-740.86" />
+<ns0:polyline fill="none" stroke="black" points="723.75,-740.86 723.75,-595.02" />
+<ns0:polyline fill="none" stroke="black" points="723.75,-740.86 727.75,-744.86" />
+<ns0:text xml:space="preserve" text-anchor="start" x="617.38" y="-726.54" font-family="Times,serif" font-size="12.00">System requirement</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="617.38" y="-712.64" font-family="Times,serif" font-weight="bold" font-size="14.00">A helper may</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="617.38" y="-698.64" font-family="Times,serif" font-weight="bold" font-size="14.00">mark when they</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="617.38" y="-684.64" font-family="Times,serif" font-weight="bold" font-size="14.00">are available,</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="617.38" y="-670.64" font-family="Times,serif" font-weight="bold" font-size="14.00">and requests</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="617.38" y="-656.64" font-family="Times,serif" font-weight="bold" font-size="14.00">shall be shown</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="617.38" y="-642.64" font-family="Times,serif" font-weight="bold" font-size="14.00">first to</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="617.38" y="-628.64" font-family="Times,serif" font-weight="bold" font-size="14.00">helpers free at</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="617.38" y="-614.64" font-family="Times,serif" font-weight="bold" font-size="14.00">that time</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="617.38" y="-604.44" font-family="Times,serif" font-size="10.00">REQ-SYS-303</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge15" class="edge">
+<ns0:title>REQ-SYS-303-&gt;REQ-STK-303</ns0:title>
+<ns0:path fill="none" stroke="black" d="M672.41,-594.78C676.46,-576.48 682.69,-557.55 692.25,-541.52 700.81,-527.17 712.26,-513.91 724.61,-502.1" />
+<ns0:polygon fill="black" stroke="black" points="731.93,-495.37 727.61,-505.45 729.14,-497.93 724.57,-502.13 724.57,-502.13 724.57,-502.13 729.14,-497.93 721.52,-498.82 731.93,-495.37" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="727.12" y="-544.72" font-family="Times,serif" font-size="14.00">derives from</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge16" class="edge">
+<ns0:title>REQ-SYS-303-&gt;F-I12-03</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M728.12,-599.07C729.74,-597.68 731.37,-596.33 733,-595.02 795.14,-545 836.78,-565.68 888,-504.52 978.16,-396.86 997.61,-335.16 966,-198.34 959.61,-170.7 947.14,-142.22 934.47,-118.01" />
+<ns0:polygon fill="black" stroke="black" points="929.81,-109.33 938.5,-116.01 931.6,-112.66 934.54,-118.14 934.54,-118.14 934.54,-118.14 931.6,-112.66 930.57,-120.26 929.81,-109.33" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="1011.71" y="-332.38" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>W-08</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../items/sources.html#W-08" ns1:title="W-08" target="_top">
+<ns0:polygon fill="#eeeeee" stroke="black" points="603,-497.52 477,-497.52 473,-493.52 473,-389.68 599,-389.68 603,-393.68 603,-497.52" />
+<ns0:polyline fill="none" stroke="black" points="599,-493.52 473,-493.52" />
+<ns0:polyline fill="none" stroke="black" points="599,-493.52 599,-389.68" />
+<ns0:polyline fill="none" stroke="black" points="599,-493.52 603,-497.52" />
+<ns0:text xml:space="preserve" text-anchor="start" x="488.12" y="-479.2" font-family="Times,serif" font-size="12.00">Finding</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="488.12" y="-465.3" font-family="Times,serif" font-weight="bold" font-size="14.00">W-08 Requesting</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="488.12" y="-451.3" font-family="Times,serif" font-weight="bold" font-size="14.00">help has</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="488.12" y="-437.3" font-family="Times,serif" font-weight="bold" font-size="14.00">priority over</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="488.12" y="-423.3" font-family="Times,serif" font-weight="bold" font-size="14.00">advertising</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="488.12" y="-409.3" font-family="Times,serif" font-weight="bold" font-size="14.00">availability</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="488.12" y="-399.1" font-family="Times,serif" font-size="10.00">W-08</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge17" class="edge">
+<ns0:title>REQ-SYS-303-&gt;W-08</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M602.04,-621.39C582.89,-603.64 563.81,-581.93 552,-558.02 544.54,-542.92 540.49,-525.36 538.41,-508.63" />
+<ns0:polygon fill="black" stroke="black" points="537.43,-499 542.92,-508.5 537.81,-502.77 538.44,-508.95 538.44,-508.95 538.44,-508.95 537.81,-502.77 533.96,-509.41 537.43,-499" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="585" y="-544.72" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge18" class="edge">
+<ns0:title>REQ-SYS-303-&gt;W-09</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="1,5" d="M637.75,-594.79C634.33,-580.38 632,-565.25 632,-550.77 632,-550.77 632,-550.77 632,-363.68 632,-348.35 627.8,-343.93 632,-329.18 656.03,-244.78 706.51,-243.99 736,-161.34 741.52,-145.87 744.9,-128.43 746.96,-112.22" />
+<ns0:polygon fill="black" stroke="black" points="748.05,-102.44 751.41,-112.88 747.63,-106.2 746.94,-112.38 746.94,-112.38 746.94,-112.38 747.63,-106.2 742.47,-111.88 748.05,-102.44" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="665" y="-332.38" font-family="Times,serif" font-size="14.00">comes from</ns0:text>
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>SCN-304</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../items/scenarios.html#SCN-304" ns1:title="SCN-304" target="_top">
+<ns0:polygon fill="#a6da95" stroke="black" points="501,-929.2 393,-929.2 389,-925.2 389,-849.36 497,-849.36 501,-853.36 501,-929.2" />
+<ns0:polyline fill="none" stroke="black" points="497,-925.2 389,-925.2" />
+<ns0:polyline fill="none" stroke="black" points="497,-925.2 497,-849.36" />
+<ns0:polyline fill="none" stroke="black" points="497,-925.2 501,-929.2" />
+<ns0:text xml:space="preserve" text-anchor="start" x="404.12" y="-910.88" font-family="Times,serif" font-size="12.00">Scenario</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="404.12" y="-896.98" font-family="Times,serif" font-weight="bold" font-size="14.00">A student gets</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="404.12" y="-882.98" font-family="Times,serif" font-weight="bold" font-size="14.00">help that fits</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="404.12" y="-868.98" font-family="Times,serif" font-weight="bold" font-size="14.00">her week</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="404.12" y="-858.78" font-family="Times,serif" font-size="10.00">SCN-304</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge19" class="edge">
+<ns0:title>SCN-304-&gt;G-300</ns0:title>
+<ns0:path fill="none" stroke="black" d="M445,-849.04C445,-831.34 445,-810.17 445,-791.11 445,-791.11 445,-791.11 445,-336.43 445,-325.83 445.42,-314.55 446.03,-303.69" />
+<ns0:polygon fill="black" stroke="black" points="446.66,-293.77 450.52,-304.04 446.42,-297.55 446.03,-303.75 446.03,-303.75 446.03,-303.75 446.42,-297.55 441.54,-303.47 446.66,-293.77" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="466.75" y="-544.72" font-family="Times,serif" font-size="14.00">satisfies</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge20" class="edge">
+<ns0:title>SCN-304-&gt;REQ-STK-302</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="5,2" d="M394.28,-849.05C379.38,-833.08 367,-813.18 367,-791.11 367,-791.11 367,-791.11 367,-548.77 367,-519.69 346.85,-497.25 322.6,-480.77" />
+<ns0:polygon fill="black" stroke="black" points="314.17,-475.4 325.02,-476.98 317.36,-477.43 322.6,-480.77 322.6,-480.77 322.6,-480.77 317.36,-477.43 320.19,-484.57 314.17,-475.4" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="389.88" y="-664.89" font-family="Times,serif" font-size="14.00">traces to</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge21" class="edge">
+<ns0:title>SCN-304-&gt;REQ-STK-303</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="5,2" d="M501.4,-875.01C567.14,-856.68 674.69,-817.35 737,-744.86 793.69,-678.91 806.2,-575.61 807.79,-509.01" />
+<ns0:polygon fill="black" stroke="black" points="807.94,-499.05 812.29,-509.12 807.88,-502.83 807.79,-509.05 807.79,-509.05 807.79,-509.05 807.88,-502.83 803.29,-508.98 807.94,-499.05" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="822.52" y="-664.89" font-family="Times,serif" font-size="14.00">traces to</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge22" class="edge">
+<ns0:title>SCN-304-&gt;REQ-SYS-302</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="5,2" d="M388.72,-855.42C342.96,-827.85 277.45,-786.41 224,-744.86 222.12,-743.4 220.23,-741.9 218.34,-740.38" />
+<ns0:polygon fill="black" stroke="black" points="210.98,-734.31 221.56,-737.2 213.9,-736.71 218.69,-740.67 218.69,-740.67 218.69,-740.67 213.9,-736.71 215.83,-744.14 210.98,-734.31" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="321.24" y="-785.06" font-family="Times,serif" font-size="14.00">traces to</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge23" class="edge">
+<ns0:title>SCN-304-&gt;REQ-SYS-303</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="5,2" d="M484.84,-848.92C515.36,-818.77 558.24,-776.41 594.52,-740.57" />
+<ns0:polygon fill="black" stroke="black" points="601.28,-733.89 597.33,-744.12 598.59,-736.54 594.17,-740.91 594.17,-740.91 594.17,-740.91 598.59,-736.54 591.01,-737.71 601.28,-733.89" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="574.21" y="-785.06" font-family="Times,serif" font-size="14.00">traces to</ns0:text>
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>SCN-302</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../items/scenarios.html#SCN-302" ns1:title="SCN-302" target="_top">
+<ns0:polygon fill="#a6da95" stroke="red" points="255,-943.2 147,-943.2 143,-939.2 143,-835.36 251,-835.36 255,-839.36 255,-943.2" />
+<ns0:polyline fill="none" stroke="red" points="251,-939.2 143,-939.2" />
+<ns0:polyline fill="none" stroke="red" points="251,-939.2 251,-835.36" />
+<ns0:polyline fill="none" stroke="red" points="251,-939.2 255,-943.2" />
+<ns0:text xml:space="preserve" text-anchor="start" x="158.12" y="-924.88" font-family="Times,serif" font-size="12.00">Scenario</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="158.12" y="-910.98" font-family="Times,serif" font-weight="bold" font-size="14.00">Seeker and</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="158.12" y="-896.98" font-family="Times,serif" font-weight="bold" font-size="14.00">helper agree a</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="158.12" y="-882.98" font-family="Times,serif" font-weight="bold" font-size="14.00">task's details</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="158.12" y="-868.98" font-family="Times,serif" font-weight="bold" font-size="14.00">before</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="158.12" y="-854.98" font-family="Times,serif" font-weight="bold" font-size="14.00">accepting</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="158.12" y="-844.78" font-family="Times,serif" font-size="10.00">SCN-302</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge24" class="edge">
+<ns0:title>SCN-302-&gt;REQ-STK-302</ns0:title>
+<ns0:path fill="none" stroke="black" d="M216.67,-835.03C219.99,-823.09 223.04,-810.39 225,-798.36 240.83,-701.47 242.74,-587.79 241.95,-515.98" />
+<ns0:polygon fill="black" stroke="black" points="241.81,-506.04 246.45,-515.98 241.87,-509.82 241.95,-516.04 241.95,-516.04 241.95,-516.04 241.87,-509.82 237.45,-516.1 241.81,-506.04" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="263.26" y="-664.89" font-family="Times,serif" font-size="14.00">satisfies</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge25" class="edge">
+<ns0:title>SCN-302-&gt;REQ-SYS-302</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="5,2" d="M185.55,-835.11C179.54,-811.37 172.3,-782.78 165.57,-756.17" />
+<ns0:polygon fill="black" stroke="black" points="163.12,-746.48 169.93,-755.07 164.04,-750.15 165.57,-756.18 165.57,-756.18 165.57,-756.18 164.04,-750.15 161.21,-757.28 163.12,-746.48" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="198.94" y="-785.06" font-family="Times,serif" font-size="14.00">traces to</ns0:text>
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>SCN-303</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../items/scenarios.html#SCN-303" ns1:title="SCN-303" target="_top">
+<ns0:polygon fill="#a6da95" stroke="red" points="899.5,-943.2 800.5,-943.2 796.5,-939.2 796.5,-835.36 895.5,-835.36 899.5,-839.36 899.5,-943.2" />
+<ns0:polyline fill="none" stroke="red" points="895.5,-939.2 796.5,-939.2" />
+<ns0:polyline fill="none" stroke="red" points="895.5,-939.2 895.5,-835.36" />
+<ns0:polyline fill="none" stroke="red" points="895.5,-939.2 899.5,-943.2" />
+<ns0:text xml:space="preserve" text-anchor="start" x="811.62" y="-924.88" font-family="Times,serif" font-size="12.00">Scenario</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="811.62" y="-910.98" font-family="Times,serif" font-weight="bold" font-size="14.00">A request</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="811.62" y="-896.98" font-family="Times,serif" font-weight="bold" font-size="14.00">reaches a</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="811.62" y="-882.98" font-family="Times,serif" font-weight="bold" font-size="14.00">helper who</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="811.62" y="-868.98" font-family="Times,serif" font-weight="bold" font-size="14.00">marked that</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="811.62" y="-854.98" font-family="Times,serif" font-weight="bold" font-size="14.00">time as free</ns0:text>
+<ns0:text xml:space="preserve" text-anchor="start" x="811.62" y="-844.78" font-family="Times,serif" font-size="10.00">SCN-303</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge26" class="edge">
+<ns0:title>SCN-303-&gt;REQ-STK-303</ns0:title>
+<ns0:path fill="none" stroke="black" d="M884.87,-834.99C891.31,-821.3 896,-806.16 896,-791.11 896,-791.11 896,-791.11 896,-548.77 896,-533.48 890.38,-519.33 881.95,-506.7" />
+<ns0:polygon fill="black" stroke="black" points="876.08,-498.76 885.64,-504.12 878.32,-501.8 882.02,-506.8 882.02,-506.8 882.02,-506.8 878.32,-501.8 878.4,-509.47 876.08,-498.76" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="917.75" y="-664.89" font-family="Times,serif" font-size="14.00">satisfies</ns0:text>
+</ns0:g>
+
+<ns0:g id="edge27" class="edge">
+<ns0:title>SCN-303-&gt;REQ-SYS-303</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-dasharray="5,2" d="M803.23,-835.11C782.62,-810.63 757.67,-781 734.68,-753.69" />
+<ns0:polygon fill="black" stroke="black" points="728.4,-746.23 738.28,-750.99 730.83,-749.13 734.84,-753.88 734.84,-753.88 734.84,-753.88 730.83,-749.13 731.4,-756.78 728.4,-746.23" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="794.56" y="-785.06" font-family="Times,serif" font-size="14.00">traces to</ns0:text>
+</ns0:g>
+</ns0:g>
+</ns0:svg>
