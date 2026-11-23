@@ -81,7 +81,7 @@ ERROR: Need 'REQ-SYS-303' has schema violations:
   Schema message: [] has less than 1 item [sn_schema_violation.link_fail]
 ```
 
-In CI the self-test runs as its own step, which passes because it expects the failure; its log shows both errors. The "Check the slice" step then fails on the two known gaps (wrong-kind links). Link to the run: added once the branch is pushed.
+In CI the self-test runs as its own step, which passes because it expects the failure; its log shows both errors. The "Check the slice" step then fails on the two known gaps (wrong-kind links). First CI run: [#45161303245](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/actions/runs/45161303245). The self-test step passed with both errors in its log, and "Check the slice" failed on SCN-302 and SCN-303 only.
 
 ## Screenshots
 
