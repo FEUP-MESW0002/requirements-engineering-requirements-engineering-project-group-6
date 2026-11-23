@@ -87,7 +87,7 @@ Location: …/docs/scenarios.sdoc:7:1
 OK: both errors reported and the build failed
 ```
 
-The first error comes from the plugin, the second from StrictDoc's grammar check. In CI the self-test is its own step and passes because it expects the failures; "Check the slice" then fails on the two known gaps. First CI run: not yet pushed.
+The first error comes from the plugin, the second from StrictDoc's grammar check. In CI the self-test is its own step and passes because it expects the failures; "Check the slice" then fails on the two known gaps. First CI run: [#45164067440](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/actions/runs/45164067440). The self-test step passed with both errors in its log, and "Check the slice" failed on SCN-302 and SCN-303 only.
 
 ## Screenshots
 
