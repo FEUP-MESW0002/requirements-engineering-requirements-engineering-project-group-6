@@ -1,0 +1,7 @@
+# Follow Pohl wherever the course leaves the choice open
+
+Goals, scenarios and requirements are documented following Klaus Pohl, *Requirements Engineering: Fundamentals, Principles, and Techniques* (Springer, 2010), for everything the course doesn't fix. That covers the artefact types (goals, scenarios and solution-oriented requirements), their templates and attributes (Tab. 8-1, Tab. 11-2, ch. 18.3), the writing rules, the scenario dimensions, goal decomposition and dependencies, and the terms in `GLOSSARY.md`. Where the course sets an explicit rule, the course wins, because the course is what the group is graded on. We rejected following Pohl everywhere for that reason. We also rejected treating him as advice only, because the templates had grown ad hoc and members filled them in differently.
+
+Quotes from Pohl come from `docs/references/pohl-2010/`, verbatim and with page numbers. The book and its OCR text stay out of git. Every place we depart from Pohl is listed, with its reason, in `docs/12-documentation/divergences-from-pohl.md`, so that "following Pohl" stays checkable.
+
+The file track of [ADR-0004](0004-requirements-files-are-a-parallel-track.md) departs from the course in two places, on purpose: it keeps artefacts in files instead of issues, and it drops the stakeholder/system/quality split ([ADR-0005](0005-no-stakeholder-requirements-in-the-file-track.md)). The issue track keeps following the course.
