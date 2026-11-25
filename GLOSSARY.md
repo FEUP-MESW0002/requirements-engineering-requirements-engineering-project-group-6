@@ -16,6 +16,20 @@ _Avoid_: Worker
 A FEUP student who takes part as themselves and is not given the role of seeking or providing help, so their answers don't assume that students already do either.
 _Avoid_: Unbiased student, neutral student
 
+## Getting help
+
+**Help request**:
+What a student seeking help posts: what the task is, when it happens and how long it is expected to take. Before any offer is accepted, the student seeking help can withdraw it.
+_Avoid_: Request for help, post, task (the task is the work itself, not the post)
+
+**Offer**:
+A student providing help saying they will do the task in a help request. The student seeking help accepts or declines it.
+_Avoid_: Application, bid
+
+**Cancellation**:
+Either side pulling out after an offer has been accepted. Pulling out earlier is withdrawing a help request or not making an offer, not a cancellation.
+_Avoid_: Withdrawal (for after acceptance), no-show
+
 ## Session records
 
 **Elicitation record**:
