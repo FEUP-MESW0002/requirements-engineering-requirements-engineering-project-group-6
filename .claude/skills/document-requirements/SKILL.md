@@ -1,6 +1,6 @@
 ---
 name: document-requirements
-description: Write or review one goal, scenario or requirement in docs/12-documentation/, following Pohl (2010). Use when asked to write, add, draft, review or check a goal (G-n), scenario (S-n) or solution-oriented requirement (R-n) on the file track, or when a departure from Pohl is decided.
+description: Write or review one goal, scenario or requirement in docs/12-documentation/, following Pohl (2010). Use when asked to write or review a goal (G-n), scenario (S-n) or solution-oriented requirement (R-n), or when a departure from Pohl is decided.
 ---
 
 # Document requirements
@@ -26,7 +26,7 @@ All three kinds are also held to the ten **16.3 criteria**: `documentation.md`, 
 
 ## 1. Sync the issue mirror
 
-From the repo root run `scripts/sync-issues.py` (it reads GitHub with `gh` and writes only `docs/12-documentation/issues/`; `--docs DIR` points it at another folder). Done when it exits 0. If it lists artefacts citing an issue that changed, tell the user, and when you're reviewing one of them, treat the change as input to *Up to date*. If `gh` fails, say so and carry on with the mirror as it is.
+From the repo root run `scripts/sync-issues.py` (it reads GitHub with `gh` and writes only `docs/12-documentation/issues/`). Done when it exits 0. If it lists artefacts citing an issue that changed, tell the user, and when you're reviewing one of them, treat the change as input to *Up to date*. If `gh` fails, say so and carry on with the mirror as it is.
 
 ## 2a. Write
 

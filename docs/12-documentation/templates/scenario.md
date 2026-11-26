@@ -56,6 +56,17 @@ Quality requirements elicited from this scenario (Tab. 11-2 row 18); each names 
 :style: table
 ```
 
+## Relationships to other scenarios
+
+Its main scenario, or its alternatives and exceptions (Tab. 11-2 row 19); an alternative or exception names its main scenario under `:main_scenario:`.
+
+```{needtable}
+:types: scenario
+:filter: type == "scenario" and ("S-<n>" in main_scenario or "S-<n>" in main_scenario_back)
+:columns: id, title, variant
+:style: table
+```
+
 ## Supplementary information
 
 —

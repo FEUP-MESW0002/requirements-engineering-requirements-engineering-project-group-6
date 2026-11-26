@@ -21,7 +21,8 @@ requirement() {
 # run CASE EXPECTED-REGEX SETUP [CHECK]: builds a fresh tree changed by SETUP; EXPECTED-REGEX empty means it must build clean,
 # and then CHECK, if given, must succeed against the built HTML in $tmp/_build.
 run() {
-  tmp=$(mktemp -d); cp -R conf.py *.md goals scenarios requirements "$tmp"
+  # Only the frame, never real artefacts: a real G-1 would clash with the fixture G-1.
+  tmp=$(mktemp -d); cp conf.py *.md "$tmp"; for k in goals scenarios requirements; do mkdir "$tmp/$k"; cp "$k/README.md" "$tmp/$k"; done
   goal G-1 "Students get help in time" 's/^:decomposition: —$/:decomposition: AND/;s/^:areas:$/:areas: availability, payment/;s/^:issues:$/:issues: 42, 57/'
   goal G-2 "Requests get a reply quickly" 's/^:super_goal:$/:super_goal: G-1/'
   goal G-3 "Helpers say when they are free" 's/^:super_goal:$/:super_goal: G-1/'
@@ -65,6 +66,11 @@ run "requirement without a type fails" "R-1.*'req_type'" "requirement R-1 'Untyp
 run "requirement tracing to a requirement fails" "R-2.*traces_to" "requirement R-1 'A' functional S-1; requirement R-2 'B' functional R-1"
 run "no stakeholder-requirement kind exists" "stakeholder_requirement" \
   "requirement R-1 'A need' functional S-1 's/{requirement}/{stakeholder_requirement}/'"
+# S-2, an alternative to S-1, is in S-1's Relationships table and S-1 in S-2's (Tab. 11-2 row 19).
+rel() { perl -0ne 'exit !(m{Relationships to other scenarios.*?<tbody>(.*?)</tbody>}s && $1 =~ />\Q'"$2"'\E</)' "scenarios/$1.html"; }
+run "an alternative and its main scenario list each other" "" \
+  "scenario S-2 'Seeker gets a reply the next day' G-2 's/^:variant: .*/:variant: alternative/;s/^:main_scenario:$/:main_scenario: S-1/'" \
+  "rel S-1 S-2 && rel S-2 S-1 && ! rel S-1 S-1"
 # G-1 and G-3 have no scenario: listed on the Gaps page and outlined red in the graph; G-2 has S-1, so it's neither.
 red() { perl -0ne 'exit !/<(?:\w+:)?title>\Q'"$1"'\E<\/(?:\w+:)?title>\s*<[^>]*>\s*<[^>]*>\s*<(?:\w+:)?polygon [^>]*stroke="red"/' _images/*.svg; }
 gap() { perl -0ne 'exit !(m{<tbody>(.*?)</tbody>}s && $1 =~ />\Q'"$1"'\E</)' gaps.html; }
