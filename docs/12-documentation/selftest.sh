@@ -21,7 +21,8 @@ requirement() {
 # run CASE EXPECTED-REGEX SETUP [CHECK]: builds a fresh tree changed by SETUP; EXPECTED-REGEX empty means it must build clean,
 # and then CHECK, if given, must succeed against the built HTML in $tmp/_build.
 run() {
-  tmp=$(mktemp -d); cp -R conf.py *.md goals scenarios requirements "$tmp"
+  # Only the frame, never real artefacts: a real G-1 would clash with the fixture G-1.
+  tmp=$(mktemp -d); cp conf.py *.md "$tmp"; for k in goals scenarios requirements; do mkdir "$tmp/$k"; cp "$k/README.md" "$tmp/$k"; done
   goal G-1 "Students get help in time" 's/^:decomposition: —$/:decomposition: AND/;s/^:areas:$/:areas: availability, payment/;s/^:issues:$/:issues: 42, 57/'
   goal G-2 "Requests get a reply quickly" 's/^:super_goal:$/:super_goal: G-1/'
   goal G-3 "Helpers say when they are free" 's/^:super_goal:$/:super_goal: G-1/'
