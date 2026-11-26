@@ -85,14 +85,11 @@ needs_links = {
 # Rules the schema can't state: each fails the build under -W.
 needs_warnings_always_warn = True
 needs_warnings = {
-    "goal_without_name": 'type == "goal" and not title',
-    "goal_without_description": 'type == "goal" and not content.strip()',
     "goal_with_subgoals_but_no_decomposition": 'type == "goal" and super_goal_back and decomposition not in ("AND", "OR")',
-    "scenario_without_name": 'type == "scenario" and not title',
-    "scenario_without_description": 'type == "scenario" and not content.strip()',
     "scenario_without_goal": 'type == "scenario" and not satisfies',  # decision 21: a scenario satisfies at least one goal
-    "requirement_without_name": 'type == "requirement" and not title',
-    "requirement_without_description": 'type == "requirement" and not content.strip()',
     "requirement_without_trace": 'type == "requirement" and not traces_to',  # decision 21: traces to a scenario or goal
     "quality_requirement_without_property": 'type == "requirement" and req_type == "quality" and quality_property in ("", "—")',
 }
+for kind in ("goal", "scenario", "requirement"):  # basic attributes: a name and a description
+    needs_warnings[f"{kind}_without_name"] = f'type == "{kind}" and not title'
+    needs_warnings[f"{kind}_without_description"] = f'type == "{kind}" and not content.strip()'
