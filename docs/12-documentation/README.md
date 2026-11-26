@@ -1,24 +1,25 @@
 # Requirements documentation
 
-The system's goals and scenarios, documented following Pohl, *Requirements Engineering* (2010), as a parallel track to the requirement issues ([ADR-0004](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/docs/requirements-documentation/docs/adr/0004-requirements-files-are-a-parallel-track.md)). Terms follow the [glossary](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/docs/requirements-documentation/GLOSSARY.md). The decisions are in the [grilling record](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/docs/requirements-documentation/docs/grilling/2026-11-21-documenting-with-pohl.md).
+The system's goals, scenarios and solution-oriented requirements, documented following Pohl, *Requirements Engineering* (2010), as a parallel track to the requirement issues ([ADR-0004](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/docs/requirements-documentation/docs/adr/0004-requirements-files-are-a-parallel-track.md)). Terms follow the [glossary](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/docs/requirements-documentation/GLOSSARY.md). The decisions are in the [grilling record](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/docs/requirements-documentation/docs/grilling/2026-11-21-documenting-with-pohl.md).
 
-One file per goal in `goals/`, named `G-<n>-<slug>.md` and written from `templates/goal.md`, and one file per scenario in `scenarios/`, named `S-<n>-<slug>.md` and written from `templates/scenario.md`. The schema (attributes, allowed values, links) is declared once in `conf.py`.
+One file per goal in `goals/`, named `G-<n>-<slug>.md` and written from `templates/goal.md`, one file per scenario in `scenarios/`, named `S-<n>-<slug>.md` and written from `templates/scenario.md`, and one file per requirement in `requirements/`, named `R-<n>-<slug>.md` and written from `templates/requirement.md`. The schema (attributes, allowed values, links) is declared once in `conf.py`.
 
 ```{toctree}
 :glob:
 :maxdepth: 1
 goals/*
 scenarios/*
+requirements/*
 gaps
 divergences-from-pohl
 ```
 
-## Goals and scenarios
+## Trace graph
 
-Solid arrows point up from a sub-goal to its super-goal and from a scenario to the goals it satisfies; dashed arrows are other goal dependencies. Goals outlined in red have no scenario yet (see [Gaps](gaps.md)). GitHub shows this block as source; build the folder to see the drawing.
+Solid arrows point up from a sub-goal to its super-goal, from a scenario to the goals it satisfies and from a requirement to the scenarios or goals it was elicited from; dashed arrows are other goal dependencies. Goals outlined in red have no scenario yet (see [Gaps](gaps.md)). GitHub shows this block as source; build the folder to see the drawing.
 
 ```{needflow}
-:types: goal, scenario
+:types: goal, scenario, requirement
 :show_link_names:
 :highlight: type == "goal" and not satisfies_back
 :direction: up
@@ -40,12 +41,20 @@ Solid arrows point up from a sub-goal to its super-goal and from a scenario to t
 :style: table
 ```
 
+## Requirements
+
+```{needtable}
+:types: requirement
+:columns: id, title, req_type as "type", quality_property, traces_to as "elicited from", depends_on, negotiation, areas, issues
+:style: table
+```
+
 ## Build and check
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # plus Graphviz (`brew install graphviz`)
 PATH="$PWD/.venv/bin:$PATH" ./check.sh      # strict build to _build/html; fails on any schema problem
-PATH="$PWD/.venv/bin:$PATH" ./selftest.sh   # builds throwaway goals and scenarios and checks that each kind of error fails the build
+PATH="$PWD/.venv/bin:$PATH" ./selftest.sh   # builds throwaway goals, scenarios and requirements and checks that each kind of error fails the build
 ```
 
 CI runs the same two scripts on every push to `docs/requirements-documentation` that touches this folder, and uploads the HTML.

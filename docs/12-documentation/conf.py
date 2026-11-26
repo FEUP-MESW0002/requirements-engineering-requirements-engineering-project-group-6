@@ -1,4 +1,4 @@
-# The Pohl schema (grilling record 2026-11-21, decisions 13-17, 20-22), declared once. `sphinx-build -W` checks it.
+# The Pohl schema (grilling record 2026-11-21, decisions 13-22), declared once. `sphinx-build -W` checks it.
 project = "Requirements documentation (Pohl)"
 root_doc = "README"
 extensions = ["myst_parser", "sphinx_needs", "sphinx.ext.graphviz"]
@@ -40,6 +40,12 @@ needs_fields = {
     "interaction": choice("system-internal", "interaction", "context"),
     "state": choice("current", "desired"),
     "purpose": choice("descriptive", "exploratory", "explanatory"),
+    # Requirement attributes (decision 18; Tab. 18-2, Definitions 2-3 to 2-5): no stakeholder type (ADR-0005)
+    "req_type": {"schema": {"type": "string", "enum": ["functional", "quality", "constraint"]}},
+    "quality_property": optional_text,  # quality requirements only, e.g. a Tab. 2-1 property such as availability
+    "context_facet": {"schema": {"type": "array", "items": {"type": "string", "enum": [
+        "subject", "usage", "IT system", "development"]}}},
+    "reason": optional_text,
     # Every artefact (decisions 14, 15)
     "areas": {"schema": {"type": "array", "items": {"type": "string", "enum": [
         "trust-and-safety", "ratings", "availability", "channel", "needs", "payment"]}}},
@@ -57,6 +63,10 @@ needs_types = [
      "fields": {name: {"nullable": False} for name in ("source", "responsible", "goal_satisfaction", "variant")},
      "links": {"satisfies": goal,  # at least one: needs_warnings below, the schema skips empty links
                "main_scenario": {"target_types": ["scenario"], "schema": {"maxItems": 1}}}},
+    {"directive": "requirement", "title": "Requirement", "prefix": "R-", "color": "#C4A7E7", "id_regex": r"R-",
+     "fields": {name: {"nullable": False} for name in ("source", "responsible", "req_type")},
+     "links": {"traces_to": {"target_types": ["goal", "scenario"]},  # at least one: needs_warnings below
+               "depends_on": {"target_types": ["requirement"]}}},
 ]
 
 needs_links = {
@@ -67,6 +77,8 @@ needs_links = {
     "conflicts_with": {"incoming": "conflicts with", "outgoing": "conflicts with", "color": "#D20F39"},
     "satisfies": {"incoming": "scenarios", "outgoing": "goals", "color": "#56949F"},
     "main_scenario": {"incoming": "alternatives and exceptions", "outgoing": "main scenario", "color": "#907AA9"},
+    "traces_to": {"incoming": "requirements", "outgoing": "elicited from", "color": "#907AA9"},
+    "depends_on": {"incoming": "needed by", "outgoing": "depends on", "color": "#286983", "style": "dashed"},
     "equivalent_to": {"incoming": "equivalent to", "outgoing": "equivalent to", "color": "#888888"},
 }
 
@@ -79,4 +91,8 @@ needs_warnings = {
     "scenario_without_name": 'type == "scenario" and not title',
     "scenario_without_description": 'type == "scenario" and not content.strip()',
     "scenario_without_goal": 'type == "scenario" and not satisfies',  # decision 21: a scenario satisfies at least one goal
+    "requirement_without_name": 'type == "requirement" and not title',
+    "requirement_without_description": 'type == "requirement" and not content.strip()',
+    "requirement_without_trace": 'type == "requirement" and not traces_to',  # decision 21: traces to a scenario or goal
+    "quality_requirement_without_property": 'type == "requirement" and req_type == "quality" and quality_property in ("", "—")',
 }

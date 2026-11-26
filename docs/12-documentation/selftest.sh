@@ -12,11 +12,16 @@ scenario() {
     -e "s/^:goal_satisfaction: .*/:goal_satisfaction: positive/" -e "s/^:variant: .*/:variant: main/" ${4:+-e "$4"} \
     templates/scenario.md > "$tmp/scenarios/$1.md"
 }
+# requirement ID NAME TYPE TRACES [extra-sed]: writes requirements/ID.md from the template, of TYPE, tracing to TRACES.
+requirement() {
+  sed -e "s/R-<n>/$1/g" -e "s/<Name>/$2/g" -e "s/^:req_type: .*/:req_type: $3/" -e "s/^:traces_to: .*/:traces_to: $4/" \
+    ${5:+-e "$5"} templates/requirement.md > "$tmp/requirements/$1.md"
+}
 
 # run CASE EXPECTED-REGEX SETUP [CHECK]: builds a fresh tree changed by SETUP; EXPECTED-REGEX empty means it must build clean,
 # and then CHECK, if given, must succeed against the built HTML in $tmp/_build.
 run() {
-  tmp=$(mktemp -d); mkdir "$tmp/goals" "$tmp/scenarios"; cp conf.py *.md "$tmp"
+  tmp=$(mktemp -d); cp -R conf.py *.md goals scenarios requirements "$tmp"
   goal G-1 "Students get help in time" 's/^:decomposition: —$/:decomposition: AND/;s/^:areas:$/:areas: availability, payment/;s/^:issues:$/:issues: 42, 57/'
   goal G-2 "Requests get a reply quickly" 's/^:super_goal:$/:super_goal: G-1/'
   goal G-3 "Helpers say when they are free" 's/^:super_goal:$/:super_goal: G-1/'
@@ -48,6 +53,18 @@ run "scenario missing goal satisfaction fails" "S-1.*goal_satisfaction" "sed -i.
 run "scenario missing variant fails" "S-1.*'variant'" "sed -i.bak '/^:variant:/d' \$tmp/scenarios/S-1.md"
 run "scenario value outside its list fails" "S-1.*goal_satisfaction.*heroic|heroic.*goal_satisfaction" "sed -i.bak 's/^:goal_satisfaction: .*/:goal_satisfaction: heroic/' \$tmp/scenarios/S-1.md"
 run "scenario satisfying a scenario fails" "S-2.*satisfies" "scenario S-2 'Helper replies late' S-1"
+# R-1 shows under S-1 in the trace graph and on S-1's page; R-2, a quality requirement, is in S-1's Qualities table (Tab. 11-2 row 18).
+run "requirements written from the template build, under their scenario" "" \
+  "requirement R-1 'Seeker sees the reply' functional S-1; requirement R-2 'Reply within an hour' quality S-1 's/^:quality_property: .*/:quality_property: availability/'" \
+  "grep -q 'R-1-&gt;S-1' _images/*.svg && grep -q 'requirements: <span class=\"traces_to\"><span><a [^>]*href=\"../requirements/R-1.html' scenarios/S-1.html && perl -0ne 'exit !(m{Qualities.*?<tbody>(.*?)</tbody>}s && \$1 =~ />R-2</ && \$1 !~ />R-1</)' scenarios/S-1.html"
+run "requirement tracing to a goal builds" "" "requirement R-1 'Helpers set hours' functional G-3"
+run "requirement that traces to nothing fails" "requirement_without_trace.*R-1" "requirement R-1 'Orphan' functional ''"
+run "quality requirement without its property fails" "quality_requirement_without_property.*R-1" "requirement R-1 'Fast' quality S-1"
+run "requirement type outside the list fails" "R-1.*req_type.*stakeholder|stakeholder.*req_type" "requirement R-1 'A need' stakeholder S-1"
+run "requirement without a type fails" "R-1.*'req_type'" "requirement R-1 'Untyped' functional S-1 '/^:req_type:/d'"
+run "requirement tracing to a requirement fails" "R-2.*traces_to" "requirement R-1 'A' functional S-1; requirement R-2 'B' functional R-1"
+run "no stakeholder-requirement kind exists" "stakeholder_requirement" \
+  "requirement R-1 'A need' functional S-1 's/{requirement}/{stakeholder_requirement}/'"
 # G-1 and G-3 have no scenario: listed on the Gaps page and outlined red in the graph; G-2 has S-1, so it's neither.
 red() { perl -0ne 'exit !/<(?:\w+:)?title>\Q'"$1"'\E<\/(?:\w+:)?title>\s*<[^>]*>\s*<[^>]*>\s*<(?:\w+:)?polygon [^>]*stroke="red"/' _images/*.svg; }
 gap() { perl -0ne 'exit !(m{<tbody>(.*?)</tbody>}s && $1 =~ />\Q'"$1"'\E</)' gaps.html; }
