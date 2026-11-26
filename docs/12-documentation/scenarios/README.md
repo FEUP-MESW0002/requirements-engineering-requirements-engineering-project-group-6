@@ -1,0 +1,3 @@
+# Writing a scenario
+
+One file per scenario, named `S-<n>-<slug>.md`, copied from `../templates/scenario.md` (Pohl's Tab. 11-2). IDs are never reused. Fill the basic attributes first (identifier, name, source, responsible stakeholder, short description, goal satisfaction, variant) and relate the scenario to the goals it satisfies (Hint 11-3); leave the others "—" until a later pass. Goal satisfaction (positive, allowed negative, forbidden negative or misuse) and variant (main, alternative or exception) are required; the other scenario types are optional. Pohl's eleven rules also apply to a narrative, except numbering each step. Pohl's rules for scenarios are quoted in `docs/references/pohl-2010/scenarios.md`.
