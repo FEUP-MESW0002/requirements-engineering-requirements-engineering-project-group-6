@@ -39,3 +39,13 @@ _Avoid_: Minutes, workshop notes
 **Observer's record**:
 The observer's notes from a session: how we asked questions, what we missed, and anything stakeholders said that the recorders didn't capture. It sits beside the transcript or elicitation record, and findings may cite it ("Obs ~09:53"); a reflection is never a source.
 _Avoid_: Observer notes, observer's reflection, live notes
+
+## Requirements quality
+
+**Quality check**:
+An agent's check of requirements artefacts against Pohl's documentation rules and quality criteria. It covers what can be judged from the text, and names the criteria it couldn't check, such as whether an artefact is correct or agreed. It isn't validation, which needs stakeholders.
+_Avoid_: Health check, validation, audit
+
+**Template suggestion**:
+A proposed change to one of the team's issue templates, raised when Pohl needs information the template has no field for, or defines a field differently. The team decides on each one; nobody edits a template because of it alone.
+_Avoid_: Template change, template fix
