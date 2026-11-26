@@ -21,4 +21,4 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 
 ### Requirements documentation
 
-To write or review a goal, scenario or requirement in `docs/12-documentation/`, or record a departure from Pohl, use the `document-requirements` skill (`.claude/skills/document-requirements/SKILL.md`).
+See the `document-requirements` skill.
