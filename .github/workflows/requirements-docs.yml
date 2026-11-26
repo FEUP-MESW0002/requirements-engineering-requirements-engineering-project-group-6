@@ -3,7 +3,7 @@ name: requirements docs
 on:
   push:
     branches: [docs/requirements-documentation]
-    paths: [docs/12-documentation/**, .github/workflows/requirements-docs.yml]
+    paths: [docs/12-documentation/**, scripts/**, .github/workflows/requirements-docs.yml]
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -21,6 +21,8 @@ jobs:
         run: ./selftest.sh
       - name: Check the documentation
         run: ./check.sh
+      - name: Test the issue mirror sync
+        run: python3 ../../scripts/test_sync_issues.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
