@@ -10,6 +10,7 @@ One file per goal in `goals/`, named `G-<n>-<slug>.md` and written from `templat
 goals/*
 scenarios/*
 gaps
+divergences-from-pohl
 ```
 
 ## Goals and scenarios
@@ -48,3 +49,14 @@ PATH="$PWD/.venv/bin:$PATH" ./selftest.sh   # builds throwaway goals and scenari
 ```
 
 CI runs the same two scripts on every push to `docs/requirements-documentation` that touches this folder, and uploads the HTML.
+
+## Issue mirror
+
+`issues/<number>.md` holds a read-only copy of each goal, scenario and requirement issue, closed ones included: the issue body under a table with its number, title, state, labels, parent issue, sub-issues and last update. Cite an issue by number under an artefact's Related issues (`:issues:`), and edit the issue on GitHub, never its copy. The build skips this folder.
+
+```sh
+scripts/sync-issues.py                           # from the repo root: refresh the mirror with gh, then list the artefacts citing an issue that changed
+python3 -m unittest scripts/test_sync_issues.py  # checks the sync against a fixture
+```
+
+The script reads the issues and never writes to GitHub or to the artefacts. Run it by hand or from the skill, not from a GitHub Action.
