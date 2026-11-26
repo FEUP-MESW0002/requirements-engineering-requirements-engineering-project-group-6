@@ -1,6 +1,6 @@
 # G-<n>: <Name>
 
-<!-- Copy to goals/G-<n>-<slug>.md. Fill the basic attributes (source, responsible, description) first; leave the others "—" until a later pass. Rules: docs/references/pohl-2010/goals.md -->
+<!-- Copy to goals/G-<n>-<slug>.md. Fill the basic attributes (source, responsible, description) first; leave the others "—" until a later pass. Scenarios (Tab. 8-1 row 16) link here from their own files. Rules: docs/references/pohl-2010/goals.md -->
 
 ```{goal} <Name>
 :id: G-<n>

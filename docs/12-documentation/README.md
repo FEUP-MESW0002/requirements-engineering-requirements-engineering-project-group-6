@@ -1,22 +1,25 @@
 # Requirements documentation
 
-The system's goals, documented following Pohl, *Requirements Engineering* (2010), as a parallel track to the requirement issues ([ADR-0004](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/docs/requirements-documentation/docs/adr/0004-requirements-files-are-a-parallel-track.md)). Terms follow the [glossary](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/docs/requirements-documentation/GLOSSARY.md). The decisions are in the [grilling record](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/docs/requirements-documentation/docs/grilling/2026-11-21-documenting-with-pohl.md).
+The system's goals and scenarios, documented following Pohl, *Requirements Engineering* (2010), as a parallel track to the requirement issues ([ADR-0004](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/docs/requirements-documentation/docs/adr/0004-requirements-files-are-a-parallel-track.md)). Terms follow the [glossary](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/docs/requirements-documentation/GLOSSARY.md). The decisions are in the [grilling record](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/docs/requirements-documentation/docs/grilling/2026-11-21-documenting-with-pohl.md).
 
-One file per goal in `goals/`, named `G-<n>-<slug>.md` and written from the goal template, `templates/goal.md`. The schema (attributes, allowed values, links) is declared once in `conf.py`.
+One file per goal in `goals/`, named `G-<n>-<slug>.md` and written from `templates/goal.md`, and one file per scenario in `scenarios/`, named `S-<n>-<slug>.md` and written from `templates/scenario.md`. The schema (attributes, allowed values, links) is declared once in `conf.py`.
 
 ```{toctree}
 :glob:
 :maxdepth: 1
 goals/*
+scenarios/*
+gaps
 ```
 
-## Goal tree
+## Goals and scenarios
 
-Solid arrows point up from a sub-goal to its super-goal; dashed arrows are other goal dependencies. GitHub shows this block as source; build the folder to see the drawing.
+Solid arrows point up from a sub-goal to its super-goal and from a scenario to the goals it satisfies; dashed arrows are other goal dependencies. Goals outlined in red have no scenario yet (see [Gaps](gaps.md)). GitHub shows this block as source; build the folder to see the drawing.
 
 ```{needflow}
-:types: goal
+:types: goal, scenario
 :show_link_names:
+:highlight: type == "goal" and not satisfies_back
 :direction: up
 ```
 
@@ -24,7 +27,15 @@ Solid arrows point up from a sub-goal to its super-goal; dashed arrows are other
 
 ```{needtable}
 :types: goal
-:columns: id, title, level, decomposition, super_goal, super_goal_back as "sub-goals", negotiation, areas, issues
+:columns: id, title, level, decomposition, super_goal, super_goal_back as "sub-goals", satisfies_back as "scenarios", negotiation, areas, issues
+:style: table
+```
+
+## Scenarios
+
+```{needtable}
+:types: scenario
+:columns: id, title, goal_satisfaction, variant, satisfies as "goals", main_scenario, negotiation, areas, issues
 :style: table
 ```
 
@@ -33,7 +44,7 @@ Solid arrows point up from a sub-goal to its super-goal; dashed arrows are other
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # plus Graphviz (`brew install graphviz`)
 PATH="$PWD/.venv/bin:$PATH" ./check.sh      # strict build to _build/html; fails on any schema problem
-PATH="$PWD/.venv/bin:$PATH" ./selftest.sh   # builds throwaway goals and checks that each kind of error fails the build
+PATH="$PWD/.venv/bin:$PATH" ./selftest.sh   # builds throwaway goals and scenarios and checks that each kind of error fails the build
 ```
 
 CI runs the same two scripts on every push to `docs/requirements-documentation` that touches this folder, and uploads the HTML.

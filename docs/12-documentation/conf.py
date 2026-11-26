@@ -1,4 +1,4 @@
-# The Pohl schema (grilling record 2026-11-21, decisions 13-16, 20-21), declared once. `sphinx-build -W` checks it.
+# The Pohl schema (grilling record 2026-11-21, decisions 13-17, 20-22), declared once. `sphinx-build -W` checks it.
 project = "Requirements documentation (Pohl)"
 root_doc = "README"
 extensions = ["myst_parser", "sphinx_needs", "sphinx.ext.graphviz"]
@@ -32,6 +32,14 @@ needs_fields = {
     "decomposition": choice("AND", "OR"),
     "negotiation": {"schema": {"type": "string", "enum": ["unknown", "conflicting", "in agreement", "agreed"]},
                     "default": "in agreement"},
+    # Scenario type (Tab. 11-2 row 11, decision 17): goal satisfaction and variant are required, the rest optional
+    "goal_satisfaction": {"schema": {"type": "string", "enum": [
+        "positive", "allowed negative", "forbidden negative", "misuse"]}},
+    "variant": {"schema": {"type": "string", "enum": ["main", "alternative", "exception"]}},
+    "abstraction": choice("instance", "type"),
+    "interaction": choice("system-internal", "interaction", "context"),
+    "state": choice("current", "desired"),
+    "purpose": choice("descriptive", "exploratory", "explanatory"),
     # Every artefact (decisions 14, 15)
     "areas": {"schema": {"type": "array", "items": {"type": "string", "enum": [
         "trust-and-safety", "ratings", "availability", "channel", "needs", "payment"]}}},
@@ -45,6 +53,10 @@ needs_types = [
      "links": {"super_goal": {**goal, "schema": {"maxItems": 1}},
                "requires": goal, "supports": goal, "obstructs": goal,
                "conflicts_with": goal, "equivalent_to": goal}},
+    {"directive": "scenario", "title": "Scenario", "prefix": "S-", "color": "#9CCFD8", "id_regex": r"S-",
+     "fields": {name: {"nullable": False} for name in ("source", "responsible", "goal_satisfaction", "variant")},
+     "links": {"satisfies": goal,  # at least one: needs_warnings below, the schema skips empty links
+               "main_scenario": {"target_types": ["scenario"], "schema": {"maxItems": 1}}}},
 ]
 
 needs_links = {
@@ -53,6 +65,8 @@ needs_links = {
     "supports": {"incoming": "supported by", "outgoing": "supports", "color": "#40A02B", "style": "dashed"},
     "obstructs": {"incoming": "obstructed by", "outgoing": "obstructs", "color": "#D20F39", "style": "dashed"},
     "conflicts_with": {"incoming": "conflicts with", "outgoing": "conflicts with", "color": "#D20F39"},
+    "satisfies": {"incoming": "scenarios", "outgoing": "goals", "color": "#56949F"},
+    "main_scenario": {"incoming": "alternatives and exceptions", "outgoing": "main scenario", "color": "#907AA9"},
     "equivalent_to": {"incoming": "equivalent to", "outgoing": "equivalent to", "color": "#888888"},
 }
 
@@ -62,4 +76,7 @@ needs_warnings = {
     "goal_without_name": 'type == "goal" and not title',
     "goal_without_description": 'type == "goal" and not content.strip()',
     "goal_with_subgoals_but_no_decomposition": 'type == "goal" and super_goal_back and decomposition not in ("AND", "OR")',
+    "scenario_without_name": 'type == "scenario" and not title',
+    "scenario_without_description": 'type == "scenario" and not content.strip()',
+    "scenario_without_goal": 'type == "scenario" and not satisfies',  # decision 21: a scenario satisfies at least one goal
 }

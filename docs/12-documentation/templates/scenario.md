@@ -1,0 +1,60 @@
+# S-<n>: <Name>
+
+<!-- Copy to scenarios/S-<n>-<slug>.md. Fill the basic attributes (source, responsible, short description, goal satisfaction, variant, goals) first; leave the others "—" until a later pass. Rules: docs/references/pohl-2010/scenarios.md -->
+
+```{scenario} <Name>
+:id: S-<n>
+:source: <stakeholder, document or system the scenario comes from>
+:responsible: <team member who owns this scenario>
+:authors: —
+:priority: —
+:criticality: —
+:using: —
+:goal_satisfaction: <positive | allowed negative | forbidden negative | misuse>
+:variant: <main | alternative | exception>
+:abstraction: —
+:interaction: —
+:state: —
+:purpose: —
+:negotiation: in agreement
+:satisfies: <G-n, the goal(s) the scenario satisfies or fails to satisfy>
+:main_scenario:
+:areas:
+:issues:
+
+<Short description, about a quarter page.>
+```
+
+## Actors
+
+<Primary actor, then the other actors.>
+
+## Precondition
+
+—
+
+## Postcondition
+
+—
+
+## Result
+
+—
+
+## Scenario steps
+
+<Numbered steps, one interaction each, following Pohl's eleven rules.>
+
+## Qualities
+
+—
+
+## Supplementary information
+
+—
+
+## Changelog
+
+| Version | Date | Change | Author |
+|---|---|---|---|
+| v0.1 | YYYY-MM-DD | Created | |
