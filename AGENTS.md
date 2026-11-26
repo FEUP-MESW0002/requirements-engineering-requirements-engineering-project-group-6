@@ -18,3 +18,7 @@ Uses the five default triage labels (`needs-triage`, `needs-info`, `ready-for-ag
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+### Requirements documentation
+
+To write or review a goal, scenario or requirement in `docs/12-documentation/`, or record a departure from Pohl, use the `document-requirements` skill (`.claude/skills/document-requirements/SKILL.md`).
