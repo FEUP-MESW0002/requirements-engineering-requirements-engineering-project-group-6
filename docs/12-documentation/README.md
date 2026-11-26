@@ -8,6 +8,7 @@ One file per goal in `goals/`, named `G-<n>-<slug>.md` and written from the goal
 :glob:
 :maxdepth: 1
 goals/*
+divergences-from-pohl
 ```
 
 ## Goal tree
