@@ -47,7 +47,14 @@
 
 ## Qualities
 
-—
+Quality requirements elicited from this scenario (Tab. 11-2 row 18); each names the scenario under `:traces_to:`.
+
+```{needtable}
+:types: requirement
+:filter: req_type == "quality" and "S-<n>" in traces_to
+:columns: id, title, quality_property
+:style: table
+```
 
 ## Supplementary information
 
