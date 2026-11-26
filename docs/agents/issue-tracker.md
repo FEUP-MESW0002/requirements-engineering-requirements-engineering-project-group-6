@@ -19,6 +19,7 @@ Infer the repo from `git remote -v`; `gh` does this automatically when run insid
 An issue labelled `type:goal`, `type:req-*`, `type:scenario` or `type:task` is a requirements artifact, not a work ticket.
 
 - **Never close one to mark work done.** Its lifecycle is the `status:*` label and the board's Status, and the board's views hide closed issues. Only work tickets (the ones that ask for artifacts to be written) get closed. If asked to close an artifact, say what it is and confirm first.
+- **Set its milestone** to the version in its newest changelog row (`gh issue edit <n> --milestone v0.1`).
 - **Put every new one on the board**, project 24 "Group 6: requirements" (`gh project item-add 24 --owner FEUP-MESW0002 --url <issue-url>`), and set its fields with `gh project item-edit`: Status to match the `status:*` label, Kind (Goal, Requirement, Scenario or Task), and Source to the IDs in its Source section, comma-separated (e.g. `W-12, F-I12-03`).
 
 ## Pull requests as a triage surface
