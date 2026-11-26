@@ -1,2 +1,6 @@
 .DS_Store
 build/
+
+# Copyrighted books, their OCR text and excerpts stay local
+docs/books/
+/The_Requirements_Engineering_Framework.pdf
