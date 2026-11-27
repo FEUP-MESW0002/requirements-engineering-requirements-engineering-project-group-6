@@ -6,6 +6,8 @@ You get three images of the spread:
 - `SPREAD-left.png`: the left page, LEFT_PAGE, at a readable size.
 - `SPREAD-right.png`: the right page, RIGHT_PAGE, at a readable size.
 
+Read only these three files. Do not crop, zoom, convert or write any file, and run no commands: the images are large enough to read.
+
 Each half overlaps the other page a little at its inner edge. Text cut off at that edge belongs to the other page: never transcribe it twice.
 
 Rules:

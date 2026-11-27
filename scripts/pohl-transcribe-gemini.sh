@@ -17,10 +17,11 @@ mkdir -p "$out"
 "$here/pohl-render.sh" "$first" "$last" "$img" | while read -r spread; do
   [ -s "$out/$spread.md" ] && { echo "skip $spread"; continue; }
   pages=${spread#pp-}
-  prompt=$(sed -e "s|SPREAD|$img/$spread|g" -e "s|LEFT_PAGE|${pages%-*}|g" -e "s|RIGHT_PAGE|${pages#*-}|g" "$here/pohl-transcribe-prompt.md")
+  # Bare file names, run from $img: the model mistyped the long absolute path and got denied.
+  prompt=$(sed -e "s|SPREAD|$spread|g" -e "s|LEFT_PAGE|${pages%-*}|g" -e "s|RIGHT_PAGE|${pages#*-}|g" "$here/pohl-transcribe-prompt.md")
   # agy takes the prompt as the argument right after -p, so -p comes last.
   # Models sometimes wrap the reply in a code fence despite the prompt.
-  agy --model "$model" --add-dir "$img" --print-timeout 600s -p "$prompt" </dev/null \
+  (cd "$img" && agy --model "$model" --add-dir "$img" --print-timeout 600s -p "$prompt" </dev/null) \
     | sed -e '1{/^```/d;}' -e '${/^```$/d;}' > "$out/$spread.md.tmp" || true
   if grep -q "^<!-- p. ${pages%-*} -->" "$out/$spread.md.tmp"; then
     mv "$out/$spread.md.tmp" "$out/$spread.md"; echo "done $spread"
