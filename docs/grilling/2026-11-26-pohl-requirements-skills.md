@@ -2,7 +2,7 @@
 
 2026-11-25/26. Question: how to use Klaus Pohl, *Requirements Engineering* (2010), to build Claude skills that help add goals, scenarios and requirements of good quality to the group's project, and that run quality checks on them. Terms follow [GLOSSARY.md](../../GLOSSARY.md).
 
-This session supersedes decision 23 of [the 2026-11-21 grilling](2026-11-21-documenting-with-pohl.md) (on branch `docs/requirements-documentation`), which planned one `document-requirements` skill for the file track, and brings checking, deferred there, back into scope as the **quality check**. Tickets #78–#86 of that session are done; their output is reused where noted below.
+This session supersedes decision 23 of [the 2026-11-21 grilling](2026-11-21-documenting-with-pohl.md), which planned one `document-requirements` skill for the file track, and brings checking, deferred there, back into scope as the **quality check**. Tickets #78–#86 of that session are done; their output is reused where noted below.
 
 ## Decisions
 
