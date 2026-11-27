@@ -1,7 +1,7 @@
 export const meta = {
   name: 'pohl-transcribe',
   description: "Transcribe spreads of Pohl's book to Markdown with Claude Haiku, one agent per spread",
-  whenToUse: "Transcribing a page range of Pohl's scanned book (decisions 1-2 of docs/grilling/2026-11-26-pohl-requirements-skills.md). args: {root, books, first, last, outDir} — root: repo checkout holding scripts/; books: folder with the PDF and pohl-2010-ocr/; first/last: book pages (a spread is included when either page is in range; front matter counts as page 0); outDir: where pp-X-Y.md files go. Spreads whose file already exists are skipped.",
+  whenToUse: "Transcribing a page range of Pohl's scanned book (decisions 1-2 of docs/grilling/2026-11-26-pohl-requirements-skills.md). args: {root, books, first, last, outDir} — root: repo checkout holding scripts/; books: folder with the PDF; first/last: book pages (a spread is included when either page is in range; front matter counts as page 0); outDir: where pp-X-Y.md files go. Spreads whose file already exists are skipped.",
   phases: [
     { title: 'Render', detail: 'scripts/pohl-render.sh lists the spreads and renders their images' },
     { title: 'Transcribe', detail: 'one Haiku agent per spread', model: 'haiku' },
