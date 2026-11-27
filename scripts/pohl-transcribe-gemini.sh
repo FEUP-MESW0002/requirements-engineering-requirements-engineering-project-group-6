@@ -21,8 +21,11 @@ mkdir -p "$out"
   prompt=$(sed -e "s|SPREAD|$spread|g" -e "s|LEFT_PAGE|${pages%-*}|g" -e "s|RIGHT_PAGE|${pages#*-}|g" "$here/pohl-transcribe-prompt.md")
   # agy takes the prompt as the argument right after -p, so -p comes last.
   # Models sometimes wrap the reply in a code fence despite the prompt.
-  (cd "$img" && agy --model "$model" --add-dir "$img" --print-timeout 600s -p "$prompt" </dev/null) \
-    | sed -e '1{/^```/d;}' -e '${/^```$/d;}' > "$out/$spread.md.tmp" || true
+  # agy can hang past --print-timeout on a stuck MCP server from the user's config; perl's alarm kills it.
+  # Its reply goes to a file, not a pipe, so an orphaned MCP child can't hold the pipe open.
+  (cd "$img" && perl -e 'alarm shift; exec @ARGV' 900 agy --model "$model" --add-dir "$img" --print-timeout 600s -p "$prompt" </dev/null) \
+    > "$out/$spread.md.raw" || true
+  sed -e '1{/^```/d;}' -e '${/^```$/d;}' "$out/$spread.md.raw" > "$out/$spread.md.tmp"; rm -f "$out/$spread.md.raw"
   if grep -q "^<!-- p. ${pages%-*} -->" "$out/$spread.md.tmp"; then
     mv "$out/$spread.md.tmp" "$out/$spread.md"; echo "done $spread"
   else
