@@ -9,3 +9,15 @@ Build and check the [elicitation docs](../docs/11-requirements-elicitation/).
 | [`check-elicitation.py`](check-elicitation.py) | Checks that quotes match the transcripts and that links resolve. Exits 1 on any problem. |
 
 They need bash, perl, awk and Python 3, and run from any directory. `build/` is not tracked.
+
+## Transcribing Pohl's book
+
+Decisions 1–2 of the [Pohl grilling](../docs/grilling/2026-11-26-pohl-requirements-skills.md). The book, its OCR and the transcription live in `docs/books/`, which is gitignored; set `POHL_BOOKS` when the book is in another checkout.
+
+| Script | What it does |
+|---|---|
+| [`pohl-render.sh`](pohl-render.sh) `FIRST LAST` | Renders the spreads whose first page is in `FIRST..LAST` to `docs/books/pohl-2010-img/`: the spread plus each page. Uses the OCR headers in `docs/books/pohl-2010-ocr/` to find each spread's PDF page. |
+| [`pohl-transcribe-gemini.sh`](pohl-transcribe-gemini.sh) `FIRST LAST OUTDIR [MODEL]` | Transcribes those spreads with Gemini through the Antigravity CLI (`agy`), one `pp-X-Y.md` per spread. Skips spreads already done. |
+| [`pohl-transcribe-prompt.md`](pohl-transcribe-prompt.md) | The transcription rules, shared with the Haiku workflow `.claude/workflows/pohl-transcribe.js`. |
+
+They need `pdftoppm` (poppler) and `magick` (ImageMagick).
