@@ -2,7 +2,7 @@
 # Transcribe the spreads of Pohl's book with a page in FIRST..LAST with Gemini, through the Antigravity CLI.
 # Usage: scripts/pohl-transcribe-gemini.sh FIRST LAST [OUTDIR] [MODEL]
 # Writes OUTDIR/pp-X-Y.md per spread (default docs/books/pohl-2010-md) and skips a spread whose file already exists,
-# so a stopped run resumes. A reply without the page marker (a refusal, an error) is kept as pp-X-Y.md.rejected.
+# so a stopped run resumes. A reply without both page markers, or with a refusal, is kept as pp-X-Y.md.rejected.
 # MODEL defaults to gemini-3.8-flash-medium; `agy models` lists the others. See scripts/pohl-transcribe-prompt.md.
 set -euo pipefail
 
@@ -26,7 +26,9 @@ mkdir -p "$out"
   (cd "$img" && perl -e 'alarm shift; exec @ARGV' 900 agy --model "$model" --add-dir "$img" --print-timeout 600s -p "$prompt" </dev/null) \
     > "$out/$spread.md.raw" || true
   sed -e '1{/^```/d;}' -e '${/^```$/d;}' "$out/$spread.md.raw" > "$out/$spread.md.tmp"; rm -f "$out/$spread.md.raw"
-  if grep -q "^<!-- p. ${pages%-*} -->" "$out/$spread.md.tmp"; then
+  # A refusal can follow a page marker, so require both markers and no refusal.
+  if grep -q "^<!-- p. ${pages%-*} -->" "$out/$spread.md.tmp" && grep -q "^<!-- p. ${pages#*-} -->" "$out/$spread.md.tmp" \
+     && ! grep -qi "verbatim transcription" "$out/$spread.md.tmp"; then
     mv "$out/$spread.md.tmp" "$out/$spread.md"; echo "done $spread"
   else
     mv "$out/$spread.md.tmp" "$out/$spread.md.rejected"; echo "REJECTED $spread: see $out/$spread.md.rejected" >&2
