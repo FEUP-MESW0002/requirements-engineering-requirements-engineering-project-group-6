@@ -73,5 +73,5 @@ This session supersedes decision 23 of [the 2026-11-21 grilling](2026-11-21-docu
 
 ## Open
 
-- Which model wins the bake-off.
+- ~~Which model wins the bake-off.~~ Settled 2026-11-27 (#123): **Gemini 3.8 Flash** (medium), through `scripts/pohl-transcribe-gemini.sh`. It transcribed all three spreads with no content errors. Haiku 5.5 refused two of the three (pp. 104–105, 106–107) as copyrighted text; on pp. 340–341, the one it transcribed, it matched Gemini word for word. A whole-book run with Haiku would leave gaps. The comparison is in the ignored `docs/books/pohl-2010-bakeoff/comparison.md`.
 - Whether Alef commits the transcribed pages (decision 3). That is a copyright question for the group: the repo is private, with 7 collaborators.
