@@ -122,15 +122,15 @@ A documented goal, scenario or requirement: one of the team's issues made from t
 _Avoid_: Ticket
 
 **Area**:
-A theme used to tag requirements artefacts, such as availability or ratings, as an `area:` label. An artefact may have several.
+A theme used to tag requirements artefacts, such as availability or payment, as an `area:` label. An artefact may have several.
 _Avoid_: Category
 
 **Responsible stakeholder**:
-The team member who owns a requirements artefact and keeps it up to date.
+The team member who owns a requirements artefact and keeps it up to date: the template's Author / Responsible field.
 _Avoid_: Owner, assignee
 
 **Negotiation status**:
-How far the team agrees on a requirements artefact: unknown, conflicting (someone objects to it), in agreement (agreement is still being reached) or agreed. The values are Pohl's, which is why "in agreement" doesn't yet mean settled.
+How far the team agrees on a requirements artefact: unknown, conflicting (someone objects to it), in agreement (agreement is still being reached) or agreed. The values are Pohl's, which is why "in agreement" doesn't yet mean settled. The templates have no field for it; an issue's `status:` label tracks its progress instead.
 _Avoid_: Approval status
 
 **Using stakeholder**:
@@ -138,7 +138,7 @@ A stakeholder role that benefits from a requirements artefact, such as the stude
 _Avoid_: User, beneficiary
 
 **Stakeholder requirement**:
-A concrete need of a stakeholder, in their terms ("A student needs ..."), documented as a REQ-STK issue because the requirement template has it. Pohl has no such type and treats a concrete need as a usage-level goal; that difference is a template suggestion.
+A concrete need of a stakeholder, in their terms ("A student needs ..."), documented as a REQ-STK issue because the requirement template has it. Pohl has no such type and treats a concrete need as a usage-level goal; that difference is a template suggestion still to be raised.
 
 **System requirement**:
 What the platform does to meet a stakeholder requirement ("The system shall ..."), documented as a REQ-SYS issue. In Pohl's terms it is usually a functional requirement.
@@ -154,7 +154,7 @@ A required quality property of the whole platform or of one of its parts, such a
 _Avoid_: Non-functional requirement
 
 **Constraint**:
-An organisational or technological requirement that restricts how the platform is built, such as having to use FEUP's single sign-on.
+An organisational or technological requirement that restricts how the platform is built, such as having to use FEUP's single sign-on. The requirement template has no type for it yet.
 
 ## Requirements quality
 
