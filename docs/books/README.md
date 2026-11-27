@@ -23,7 +23,7 @@ Search it with grep, for example `grep -rl "Tab. 18-1" docs/books/pohl-2010-md`.
    scripts/pohl-transcribe-gemini.sh 0 779
    ```
 
-   It skips spreads already done, so a stopped run resumes. See [`scripts/README.md`](../../scripts/README.md#transcribing-pohls-book) for what it needs and how it works.
+   It skips spreads already done, so a stopped run resumes. Gemini refuses five spreads as copyrighted (pp. x–xvii and 640–641) and leaves them as `.rejected`; those have to be transcribed another way. See [`scripts/README.md`](../../scripts/README.md#transcribing-pohls-book) for what it needs and how it works.
 
 ### How it was made
 
@@ -43,5 +43,5 @@ What was fixed:
 
 - Every content error above, by hand, plus the heading on p. 616 and the italics on p. 711. The other cosmetic items were left as they are.
 - The prompt now says to keep the book's typos, spelling and dashes as printed (rule 1 of [`pohl-transcribe-prompt.md`](../../scripts/pohl-transcribe-prompt.md)).
-- Every spread made with the old prompt was transcribed again with the new one, except the 13 checked by hand (these 10 and the 3 from the bake-off). The redo has 156 en dashes where the old run had 117. Rerun with the new prompt, pp. 216–217 and 616–617 kept all four corrected spots as printed, though three of them are the prompt's own examples.
-- Gemini refused five spreads as copyrighted, after writing part of them: the table of contents (pp. x–xvii) and pp. 640–641. Its refusal follows a page marker, so the script now also requires the right page marker and rejects a reply containing "verbatim transcription". Claude Opus transcribed those spreads from the images (p. 640 up to Tab. 32-3 is Gemini's).
+- Every spread made with the old prompt was transcribed again with the new one, except the 13 checked by hand (these 10 and the 3 from the bake-off). The redo has 156 en dashes where the old run had 117. In a test run with the new prompt (its output discarded), pp. 216–217 and 616–617 kept all four corrected spots as printed, though three of them are the prompt's own examples.
+- Gemini refused five spreads as copyrighted, after writing part of them: the table of contents (pp. x–xvii) and pp. 640–641. Its refusal follows a page marker, so the script now also requires the right page marker and rejects a reply containing "verbatim transcription". Claude Opus transcribed those spreads from the images (p. 640 up to Tab. 32-3 is Gemini's). They are not in the spot check.

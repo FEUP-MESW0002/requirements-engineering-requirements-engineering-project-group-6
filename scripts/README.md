@@ -20,4 +20,4 @@ Decisions 1–2 of the [Pohl grilling](../docs/grilling/2026-11-26-pohl-requirem
 | [`pohl-transcribe-gemini.sh`](pohl-transcribe-gemini.sh) `FIRST LAST [OUTDIR] [MODEL]` | Transcribes those spreads with Gemini through the Antigravity CLI (`agy`), one `pp-X-Y.md` per spread in `OUTDIR`, default `docs/books/pohl-2010-md/`. Skips spreads already done; a reply without both page markers, or with a refusal, is kept as `pp-X-Y.md.rejected`. |
 | [`pohl-transcribe-prompt.md`](pohl-transcribe-prompt.md) | The transcription rules, shared with the Haiku workflow `.claude/workflows/pohl-transcribe.js`. |
 
-They need `pdftoppm` (poppler) and `magick` (ImageMagick).
+They need `pdftoppm` (poppler) and `magick` (ImageMagick); the Gemini script also needs `agy` and `perl`.
