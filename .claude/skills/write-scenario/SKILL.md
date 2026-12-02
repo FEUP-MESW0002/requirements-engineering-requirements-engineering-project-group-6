@@ -5,13 +5,13 @@ description: Write a new scenario issue, or revise an existing one, with Pohl's 
 
 # Write or revise one scenario issue
 
-One artefact per run: one scenario issue (`.github/ISSUE_TEMPLATE/scenario.yaml`). Terms follow `GLOSSARY.md`. The template decides the format; Pohl decides the quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). The rules and scenario types live in the `check-artefact` skill, its "Scenario rules" section; this skill drafts to them and runs that skill as its self-check.
+One artefact per run: one scenario issue (`.github/ISSUE_TEMPLATE/scenario.yaml`). Terms follow `GLOSSARY.md`. The template decides the format; Pohl decides the quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). The rules and scenario types live in the `check-artefact` skill, its `scenario-rules.md`; this skill drafts to them and runs that skill as its self-check.
 
 Every `gh` write waits for Alef's OK on the exact draft. Reading is free.
 
 ## 1. Read the rules
 
-Read `.claude/skills/check-artefact/SKILL.md`, then the Pohl spreads its step 3 lists for scenarios and §16.3. If `docs/books/pohl-2010-md/` lacks any of them, stop and point to `docs/books/README.md`.
+Read `.claude/skills/check-artefact/SKILL.md` and `.claude/skills/check-artefact/scenario-rules.md`, then the Pohl spreads its step 3 lists for scenarios and §16.3. If `docs/books/pohl-2010-md/` lacks any of them, stop and point to `docs/books/README.md`.
 
 ## 2. Read the context
 
@@ -38,7 +38,7 @@ gh issue list --state all --search 'SCN- in:title' --limit 300 --json number,tit
 
 ## 3. Classify and draft
 
-Classify the scenario on Pohl's six dimensions from `check-artefact` ("Scenario types"): goal satisfaction (positive; negative — allowed or forbidden; misuse), variant (main, alternative, exception), state (current-state, desired-state), purpose (descriptive, exploratory, explanatory), abstraction (instance, type, mixed), and context (system-internal A, interaction B, context C). Use the classification to shape the draft — an interaction or context scenario stays at the view from afar, an alternative or exception names the scenario it branches from and the condition or event during that scenario that starts it (Hint 10-4, p. 163), and a negative scenario is decided as allowed or forbidden (p. 151). Only what fits the template's `Kind` goes into the issue body; the full classification, allowed or forbidden included, is shown to Alef in step 5, and a negative scenario's allowed or forbidden joins the Kind template suggestion candidate, as no field holds it.
+Classify the scenario on Pohl's six dimensions from `check-artefact` (`scenario-rules.md`, "Scenario types"): goal satisfaction (positive; negative — allowed or forbidden; misuse), variant (main, alternative, exception), state (current-state, desired-state), purpose (descriptive, exploratory, explanatory), abstraction (instance, type, mixed), and context (system-internal A, interaction B, context C). Use the classification to shape the draft — an interaction or context scenario stays at the view from afar, an alternative or exception names the scenario it branches from and the condition or event during that scenario that starts it (Hint 10-4, p. 163), and a negative scenario is decided as allowed or forbidden (p. 151). Only what fits the template's `Kind` goes into the issue body; the full classification, allowed or forbidden included, is shown to Alef in step 5, and a negative scenario's allowed or forbidden joins the Kind template suggestion candidate, as no field holds it.
 
 Write the body in the issue-form format: `### <field label>` then the value, fields in `.github/ISSUE_TEMPLATE/scenario.yaml`'s order, `_No response_` for an empty one. Fill only the template's fields; Pohl's rules shape what goes in them, and information Pohl wants with no field to hold it becomes a template suggestion (step 5). The body never gains a section.
 

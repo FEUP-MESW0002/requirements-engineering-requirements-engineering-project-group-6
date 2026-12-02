@@ -5,13 +5,13 @@ description: Write a new goal or REQ-STK issue, or revise an existing one, with 
 
 # Write or revise one goal or REQ-STK issue
 
-One artefact per run: a goal issue (`.github/ISSUE_TEMPLATE/goal.yaml`) or a REQ-STK issue (`requirement.yaml`, Type `stakeholder`). Terms follow `GLOSSARY.md`. The template decides the format; Pohl decides the quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). The rules live in the `check-artefact` skill, its "Goal and REQ-STK rules" section; this skill drafts to them and runs that skill as its self-check.
+One artefact per run: a goal issue (`.github/ISSUE_TEMPLATE/goal.yaml`) or a REQ-STK issue (`requirement.yaml`, Type `stakeholder`). Terms follow `GLOSSARY.md`. The template decides the format; Pohl decides the quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). The rules live in the `check-artefact` skill, its `goal-rules.md`; this skill drafts to them and runs that skill as its self-check.
 
 Every `gh` write waits for Alef's OK on the exact draft. Reading is free.
 
 ## 1. Read the rules
 
-Read `.claude/skills/check-artefact/SKILL.md`, then the Pohl spreads its step 3 lists. If `docs/books/pohl-2010-md/` lacks any of them, stop and point to `docs/books/README.md`.
+Read `.claude/skills/check-artefact/SKILL.md` and `.claude/skills/check-artefact/goal-rules.md`, then the Pohl spreads its step 3 lists for goals and REQ-STK. If `docs/books/pohl-2010-md/` lacks any of them, stop and point to `docs/books/README.md`.
 
 ## 2. Read the context
 
