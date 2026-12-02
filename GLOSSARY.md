@@ -43,3 +43,21 @@ _Avoid_: Free time, schedule
 **Service availability**:
 The quality of the platform being up and usable when a student needs it.
 _Avoid_: Availability (on its own), uptime
+
+## Scenarios
+
+**Goal satisfaction**:
+Whether a scenario's interactions satisfy the goal it is linked to: positive (they satisfy it), negative allowed (they fail it, and that may happen) or negative forbidden (they fail it, and the system must prevent that).
+_Avoid_: Kind
+
+**Variant**:
+How a scenario relates to the others for the same goal: the main scenario (the most common way to satisfy it), an alternative scenario (another sequence for the same goal) or an exception scenario.
+_Avoid_: Kind
+
+**Exception scenario**:
+A scenario that shows how the system reacts to an exceptional event during another scenario, so that the goal is satisfied as far as is still achievable.
+_Avoid_: A scenario in which the goal fails (that is a negative scenario)
+
+**Misuse scenario**:
+A scenario in which a hostile actor uses the system against the stakeholders' intention. It can be positive or negative, and of any variant.
+_Avoid_: Abuse case
