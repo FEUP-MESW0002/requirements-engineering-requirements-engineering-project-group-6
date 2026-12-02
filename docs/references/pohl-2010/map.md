@@ -2,7 +2,7 @@
 
 The Pohl skills read Klaus Pohl, *Requirements Engineering: Fundamentals, Principles, and Techniques* (Springer, 2010), through its transcription in `docs/books/pohl-2010-md/`, and find their way in through this map (decision 3 of the [Pohl grilling](../../grilling/2026-11-26-pohl-requirements-skills.md)). The transcription is gitignored; [`docs/books/README.md`](../../books/README.md) says how to get it. Terms follow [GLOSSARY.md](../../../GLOSSARY.md).
 
-Each entry names a topic, its chapter and section, its book pages, and the transcription files (spreads) that hold them. A spread file is named by its two pages, even page first: p. 107 is in `pp-106-107.md`. "Intro" is a chapter's text before its first numbered section.
+Each entry names a topic, its chapter and section, its book pages, and the transcription files (spreads) that hold them. A spread file is named by its two pages, even page first: p. 107 is in `pp-106-107.md`. "Ch. N intro" is a chapter's text before its first numbered section.
 
 The first entries come from the headings and page references of the quote files of #79–#81 (`docs/references/pohl-2010/*.md` on branch `docs/requirements-documentation`). Every spread this map points to was checked against its page images and corrected (decision 4); see [Checked spreads](#checked-spreads).
 
@@ -67,31 +67,43 @@ The first entries come from the headings and page references of the quote files 
 
 | Topic | Section | Pages | Spreads |
 |---|---|---|---|
-| Scenario: definition, goal–scenario coupling | ch. 9, intro | p. 142 | `pp-142-143` |
-| Context information in scenarios: actors, roles, preconditions, postconditions | §9.2 | pp. 143–144 | `pp-142-143`, `pp-144-145` |
-| Scenario types are not mutually exclusive | ch. 10, intro | p. 148 | `pp-148-149` |
-| Current-state and desired-state scenarios | §10.1 | pp. 148–149 | `pp-148-149` |
-| Positive and negative scenarios | §10.2 | pp. 150–151 | `pp-150-151` |
-| Misuse scenarios | §10.3 | pp. 151–152 | `pp-150-151`, `pp-152-153` |
-| Descriptive, exploratory and explanatory scenarios | §10.4 | pp. 152–154 | `pp-152-153`, `pp-154-155` |
-| Instance and type scenarios | §10.5 | pp. 154–156 | `pp-154-155`, `pp-156-157` |
-| System-internal, interaction and context scenarios | §10.6 | pp. 157–161 | `pp-156-157`, `pp-158-159`, `pp-160-161` |
-| Main, alternative and exception scenarios | §10.7 | pp. 161–163 | `pp-160-161`, `pp-162-163` |
-| Hint 11-2: Structured documentation of scenarios | §11.2 | p. 170 | `pp-170-171` |
-| Reference templates for scenarios | §11.2.2 | p. 171 | `pp-170-171` |
-| Tab. 11-2: Template for documenting a scenario in natural language, and adapting it | §11.2.2 | pp. 171–172 | `pp-170-171`, `pp-172-173` |
-| Hint 11-3: Systematic documentation of scenarios | §11.2.2 | p. 174 | `pp-174-175` |
-| The eleven rules for documenting scenarios | §11.4 | pp. 178–183 | `pp-178-179`, `pp-180-181`, `pp-182-183` |
-| Fig. 12-1: Interdependencies between goals and scenarios | §12.3 | p. 202 | `pp-202-203` |
-| Goals initiate scenarios; changed goals change scenarios | §12.3.1 | pp. 202–203 | `pp-202-203` |
-| Goals classify scenarios | §12.3.2 | p. 203 | `pp-202-203` |
-| Scenarios lead to refined, new or revised goals | §12.3.4 | pp. 204–205 | `pp-204-205` |
+| Scenario: definition, goal–scenario coupling | ch. 9 intro | p. 142 | `pp-142-143` |
+| Context information in scenarios: actors, roles, preconditions, postconditions | §9.2 Scenarios as a Means for Putting Requirements in Context | pp. 143–144 | `pp-142-143`, `pp-144-145` |
+| Scenario types are not mutually exclusive | ch. 10 intro | p. 148 | `pp-148-149` |
+| Current-state and desired-state scenarios | §10.1 Current-State and Desired-State Scenarios | pp. 148–149 | `pp-148-149` |
+| Positive and negative scenarios | §10.2 Positive and Negative Scenarios | pp. 150–151 | `pp-150-151` |
+| Definitions 10-1 and 10-2: Positive and negative scenario | §10.2 Positive and Negative Scenarios | p. 150 | `pp-150-151` |
+| Misuse scenarios | §10.3 Misuse Scenarios | pp. 151–152 | `pp-150-151`, `pp-152-153` |
+| Definition 10-3: Misuse scenario | §10.3 Misuse Scenarios | p. 152 | `pp-152-153` |
+| Descriptive, exploratory and explanatory scenarios | §10.4 Descriptive, Exploratory, and Explanatory Scenarios | pp. 152–154 | `pp-152-153`, `pp-154-155` |
+| Hint 10-1: Descriptive, exploratory, and explanatory scenarios | §10.4 Descriptive, Exploratory, and Explanatory Scenarios | p. 154 | `pp-154-155` |
+| Instance and type scenarios | §10.5 Instance and Type Scenarios | pp. 154–156 | `pp-154-155`, `pp-156-157` |
+| Hint 10-2: Documenting the content of a scenario at the instance level | §10.5 Instance and Type Scenarios | p. 156 | `pp-156-157` |
+| System-internal, interaction and context scenarios | §10.6 System-Internal, Interaction, and Context Scenarios | pp. 157–161 | `pp-156-157`, `pp-158-159`, `pp-160-161` |
+| Definition 10-4: System-internal scenario (type A) | §10.6 System-Internal, Interaction, and Context Scenarios | p. 157 | `pp-156-157` |
+| Definition 10-5: Interaction scenario (type B) | §10.6 System-Internal, Interaction, and Context Scenarios | p. 158 | `pp-158-159` |
+| Definition 10-6: Context scenario (type C) | §10.6 System-Internal, Interaction, and Context Scenarios | p. 159 | `pp-158-159` |
+| Hint 10-3: Type A, type B, and type C scenarios | §10.6 System-Internal, Interaction, and Context Scenarios | p. 161 | `pp-160-161` |
+| Main, alternative and exception scenarios | §10.7 Main Scenario, Alternative Scenarios, and Exception Scenarios | pp. 161–163 | `pp-160-161`, `pp-162-163` |
+| Definitions 10-7 and 10-8: Main and alternative scenario | §10.7 Main Scenario, Alternative Scenarios, and Exception Scenarios | p. 161 | `pp-160-161` |
+| Definition 10-9: Exception scenario | §10.7 Main Scenario, Alternative Scenarios, and Exception Scenarios | p. 162 | `pp-162-163` |
+| Hint 10-4: Main, alternative, and exception scenarios | §10.7 Main Scenario, Alternative Scenarios, and Exception Scenarios | p. 163 | `pp-162-163` |
+| Hint 11-2: Structured documentation of scenarios | §11.2 Structured Scenarios | p. 170 | `pp-170-171` |
+| Reference templates for scenarios | §11.2.2 Reference Templates for Scenarios | p. 171 | `pp-170-171` |
+| Tab. 11-2: Template for documenting a scenario in natural language, and adapting it | §11.2.2 Reference Templates for Scenarios | pp. 171–172 | `pp-170-171`, `pp-172-173` |
+| Hint 11-3: Systematic documentation of scenarios | §11.2.2 Reference Templates for Scenarios | p. 174 | `pp-174-175` |
+| The eleven rules for documenting scenarios | §11.4 Eleven Rules for Documenting Scenarios | pp. 178–183 | `pp-178-179`, `pp-180-181`, `pp-182-183` |
+| Hint 11-6: Eleven rules for documenting scenarios | §11.4 Eleven Rules for Documenting Scenarios | p. 183 | `pp-182-183` |
+| Fig. 12-1: Interdependencies between goals and scenarios | §12.3 Benefits of Goal–Scenario–Coupling | p. 202 | `pp-202-203` |
+| Goals initiate scenarios; changed goals change scenarios | §12.3.1 Goals Initiate the Definition of Scenarios | pp. 202–203 | `pp-202-203` |
+| Goals classify scenarios | §12.3.2 Goals Classify Scenarios | p. 203 | `pp-202-203` |
+| Scenarios lead to refined, new or revised goals | §12.3.4 Scenarios Initiate the Elaboration of Goals | pp. 204–205 | `pp-204-205` |
 
 ## Solution-oriented requirements (ch. 13–14)
 
 | Topic | Section | Pages | Spreads |
 |---|---|---|---|
-| Solution-oriented requirements: a single, consolidated view | ch. 13, intro | p. 214 | `pp-214-215` |
+| Solution-oriented requirements: a single, consolidated view | ch. 13 intro | p. 214 | `pp-214-215` |
 | Three perspectives on a solution | §13.1 Three Perspectives on a Solution | p. 215 | `pp-214-215` |
 | Key differences from goals and scenarios | §13.2.1 Key Differences | pp. 216–217 | `pp-216-217` |
 | Eliciting requirements from scenarios and goals; gold plating | §13.2.2 Key Relationships | pp. 218–219 | `pp-218-219` |
@@ -102,8 +114,8 @@ The first entries come from the headings and page references of the quote files 
 | Topic | Section | Pages | Spreads |
 |---|---|---|---|
 | Quality criteria for requirements artefacts | §16.3 Quality Criteria for Requirements Artefacts | pp. 299–300 | `pp-298-299`, `pp-300-301` |
-| 16.3 criteria: complete, traceable, correct, unambiguous (Example 16-1) | §16.3 | p. 300 | `pp-300-301` |
-| 16.3 criteria: comprehensible, consistent, verifiable (Example 16-2), rated, up to date, atomic (Example 16-3) | §16.3 | pp. 300–301 | `pp-300-301` |
+| 16.3 criteria: complete, traceable, correct, unambiguous (Example 16-1) | §16.3 Quality Criteria for Requirements Artefacts | p. 300 | `pp-300-301` |
+| 16.3 criteria: comprehensible, consistent, verifiable (Example 16-2), rated, up to date, atomic (Example 16-3) | §16.3 Quality Criteria for Requirements Artefacts | pp. 300–301 | `pp-300-301` |
 | Acceptance criterion | §16.4 Acceptance Criteria | p. 302 | `pp-302-303` |
 | Acceptance criteria for requirements artefacts (Example 16-4) | §16.4.1 Acceptance Criteria for Requirements Artefacts | pp. 302–303 | `pp-302-303` |
 | Acceptance criteria for the system | §16.4.2 Acceptance Criteria for the System | pp. 304–305 | `pp-304-305` |
@@ -131,72 +143,72 @@ The first entries come from the headings and page references of the quote files 
 
 ## Checked spreads
 
-Each spread was compared with its page images, line by line, by a Claude Opus agent, and its errors were fixed in the transcription (#125, 2026-12-02). The whole spread was checked, both pages. Most fixes are cosmetic: an example's or hint's label set as printed (only "Example 7-1:" bold), italics, quotes. Five changed words: three misreadings ("facer", "forms", "docunenting") and two of the book's own typos that the transcription had corrected ("satisifying", "enters enters"). "forms" and "enters enters" were confirmed against the image a second time.
+Each spread was compared with its page images, line by line, by a Claude Opus agent, and its errors were fixed in the transcription. The whole spread was checked, both pages. Most fixes are cosmetic: an example's or hint's label set as printed (only "Example 7-1:" bold), italics, quotes. Five changed words: three misreadings ("facer", "forms", "docunenting") and two of the book's own typos that the transcription had corrected ("satisifying", "enters enters"). "forms" and "enters enters" were confirmed against the image a second time.
 
-| Spread | Result |
-|---|---|
-| `pp-16-17` | clean |
-| `pp-18-19` | p. 19 straight quotes made curly |
-| `pp-20-21` | Example 2-3, 2-4 and Hint 2-1 labels as printed; p. 21 en dash in "quality requirement - integrity" back to the printed hyphen |
-| `pp-22-23` | Definition 2-5 and Example 2-5 to 2-7 labels as printed |
-| `pp-42-43` | clean |
-| `pp-54-55` | Definition 4-3 and Example 4-5 labels as printed; curly apostrophes |
-| `pp-64-65` | p. 64-65 italics corrected (Hammond et al., system context, context aspects, the two boundary list items); footnote 1 as [^1] |
-| `pp-66-67` | clean |
-| `pp-68-69` | clean |
-| `pp-70-71` | Example 5-4 label as printed; italic colons |
-| `pp-76-77` | p. 77 misread "IT system facer" → "IT system facet" |
-| `pp-78-79` | clean |
-| `pp-106-107` | p. 106 en dashes in "goal–scenario–coupling" |
-| `pp-108-109` | Example 7-1 to 7-4 labels as printed |
-| `pp-110-111` | Example 7-5 to 7-7 labels as printed |
-| `pp-114-115` | Example 8-1 and Hint 8-1 labels as printed; curly quotes |
-| `pp-116-117` | clean |
-| `pp-118-119` | Hint 8-2 and 8-3 labels as printed |
-| `pp-134-135` | clean |
-| `pp-142-143` | clean |
-| `pp-144-145` | clean |
-| `pp-148-149` | p. 149 spurious italics on "indicative scenarios", "optative scenarios" removed |
-| `pp-150-151` | p. 151 book's doubled word "Chris enters enters" restored |
-| `pp-152-153` | clean |
-| `pp-154-155` | clean |
-| `pp-156-157` | Example 10-9 label as printed |
-| `pp-158-159` | Example 10-10 label as printed |
-| `pp-160-161` | p. 161 "i.e." upright as printed (×3) |
-| `pp-162-163` | curly quotes |
-| `pp-170-171` | Hint 11-2 label as printed; p. 171 "[stakeholder \| document \| system]" brackets as printed; italics limited to the rule names |
-| `pp-172-173` | Tab. 11-2 header row as printed; en dashes in "subject–predicate–object"; curly quotes; Tab. 11-3 caption not italic |
-| `pp-174-175` | Use case template header row as printed; italics limited to the rule names; footnote 3 style |
-| `pp-178-179` | Example and hint labels set as printed (bold number, plain or italic title); "Improved definition:" not italic |
-| `pp-180-181` | Example labels as printed; literal asterisks around "***incorrect user data***" etc. escaped; spurious italics removed |
-| `pp-182-183` | Example 11-11, 11-12 and Hint 11-6 labels as printed |
-| `pp-202-203` | clean |
-| `pp-204-205` | p. 204 book typo "satisifying" restored |
-| `pp-214-215` | clean |
-| `pp-216-217` | clean |
-| `pp-218-219` | clean |
-| `pp-262-263` | italic colon |
-| `pp-264-265` | italic colons; p. 265 chapter summary items italic as printed |
-| `pp-298-299` | italic colons |
-| `pp-300-301` | Example 16-1 to 16-3 labels as printed |
-| `pp-302-303` | Example 16-4 label as printed |
-| `pp-304-305` | Example 16-5 to 16-7 labels as printed; italic list labels (R1, A1, R142, A2.1, A2.2); italic colons |
-| `pp-322-323` | clean (blank lines only) |
-| `pp-324-325` | p. 325 "<*When*>" italic as printed |
-| `pp-326-327` | p. 326 italic pattern labels as printed; "a priori" roman |
-| `pp-338-339` | clean |
-| `pp-340-341` | Tab. 18-1 italic value terms |
-| `pp-342-343` | p. 342 misread "permissible forms" → "permissible formats" (Documentation formats row); "*(continued)*" |
-| `pp-344-345` | p. 345 misread "docunenting" → "documenting" in the Tab. 18-6 caption; italic value terms in Tab. 18-4 to 18-6 |
-| `pp-346-347` | "*(continued)*" |
-| `pp-348-349` | Tab. 18-8 line-wrap `<br>`s joined into one line per cell |
-| `pp-350-351` | clean |
+| Spread | Checked | Result |
+|---|---|---|
+| `pp-16-17` | #125, 2026-12-02 | clean |
+| `pp-18-19` | #125, 2026-12-02 | p. 19 straight quotes made curly |
+| `pp-20-21` | #125, 2026-12-02 | Example 2-3, 2-4 and Hint 2-1 labels as printed; p. 21 en dash in "quality requirement - integrity" back to the printed hyphen |
+| `pp-22-23` | #125, 2026-12-02 | Definition 2-5 and Example 2-5 to 2-7 labels as printed |
+| `pp-42-43` | #125, 2026-12-02 | clean |
+| `pp-54-55` | #125, 2026-12-02 | Definition 4-3 and Example 4-5 labels as printed; curly apostrophes |
+| `pp-64-65` | #125, 2026-12-02 | pp. 64–65 italics corrected (Hammond et al., system context, context aspects, the two boundary list items); footnote 1 as [^1] |
+| `pp-66-67` | #125, 2026-12-02 | clean |
+| `pp-68-69` | #125, 2026-12-02 | clean |
+| `pp-70-71` | #125, 2026-12-02 | Example 5-4 label as printed; colons after italic labels set upright, as printed |
+| `pp-76-77` | #125, 2026-12-02 | p. 77 misread "IT system facer" → "IT system facet" |
+| `pp-78-79` | #125, 2026-12-02 | clean |
+| `pp-106-107` | #125, 2026-12-02 | p. 106 en dashes in "goal–scenario–coupling" |
+| `pp-108-109` | #125, 2026-12-02 | Example 7-1 to 7-4 labels as printed |
+| `pp-110-111` | #125, 2026-12-02 | Example 7-5 to 7-7 labels as printed |
+| `pp-114-115` | #125, 2026-12-02 | Example 8-1 and Hint 8-1 labels as printed; curly quotes |
+| `pp-116-117` | #125, 2026-12-02 | clean |
+| `pp-118-119` | #125, 2026-12-02 | Hint 8-2 and 8-3 labels as printed |
+| `pp-134-135` | #125, 2026-12-02 | clean |
+| `pp-142-143` | #125, 2026-12-02 | clean |
+| `pp-144-145` | #125, 2026-12-02 | clean |
+| `pp-148-149` | #125, 2026-12-02 | p. 149 spurious italics on "indicative scenarios", "optative scenarios" removed |
+| `pp-150-151` | #125, 2026-12-02 | p. 151 book's doubled word "Chris enters enters" restored |
+| `pp-152-153` | #125, 2026-12-02 | clean |
+| `pp-154-155` | #125, 2026-12-02 | clean |
+| `pp-156-157` | #125, 2026-12-02 | Example 10-9 label as printed |
+| `pp-158-159` | #125, 2026-12-02 | Example 10-10 label as printed |
+| `pp-160-161` | #125, 2026-12-02 | p. 161 "i.e." upright as printed (×3) |
+| `pp-162-163` | #125, 2026-12-02 | curly quotes |
+| `pp-170-171` | #125, 2026-12-02 | Hint 11-2 label as printed; p. 171 "[stakeholder \| document \| system]" brackets as printed; italics limited to the rule names |
+| `pp-172-173` | #125, 2026-12-02 | Tab. 11-2 header row as printed; en dashes in "subject–predicate–object"; curly quotes; Tab. 11-3 caption not italic |
+| `pp-174-175` | #125, 2026-12-02 | Use case template header row as printed; italics limited to the rule names; footnote 3 style |
+| `pp-178-179` | #125, 2026-12-02 | Example and hint labels set as printed (bold number, plain or italic title); "Improved definition:" not italic |
+| `pp-180-181` | #125, 2026-12-02 | Example labels as printed; literal asterisks around `***incorrect user data***` etc. escaped; spurious italics removed |
+| `pp-182-183` | #125, 2026-12-02 | Example 11-11, 11-12 and Hint 11-6 labels as printed |
+| `pp-202-203` | #125, 2026-12-02 | clean |
+| `pp-204-205` | #125, 2026-12-02 | p. 204 book typo "satisifying" restored |
+| `pp-214-215` | #125, 2026-12-02 | clean |
+| `pp-216-217` | #125, 2026-12-02 | clean |
+| `pp-218-219` | #125, 2026-12-02 | clean |
+| `pp-262-263` | #125, 2026-12-02 | colon after an italic label set upright, as printed |
+| `pp-264-265` | #125, 2026-12-02 | colons after italic labels set upright, as printed; p. 265 chapter summary items italic as printed |
+| `pp-298-299` | #125, 2026-12-02 | colons after italic labels set upright, as printed |
+| `pp-300-301` | #125, 2026-12-02 | Example 16-1 to 16-3 labels as printed |
+| `pp-302-303` | #125, 2026-12-02 | Example 16-4 label as printed |
+| `pp-304-305` | #125, 2026-12-02 | Example 16-5 to 16-7 labels as printed; italic list labels (R1, A1, R142, A2.1, A2.2); colons after italic labels set upright, as printed |
+| `pp-322-323` | #125, 2026-12-02 | clean (blank lines only) |
+| `pp-324-325` | #125, 2026-12-02 | p. 325 `<*When*>` italic as printed |
+| `pp-326-327` | #125, 2026-12-02 | p. 326 italic pattern labels as printed; "a priori" roman |
+| `pp-338-339` | #125, 2026-12-02 | clean |
+| `pp-340-341` | #125, 2026-12-02 | Tab. 18-1 italic value terms |
+| `pp-342-343` | #125, 2026-12-02 | p. 342 misread "permissible forms" → "permissible formats" (Documentation formats row); "*(continued)*" |
+| `pp-344-345` | #125, 2026-12-02 | p. 345 misread "docunenting" → "documenting" in the Tab. 18-6 caption; italic value terms in Tab. 18-4 to 18-6 |
+| `pp-346-347` | #125, 2026-12-02 | "*(continued)*" |
+| `pp-348-349` | #125, 2026-12-02 | Tab. 18-8 line-wrap `<br>`s joined into one line per cell |
+| `pp-350-351` | #125, 2026-12-02 | clean |
 
 ## Adding a topic
 
 1. Find the topic's pages: `grep -rn "Tab. 18-1" docs/books/pohl-2010-md`. Cite the page from the `<!-- p. N -->` marker above the hit, not the file name alone.
 2. Add a row to the right part above, or a new part, with the topic, its section, its pages and its spreads.
-3. For each spread not yet in [Checked spreads](#checked-spreads), compare the `.md` file with its page images (`docs/books/pohl-2010-img/pp-X-Y-left.png` and `-right.png`) against the rules in [`scripts/pohl-transcribe-prompt.md`](../../../scripts/pohl-transcribe-prompt.md). Fix every error in the transcription, then add the spread to the table with the date, the ticket and what was fixed.
+3. For each spread not yet in [Checked spreads](#checked-spreads), compare the `.md` file with its page images (`docs/books/pohl-2010-img/pp-X-Y-left.png` and `-right.png`; if they are gone, render them from the PDF with `scripts/pohl-render.sh FIRST LAST`) against the rules in [`scripts/pohl-transcribe-prompt.md`](../../../scripts/pohl-transcribe-prompt.md). Fix every error in the transcription, then add a row for the spread to the table: the ticket and date in Checked, and what was fixed (or "clean") in Result.
 4. Check that every spread in the map exists and is checked. This prints nothing when all is well:
 
    ```sh
