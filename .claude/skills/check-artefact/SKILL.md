@@ -11,7 +11,7 @@ Every rule here is quoted from the book, not from memory. The page numbers below
 
 ## 1. Find the book
 
-Check that `docs/books/pohl-2010-md/` exists. If it doesn't, stop: say the check needs Pohl's transcription and point to `docs/books/README.md`, which says how to get it. Never check without the book.
+Check that `docs/books/pohl-2010-md/` holds every spread step 3 lists. If any is missing, stop: say the check needs Pohl's transcription and point to `docs/books/README.md`, which says how to get it. Never check without the book.
 
 ## 2. Read the artefact
 
@@ -20,6 +20,8 @@ gh issue view <N> --json number,title,body,labels
 gh api repos/{owner}/{repo}/issues/<N>/parent --jq '.number,.title'      # super-goal; 404 means none
 gh api repos/{owner}/{repo}/issues/<N>/sub_issues --jq '.[] | [.number,.title] | @tsv'
 ```
+
+A draft from a writing skill has no number yet: read its text instead, and skip what needs links (parent, sub-issues).
 
 Its `type:` label decides the rules:
 
@@ -58,7 +60,7 @@ Print, in chat:
 1. **Findings.** One row per defect; a defect that breaks several rules (vague words under Rule 3 and Verifiable, an empty Priority under Complete and Rated) is one row citing them all. Each row: the issue (`#N ID`), the field, the rule with its page (`Rule 3, p. 117`; `§16.3 Atomic, p. 301`), the problem with the words quoted from the issue, and a suggested fix, rewritten text where the fix is wording. Most severe first: a rule broken outright before a borderline one.
 2. **Met.** One line naming the rules that hold.
 3. **Template suggestion candidates.** For each: the Pohl passage and page, what our template lacks or defines differently, and the field it would take. These are candidates for the team; raising one as a `type:change` issue is a separate step, with Alef's OK.
-4. **Not judged.** The criteria one artefact can't show: *correct* and *up to date* (only stakeholders can confirm them, p. 300–301), *traceable* and *consistent* across the set (the planned `check-traceability` and `check-consistency` skills). A lead for them that you noticed may go here, one line each. A contradiction inside the one artefact is still reported, as §16.3 Consistent, p. 301.
+4. **Not judged.** The criteria one artefact can't show: *correct* and *agreed* (only stakeholders can confirm them, p. 300), *up to date* (whether it reflects current stakeholder wishes and regulations, p. 301), *traceable* and *consistent* across the set (the planned `check-traceability` and `check-consistency` skills). A lead for them that you noticed may go here, one line each. A contradiction inside the one artefact is still reported, as §16.3 Consistent, p. 301.
 
 Pohl warns against over-polishing goals at the cost of eliciting new ones (p. 119). Report what a rule shows; leave out matters of taste.
 
@@ -81,14 +83,14 @@ How the template's fields line up with Tab. 8-1's rows (p. 115). A field that is
 | 11 Goal level | none | none (Pohl would make it usage level) |
 | 12 Goal description | Goal Statement | Statement |
 | 13 Super-goal | the parent issue, if any | Derives from |
-| 14 Sub-goals with AND/OR | Refinement, Refined by | sub-issues, if any |
+| 14 Sub-goals with AND/OR | Refinement, Refined by | none: its sub-issues are REQ-SYS and REQ-QLT, not sub-goals |
 | 15 Other goal dependencies | none; may show in the statement | Dependencies / Related Links |
 | 16 Associated scenarios | Refined by, scenario lines | none; may show in Dependencies |
 | 17 Supplementary information | none | Wiki Link |
 
 Fields with no row: Success Criteria / KPIs on a goal (they serve Rule 3 and Verifiable), Rationale (Rule 6) and Acceptance Criteria (§16.4) on a REQ-STK. A row marked "none" is a template suggestion candidate when Pohl's text shows it matters to this artefact; list each such row once, not once per issue.
 
-The template's own field descriptions are the course's rules (decision 7) and are checked too, citing the template: on a REQ-STK, "A <stakeholder> needs ..." and "no magic numbers"; on a goal, a Refinement that matches its sub-goals and REQ-STK sub-issues (`leaf` only with none; scenario sub-issues don't count).
+The template's own field descriptions are the course's rules (decision 7 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md)) and are checked too, citing the template: on a REQ-STK, "A <stakeholder> needs ..." and "no magic numbers"; on a goal, a Refinement that matches its sub-goals and REQ-STK sub-issues (`leaf` only with none; scenario sub-issues don't count).
 
 ### The seven goal rules (§8.2, pp. 116–118)
 
@@ -98,7 +100,7 @@ Apply each to the Goal Statement or Statement. Read the rule and its example in 
 2. **Active voice** (p. 117): prefer the active voice, which names the actor. A passive clause that hides who acts is a finding.
 3. **Intention precise** (p. 117): ideally checkable objectively later. Vague words ("timely", "soon enough", "easy") are findings unless Success Criteria / KPIs or Acceptance Criteria make them precise. Pohl allows softgoals that can't be made precise; say so when that applies.
 4. **Decompose high-level goals** (p. 117): an abstract goal has sub-goals. A `leaf` that is abstract, or a statement that packs several goals into one, is a finding.
-5. **Additional value** (p. 117–118): the value to the stakeholder is stated, not only a feature.
+5. **Additional value** (pp. 117–118): the value to the stakeholder is stated, not only a feature.
 6. **Reasons** (p. 118): why the goal exists. On a REQ-STK, Rationale holds it. On a goal there is no field: the statement holds it (as Example 8-7 does), or it is a finding. A Source that lists IDs gives origins, not reasons.
 7. **No unnecessary restrictions** (p. 118): no solution or mechanism the stakeholder didn't need, unless law or contract imposes it. The fix follows Hint 8-2: the solution-free goal behind it.
 
