@@ -49,7 +49,7 @@ A template suggestion from the Pohl skills (ADR-0006). The team decides; nobody 
 Show Alef the whole draft. Only on his OK:
 
 1. `gh issue create --title "..." --label type:change --assignee @me --body-file <file>`.
-2. Add the entry to "Template suggestions" in `docs/12-documentation/divergences-from-pohl.md`, in the format that section gives, with **Outcome:** open. Remove its "None raised yet." line if it is still there.
-3. Update any `GLOSSARY.md` definition that calls this suggestion "still to be raised", so it names the issue.
+2. Add the entry to "Template suggestions" in `docs/12-documentation/divergences-from-pohl.md`, in the format that section gives, with **Outcome:** open.
+3. Where a doc says this suggestion is still to be raised (`GLOSSARY.md`, for example), name the issue instead.
 
 Commit the doc changes on the current branch. Report the issue's URL.
