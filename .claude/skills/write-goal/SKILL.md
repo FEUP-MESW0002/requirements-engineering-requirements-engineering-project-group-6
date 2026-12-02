@@ -1,0 +1,79 @@
+---
+name: write-goal
+description: Write a new goal or REQ-STK issue, or revise an existing one, with Pohl's goal template and seven goal rules, and post it to GitHub only on Alef's OK. Use when asked to add, write, draft, revise, fix or update a goal or stakeholder requirement issue.
+---
+
+# Write or revise one goal or REQ-STK issue
+
+One artefact per run: a goal issue (`.github/ISSUE_TEMPLATE/goal.yaml`) or a REQ-STK issue (`requirement.yaml`, Type `stakeholder`). Terms follow `GLOSSARY.md`. The template decides the format; Pohl decides the quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). The rules live in the `check-artefact` skill, its "Goal and REQ-STK rules" section; this skill drafts to them and runs that skill as its self-check.
+
+Every `gh` write waits for Alef's OK on the exact draft. Reading is free.
+
+## 1. Read the rules
+
+Read `.claude/skills/check-artefact/SKILL.md`, then the Pohl spreads its step 3 lists. If `docs/books/pohl-2010-md/` lacks any of them, stop and point to `docs/books/README.md`.
+
+## 2. Read the context
+
+**Revise** (an issue number is given):
+
+```sh
+gh issue view <N> --json number,title,body,labels,assignees,milestone
+gh api repos/{owner}/{repo}/issues/<N>/parent --jq '.number,.title'      # 404 means none
+gh api repos/{owner}/{repo}/issues/<N>/sub_issues --jq '.[] | [.number,.title,.state] | @tsv'
+```
+
+Then read every issue the body names, by number or by ID. A reference is **stale** when its ID or title no longer matches the issue it points to (renumbered, split, moved to another goal), or it names an ID no open issue carries. Changelog rows are history: keep what they say, and where a row names an old ID, add the current one beside it (`REQ-STK-301 (now #9 REQ-STK-001)`).
+
+**Create** (a need is given, such as an elicitation finding):
+
+- Read the parent: the super-goal for a goal, the goal for a REQ-STK. If none is named, propose one from the open goals and say why.
+- Read the parent's other sub-issues, so the new one doesn't repeat a sibling.
+- Read the Source IDs in `docs/11-requirements-elicitation/`.
+- Find the **next free ID**: the highest number in the series (`G-`, `REQ-STK-`) among all issues, open and closed, plus one, three digits. Closed issues left from the old numbering (G-102, G-201) don't count. IDs are never reused.
+
+```sh
+gh issue list --state all --search '<prefix> in:title' --limit 300 --json number,title,state
+```
+
+## 3. Draft
+
+Write the body in the issue-form format: `### <field label>` then the value, fields in the template's order, `_No response_` for an empty one. Fill only the template's fields; Pohl's rules shape what goes in them, and information Pohl wants with no field to hold it becomes a template suggestion (step 5). The body never gains a section.
+
+- **Goal statement or Statement:** apply the seven rules and the §16.3 criteria as `check-artefact` gives them. A REQ-STK opens "A <stakeholder> needs …".
+- **Source:** IDs with their short wording, as the existing issues write them.
+- **Refined by / Derives from:** `#<n> <ID>` for each link, matching the sub-issue links.
+- **Changelog:** a revision adds one row; a new issue has the one `Created` row. Version is the milestone the change belongs to: the issue's milestone, or the newest row's version when it has none. Date is today. Author is Alef (`git config user.name`). The Change cell says what changed and why, in one sentence.
+
+On a revision, change what the request or a `check-artefact` finding asks for, and keep the rest of the teammate's wording. A revision changes no label but `status:`, and only when asked.
+
+## 4. Self-check
+
+Run `check-artefact` on the draft (a draft has no number: check its text, skip the link checks). Fix every finding the draft can fix. A finding the draft can't fix (a limit still to be set by an open question, for example) stays, with what settles it.
+
+## 5. Show the draft
+
+Show Alef, in chat, in this order:
+
+1. The whole draft: title, labels, body. On a revision, a diff against the current body too.
+2. Every `gh` command step 6 will run, with its values filled in.
+3. The `check-artefact` findings left, with why each stays.
+4. Template suggestion candidates. For each one Alef wants raised, follow `docs/agents/template-suggestions.md`.
+
+Wait for his OK. A change he asks for means a new draft and a new self-check.
+
+## 6. Write, on Alef's OK
+
+**Create:**
+
+1. `gh issue create --title "<ID>: <name>" --body-file <file> --label <template labels>,status:proposed,<area labels> --assignee @me --parent <parent>`. A goal's template labels are `type:goal`; a REQ-STK's are `type:req-stakeholder`. The `area:` labels are the parent's, unless the need belongs to another area.
+2. Follow the "Requirements artifacts" section of `docs/agents/issue-tracker.md`: issue type, milestone, board.
+3. Edit the parent's body: add `#<n> <ID>` to its "Refined by" (a goal parent) and a Changelog row for the addition, with the version, date and author rules of step 3. On a goal parent with Refinement `leaf`, ask Alef whether it becomes AND or OR.
+
+**Revise:**
+
+1. `gh issue edit <N> --body-file <file>`, plus `--title` if the name changed.
+2. A `status:` change, when asked: `--remove-label status:<old> --add-label status:<new>`, and the board's Status to match. No other label, and the assignees stay as they are.
+3. If a link moved, update the sub-issue links and the other side's body field the same way, each with its own Changelog row.
+
+Then re-read every issue written and confirm it matches the draft Alef approved. Report each issue's URL.
