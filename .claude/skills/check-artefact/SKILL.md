@@ -192,7 +192,7 @@ Three rules follow from the types:
 
 ### Kind against Pohl
 
-The template's Kind holds one value from two of the classifications above, goal satisfaction (negative, misuse) and variant (main, alternative, exception), and defines exception as "a special event makes the goal fail", where Pohl's exception scenario is the platform's reaction to that event, trying to satisfy the goal "to the extent that is achievable" (Definition 10-9 and the text above it, p. 162). Decision 9 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md) names this as the first template suggestion.
+The template's Kind holds one value from two of the classifications above, goal satisfaction (negative, misuse) and variant (main, alternative, exception), and defines exception as "a special event makes the goal fail", where Pohl's exception scenario is the platform's reaction to that event, trying to satisfy the goal "to the extent that is achievable" (Definition 10-9 and the text above it, p. 162). That difference is template suggestion #152 (decision 9 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md)).
 
 Compare Kind with the values you gave:
 
