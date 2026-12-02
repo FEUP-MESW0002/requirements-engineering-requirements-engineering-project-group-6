@@ -15,7 +15,12 @@ For each one, write:
 - **Suggestion:** the issue number and the proposed field.
 - **Outcome:** open, accepted (with the PR that changed the template) or rejected (with the reason).
 
-None raised yet.
+### Goal level, and a stakeholder's concrete need as a usage-level goal
+
+- **Pohl:** §7.2, p. 107: "The successive decomposition (also called refinement) of these high-level goals into sub-goals (see Section 7.3) performed during the requirements engineering process results in more concrete goals which define the stakeholders' intention with regard to the use of the system and specific system properties"; Tab. 8-1, p. 115: "11 | Goal level | Identifier for the abstraction level at which the goal is defined".
+- **Template:** `goal.yaml` has no Goal level field; `requirement.yaml`, Type "stakeholder", documents a stakeholder's concrete need as a requirement (REQ-STK), where Pohl has a usage-level goal.
+- **Suggestion:** #145: a "Goal level" dropdown (product, system, usage) on `goal.yaml`.
+- **Outcome:** open.
 
 ## Other departures
 
