@@ -29,6 +29,13 @@ For each one, write:
 - **Suggestion:** #149: an "Other goal dependencies" textarea on `goal.yaml`, after "Refined by", one dependency per line read from the goal's side.
 - **Outcome:** open.
 
+### Scenario Kind: goal satisfaction, variant and exception
+
+- **Pohl:** ch. 10 intro, p. 148: "the presented scenario types are not mutually exclusive"; §10.2, Definitions 10-1 and 10-2, p. 150 (positive; negative, allowed or forbidden); §10.3, Definition 10-3, p. 152 (misuse); §10.7, p. 162: "An exception scenario documents how the system shall react to an exceptional event which occurs in some interaction step during the execution of another scenario. ... However, by executing the exception scenario, the system tries to satisfy the goals associated with the scenario to the extent that is achievable after the exceptional event has occured."
+- **Template:** `scenario.yaml`, field "Kind", folds goal satisfaction (`negative`, `misuse`, omitting `positive` and the `allowed`/`forbidden` distinction) and variant (`main`, `alternative`, `exception`) into one dropdown, and defines `exception` as "a special event makes the goal fail".
+- **Suggestion:** #152: replace `Kind` with two required dropdowns on `scenario.yaml`, "Goal satisfaction" (`positive`, `negative (allowed)`, `negative (forbidden)`, `misuse`) and "Variant" (`main`, `alternative`, `exception`, aligned with Pohl's definition).
+- **Outcome:** open.
+
 ## Other departures
 
 Decided on 2026-11-21 for the file track ([ADR-0004](../adr/0004-requirements-files-are-a-parallel-track.md), since superseded by [ADR-0006](../adr/0006-pohl-skills-work-on-the-issues.md)). Each one holds for the issue templates too, unless a template suggestion changes it.
