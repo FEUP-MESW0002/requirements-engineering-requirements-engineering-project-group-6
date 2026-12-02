@@ -1,6 +1,6 @@
 ---
 name: check-artefact
-description: Quality check of one goal, REQ-STK or scenario issue against Pohl - his goal template and seven goal rules, his scenario template, eleven scenario rules and scenario types, and the §16.3 quality criteria that one artefact shows. Use when asked to check, review or quality-check a goal, stakeholder requirement or scenario issue, and when a writing skill self-checks its draft.
+description: Quality check of one goal, REQ-STK or scenario issue against Pohl's templates, his goal and scenario rules, and the §16.3 quality criteria that one artefact shows. Use when asked to check, review or quality-check a goal, stakeholder requirement or scenario issue, and when a writing skill self-checks its draft.
 ---
 
 # Check one artefact against Pohl
@@ -79,7 +79,7 @@ Print, in chat:
 1. **Findings.** One row per defect; a defect that breaks several rules (vague words under Rule 3 and Verifiable, an empty Priority under Complete and Rated) is one row citing them all. Each row: the issue (`#N ID`), the field, the rule with its page (`Rule 3, p. 117`; `Scenario rule 2, p. 179`; `§16.3 Atomic, p. 301`), the problem with the words quoted from the issue, and a suggested fix, rewritten text where the fix is wording. Most severe first: a rule broken outright before a borderline one.
 2. **Met.** One line naming the rules that hold.
 3. **Scenario types** (scenarios only). One line per classification in [Scenario types](#scenario-types): the scenario's value, the words that show it, and the page. "Not shown" when the text doesn't decide it.
-4. **Template suggestion candidates.** For each: the Pohl passage and page, what our template lacks or defines differently, and the field it would take. When the "Template suggestions" section of `docs/12-documentation/divergences-from-pohl.md` already lists it, name its issue. These are candidates for the team; raising one as a `type:change` issue is a separate step, with Alef's OK, as `docs/agents/template-suggestions.md` describes.
+4. **Template suggestion candidates.** For each: the Pohl passage and page, what our template lacks or defines differently, and the field it would take. When step 1 of `docs/agents/template-suggestions.md` finds it raised already, name its issue. These are candidates for the team; raising one as a `type:change` issue is a separate step, with Alef's OK, as `docs/agents/template-suggestions.md` describes.
 5. **Not judged.** The criteria one artefact can't show: *correct* and *agreed* (only stakeholders can confirm them, p. 300), *up to date* (whether it reflects current stakeholder wishes and regulations, p. 301), *traceable* and *consistent* across the set (the planned `check-traceability` and `check-consistency` skills). A lead for them that you noticed may go here, one line each. A contradiction inside the one artefact is still reported, as §16.3 Consistent, p. 301.
 
 Pohl warns against over-polishing goals at the cost of eliciting new ones (p. 119). Report what a rule shows; leave out matters of taste.
@@ -128,7 +128,7 @@ Apply each to the Goal Statement or Statement. Read the rule and its example in 
 
 ### Fields and Tab. 11-2
 
-How the template's fields line up with Tab. 11-2's rows (pp. 171–172). A field that is empty, or still holds the template's placeholder (`YYYY-MM-DD`, `<actor + goal>`), is a §16.3 Complete finding (p. 300). Steps (optional) is exempt: the template makes it optional, and Hint 11-2 (p. 170) tells to start with a narrative and number the steps later.
+How the template's fields line up with Tab. 11-2's rows (pp. 171–172). A field that is empty, or still holds the template's placeholder (`YYYY-MM-DD`, or `<actor + goal>` in the title), is a §16.3 Complete finding (p. 300). Steps (optional) is exempt; see Scenario rule 6.
 
 | Tab. 11-2 row | Scenario field |
 |---|---|
@@ -153,7 +153,7 @@ How the template's fields line up with Tab. 11-2's rows (pp. 171–172). A field
 
 A row marked "none" is a template suggestion candidate when Pohl's text shows it matters to this scenario; list each such row once, not once per issue. Tab. 11-2's row 12 also lists the seven goal rules: they apply to the goal issue, checked on its own, not to the scenario.
 
-The template's own field descriptions are the course's rules (decision 7 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md)) and are checked too, citing the template: Kind against its option descriptions; Goal satisfied names a goal issue (`#N G-…`) and agrees with the parent issue; Actors names everyone who takes part; Narrative is a short paragraph seen from outside that "describe[s] what happens, not each click or screen"; Steps are "a few high-level numbered steps, one interaction per step", in the present tense and active voice, with no modal verbs; Post-Conditions say what is true when the scenario ends.
+The template's own field descriptions are the course's rules (decision 7 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md)) and are checked too, citing the template: Kind against its option descriptions; Goal satisfied names a goal issue (`#N G-…`) and agrees with the parent issue; Actors names everyone who takes part; Narrative is a short paragraph seen from outside that "describe[s] what happens, not each click or screen"; Steps are "a few high-level numbered steps, one interaction per step" (the rest of its description repeats Scenario rules 1, 2, 4 and 7); Post-Conditions say what is true when the scenario ends.
 
 ### The eleven scenario rules (§11.4, pp. 178–183)
 
@@ -161,10 +161,10 @@ Apply each to every sentence of the Narrative and the Steps; Rule 6 applies to t
 
 1. **Present tense** (p. 178). Past tense is a finding. What happened before the scenario starts belongs in Pre-Conditions / Triggers, in the present tense, not in the Narrative.
 2. **Active voice** (p. 179). A passive clause that hides who acts ("is shown", "is told") is a finding; the fix names the actor.
-3. **Subject–predicate–object** (p. 179). A sentence that opens with an adverbial phrase before its subject is a finding, as in Example 11-5.
+3. **Subject–predicate–object** (p. 179). A sentence that hides its subject, predicate or object behind other parts is a finding, as Example 11-5's "By means of the user database, the system validates …" does. A short time clause before the subject is met: Example 11-12's improved definition opens "After five unsuccessful login attempts, the system locks …" (p. 182).
 4. **No modal verbs** (p. 179): can, could, may, might, must, shall, should, would. A scenario says what happens, not what may happen.
 5. **One interaction per sentence** (p. 180). A sentence that chains several interactions is a finding, as in Example 11-7.
-6. **Number each step** (p. 180). Steps, when present, are numbered. No Steps is not a finding (Hint 11-2, p. 170).
+6. **Number each step** (p. 180). Steps, when present, are numbered. No Steps is not a finding: the template makes them optional, and Hint 11-2 (p. 170) puts the narrative first and numbered steps in the final documentation.
 7. **One interaction sequence per scenario** (p. 180). Branches inside one scenario ("if …, otherwise …") are a finding. Numbered variations (`2a`), each marked as an alternative or exception, are met, as in Example 11-9's improved definition and the template's Steps description.
 8. **View from afar** (p. 181). Platform-internal workflows (databases, servers, queues) and screen-level detail are a finding when the scenario is about how actors and the platform interact.
 9. **Name the actors** (p. 182). In each interaction, the actor who starts it and the actor it affects are named, and listed in Actors. "Someone" or "it" as the one who starts an interaction is a finding, and so is an interaction whose affected actor is unclear.
@@ -177,8 +177,8 @@ Ch. 10 classifies scenarios in several ways, and its types "are not mutually exc
 
 | Classification | Values | Decided by |
 |---|---|---|
-| Goal satisfaction (§10.2–10.3, pp. 150–152) | positive; negative, allowed or forbidden; misuse | whether the sequence satisfies the goal in Goal satisfied (Definitions 10-1, 10-2, p. 150); for an AND-goal, the parts the scenario is about, named. A negative scenario is allowed when the platform must still support it, forbidden when it is a failure the platform must prevent (pp. 150–151). Misuse: a hostile actor uses the platform against the stakeholders' intention (Definition 10-3, p. 152) |
-| Variant (§10.7, pp. 161–163) | main, alternative, exception | main: the sequence normally executed to satisfy the goal (Definition 10-7, p. 161); alternative: executed instead of the main scenario, and still satisfies its goals (Definition 10-8, p. 161); exception: executed instead of another scenario when an exceptional event occurs in one of that scenario's steps, after which one or more of its goals can't be satisfied, so the platform reacts to satisfy them as far as it still can (Definition 10-9, p. 162) |
+| Goal satisfaction (§10.2–10.3, pp. 150–152) | positive; negative, allowed or forbidden; misuse | whether the sequence satisfies the goal in Goal satisfied (Definitions 10-1, 10-2, p. 150); for an AND-goal, the parts the scenario is about, named. A negative scenario is allowed when the platform must still support it, forbidden when its failure can't be tolerated and the stakeholders must take measures to prevent it (pp. 150–151). Misuse: a hostile actor uses the platform against the stakeholders' intention (Definition 10-3, p. 152) |
+| Variant (§10.7, pp. 161–163) | main, alternative, exception | main: the sequence normally executed to satisfy the goal (Definition 10-7, p. 161); alternative: executed instead of the main scenario, and still satisfies its goals (Definition 10-8, p. 161); exception: executed instead of another scenario when an exceptional event occurs in one of that scenario's steps, after which one or more of its goals can't be satisfied (Definition 10-9, p. 162); the platform tries to satisfy them "to the extent that is achievable" (p. 162) |
 | State (§10.1, pp. 148–149) | current-state, desired-state | today's usage, or the desired usage of the platform |
 | Purpose (§10.4, pp. 152–154) | descriptive, exploratory, explanatory | describes a workflow; compares alternative solutions; gives the reasons for its interactions |
 | Abstraction (§10.5, pp. 154–156) | instance, type, mixed | concrete actors and inputs ("Ana", "Saturday morning"), roles and types of input ("a student"), or both |
@@ -187,12 +187,12 @@ Ch. 10 classifies scenarios in several ways, and its types "are not mutually exc
 Three rules follow from the types:
 
 - **Negative: allowed or forbidden.** The stakeholders must decide which (p. 151). When the text doesn't show it, the template has no field for it: part of the Kind candidate below.
-- **Alternative or exception: related to its main scenario.** It names the scenario it replaces part of, and the condition or event that starts it, in Pre-Conditions / Triggers (p. 163; Hint 10-4, p. 163). A missing one is a finding, and so is a named scenario that has already ended before the event, as it leaves no part to replace (Definition 10-9, p. 162).
+- **Alternative or exception: related to its main scenario.** It names the scenario it replaces part of, and the condition or event that starts it, in Pre-Conditions / Triggers (p. 163; Hint 10-4, p. 163). A missing one is a finding: Hint 10-4 tells to document it, where Hint 10-3 below says only "if possible". So is a named scenario that has already ended before the event, as the event "occurs in some interaction step during the execution of another scenario" (p. 162).
 - **System-internal (type A).** When the goal is an actor's, a type A scenario is a Scenario rule 8 finding (p. 181). Hint 10-3 (p. 161) prefers context scenarios (type C) "if possible": advice, not a finding.
 
 ### Kind against Pohl
 
-The template's Kind holds one value from two of the classifications above, goal satisfaction (negative, misuse) and variant (main, alternative, exception), and defines exception as "a special event makes the goal fail", where Pohl's exception scenario is the platform's reaction to that event, trying to satisfy the goal as far as it still can (Definition 10-9, p. 162). Decision 9 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md) names this as the first template suggestion.
+The template's Kind holds one value from two of the classifications above, goal satisfaction (negative, misuse) and variant (main, alternative, exception), and defines exception as "a special event makes the goal fail", where Pohl's exception scenario is the platform's reaction to that event, trying to satisfy the goal "to the extent that is achievable" (Definition 10-9 and the text above it, p. 162). Decision 9 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md) names this as the first template suggestion.
 
 Compare Kind with the values you gave:
 
