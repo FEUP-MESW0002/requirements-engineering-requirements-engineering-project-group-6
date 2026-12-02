@@ -34,7 +34,7 @@ Work out each part below and give each decision its reason, with Pohl's page.
 ### Decomposition
 
 - **Whether.** Decompose when `check-artefact` Rule 4 (p. 117) finds the target abstract or packing several goals into one, when its body or Changelog already says it is to be split, or when Alef asks. Otherwise say the target needs no decomposition and stop.
-- **Sub-goals.** At least two (n ≥ 2, §7.3, p. 107). Reuse an existing open goal as a sub-goal when it already states one; otherwise the sub-goal is new. Each sub-goal follows the seven rules on its own, as `write-goal` drafts it.
+- **Sub-goals.** At least two (n ≥ 2, §7.3, p. 107). Reuse an existing open goal as a sub-goal when it already states one; otherwise the sub-goal is new. Read the target's Changelog for goals merged into it earlier: a closed goal that states a sub-goal is a candidate to reopen instead, and Alef decides. Each sub-goal follows the seven rules on its own, as `write-goal` drafts it.
 - **AND or OR** (§7.3, pp. 107–108). Ask of each sub-goal: is satisfying this one alone enough to satisfy the target? Yes for each: OR, a set of alternatives (Example 7-2). No for each: AND, all needed (Example 7-1). Mixed answers mean the set is wrong: regroup until one answer holds for all. The answer goes in the target's Refinement field.
 - **Sub-issues.** Place every REQ-STK and scenario sub-issue of the target under the one goal it satisfies: a new sub-goal, or the target when it serves the target as a whole. Under an AND target the REQ-STK sub-issues count alongside its sub-goals, as the template's Refinement description has it.
 
@@ -54,7 +54,7 @@ Where a dependency goes:
 
 | Between | Field |
 |---|---|
-| two REQ-STK | each one's "Dependencies / Related Links", `#<n> <ID> <dependency>` (`#31 REQ-STK-003 requires`) |
+| two REQ-STK | "Dependencies / Related Links" of the ones the run revises, as a line read from that issue's side, with the reason: `- Requires: #31 REQ-STK-003 (…)`, `- Supported by: #114 REQ-STK-011 (…)` |
 | goals | no field: the plan, and the template suggestion below |
 
 ### Template suggestions
@@ -80,7 +80,7 @@ Wait for his OK on the plan. A change he asks for means a new plan.
 
 Run the writes in this order. Each `write-goal` run shows its own draft and waits for Alef's OK, as that skill says.
 
-1. **New sub-goals.** For each, run `write-goal` to create it under the target, with the plan's wording and its "Refined by" listing the sub-issues it will receive.
+1. **New sub-goals.** For each, run `write-goal` to create it under the target, with the plan's wording and its "Refined by" listing the sub-issues it will receive. `write-goal`'s edit of the parent's body (its step 6, Create 3) waits for step 5 below, so the target gets one revision and one Changelog row for the whole decomposition.
 2. **Moved sub-issues.** Move each sub-issue link to its new goal, one command per issue, shown with the draft of step 3 or 4 below:
 
    ```sh
@@ -89,7 +89,7 @@ Run the writes in this order. Each `write-goal` run shows its own draft and wait
    ```
 
 3. **Moved REQ-STK.** Run `write-goal` to revise each one: its "Derives from", plus any "Dependencies / Related Links" the plan adds.
-4. **Moved scenarios.** No writing skill covers scenarios yet. Revise the "Goal satisfied" field the way `write-goal` revises a body: draft, a Changelog row with its version, date and author rules, Alef's OK, `gh issue edit <n> --body-file <file>`.
+4. **Moved scenarios.** No writing skill covers scenarios yet. Revise the "Goal satisfied" field, and the goal line of "References", the way `write-goal` revises a body: draft, a Changelog row with its version, date and author rules, Alef's OK, `gh issue edit <n> --body-file <file>`.
 5. **The target.** Run `write-goal` to revise it last: Refinement, "Refined by" matching its sub-issues, and its statement where the plan changes it.
 6. **Template suggestions** Alef wants raised, through `docs/agents/template-suggestions.md`.
 

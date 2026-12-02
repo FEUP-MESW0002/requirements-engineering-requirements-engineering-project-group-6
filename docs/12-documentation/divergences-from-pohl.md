@@ -22,6 +22,13 @@ For each one, write:
 - **Suggestion:** #145: a "Goal level" dropdown (product, system, usage) on `goal.yaml`.
 - **Outcome:** open.
 
+### Goal dependencies other than decomposition
+
+- **Pohl:** §7.4, p. 108: "In addition to the AND-decomposition and OR-decomposition we define the following types of goal dependencies", namely requires, support, obstruction, conflict and equivalence; Tab. 8-1, p. 115: "15 | Other goal dependencies | Further dependencies with other goals such as “requires”, “conflict”, etc.".
+- **Template:** `goal.yaml` holds only the AND/OR decomposition (Refinement, Refined by); it has no field for a goal's other dependencies. `requirement.yaml` holds them for a REQ-STK in "Dependencies / Related Links".
+- **Suggestion:** #149: an "Other goal dependencies" textarea on `goal.yaml`, after "Refined by", one dependency per line read from the goal's side.
+- **Outcome:** open.
+
 ## Other departures
 
 Decided on 2026-11-21 for the file track ([ADR-0004](../adr/0004-requirements-files-are-a-parallel-track.md), since superseded by [ADR-0006](../adr/0006-pohl-skills-work-on-the-issues.md)). Each one holds for the issue templates too, unless a template suggestion changes it.
