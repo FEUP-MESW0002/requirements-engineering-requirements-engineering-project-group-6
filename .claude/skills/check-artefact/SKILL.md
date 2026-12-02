@@ -59,7 +59,7 @@ Print, in chat:
 
 1. **Findings.** One row per defect; a defect that breaks several rules (vague words under Rule 3 and Verifiable, an empty Priority under Complete and Rated) is one row citing them all. Each row: the issue (`#N ID`), the field, the rule with its page (`Rule 3, p. 117`; `§16.3 Atomic, p. 301`), the problem with the words quoted from the issue, and a suggested fix, rewritten text where the fix is wording. Most severe first: a rule broken outright before a borderline one.
 2. **Met.** One line naming the rules that hold.
-3. **Template suggestion candidates.** For each: the Pohl passage and page, what our template lacks or defines differently, and the field it would take. These are candidates for the team; raising one as a `type:change` issue is a separate step, with Alef's OK.
+3. **Template suggestion candidates.** For each: the Pohl passage and page, what our template lacks or defines differently, and the field it would take. These are candidates for the team; raising one as a `type:change` issue is a separate step, with Alef's OK, as `docs/agents/template-suggestions.md` describes.
 4. **Not judged.** The criteria one artefact can't show: *correct* and *agreed* (only stakeholders can confirm them, p. 300), *up to date* (whether it reflects current stakeholder wishes and regulations, p. 301), *traceable* and *consistent* across the set (the planned `check-traceability` and `check-consistency` skills). A lead for them that you noticed may go here, one line each. A contradiction inside the one artefact is still reported, as §16.3 Consistent, p. 301.
 
 Pohl warns against over-polishing goals at the cost of eliciting new ones (p. 119). Report what a rule shows; leave out matters of taste.

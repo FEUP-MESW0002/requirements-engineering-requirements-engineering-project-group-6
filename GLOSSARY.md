@@ -138,7 +138,7 @@ A stakeholder role that benefits from a requirements artefact, such as the stude
 _Avoid_: User, beneficiary
 
 **Stakeholder requirement**:
-A concrete need of a stakeholder, in their terms ("A student needs ..."), documented as a REQ-STK issue because the requirement template has it. Pohl has no such type and treats a concrete need as a usage-level goal; that difference is a template suggestion still to be raised.
+A concrete need of a stakeholder, in their terms ("A student needs ..."), documented as a REQ-STK issue because the requirement template has it. Pohl has no such type and treats a concrete need as a usage-level goal; that difference is template suggestion #145.
 
 **System requirement**:
 What the platform does to meet a stakeholder requirement ("The system shall ..."), documented as a REQ-SYS issue. In Pohl's terms it is usually a functional requirement.
