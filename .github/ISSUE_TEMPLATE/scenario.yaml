@@ -8,15 +8,29 @@ body:
       label: ID
   - type: dropdown
     attributes:
-      label: Kind
-      description: "main: most common way to satisfy the goal; alternative: another way that still satisfies it; exception: a special event makes the goal fail; negative: the goal is not satisfied; misuse: someone uses the system against a stakeholder's intention"
-      options: ["main", "alternative", "exception", "negative", "misuse"]
+      label: Goal satisfaction
+      description: "positive: the interactions satisfy the goal; negative (allowed): they fail it, and that may happen; negative (forbidden): they fail it, and the system must prevent that"
+      options: ["positive", "negative (allowed)", "negative (forbidden)"]
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Variant
+      description: "main: the most common way to satisfy the goal; alternative: another sequence for the same goal; exception: how the system reacts to an exceptional event during another scenario to satisfy the goal to the extent achievable"
+      options: ["main", "alternative", "exception"]
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Misuse
+      description: "yes: a hostile actor uses the system against the stakeholders' intention"
+      options: ["no", "yes"]
     validations:
       required: true
   - type: textarea
     attributes:
       label: Goal satisfied
-      description: "The goal this scenario satisfies (or fails / violates, for exception, negative and misuse), e.g. #9 G-301"
+      description: "The goal this scenario satisfies, fails to satisfy, or is used against, e.g. #9 G-301"
     validations:
       required: true
   - type: textarea
