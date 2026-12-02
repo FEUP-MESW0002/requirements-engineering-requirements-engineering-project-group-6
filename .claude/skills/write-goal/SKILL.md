@@ -28,7 +28,7 @@ Then read every issue the body names, by number or by ID. A reference is **stale
 **Create** (a need is given, such as an elicitation finding):
 
 - Read the parent: the super-goal for a goal, the goal for a REQ-STK. If none is named, propose one from the open goals and say why.
-- Read the parent's other sub-issues, so the new one doesn't repeat a sibling.
+- Read the parent's other sub-issues, so the new one doesn't repeat a sibling and sits at their goal level (`GLOSSARY.md`). One stakeholder's concrete need is a REQ-STK under a goal; a goal gathers several such needs.
 - Read the Source IDs in `docs/11-requirements-elicitation/`.
 - Find the **next free ID**: the highest number in the series (`G-`, `REQ-STK-`) among all issues, open and closed, plus one, three digits. Closed issues left from the old numbering (G-102, G-201) don't count. IDs are never reused.
 
