@@ -51,8 +51,16 @@ Whether a scenario's interactions satisfy the goal it is linked to: positive (th
 _Avoid_: Kind
 
 **Variant**:
-How a scenario relates to the others for the same goal: the main scenario (the most common way to satisfy it), an alternative scenario (another sequence for the same goal) or an exception scenario.
+How a scenario relates to the others for the same goal: the main scenario (the most common way to satisfy it), an alternative scenario or an exception scenario. Pohl gives this classification no name (§10.7); his own "variant" is an option of a product line's variable aspect (Definition 37-3, p. 743), which this project doesn't use.
 _Avoid_: Kind
+
+**Alternative scenario**:
+A scenario that runs instead of the main scenario, differing in one or more steps or their order, and still satisfies the goal.
+_Avoid_: A sequence that fails the goal (that is a negative scenario)
+
+**Related scenario**:
+Another scenario that a scenario names as related to it, for example the main scenario an alternative or exception replaces part of. Both scenarios name each other.
+_Avoid_: Branches from
 
 **Exception scenario**:
 A scenario that shows how the system reacts to an exceptional event during another scenario, so that the goal is satisfied as far as is still achievable.
