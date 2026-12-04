@@ -20,6 +20,10 @@ _Avoid_: Worker
 An elicitation-session role: a FEUP student who took part in our initial interviews or workshop as themselves, without being assigned the role of seeking or providing help, so their answers didn't assume they already do either.
 _Avoid_: Unbiased student, neutral student
 
+**Platform maintainer**:
+A stakeholder role: a member of the development and operations team responsible for deploying, operating, and maintaining the platform.
+_Avoid_: DevOps, admin, operator (on its own)
+
 ## Session records
 
 **Elicitation record**:
