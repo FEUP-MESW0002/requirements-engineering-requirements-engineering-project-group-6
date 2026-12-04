@@ -112,6 +112,6 @@ Run the traceability link-check script on every issue the run created or revised
 .claude/skills/check-traceability/check-links.py <written issue numbers>
 ```
 
-Confirm it reports no finding the run caused. A finding about a field or link the run didn't write is older than the run: list it for Alef instead of fixing it. Then run `quality-check #<n>` on each written issue, or `check-artefact` while `quality-check` isn't merged (#136). Fix every finding the writing skills could fix, through those skills and with Alef's OK.
+Confirm it reports no finding the run caused. A finding about a field or link the run didn't write is older than the run: list it for Alef instead of fixing it. Then run `quality-check #<n>` on each written issue. Fix every finding the writing skills could fix, through those skills and with Alef's OK.
 
 Report, as one indented list from goal to requirement, each issue written with its URL and the need's ID, then the findings left with why each stays.
