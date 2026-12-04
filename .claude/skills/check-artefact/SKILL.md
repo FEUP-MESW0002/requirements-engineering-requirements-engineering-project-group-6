@@ -1,6 +1,6 @@
 ---
 name: check-artefact
-description: Quality check of one goal, scenario, requirement (REQ-STK, REQ-SYS, REQ-QLT) issue, or the system context document (docs/wiki/System-Context.md) against Pohl's templates, his documentation rules, and the §16.3 quality criteria that one artefact shows. Use when asked to check, review or quality-check a goal, scenario, requirement issue or system context, and when a writing skill self-checks its draft.
+description: Quality check of one goal, scenario, requirement (REQ-STK, REQ-SYS, REQ-QLT) issue, or the system context document (docs/wiki/System-Context.md) against Pohl's templates, his documentation rules, system context alignment, and the §16.3 quality criteria that one artefact shows. Use when asked to check, review or quality-check a goal, scenario, requirement issue or system context, and when a writing skill self-checks its draft.
 ---
 
 # Check one artefact against Pohl
@@ -27,20 +27,23 @@ Its `type:` label, file path, or a draft's template decides the rules. Read the 
 
 | Label | Template / path | Artefact | Rules |
 |---|---|---|---|
-| `type:goal` | `goal.yaml` | goal | [`goal-rules.md`](goal-rules.md), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
-| `type:req-stakeholder` | `requirement.yaml`, Type `stakeholder` | REQ-STK | [`goal-rules.md`](goal-rules.md) (a usage-level goal, decision 8 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md)), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
-| `type:scenario` | `scenario.yaml` | scenario | [`scenario-rules.md`](scenario-rules.md), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
-| `type:req-system` | `requirement.yaml`, Type `system` | REQ-SYS | [`requirement-rules.md`](requirement-rules.md), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
-| `type:req-quality` | `requirement.yaml`, Type `quality` | REQ-QLT | [`requirement-rules.md`](requirement-rules.md), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
+| `type:goal` | `goal.yaml` | goal | [`goal-rules.md`](goal-rules.md), [system context alignment](#system-context-alignment-goals-scenarios-requirements), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
+| `type:req-stakeholder` | `requirement.yaml`, Type `stakeholder` | REQ-STK | [`goal-rules.md`](goal-rules.md) (a usage-level goal, decision 8 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md)), [system context alignment](#system-context-alignment-goals-scenarios-requirements), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
+| `type:scenario` | `scenario.yaml` | scenario | [`scenario-rules.md`](scenario-rules.md), [system context alignment](#system-context-alignment-goals-scenarios-requirements), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
+| `type:req-system` | `requirement.yaml`, Type `system` | REQ-SYS | [`requirement-rules.md`](requirement-rules.md), [system context alignment](#system-context-alignment-goals-scenarios-requirements), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
+| `type:req-quality` | `requirement.yaml`, Type `quality` | REQ-QLT | [`requirement-rules.md`](requirement-rules.md), [system context alignment](#system-context-alignment-goals-scenarios-requirements), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
 | _(none — repo file)_ | `docs/wiki/System-Context.md` | system context | [`context-rules.md`](context-rules.md), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
 
 For an issue with any other label, no `type:` label, or a label that disagrees with the template the body follows: say no rules of this skill apply yet, and stop.
 
 A scenario is judged against its goal. Read the goal issue its "Goal satisfied" field names, and, when its References name a related scenario (`Related scenario: #<n> <ID> <title>`), that scenario too.
 
-## 2. Find the book
+## 2. Find the book and system context
 
-Check that `docs/books/pohl-2010-md/` holds every spread step 3 lists for the artefact's type. If any is missing, stop: say the check needs Pohl's transcription and point to `docs/books/README.md`, which says how to get it. Never check without the book.
+Check two required inputs before judging anything:
+
+1. **Pohl book transcription:** Check that `docs/books/pohl-2010-md/` holds every spread step 3 lists for the artefact's type. If any is missing, stop: say the check needs Pohl's transcription and point to `docs/books/README.md`, which says how to get it. Never check without the book.
+2. **System context (goals, scenarios, and requirements only):** When checking any goal, `REQ-STK`, scenario, `REQ-SYS`, or `REQ-QLT` (issue or draft), check that `docs/wiki/System-Context.md` exists and read it in full. If `docs/wiki/System-Context.md` is missing, stop: say the check needs the system context and point to the `write-system-context` skill (decision 10 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Never check a goal, scenario, or requirement without `docs/wiki/System-Context.md`. *(When checking `docs/wiki/System-Context.md` itself or a pre-write draft passed by `write-system-context`, this file-existence check does not apply.)*
 
 ## 3. Read Pohl
 
@@ -51,6 +54,8 @@ Every artefact:
 | Rules | Pages | Spreads |
 |---|---|---|
 | §16.3 quality criteria, Examples 16-1 to 16-3 | pp. 300–301 | `pp-300-301` |
+| §5.2–§5.3 System boundary, grey zones, context boundary, Hints 5-1 and 5-2; §5.4 Need to document context aspects | pp. 66–71 | `pp-66-67`, `pp-68-69`, `pp-70-71` |
+| §6.2 Four context facets, Def. 6-1 Stakeholder | pp. 77–79 | `pp-76-77`, `pp-78-79` |
 
 Goal or REQ-STK:
 
@@ -96,7 +101,7 @@ Cite a page from the `<!-- p. N -->` marker above the passage, not from the file
 
 ## 4. Apply every rule
 
-Go field by field through the issue body (or section by section through `docs/wiki/System-Context.md`) and apply every rule in the artefact's rules file and in [§16.3 criteria](#163-criteria-judged-from-one-artefact) to the content as it is. Each rule ends with a verdict: a finding, or met. A rule you didn't apply is a rule not checked.
+Go field by field through the issue body (or section by section through `docs/wiki/System-Context.md`) and apply every rule in the artefact's rules file, [system context alignment](#system-context-alignment-goals-scenarios-requirements) (for goals, scenarios, and requirements), and [§16.3 criteria](#163-criteria-judged-from-one-artefact) to the content as it is. Each rule ends with a verdict: a finding, or met. A rule you didn't apply is a rule not checked.
 
 For GitHub issues, when Pohl needs information that the template has no field for, or defines a field differently, that is a **template suggestion** candidate, not a finding against the issue. List it; never ask for a section the template lacks. (`docs/wiki/System-Context.md` is a repo Markdown file, not an issue template, so missing sections are findings directly.)
 
@@ -104,7 +109,7 @@ For GitHub issues, when Pohl needs information that the template has no field fo
 
 Print, in chat:
 
-1. **Findings.** One row per defect; a defect that breaks several rules (vague words under Rule 3 and Verifiable, an empty Priority under Complete and Rated) is one row citing them all. Each row: the artefact (`#N ID`, the ID alone for an issue draft, or `System-Context.md` for system context), the field or section, the rule with its page (`Rule 3, p. 117`; `Scenario rule 2, p. 179`; `Requirement rule 8, p. 302`; `Context rule 2, p. 66`; `§16.3 Atomic, p. 301`), the problem with the words quoted from the artefact, and a suggested fix, rewritten text where the fix is wording. Most severe first: a rule broken outright before a borderline one.
+1. **Findings.** One row per defect; a defect that breaks several rules (vague words under Rule 3 and Verifiable, an empty Priority under Complete and Rated) is one row citing them all. Each row: the artefact (`#N ID`, the ID alone for an issue draft, or `System-Context.md` for system context), the field or section, the rule with its page (`Rule 3, p. 117`; `Scenario rule 2, p. 179`; `Requirement rule 8, p. 302`; `Context rule 2, p. 66`; `Context alignment 2, §5.2 pp. 67–68`; `§16.3 Atomic, p. 301`), the problem with the words quoted from the artefact, and a suggested fix, rewritten text where the fix is wording (or the 3-way boundary/grey-zone choice when a context-alignment finding arises). Most severe first: a rule broken outright before a borderline one.
 2. **Met.** One line naming the rules that hold.
 3. **Scenario types** (scenarios only). One line per classification in [Scenario types](scenario-rules.md#scenario-types): the scenario's value, the words that show it, and the page. "Not shown" when the text doesn't decide it.
 4. **Template suggestion candidates** (issues only; omit for `docs/wiki/System-Context.md`). For each: the Pohl passage and page, what our template lacks or defines differently, and the field it would take. When step 1 of `docs/agents/template-suggestions.md` finds it raised already, name its issue. These are candidates for the team; raising one as a `type:change` issue is a separate step, with Alef's OK, as `docs/agents/template-suggestions.md` describes.
@@ -123,3 +128,11 @@ Pp. 300–301. Apply each to every artefact.
 - **Verifiable** (p. 301): a stakeholder can check whether the system fulfils it. A limit "still to be set" makes the artefact unverifiable now; report it and say which open question settles it. On a requirement (REQ-STK, REQ-SYS or REQ-QLT), each Acceptance Criteria bullet must allow an objective test with no leeway for interpretation (§16.4, p. 302); an open note or scope disclaimer there is not a criterion. On a scenario, each Post-Condition is a state a stakeholder can check after the scenario ends. On `docs/wiki/System-Context.md`, the system vision must be stated so it can be checked once the platform exists (§4.1, p. 42; Context rule 1).
 - **Atomic** (p. 301): one coherent fact. Loosely coupled facts that split easily are a finding, as in Example 16-3; an AND-goal whose parts are its sub-goals is not. A scenario with more than one interaction sequence breaks Scenario rule 7 instead.
 - **Rated** (p. 301): relevance or stability documented. On a requirement (REQ-STK, REQ-SYS or REQ-QLT), Priority; on a goal or scenario, there is no field: a template suggestion candidate, not a finding. On `docs/wiki/System-Context.md`, each item carries an `evidence`, `assumption`, or `open decision` marker (Context rule 9).
+
+## System context alignment (goals, scenarios, requirements)
+
+Apply to every goal, `REQ-STK`, scenario, `REQ-SYS`, and `REQ-QLT` against `docs/wiki/System-Context.md` (decision 9 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Cite as `Context alignment N, §X.Y pp. A–B`.
+
+1. **No silent boundary crossings** (§5.2 Def. 5-3, Example 5-2, Hint 5-1, pp. 66–68; §5.3 Def. 5-4, Hint 5-2, pp. 68–70). Check the artefact against Sections 2 (System Boundary) and 4–6 (Context Boundary, Context/Irrelevant-Environment Grey Zone, Irrelevant Environment) of `docs/wiki/System-Context.md`. Flag any behaviour the artefact assumes as a system feature that is listed as outside the system boundary (Section 2.2), or any new functionality that pulls an aspect from the irrelevant environment (Section 6) or context/irrelevant-environment grey zone (Section 5) into scope without updating the context (Hint 5-2, p. 70). Suggested fix: present the 3-way choice — (a) keep it outside the system boundary and narrow/drop the artefact, (b) move it inside the system boundary and update `docs/wiki/System-Context.md` via `write-system-context` (checking impact on existing artefacts, Hint 5-1, p. 68), or (c) leave it in the grey zone as an open stakeholder question.
+2. **No unacknowledged grey-zone assumptions** (§5.2 Fig. 5-3, Hint 5-1, pp. 67–68; §5.3 Fig. 5-4, Hint 5-2, pp. 69–70). Check the artefact against Section 3 (System/Context Grey Zone) and Section 5 (Context/Irrelevant-Environment Grey Zone) of `docs/wiki/System-Context.md`. Flag any place where the artefact silently assumes a placement (inside or outside the system, or relevant vs irrelevant) for an item marked `open decision` in the grey zone. Name the exact grey-zone item. Suggested fix: pause and present the 3-way choice — (a) keep it outside the system boundary and narrow/drop the artefact, (b) move it inside the system boundary and resolve the grey-zone entry in `docs/wiki/System-Context.md` via `write-system-context`, or (c) leave it in the grey zone as an open stakeholder question.
+3. **No clashes with context facets** (§6.2 pp. 77–79; §5.4 pp. 70–71). Check the artefact against Section 7 (Four Context Facets: Subject, Usage, IT System, Development) and Section 1 (System Vision) of `docs/wiki/System-Context.md`. Flag any contradiction with a documented facet property, workflow, constraint, or stakeholder definition (Def. 6-1, p. 79) — for example, turning the Usage facet's reciprocal community participation ethos and low-hassle peer help into a rigid transactional booking or gig-marketplace flow, contradicting Subject facet object properties, or ignoring IT System facet switching-friction constraints. Name the exact facet and entry. Suggested fix: rewrite the artefact to align with the documented facet, or — if the boundary or facet itself should change — update `docs/wiki/System-Context.md` via `write-system-context` (or present the 3-way choice when the clash reflects an unsettled boundary).
