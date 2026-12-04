@@ -102,4 +102,4 @@ Then re-read every issue written and confirm it matches the draft Alef approved,
 .claude/skills/check-traceability/check-links.py <written issue numbers>
 ```
 
-Confirm it exits `0` (clean), then report each issue's URL.
+Confirm it reports no finding the run caused. A finding about a field or link the run didn't write is older than the run: list it for Alef instead of fixing it. Then report each issue's URL.
