@@ -20,18 +20,24 @@ GraphQL query), then checks:
 Usage:
   check-links.py                 # whole-set mode (every open requirements issue)
   check-links.py <N> [<M> ...]   # single-issue mode (the findings that involve N, both ways)
+  check-links.py --save-snapshot FILE   # only save the snapshot as JSON, with the UTC time read
+  check-links.py --snapshot FILE [...]  # check a saved snapshot instead of reading GitHub
+
+A saved snapshot holds every issue with its comments, so the other checks of a
+full quality-check read the same state from it.
 
 Prints one Markdown table row per finding: issue, field, rule, problem, fix.
 
 Exit codes:
   0  Clean (no findings)
   1  One or more traceability findings
-  2  Usage or GitHub API error
+  2  Usage, GitHub API or snapshot file error
 """
 
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -196,6 +202,7 @@ query($owner: String!, $name: String!, $endCursor: String) {
         labels(first: 30) { nodes { name } }
         parent { number }
         subIssues(first: 100) { nodes { number state } }
+        comments(first: 100) { nodes { author { login } createdAt body } }
       }
     }
   }
@@ -224,8 +231,26 @@ def read_snapshot(repo: str | None) -> dict[int, dict[str, Any]]:
                 "labels": [l["name"] for l in node["labels"]["nodes"]],
                 "parent": (node.get("parent") or {}).get("number"),
                 "subs": [(s["number"], s["state"]) for s in node["subIssues"]["nodes"]],
+                "comments": [
+                    {"author": (c.get("author") or {}).get("login"),
+                     "createdAt": c["createdAt"], "body": c["body"]}
+                    for c in node["comments"]["nodes"]
+                ],
             }
     return snapshot
+
+
+def save_snapshot(snap: dict[int, dict[str, Any]], path: Path, taken: str) -> None:
+    data = {"taken": taken, "issues": [snap[n] for n in sorted(snap)]}
+    path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def load_snapshot(path: Path) -> tuple[str, dict[int, dict[str, Any]]]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    snap = {}
+    for i in data["issues"]:
+        snap[i["number"]] = {**i, "subs": [tuple(s) for s in i["subs"]]}
+    return data["taken"], snap
 
 
 def read_elicitation_ids(root: Path) -> set[str] | None:
@@ -493,15 +518,38 @@ def main(argv: list[str]) -> int:
     parser.add_argument(
         "--repo", help="Target repository in OWNER/REPO format (defaults to current git clone)."
     )
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument(
+        "--snapshot", type=Path, metavar="FILE",
+        help="Check this saved snapshot instead of reading GitHub.",
+    )
+    source.add_argument(
+        "--save-snapshot", type=Path, metavar="FILE",
+        help="Read GitHub, save the snapshot to FILE as JSON, and check nothing.",
+    )
     args = parser.parse_args(argv)
     if args.repo and "/" not in args.repo:
         parser.error("--repo must be OWNER/REPO")
+    if args.save_snapshot and args.issues:
+        parser.error("--save-snapshot takes no issue numbers")
 
     try:
-        snap = read_snapshot(args.repo)
+        if args.snapshot:
+            taken, snap = load_snapshot(args.snapshot)
+            print(f"Snapshot read {taken}.", file=sys.stderr)
+        else:
+            taken = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+            snap = read_snapshot(args.repo)
     except GhError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"Error: cannot read snapshot {args.snapshot}: {exc}", file=sys.stderr)
+        return 2
+    if args.save_snapshot:
+        save_snapshot(snap, args.save_snapshot, taken)
+        print(f"Saved {len(snap)} issues to {args.save_snapshot}, read {taken}.")
+        return 0
     for n in args.issues:
         if n not in snap:
             print(f"Error: issue #{n} not found", file=sys.stderr)
