@@ -1,13 +1,13 @@
 ---
 name: write-system-context
-description: Create or refine docs/wiki/System-Context.md using Pohl ch. 4–6 (system vision, system and context boundaries, grey zones, irrelevant environment, four context facets × three aspect categories), align stakeholder roles with GLOSSARY.md, self-check with check-artefact, and write files only on Alef's OK. Use when asked to create, write, draft, refine, update, or resolve grey-zone items in the system context.
+description: Create or refine docs/pohl/system-context.md using Pohl ch. 4–6 (system vision, system and context boundaries, grey zones, irrelevant environment, four context facets × three aspect categories), align stakeholder roles with GLOSSARY.md, self-check with check-artefact, and write files only on Alef's OK. Use when asked to create, write, draft, refine, update, or resolve grey-zone items in the system context.
 ---
 
 # Write or refine the system context
 
-One artefact per run: `docs/wiki/System-Context.md`, the repository's source of truth for the system vision and system context published to the GitHub Wiki ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md); decisions 3–8 and 11 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Terms follow `GLOSSARY.md`. The rules live in the `check-artefact` skill, its `context-rules.md`; this skill drafts to them and runs that skill as its self-check.
+One artefact per run: `docs/pohl/system-context.md`, the repository's source of truth for the system vision and system context published to the GitHub Wiki ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md); decisions 3–8 and 11 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Terms follow `GLOSSARY.md`. The rules live in the `check-artefact` skill, its `context-rules.md`; this skill drafts to them and runs that skill as its self-check.
 
-Every file write (`docs/wiki/System-Context.md`, `GLOSSARY.md`) waits for Alef's OK on the exact draft. Reading is free. Never push to git or `.wiki.git` without explicit approval.
+Every file write (`docs/pohl/system-context.md`, `GLOSSARY.md`) waits for Alef's OK on the exact draft. Reading is free. Never push to git or `.wiki.git` without explicit approval.
 
 ## 1. Read the rules
 
@@ -23,7 +23,7 @@ If `docs/books/pohl-2010-md/` lacks any of these spreads, stop and point to `doc
 
 ## 2. Read the context
 
-**Create** (`docs/wiki/System-Context.md` does not exist yet):
+**Create** (`docs/pohl/system-context.md` does not exist yet):
 
 - Read the elicitation sources in `docs/11-requirements-elicitation/`: `00-ids.md`, `01-context.md`, `02-stakeholders.md`, `05-synthesis.md`, `06-workshop/01-scope.md`, `06-workshop/02-stakeholders.md`, `06-workshop/05-elicitation-record.md`, `06-workshop/06-findings.md`, and interview summaries/debriefs/transcripts under `04-interviews/` as needed to ground every item in primary evidence.
 - Read existing GitHub issues so the context reflects goals, scenarios, and requirements already documented:
@@ -35,15 +35,15 @@ gh issue list --state all --limit 100 --json number,title,state,labels
   Inspect open `type:goal`, `type:scenario`, `type:req-stakeholder`, `type:req-system`, and `type:req-quality` issues (`gh issue view <N>`) as needed.
 - Read relevant ADRs in `docs/adr/` and grilling records in `docs/grilling/`.
 
-**Refine** (`docs/wiki/System-Context.md` already exists):
+**Refine** (`docs/pohl/system-context.md` already exists):
 
-- Read `docs/wiki/System-Context.md` in full.
+- Read `docs/pohl/system-context.md` in full.
 - Read the new inputs driving the refinement: new elicitation findings or workshop/interview records, stakeholder decisions resolving a grey-zone item, new or changed GitHub issues, or `check-artefact` findings.
 - Check whether any boundary or grey-zone adjustment affects existing goals, scenarios, or requirements (Hint 5-1, p. 68; Hint 5-2, p. 70) and list them for step 5.
 
 ## 3. Draft and align roles
 
-Draft (or revise) `docs/wiki/System-Context.md` following the full Pohl ch. 4–6 structure in `check-artefact/context-rules.md`:
+Draft (or revise) `docs/pohl/system-context.md` following the full Pohl ch. 4–6 structure in `check-artefact/context-rules.md`:
 
 1. **System vision** (§4.1, p. 42; Context rule 1): brief, precise statement of what should change in current reality, not how it is implemented, verifiable once the platform exists.
 2. **System boundary** (§5.1–§5.2, Def. 5-3, Hint 5-1, pp. 65–68; Context rule 2): explicitly separate:
@@ -77,7 +77,7 @@ Run `check-artefact` (`context-rules.md` + §16.3 criteria) on the draft text. F
 
 Show Alef, in chat, in this order:
 
-1. The whole draft of `docs/wiki/System-Context.md` (on a refinement, include a summary or diff against the current file).
+1. The whole draft of `docs/pohl/system-context.md` (on a refinement, include a summary or diff against the current file).
 2. Proposed `GLOSSARY.md` role additions or fixes (if any), with exact wording.
 3. The `check-artefact` self-check report: any findings left (with why each stays), the `Met` rules line, and `Not judged`.
 4. Impacted artefacts (on a refinement that moves a boundary or grey-zone item): any existing goals, scenarios, or requirements that should be re-checked (Hint 5-1, p. 68; Hint 5-2, p. 70).
@@ -86,7 +86,7 @@ Wait for Alef's OK. Any change he asks for means a new draft and a new self-chec
 
 ## 6. Write, on Alef's OK
 
-1. Write `docs/wiki/System-Context.md` (creating `docs/wiki/` if needed).
+1. Write `docs/pohl/system-context.md` (creating `docs/pohl/` if needed).
 2. Apply any approved `GLOSSARY.md` role additions or fixes.
-3. Re-read `docs/wiki/System-Context.md` (and `GLOSSARY.md` if edited) to confirm they match what Alef approved, and re-run `check-artefact` to confirm zero fixable findings remain.
+3. Re-read `docs/pohl/system-context.md` (and `GLOSSARY.md` if edited) to confirm they match what Alef approved, and re-run `check-artefact` to confirm zero fixable findings remain.
 4. Remind Alef that publishing `docs/wiki/` to the GitHub Wiki is a separate manual step via `scripts/sync-wiki.sh`, which previews the diff and asks for explicit confirmation before pushing.
