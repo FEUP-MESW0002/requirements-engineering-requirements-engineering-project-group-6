@@ -1,8 +1,12 @@
 # Requirements elicitation
 
-Language for eliciting requirements for a platform where FEUP students help each other with everyday tasks.
+Language for eliciting requirements for a platform where University of Porto (UPorto) students help each other with everyday tasks.
 
 ## Stakeholders
+
+**Student**:
+A person currently enrolled at the University of Porto (UPorto), including exchange students. Platform requirements use "student" with this meaning unless a specific faculty is named.
+_Avoid_: FEUP student (when referring to platform users in general)
 
 **Student seeking help**:
 A stakeholder role: the student who needs an everyday task done and asks a peer for it.
@@ -13,7 +17,7 @@ A stakeholder role: the student who does the task for a peer.
 _Avoid_: Worker
 
 **FEUP student (generic)**:
-A FEUP student who takes part as themselves and is not given the role of seeking or providing help, so their answers don't assume that students already do either.
+An elicitation-session role: a FEUP student who took part in our initial interviews or workshop as themselves, without being assigned the role of seeking or providing help, so their answers didn't assume they already do either.
 _Avoid_: Unbiased student, neutral student
 
 ## Session records
