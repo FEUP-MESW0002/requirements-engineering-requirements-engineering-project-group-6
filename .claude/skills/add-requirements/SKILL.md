@@ -5,7 +5,7 @@ description: Take one need, such as an elicitation finding, through the goal tre
 
 # Add requirements for one need
 
-One run takes one **need** and carries it through the goal tree in Pohl's order: goal, then scenarios, then requirements (decision 11 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md)). A need is a finding (`F-…`, `W-…`), a workshop record (`R…`) or a belief (`B…`) from `docs/11-requirements-elicitation/`, or a need Alef states in his own words. Terms follow `GLOSSARY.md`. The template decides the format; Pohl decides the quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)).
+One run takes one **need** and carries it through the goal tree in Pohl's order: goal, then scenarios, then requirements (decision 11 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md)). A need is a finding (`F-…`, `W-…`), an elicitation record (`R…`) or a belief (`B…`) from `docs/11-requirements-elicitation/`, or a need Alef states in his own words. Terms follow `GLOSSARY.md`. The template decides the format; Pohl decides the quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)).
 
 This skill plans and sequences. Every issue it creates or revises goes through one of these skills, which own the drafting rules, the self-check and the writes:
 
@@ -109,9 +109,9 @@ Re-plan, and show the new plan, when:
 Run the traceability link-check script on every issue the run created or revised:
 
 ```sh
-.claude/skills/check-traceability/check-links.py <written issue numbers>
+python3 .claude/skills/check-traceability/check-links.py <written issue numbers>
 ```
 
-Confirm it reports no finding the run caused. A finding about a field or link the run didn't write is older than the run: list it for Alef instead of fixing it. Then run `quality-check #<n>` on each written issue. Fix every finding the writing skills could fix, through those skills and with Alef's OK.
+Read its findings as [`check-traceability` step 2](../check-traceability/SKILL.md#2-run-the-script) says for a writing skill's run. Then run `quality-check #<n>` on each written issue. Fix every finding the writing skills could fix, through those skills and with Alef's OK.
 
 Report, as one indented list from goal to requirement, each issue written with its URL and the need's ID, then the findings left with why each stays.

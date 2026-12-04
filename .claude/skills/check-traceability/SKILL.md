@@ -45,6 +45,8 @@ python3 .claude/skills/check-traceability/check-links.py --save-snapshot <file> 
 python3 .claude/skills/check-traceability/check-links.py --snapshot <file> [<N> ...]
 ```
 
+After a writing skill's run on the issues it wrote, confirm it reports no finding the run caused. A finding about a field or link the run didn't write is older than the run: list it for Alef instead of fixing it.
+
 Exit `0` means no findings, and `1` means findings. Exit `2` is a `gh` error, an unknown issue or an unreadable snapshot file. On `2`, report the error and stop.
 
 The script checks:
@@ -55,7 +57,7 @@ The script checks:
 | Refined by | it misses an open sub-issue, or names an open issue that isn't one | Goal template, Refined by |
 | Derives from | it disagrees with the GitHub parent, or it's empty and there's no parent | Requirement template, Derives from; §16.3 Traceable, p. 300 |
 | Goal satisfied | it disagrees with the GitHub parent, or the scenario has neither | Scenario template, Goal satisfied; Hint 11-3, p. 174 |
-| Goal tree: parent kind | the parent is closed, or the wrong kind: a goal or a REQ-STK goes under a goal, a REQ-SYS or REQ-QLT under a REQ-STK, and a scenario under a goal | Goal and requirement templates; §16.3 Traceable, p. 300 |
+| Goal tree: parent kind | the parent is closed, or the wrong kind: a goal or a REQ-STK goes under a goal, a REQ-SYS or REQ-QLT under a REQ-STK, and a scenario under a goal | Goal template, Refined by (goal, REQ-STK); Requirement template, Derives from (REQ-SYS, REQ-QLT); Scenario template, Goal satisfied (scenario); §16.3 Traceable, p. 300 (closed parent) |
 | Goal tree: Refinement | `leaf` with open sub-goals or REQ-STK; `AND` or `OR` with fewer than two | Goal template, Refinement; §7.3, p. 107 |
 | Scenario per goal | no open scenario that isn't `status:rejected` names the goal in Goal satisfied or sits under it | Hint 11-3, p. 174; Fig. 18-6, p. 351 |
 | Source | a goal's or requirement's Source is empty, or a scenario's References has no `Source:` line | §16.3 Traceable, p. 300; Tab. 18-2, p. 341; Hint 11-3, p. 174 |
@@ -81,4 +83,4 @@ Print, in chat:
 2. **Dropped.** Each finding dropped in step 3, with the reason. Omit when none.
 3. **Not checked.** Traceability to later development phases (§16.3 Traceable, p. 300): the project has no design, code or tests yet. Whether each source supports the artefact: that needs stakeholders. Contradictions between linked issues belong to `check-consistency`.
 
-Fixes are made through the writing skills (`write-goal`, `write-scenario`, `decompose-goal`), with Alef's OK on each draft. This skill never fixes anything itself.
+Fixes are made through the writing skills (`write-goal`, `write-scenario`, `write-requirement`, `decompose-goal`), with Alef's OK on each draft. This skill never fixes anything itself.

@@ -97,10 +97,10 @@ Each `write-scenario` run handles its own draft, `check-artefact` self-check, `g
 Run the traceability link-check script on every created scenario, `#<G>`, `#<N>`, and any other updated related scenario:
 
 ```sh
-.claude/skills/check-traceability/check-links.py <created and updated issue numbers>
+python3 .claude/skills/check-traceability/check-links.py <created and updated issue numbers>
 ```
 
-Confirm it reports no finding the run caused. A finding about a field or link the run didn't write is older than the run: list it for Alef instead of fixing it. Then re-read each created scenario issue and `#<G>`, and confirm:
+Read its findings as [`check-traceability` step 2](../check-traceability/SKILL.md#2-run-the-script) says for a writing skill's run. Then re-read each created scenario issue and `#<G>`, and confirm:
 
 - Every created scenario's `Goal satisfaction`, `Variant` and `Misuse` match Alef's confirmed values.
 - Every created scenario carries the expected labels (`type:scenario`, `status:proposed`, `area:*`), issue type (`Scenario`), milestone and project board fields, and names `#<G> <ID>` in `Goal satisfied`.

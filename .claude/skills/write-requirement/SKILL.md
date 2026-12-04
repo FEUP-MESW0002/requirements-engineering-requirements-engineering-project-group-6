@@ -22,7 +22,7 @@ Read `docs/pohl/system-context.md` in full. If `docs/pohl/system-context.md` is 
 ```sh
 gh issue view <N> --json number,title,body,labels,assignees,milestone,comments
 gh api repos/{owner}/{repo}/issues/<N>/parent --jq '.number,.title'      # 404 means none
-gh api repos/{owner}/{repo}/issues/<N>/sub_issues --jq '.[] | [.number,.title,.state] | @tsv'
+gh api repos/{owner}/{repo}/issues/<N>/sub_issues --paginate --jq '.[] | [.number,.title,.state] | @tsv'
 ```
 
 Then read the parent named in "Derives from", every scenario and goal named in "Dependencies / Related Links", and every other issue the body names by number or by ID. A reference is **stale** when its ID or title no longer matches the issue it points to (renumbered, split, moved to another goal), or it names an ID no open issue carries. Replace a stale reference in a body field with the current `#<n> <ID>`. Changelog rows are history: keep what they say, and where a row names an old ID, add the current one beside it (`REQ-SYS-301 (now #10 REQ-SYS-001)`).
@@ -100,7 +100,7 @@ Wait for his OK. A change he asks for means a new draft and a new self-check.
 Then re-read every issue written and confirm it matches the draft Alef approved, and run the traceability link-check script on every written issue (the requirement, its parent and every updated scenario):
 
 ```sh
-.claude/skills/check-traceability/check-links.py <written issue numbers>
+python3 .claude/skills/check-traceability/check-links.py <written issue numbers>
 ```
 
-Confirm it reports no finding the run caused. A finding about a field or link the run didn't write is older than the run: list it for Alef instead of fixing it. Then report each issue's URL.
+Read its findings as [`check-traceability` step 2](../check-traceability/SKILL.md#2-run-the-script) says for a writing skill's run. Then report each issue's URL.
