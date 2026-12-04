@@ -5,9 +5,9 @@ description: Create or refine docs/pohl/system-context.md using Pohl ch. 4–6 (
 
 # Write or refine the system context
 
-One artefact per run: `docs/pohl/system-context.md`, the repository's source of truth for the system vision and system context published to the GitHub Wiki ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md); decisions 3–8 and 11 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Terms follow `GLOSSARY.md`. The rules live in the `check-artefact` skill, its `context-rules.md`; this skill drafts to them and runs that skill as its self-check.
+One artefact per run: `docs/pohl/system-context.md`, the Pohl skills' working model of the system vision and system context ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md); [scope grilling](../../../docs/grilling/2026-12-04-scope-system-context-to-pohl.md); decisions 6, 8 and 11 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Terms follow `GLOSSARY.md`. The rules live in the `check-artefact` skill, its `context-rules.md`; this skill drafts to them and runs that skill as its self-check.
 
-Every file write (`docs/pohl/system-context.md`, `GLOSSARY.md`) waits for Alef's OK on the exact draft. Reading is free. Never push to git or `.wiki.git` without explicit approval.
+Every file write (`docs/pohl/system-context.md`, `GLOSSARY.md`) waits for Alef's OK on the exact draft. Reading is free. Never push to git without explicit approval.
 
 ## 1. Read the rules
 
@@ -89,4 +89,3 @@ Wait for Alef's OK. Any change he asks for means a new draft and a new self-chec
 1. Write `docs/pohl/system-context.md` (creating `docs/pohl/` if needed).
 2. Apply any approved `GLOSSARY.md` role additions or fixes.
 3. Re-read `docs/pohl/system-context.md` (and `GLOSSARY.md` if edited) to confirm they match what Alef approved, and re-run `check-artefact` to confirm zero fixable findings remain.
-4. Remind Alef that publishing `docs/wiki/` to the GitHub Wiki is a separate manual step via `scripts/sync-wiki.sh`, which previews the diff and asks for explicit confirmation before pushing.

@@ -18,9 +18,8 @@ A **flow** is a path through the skills. Most RE work travels along one **main f
    - **`/elicitation-consistency`**: run after editing any elicitation doc and always before committing (`AGENTS.md`). Checks dependent prose mentions, claims vs. transcripts, `scripts/check-elicitation.py`, and an independent review.
    - **`/fix-elicitation-issues`**: full audit-and-fix loop over the elicitation docs when you want to find and resolve inconsistencies across clusters until a confirmation run comes back clean.
 
-2. **System context & GitHub Wiki** (`docs/pohl/system-context.md`, Pohl ch. 4–6):
+2. **System context** (`docs/pohl/system-context.md`, Pohl ch. 4–6):
    - **`/write-system-context`**: create or refine `docs/pohl/system-context.md` (system vision, system boundary, context boundary, grey zones, illustrative irrelevant environment, four context facets × three aspect categories), align stakeholder roles with `GLOSSARY.md`, and self-check with `check-artefact`.
-   - **`scripts/sync-wiki.sh`**: publish `docs/wiki/` to the repository's GitHub Wiki (`.wiki.git`) on demand. Always previews the diff (supports `--dry-run`) and requires explicit interactive confirmation (`yes`) before committing and pushing — never run a push without explicit approval.
 
 3. **Goals** (`type:goal` and `type:req-stakeholder` issues):
    - **`/write-goal`**: draft or revise one goal or `REQ-STK` issue to Pohl's goal rules, check it against `docs/pohl/system-context.md`, and self-check with `check-artefact`.
@@ -50,7 +49,7 @@ Reach for these whenever a smell or friction shows up mid-flow:
   3. **Leave it in the grey zone** as an open stakeholder question.
 - **A domain term or stakeholder role is fuzzy, overloaded, or missing** → update **`GLOSSARY.md`** (with Alef's OK). `write-system-context` checks stakeholder roles against `GLOSSARY.md`, and `check-artefact` flags _Avoid_ terms under §16.3 Comprehensible.
 - **A GitHub issue template lacks a Pohl field or defines it differently** → raise a **template suggestion** as a `type:change` issue following `docs/agents/template-suggestions.md` and [ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md). Never silently edit `.github/ISSUE_TEMPLATE/` or add extra sections to an issue body.
-- **Approval before writes**: reading is free; every GitHub write (`gh`), edit to `docs/pohl/system-context.md` or `GLOSSARY.md`, and `scripts/sync-wiki.sh` push waits for explicit approval. Never push to git or `.wiki.git` without asking.
+- **Approval before writes**: reading is free; every GitHub write (`gh`) and every edit to `docs/pohl/system-context.md` or `GLOSSARY.md` waits for explicit approval. Never push to git without asking.
 
 ## Preconditions
 
