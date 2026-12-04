@@ -1,5 +1,5 @@
 ---
-status: accepted, amended by the 2026-12-04 grilling
+status: accepted, amended twice on 2026-12-04
 ---
 
 # Pohl's skills work on the team's issues, and the file track is retired
@@ -13,3 +13,7 @@ The skills read Pohl from a transcription of the book through a committed topic-
 ## Amendment (2026-12-04): Overarching Wiki deliverables live in `docs/wiki/`
 
 Overarching course deliverables published on the repository's GitHub Wiki — starting with the system context and vision (`docs/wiki/System-Context.md`, Pohl ch. 4–6) — are authored and versioned as Markdown files under `docs/wiki/` rather than as GitHub issues (decisions 3–7 of the [system context grilling](../grilling/2026-12-04-system-context-and-wiki.md)). The repository is the source of truth so PRs, git history and Pohl skills can read them directly; `scripts/sync-wiki.sh` mirrors `docs/wiki/` to the GitHub Wiki (`.wiki.git`) on demand after explicit approval. Goals, scenarios and requirements remain GitHub issues under the templates in `.github/ISSUE_TEMPLATE/`.
+
+## Amendment (2026-12-04, later): System context is a Pohl-skills input, not a Wiki deliverable
+
+This reverses the amendment above. The group keeps its own GitHub Wiki, so the system context no longer goes there and the repository no longer mirrors anything to the Wiki. It lives at `docs/pohl/system-context.md` as the Pohl skills' working model of the system vision and system context (Pohl ch. 4–6). The skills read it to keep their drafts inside the system boundary. The group has not reviewed it, and it is not a group deliverable. `docs/wiki/` and `scripts/sync-wiki.sh` are removed ([scope grilling](../grilling/2026-12-04-scope-system-context-to-pohl.md)).
