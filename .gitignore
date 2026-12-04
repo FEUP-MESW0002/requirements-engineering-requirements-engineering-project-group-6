@@ -5,3 +5,4 @@ build/
 docs/books/*
 !docs/books/README.md
 /The_Requirements_Engineering_Framework.pdf
+__pycache__/
