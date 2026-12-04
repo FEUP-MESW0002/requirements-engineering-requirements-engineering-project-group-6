@@ -11,7 +11,9 @@ Every `gh` write waits for Alef's OK on the exact draft. Reading is free.
 
 ## 1. Read the rules
 
-Read `.claude/skills/check-artefact/SKILL.md` and `.claude/skills/check-artefact/goal-rules.md`, then the Pohl spreads its step 3 lists for goals and REQ-STK. If `docs/books/pohl-2010-md/` lacks any of them, stop and point to `docs/books/README.md`.
+Read `.claude/skills/check-artefact/SKILL.md` and `.claude/skills/check-artefact/goal-rules.md`, then the Pohl spreads its step 3 lists for every artefact and for goals and REQ-STK. If `docs/books/pohl-2010-md/` lacks any of them, stop and point to `docs/books/README.md`.
+
+Read `docs/wiki/System-Context.md` in full. If `docs/wiki/System-Context.md` is missing, stop and point to the `write-system-context` skill (decision 10 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Never draft or revise a goal or REQ-STK without the system context.
 
 ## 2. Read the context
 
@@ -37,6 +39,12 @@ gh issue list --state all --search '<prefix> in:title' --limit 300 --json number
 ```
 
 ## 3. Draft
+
+Before writing the body, check the proposed goal or REQ-STK against `docs/wiki/System-Context.md` (decision 9 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Whenever the draft would introduce behaviour that sits **outside the system boundary** (Section 2.2, §5.2 pp. 66–68), assumes placement for an item in the **system/context grey zone** (Section 3, §5.2 pp. 67–68) or pulls an item from the **irrelevant environment** or **context/irrelevant-environment grey zone** into the system context (Sections 5–6, §5.3 pp. 69–70, Hint 5-2), or **clashes with a context facet** (Section 7, §6.2 pp. 77–79 — e.g. turning informal reciprocal peer help into a transactional booking or gig-marketplace feature), **pause before finishing the draft** and ask Alef whether to:
+
+1. **Keep it outside the system boundary** and narrow or drop the artefact;
+2. **Move it inside the system boundary** and update `docs/wiki/System-Context.md` via `write-system-context` (checking impact on existing artefacts, Hint 5-1, p. 68); or
+3. **Leave it in the grey zone** as an open stakeholder question.
 
 Write the body in the issue-form format: `### <field label>` then the value, fields in the template's order, `_No response_` for an empty one. Fill only the template's fields; Pohl's rules shape what goes in them, and information Pohl wants with no field to hold it becomes a template suggestion (step 5). The body never gains a section.
 

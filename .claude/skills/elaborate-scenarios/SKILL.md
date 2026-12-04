@@ -11,7 +11,9 @@ This skill plans across scenarios. Every scenario Alef picks is drafted, self-ch
 
 ## 1. Read the rules
 
-Read `.claude/skills/write-scenario/SKILL.md`, `.claude/skills/check-artefact/SKILL.md` and `.claude/skills/check-artefact/scenario-rules.md`. Then read, through `docs/references/pohl-2010/map.md`, the "Scenarios (ch. 9–12)" spreads for the Ch. 10 intro, §10.2–10.3 and §10.7 (`pp-148-149`, `pp-150-151`, `pp-152-153`, `pp-160-161`, `pp-162-163`) in full. If `docs/books/pohl-2010-md/` lacks any of them, stop and point to `docs/books/README.md`.
+Read `.claude/skills/write-scenario/SKILL.md`, `.claude/skills/check-artefact/SKILL.md` and `.claude/skills/check-artefact/scenario-rules.md`. Then read, through `docs/references/pohl-2010/map.md`, the "Scenarios (ch. 9–12)" spreads for the Ch. 10 intro, §10.2–10.3 and §10.7 (`pp-148-149`, `pp-150-151`, `pp-152-153`, `pp-160-161`, `pp-162-163`) plus the spreads `check-artefact` step 3 lists for every artefact (`pp-300-301`, `pp-66-67`, `pp-68-69`, `pp-70-71`, `pp-76-77`, `pp-78-79`) in full. If `docs/books/pohl-2010-md/` lacks any of them, stop and point to `docs/books/README.md`.
+
+Read `docs/wiki/System-Context.md` in full. If `docs/wiki/System-Context.md` is missing, stop and point to the `write-system-context` skill (decision 10 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Never elaborate scenarios without the system context.
 
 Cite a page from the `<!-- p. N -->` marker above the passage.
 
@@ -60,6 +62,12 @@ Check every candidate against the scenario issues read in step 2:
 - **Closed issues don't count as coverage:** if only a closed issue covers a candidate, still propose the candidate and name the closed issue as earlier work (for example `#11 SCN-301`).
 - **Rejected issues don't count as coverage:** ignore `status:rejected` issues when checking coverage (you may mention them as rejected context if helpful, never as coverage).
 - Deduplicate overlapping candidates so each distinct scenario appears **once**, with a proposed `Goal satisfaction`, `Variant` and `Misuse`.
+
+Check every candidate against `docs/wiki/System-Context.md` (decision 9 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Whenever a candidate would introduce system behaviour that sits **outside the system boundary** (Section 2.2, §5.2 pp. 66–68), assumes placement for an item in the **system/context grey zone** (Section 3, §5.2 pp. 67–68) or pulls an item from the **irrelevant environment** or **context/irrelevant-environment grey zone** into the system context (Sections 5–6, §5.3 pp. 69–70, Hint 5-2), or **clashes with a context facet** (Section 7, §6.2 pp. 77–79 — e.g. turning informal reciprocal peer help into a transactional booking or gig-marketplace flow), do not silently assume it belongs inside the system. Flag it explicitly in step 4 and pause to ask Alef whether to:
+
+1. **Keep it outside the system boundary** and narrow or drop the candidate;
+2. **Move it inside the system boundary** and update `docs/wiki/System-Context.md` via `write-system-context` (checking impact on existing artefacts, Hint 5-1, p. 68); or
+3. **Leave it in the grey zone** as an open stakeholder question.
 
 ## 4. Show the list and let Alef pick
 

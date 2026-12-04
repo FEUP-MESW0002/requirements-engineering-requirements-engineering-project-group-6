@@ -21,3 +21,11 @@ Decisions 1–2 of the [Pohl grilling](../docs/grilling/2026-11-26-pohl-requirem
 | [`pohl-transcribe-prompt.md`](pohl-transcribe-prompt.md) | The transcription rules, shared with the Haiku workflow `.claude/workflows/pohl-transcribe.js`. |
 
 They need `pdftoppm` (poppler) and `magick` (ImageMagick); the Gemini script also needs `agy` and `perl`.
+
+## Syncing the GitHub Wiki
+
+Decisions 3–5 of the [system context grilling](../docs/grilling/2026-12-04-system-context-and-wiki.md). `docs/wiki/` is the repository source of truth for overarching Wiki deliverables (starting with `docs/wiki/System-Context.md`).
+
+| Script | What it does |
+|---|---|
+| [`sync-wiki.sh`](sync-wiki.sh) `[--dry-run] [--delete] [--wiki-url URL] [-m MESSAGE]` | Clones the repository's GitHub Wiki (`.wiki.git`) into a temporary directory, copies `docs/wiki/` into it (preserving existing wiki pages such as `Home.md` unless `--delete` is passed), shows `git status` and a diff preview, and requires typing `yes` interactively before committing and pushing. |

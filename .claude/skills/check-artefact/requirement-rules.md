@@ -1,6 +1,6 @@
 # Requirement rules (REQ-SYS and REQ-QLT)
 
-Part of the `check-artefact` skill: read [`SKILL.md`](SKILL.md) for the steps and the §16.3 criteria. These rules apply to a system requirement (`type:req-system`, `REQ-SYS`) or quality requirement (`type:req-quality`, `REQ-QLT`) issue.
+Part of the `check-artefact` skill: read [`SKILL.md`](SKILL.md) for the steps, the §16.3 criteria, and the system context alignment checks. These rules apply to a system requirement (`type:req-system`, `REQ-SYS`) or quality requirement (`type:req-quality`, `REQ-QLT`) issue.
 
 ## Fields and §18.3 attributes
 

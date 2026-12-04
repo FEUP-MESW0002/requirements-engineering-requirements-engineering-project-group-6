@@ -1,6 +1,6 @@
 # Scenario rules
 
-Part of the `check-artefact` skill: read [`SKILL.md`](SKILL.md) for the steps and the §16.3 criteria. These rules apply to a scenario issue.
+Part of the `check-artefact` skill: read [`SKILL.md`](SKILL.md) for the steps, the §16.3 criteria, and the system context alignment checks. These rules apply to a scenario issue.
 
 ## Fields and Tab. 11-2
 
