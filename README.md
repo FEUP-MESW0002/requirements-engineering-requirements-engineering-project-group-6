@@ -12,7 +12,8 @@ The project is in requirements elicitation: we have run three stakeholder interv
 
 ## Where to start
 
-- **The work so far:** [requirements elicitation](docs/11-requirements-elicitation/), in reading order, from [framing the problem](docs/11-requirements-elicitation/01-context.md) through the interviews and their [synthesis](docs/11-requirements-elicitation/05-synthesis.md) to the [workshop](docs/11-requirements-elicitation/06-workshop/).
+- **The work so far:** [requirements elicitation](docs/11-requirements-elicitation/), in reading order, from [framing the problem](docs/11-requirements-elicitation/01-context.md) through the interviews and their [synthesis](docs/11-requirements-elicitation/05-synthesis.md).
+- **Workshops:** The [requirement elicitation](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/wiki/Workshop-1-%E2%80%90-Requirements-Elicitation) and [requirement validation](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/wiki/Workshop-2-%E2%80%90-Requirements-Validation) cab be found in the Wiki.
 - **Our terms:** the [glossary](GLOSSARY.md) defines the words we use, such as the stakeholder roles.
 - **Assets:** our [project presentation](docs/00.01-assets/group-6-project-presentation.pdf) and the [stakeholder interview lab brief](docs/00.01-assets/Stakeholder_Interview_Lab.pdf).
 
