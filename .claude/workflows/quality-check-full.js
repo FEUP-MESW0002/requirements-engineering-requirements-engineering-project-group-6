@@ -42,7 +42,7 @@ import json, re, sys
 d = json.load(open(sys.argv[1]))
 groups = {}
 for i in d["issues"]:
-    if i["state"] != "OPEN" or not any(re.match(r"type:(goal|req-|scenario)", l) for l in i["labels"]):
+    if i["state"] != "OPEN" or "status:rejected" in i["labels"] or not any(re.match(r"type:(goal|req-|scenario)", l) for l in i["labels"]):
         continue
     areas = sorted(l for l in i["labels"] if l.startswith("area:"))
     groups.setdefault(areas[0] if areas else "(no area)", []).append(i["number"])
@@ -156,6 +156,7 @@ areas.forEach((a, i) => {
 })
 if (gaps.length) log(`COVERAGE GAPS: ${gaps.join('; ')}`)
 
+const reports = [trace, cons, ...areas.filter(Boolean).flatMap(a => a.issues)].filter(Boolean)
 const artefactRows = areas.filter(Boolean).flatMap(a => a.issues.flatMap(i => (i.rows || []).map(r => ({ ...r, check: 'artefact' }))))
 const results = {
   snapshot: snap.taken,
@@ -171,9 +172,9 @@ const results = {
     traceability: trace && trace.met, consistency: cons && cons.met,
   },
   dropped: trace ? trace.dropped || [] : [],
-  templateSuggestions: [trace, cons, ...areas.filter(Boolean).flatMap(a => a.issues)].filter(Boolean).flatMap(x => x.templateSuggestions || []),
-  mapGaps: [trace, cons, ...areas.filter(Boolean).flatMap(a => a.issues)].filter(Boolean).flatMap(x => x.mapGaps || []),
-  leads: [trace, cons, ...areas.filter(Boolean).flatMap(a => a.issues)].filter(Boolean).flatMap(x => x.leads || []),
+  templateSuggestions: reports.flatMap(x => x.templateSuggestions || []),
+  mapGaps: reports.flatMap(x => x.mapGaps || []),
+  leads: reports.flatMap(x => x.leads || []),
   gaps,
 }
 log(`${results.rows.length} rows before merging; ${results.notApplicable.length} issue(s) not applicable`)

@@ -93,10 +93,10 @@ Fixes go through the writing skills, with Alef's OK on each draft: `write-goal`,
 
 ## Full check
 
-`quality-check` with no issue checks every open goal, scenario and requirement issue (decision 15). The saved workflow [`quality-check-full`](../../workflows/quality-check-full.js) does the work; invoking this mode opts into running it. It:
+`quality-check` with no issue checks every open goal, scenario and requirement issue (decision 15), except those labelled `status:rejected`: a rejected artefact no longer states anything, as `check-consistency` says. The saved workflow [`quality-check-full`](../../workflows/quality-check-full.js) does the work; invoking this mode opts into running it. It:
 
 1. reads every issue, with its sub-issue links and comments, once into a snapshot file (`check-links.py --save-snapshot`), so every check sees the same state;
-2. runs `check-artefact` with one agent per `area:` label, plus one for the issues with no area, each applying step 1 above to each of its issues first;
+2. runs `check-artefact` with one agent per `area:` label, plus one for the issues with no area, each applying step 1 above to each of its issues first. An issue with several `area:` labels is checked once, by the agent of its first area in alphabetical order;
 3. runs one agent for `check-traceability` (`check-links.py --snapshot`) and one for `check-consistency` in whole-set mode, both on the snapshot;
 4. merges the rows as step 3 above says, and writes the report `docs/quality-checks/<date>.md`, dated from the snapshot. Each row names the issue, the rule with its page and a suggested fix. The report records the snapshot time and ends with the criteria it couldn't check.
 
