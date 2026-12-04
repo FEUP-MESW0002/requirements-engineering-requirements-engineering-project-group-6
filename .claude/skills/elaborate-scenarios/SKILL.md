@@ -81,7 +81,7 @@ Show Alef, in chat:
    - Proposed classification: `Goal satisfaction`, `Variant`, `Misuse`
    - Summary: where it branches or occurs (quoting the Narrative sentence when `#<N>` has no Steps; step numbers only when Steps exist), trigger/condition, and earlier closed work if any
    - Pohl's reason and page
-   - **Follow-ups** (for every candidate proposed as `negative (forbidden)` or `Misuse: yes`): a preventing scenario or a `REQ-QLT` (pp. 151–152) that Alef can pick as another candidate or defer to `write-requirement` (#133). Nothing is written without a pick.
+   - **Follow-ups** (for every candidate proposed as `negative (forbidden)` or `Misuse: yes`): a preventing scenario or a `REQ-QLT` (pp. 151–152) that Alef can pick as another candidate or defer to `write-requirement`. Nothing is written without a pick.
 5. **Template suggestions:** list any new template suggestion candidate the run turns up (none if the `Goal satisfaction` / `Variant` / `Misuse` template covers all candidates).
 
 Ask Alef which numbered scenarios to write, and to confirm or adjust the proposed `Goal satisfaction`, `Variant` and `Misuse` for each pick (plus whether he wants any listed follow-up written now or deferred). Wait for his reply.
