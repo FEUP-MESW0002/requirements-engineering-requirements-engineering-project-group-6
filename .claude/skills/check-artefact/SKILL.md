@@ -29,7 +29,7 @@ Its `type:` label, or a draft's template, decides the rules. Read the rules file
 
 Any other label, no `type:` label, or a label that disagrees with the template the body follows: say no rules of this skill apply yet, and stop.
 
-A scenario is judged against its goal. Read the goal issue its "Goal satisfied" field names, and, when its References or Narrative say it branches from another scenario, that scenario too.
+A scenario is judged against its goal. Read the goal issue its "Goal satisfied" field names, and, when its References name a related scenario (`Related scenario: #<n> <ID> <title>`), that scenario too.
 
 ## 2. Find the book
 

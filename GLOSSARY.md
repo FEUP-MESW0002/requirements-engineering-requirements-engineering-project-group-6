@@ -96,6 +96,14 @@ _Avoid_: Use case, user story
 **Scenario type**:
 A scenario's class on one of the ways scenarios are classified, such as positive or negative, main or exception, instance or type.
 
+**Goal satisfaction**:
+Whether a scenario's interactions satisfy the goal it is linked to: positive (they satisfy it), negative allowed (they fail it, and that may happen) or negative forbidden (they fail it, and the system must prevent that).
+_Avoid_: Kind
+
+**Variant**:
+How a scenario relates to the others for the same goal: the main scenario (the most common way to satisfy it), an alternative scenario, an exception scenario, or `none` (for a negative scenario that is neither an alternative nor an exception, which §10.7 does not classify). Pohl gives this classification no name (§10.7); his own "variant" is an option of a product line's variable aspect (Definition 37-3, p. 743), which this project doesn't use.
+_Avoid_: Kind
+
 **Positive scenario**:
 A scenario whose interactions satisfy its goal.
 
@@ -103,17 +111,23 @@ A scenario whose interactions satisfy its goal.
 A scenario whose interactions fail to satisfy its goal. It is allowed when the platform must still support it (nobody replies to a request in time) and forbidden when it is a failure the platform must prevent (a seeker is charged for help that never happened).
 
 **Misuse scenario**:
-A scenario in which a hostile actor uses the platform against the stakeholders' intentions.
+A scenario in which a hostile actor uses the system against the stakeholders' intention. It can be positive or negative, and of any variant.
 _Avoid_: Misuse case, abuse case
 
 **Main scenario**:
 The normal way of satisfying a goal.
 
 **Alternative scenario**:
-Another way of satisfying the same goal as a main scenario.
+A scenario that runs instead of the main scenario, differing in one or more steps or their order, and still satisfies the goal.
+_Avoid_: A sequence that fails the goal (that is a negative scenario)
 
 **Exception scenario**:
-How the platform reacts to an exceptional event so that it doesn't fail.
+A scenario that shows how the system reacts to an exceptional event during another scenario, so that the goal is satisfied as far as is still achievable.
+_Avoid_: A scenario in which the goal fails (that is a negative scenario)
+
+**Related scenario**:
+Another scenario that a scenario names as related to it, for example the main scenario an alternative or exception replaces part of. Both scenarios name each other.
+_Avoid_: Branches from
 
 ## Requirements
 
@@ -140,6 +154,14 @@ _Avoid_: User, beneficiary
 **Stakeholder requirement**:
 A concrete need of a stakeholder, in their terms ("A student needs ..."), documented as a REQ-STK issue because the requirement template has it. Pohl has no such type and treats a concrete need as a usage-level goal; that difference is template suggestion #145.
 
+**Capability requirement**:
+A stakeholder requirement for a function or operation a student needs to solve a problem or reach an objective. Numerical limits on that one function, such as how fast it responds, are part of it.
+_Avoid_: Feature
+
+**Constraint requirement**:
+A stakeholder requirement that limits how the problem may be solved rather than asking for a function, such as who may take part or what must stay changeable. Quality requirements refine it.
+_Avoid_: Non-functional requirement
+
 **System requirement**:
 What the platform does to meet a stakeholder requirement ("The system shall ..."), documented as a REQ-SYS issue. In Pohl's terms it is usually a functional requirement.
 
@@ -155,6 +177,14 @@ _Avoid_: Non-functional requirement
 
 **Constraint**:
 An organisational or technological requirement that restricts how the platform is built, such as having to use FEUP's single sign-on. The requirement template has no type for it yet.
+
+**Availability (of a student)**:
+When a student is free to give or receive help, as in "fits her availability".
+_Avoid_: Free time, schedule
+
+**Service availability**:
+The quality of the platform being up and usable when a student needs it.
+_Avoid_: Availability (on its own), uptime
 
 ## Requirements quality
 

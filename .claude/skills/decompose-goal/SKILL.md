@@ -95,23 +95,10 @@ Each goal whose sub-issues change gets one revision and one Changelog row for th
 
 ## 6. Verify
 
-Re-read every goal the run touched. For each, every open sub-issue link must appear in "Refined by", and every `#<n>` there must be an open sub-issue or a closed issue kept as history. The REQ-SYS listed in "(under it: …)" sit under a REQ-STK, so the check drops them. Refinement must be `leaf` exactly when the goal has no open sub-goal or REQ-STK sub-issue. This prints each goal's mismatches and nothing when they agree:
+Run the traceability link-check script on every goal and moved sub-issue the run touched:
 
 ```sh
-for n in <goal numbers>; do
-  body=$(gh issue view $n --json body --jq .body)
-  open=$(gh api repos/{owner}/{repo}/issues/$n/sub_issues --paginate --jq '.[] | select(.state=="open") | .number' | sort -u)
-  field=$(echo "$body" | awk '/^### Refined by/{f=1; next} /^### /{f=0} f' | sed 's/(under it[^)]*)//g' | grep -o '#[0-9][0-9]*' | tr -d '#' | sort -u)
-  for r in $(comm -23 <(echo "$open") <(echo "$field")); do echo "#$n: open sub-issue #$r missing from Refined by"; done
-  for r in $(comm -13 <(echo "$open") <(echo "$field")); do
-    [ "$(gh issue view $r --json state --jq .state)" = CLOSED ] || echo "#$n: Refined by names #$r, which is not a sub-issue"
-  done
-  refinement=$(echo "$body" | awk '/^### Refinement/{f=1; next} /^### /{f=0} f && NF {print; exit}')
-  kids=$(gh api repos/{owner}/{repo}/issues/$n/sub_issues --paginate \
-    --jq '.[] | select(.state=="open") | select(any(.labels[]; .name=="type:goal" or .name=="type:req-stakeholder")) | .number' | wc -l)
-  { [ "$refinement" = leaf ] && [ $kids -gt 0 ]; } || { [ "$refinement" != leaf ] && [ $kids -eq 0 ]; } \
-    && echo "#$n: Refinement $refinement with $kids open sub-goal or REQ-STK sub-issues"
-done
+.claude/skills/check-traceability/check-links.py <touched issue numbers>
 ```
 
-The script can't tell AND from OR: check each against the plan by eye. Each REQ-STK and scenario that moved names its new goal in "Derives from" or "Goal satisfied". Fix any mismatch through step 5. Report each issue's URL, the template suggestions raised or named, and the goal dependencies found between goals.
+Confirm it exits `0` (clean). The script checks that `Refined by`, `Derives from`, GitHub sub-issue links and `Related scenario` links all agree. It cannot check `Refinement` (`leaf` vs `AND`/`OR`) or `Goal satisfied` on moved scenarios: check each goal's `Refinement` (`leaf` exactly when it has no open sub-goal or REQ-STK sub-issue, and `AND`/`OR` matching the plan) and each moved scenario's `Goal satisfied` by eye. Fix any mismatch through step 5. Report each issue's URL, the template suggestions raised or named, and the goal dependencies found between goals.
