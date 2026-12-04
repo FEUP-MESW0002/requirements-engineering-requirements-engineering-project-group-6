@@ -199,10 +199,10 @@ query($owner: String!, $name: String!, $endCursor: String) {
       pageInfo { hasNextPage endCursor }
       nodes {
         number title state body
-        labels(first: 30) { nodes { name } }
+        labels(first: 30) { pageInfo { hasNextPage } nodes { name } }
         parent { number }
-        subIssues(first: 100) { nodes { number state } }
-        comments(first: 100) { nodes { author { login } createdAt body } }
+        subIssues(first: 100) { pageInfo { hasNextPage } nodes { number state } }
+        comments(first: 100) { pageInfo { hasNextPage } nodes { author { login } createdAt body } }
       }
     }
   }
@@ -223,6 +223,12 @@ def read_snapshot(repo: str | None) -> dict[int, dict[str, Any]]:
     snapshot: dict[int, dict[str, Any]] = {}
     for page in json.loads(out):
         for node in page["data"]["repository"]["issues"]["nodes"]:
+            # A cut-off connection would make false findings: stop instead.
+            cut = [k for k in ("labels", "subIssues", "comments")
+                   if node[k]["pageInfo"]["hasNextPage"]]
+            if cut:
+                raise GhError(f"issue #{node['number']} has more {', '.join(cut)} "
+                              "than the snapshot query reads; raise its first: limit")
             snapshot[node["number"]] = {
                 "number": node["number"],
                 "title": node["title"],
@@ -388,7 +394,8 @@ def check_all(
             elif ptype not in PARENT_TYPES[itype]:
                 want = " or ".join(sorted(PARENT_TYPES[itype]))
                 add(("tree-type", num, parent), num, PARENT_FIELD[itype],
-                    R_DERIVES if itype.startswith("req-") else R_REFINED,
+                    R_DERIVES if itype.startswith("req-")
+                    else R_GOAL_SAT if itype == "scenario" else R_REFINED,
                     f"a {itype} under {lab(parent)} (type:{ptype}); its parent should be a {want}",
                     f"Move #{num} under the {want} it refines", parent)
 
@@ -547,7 +554,11 @@ def main(argv: list[str]) -> int:
         print(f"Error: cannot read snapshot {args.snapshot}: {exc}", file=sys.stderr)
         return 2
     if args.save_snapshot:
-        save_snapshot(snap, args.save_snapshot, taken)
+        try:
+            save_snapshot(snap, args.save_snapshot, taken)
+        except OSError as exc:
+            print(f"Error: cannot write snapshot {args.save_snapshot}: {exc}", file=sys.stderr)
+            return 2
         print(f"Saved {len(snap)} issues to {args.save_snapshot}, read {taken}.")
         return 0
     for n in args.issues:

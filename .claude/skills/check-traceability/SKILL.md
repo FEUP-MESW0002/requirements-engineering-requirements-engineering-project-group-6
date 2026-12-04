@@ -47,7 +47,7 @@ python3 .claude/skills/check-traceability/check-links.py --snapshot <file> [<N> 
 
 After a writing skill's run on the issues it wrote, confirm it reports no finding the run caused. A finding about a field or link the run didn't write is older than the run: list it for Alef instead of fixing it.
 
-Exit `0` means no findings, and `1` means findings. Exit `2` is a `gh` error, an unknown issue or an unreadable snapshot file. On `2`, report the error and stop.
+Exit `0` means no findings, and `1` means findings. Exit `2` is a `gh` error, an unknown issue, a snapshot file it can't read or write, or an issue with more labels (30), sub-issues (100) or comments (100) than the script reads. On `2`, report the error and stop.
 
 The script checks:
 
