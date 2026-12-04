@@ -44,7 +44,7 @@ A **flow** is a path through the skills. Most RE work travels along one **main f
 
 Reach for these whenever a smell or friction shows up mid-flow:
 
-- **Something feels too transactional, gig-like, or out of scope** (a goal, scenario, or requirement crosses the **system boundary**, assumes a placement in the **grey zone**, or clashes with a **context facet**) → check or refine `docs/wiki/System-Context.md` via **`/write-system-context`**. When a Pohl writing skill hits this, it pauses for the 3-way decision:
+- **Something feels too transactional, gig-like, or outside the system boundary** (a goal, scenario, or requirement crosses the **system boundary**, assumes a placement in the **grey zone**, or clashes with a **context facet**) → check or refine `docs/wiki/System-Context.md` via **`/write-system-context`**. When a Pohl writing skill hits this, it pauses for the 3-way decision:
   1. **Keep it outside the system boundary** and narrow or drop the artefact;
   2. **Move it inside the system boundary** and update `docs/wiki/System-Context.md` (checking impact on existing artefacts); or
   3. **Leave it in the grey zone** as an open stakeholder question.

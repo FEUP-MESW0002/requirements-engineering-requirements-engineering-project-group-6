@@ -28,4 +28,4 @@ Decisions 3–5 of the [system context grilling](../docs/grilling/2026-12-04-sys
 
 | Script | What it does |
 |---|---|
-| [`sync-wiki.sh`](sync-wiki.sh) `[--dry-run] [--wiki-url URL] [-m MESSAGE]` | Clones the repository's GitHub Wiki (`.wiki.git`) into a temporary directory, mirrors `docs/wiki/` into it, shows `git status` and a diff preview, and requires typing `yes` interactively before committing and pushing. |
+| [`sync-wiki.sh`](sync-wiki.sh) `[--dry-run] [--delete] [--wiki-url URL] [-m MESSAGE]` | Clones the repository's GitHub Wiki (`.wiki.git`) into a temporary directory, copies `docs/wiki/` into it (preserving existing wiki pages such as `Home.md` unless `--delete` is passed), shows `git status` and a diff preview, and requires typing `yes` interactively before committing and pushing. |

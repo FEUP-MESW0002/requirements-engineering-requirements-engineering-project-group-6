@@ -61,7 +61,7 @@ Where a dependency goes:
 
 ### System context and boundary check
 
-Check every proposed sub-goal and regrouped sub-issue against `docs/wiki/System-Context.md` (decision 9 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Whenever the decomposition introduces behaviour that sits **outside the system boundary** (Section 2.2, §5.2 pp. 66–68), assumes placement for an item in the **system/context grey zone** (Section 3, §5.2 pp. 67–68) or pulls an item from the **irrelevant environment** or **context/irrelevant-environment grey zone** into scope (Sections 5–6, §5.3 pp. 69–70, Hint 5-2), or **clashes with a context facet** (Section 7, §6.2 pp. 77–79 — e.g. turning informal reciprocal peer help into a transactional booking or gig-marketplace feature), **pause before proceeding to step 5** and ask Alef whether to:
+Check every proposed sub-goal and regrouped sub-issue against `docs/wiki/System-Context.md` (decision 9 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Whenever the decomposition introduces behaviour that sits **outside the system boundary** (Section 2.2, §5.2 pp. 66–68), assumes placement for an item in the **system/context grey zone** (Section 3, §5.2 pp. 67–68) or pulls an item from the **irrelevant environment** or **context/irrelevant-environment grey zone** into the system context (Sections 5–6, §5.3 pp. 69–70, Hint 5-2), or **clashes with a context facet** (Section 7, §6.2 pp. 77–79 — e.g. turning informal reciprocal peer help into a transactional booking or gig-marketplace feature), flag it explicitly in step 4 and pause before proceeding to step 5 to ask Alef whether to:
 
 1. **Keep it outside the system boundary** and narrow or drop the sub-goal/artefact;
 2. **Move it inside the system boundary** and update `docs/wiki/System-Context.md` via `write-system-context` (checking impact on existing artefacts, Hint 5-1, p. 68); or
@@ -81,8 +81,9 @@ Show Alef, in chat:
 
 1. The tree before and after, as indented lists: `#<n> <ID> <title>`, each goal with its level and Refinement.
 2. Each decision of step 3 with its reason and page.
-3. The writes, in the order step 5 runs them: each issue to create or revise and what changes in it.
-4. The goal dependencies, the template suggestion candidates, and any link mismatch from step 2 left outside the run.
+3. Any system boundary, grey-zone, or context-facet flags from step 3 with the 3-way choice for Alef to decide.
+4. The writes, in the order step 5 runs them: each issue to create or revise and what changes in it.
+5. The goal dependencies, the template suggestion candidates, and any link mismatch from step 2 left outside the run.
 
 Wait for his OK on the plan. A change he asks for means a new plan.
 

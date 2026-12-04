@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted, amended by the 2026-12-04 grilling
 ---
 
 # Pohl's skills work on the team's issues, and the file track is retired

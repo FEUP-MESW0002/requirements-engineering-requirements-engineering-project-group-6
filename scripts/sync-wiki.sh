@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Mirror docs/wiki/ to the repository's GitHub Wiki (.wiki.git) on demand.
 # Always previews the diff and requires explicit interactive confirmation before pushing.
-# Usage: scripts/sync-wiki.sh [--dry-run] [--wiki-url URL] [-m MESSAGE] [-h|--help]
+# Usage: scripts/sync-wiki.sh [--dry-run] [--delete] [--wiki-url URL] [-m MESSAGE] [-h|--help]
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 src="$root/docs/wiki"
 dry_run=false
+delete_extra=false
 wiki_url=""
 commit_msg=""
 
@@ -14,12 +15,15 @@ usage() {
   cat <<'EOF'
 Usage: scripts/sync-wiki.sh [OPTIONS]
 
-Mirror docs/wiki/ (Markdown files and subdirectories) to the repository's
-GitHub Wiki (.wiki.git) using a temporary clone. Shows git status and a diff
-preview, and requires typing 'yes' interactively before committing and pushing.
+Copy docs/wiki/ (Markdown files and subdirectories) into the repository's
+GitHub Wiki (.wiki.git) using a temporary clone. Existing wiki pages not in
+docs/wiki/ (such as Home.md) are preserved unless --delete is passed. Shows
+git status and a diff preview, and requires typing 'yes' interactively before
+committing and pushing.
 
 Options:
-  --dry-run           Clone, mirror, and show the diff without committing or pushing
+  --dry-run           Clone, sync, and show the diff without committing or pushing
+  --delete            Also delete wiki pages that do not exist under docs/wiki/
   --wiki-url URL      Override the target .wiki.git URL (default: derived from origin)
   -m, --message MSG   Custom commit message for the wiki commit
   -h, --help          Show this help message and exit
@@ -30,6 +34,10 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry-run)
       dry_run=true
+      shift
+      ;;
+    --delete)
+      delete_extra=true
       shift
       ;;
     --wiki-url)
@@ -95,11 +103,18 @@ EOF
   exit 1
 fi
 
-# 4. Mirror docs/wiki/ into the temporary wiki clone (preserving .git).
+# 4. Sync docs/wiki/ into the temporary wiki clone (preserving .git, and preserving
+#    existing wiki pages like Home.md unless --delete is explicitly passed).
 if command -v rsync >/dev/null 2>&1; then
-  rsync -a --delete --exclude='.git' "$src/" "$wiki_dir/"
+  if [[ "$delete_extra" == true ]]; then
+    rsync -a --delete --exclude='.git' "$src/" "$wiki_dir/"
+  else
+    rsync -a --exclude='.git' "$src/" "$wiki_dir/"
+  fi
 else
-  find "$wiki_dir" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+  if [[ "$delete_extra" == true ]]; then
+    find "$wiki_dir" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+  fi
   cp -R "$src/." "$wiki_dir/"
 fi
 
