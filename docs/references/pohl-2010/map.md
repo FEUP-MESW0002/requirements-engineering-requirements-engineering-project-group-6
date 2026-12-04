@@ -36,8 +36,16 @@ The first entries come from the headings and page references of the quote files 
 | Grey zone between the system context and the irrelevant environment | §5.3 Context Boundary | p. 69 | `pp-68-69` |
 | The irrelevant environment cannot be fully defined | §5.3 Context Boundary | p. 70 | `pp-70-71` |
 | Hint 5-2: Defining the context boundary | §5.3 Context Boundary | p. 70 | `pp-70-71` |
+| Need to document context aspects; do not intermingle context and requirements | §5.4 Need to Document Context Aspects | pp. 70–72 | `pp-70-71`, `pp-72-73` |
+| Two structuring principles (four facets, classification of context aspects) | §6.1 Structuring Principles | p. 76 | `pp-76-77` |
 | Four context facets | §6.2 Four Context Facets and Three Types of Context Aspects | pp. 77–78 | `pp-76-77`, `pp-78-79` |
 | Three types of context aspects | §6.2 Four Context Facets and Three Types of Context Aspects | p. 78 | `pp-78-79` |
+| Three types of requirement sources (stakeholders, existing documentation, existing systems) | §6.2.1 Requirement Sources | pp. 78–81 | `pp-78-79`, `pp-80-81` |
+| Definition 6-1: Stakeholder | §6.2.1 Requirement Sources | p. 79 | `pp-78-79` |
+| Hint 6-1: Examples of documents which could serve as valuable sources for requirements | §6.2.1 Requirement Sources | p. 80 | `pp-80-81` |
+| Context objects (and distinction from requirement sources) | §6.2.2 Context Objects | p. 81 | `pp-80-81` |
+| Properties and relationships of context objects | §6.2.3 Properties and Relationships of Context Objects | pp. 81–82 | `pp-80-81`, `pp-82-83` |
+| Hint 6-2: Applying the proposed context structuring | §6.2.3 Properties and Relationships of Context Objects | p. 82 | `pp-82-83` |
 
 ## Goals (ch. 7–8)
 
@@ -160,8 +168,11 @@ Each spread was compared with its page images, line by line, by a Claude Opus ag
 | `pp-66-67` | #125, 2026-12-02 | clean |
 | `pp-68-69` | #125, 2026-12-02 | clean |
 | `pp-70-71` | #125, 2026-12-02 | Example 5-4 label as printed; colons after italic labels set upright, as printed |
+| `pp-72-73` | #172, 2026-12-04 | clean |
 | `pp-76-77` | #125, 2026-12-02 | p. 77 misread "IT system facer" → "IT system facet" |
 | `pp-78-79` | #125, 2026-12-02 | clean |
+| `pp-80-81` | #172, 2026-12-04 | clean |
+| `pp-82-83` | #172, 2026-12-04 | Hint 6-2 title italic as printed |
 | `pp-106-107` | #125, 2026-12-02 | p. 106 en dashes in "goal–scenario–coupling" |
 | `pp-108-109` | #125, 2026-12-02 | Example 7-1 to 7-4 labels as printed |
 | `pp-110-111` | #125, 2026-12-02 | Example 7-5 to 7-7 labels as printed |
