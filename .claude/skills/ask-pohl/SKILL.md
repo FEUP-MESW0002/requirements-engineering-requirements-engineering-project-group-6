@@ -30,7 +30,7 @@ A **flow** is a path through the skills. Most RE work travels along one **main f
    - **`/elaborate-scenarios`**: start from one main scenario and find its missing alternative, exception, negative, and misuse scenarios under the same goal. Writes the ones Alef picks via `write-scenario`.
 
 5. **Solution-oriented requirements** (`type:req-system`, `type:req-quality` issues):
-   - **`write-requirement`** *(planned — #133)*: draft or revise one `REQ-SYS` or `REQ-QLT` issue against Pohl's rules and `docs/pohl/system-context.md`.
+   - **`/write-requirement`**: derive from a scenario or goal, draft or revise one `REQ-SYS` or `REQ-QLT` issue with verifiable acceptance criteria, check it against `docs/pohl/system-context.md`, and self-check with `check-artefact`.
    - **`add-requirements`** *(planned — #138)*: derive solution-oriented requirements across goals and scenarios.
 
 6. **Quality checks** (read-only checks against Pohl, system context, and links):
