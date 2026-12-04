@@ -35,7 +35,7 @@ A **flow** is a path through the skills. Most RE work travels along one **main f
 
 6. **Quality checks** (read-only checks against Pohl, system context, and links):
    - **`/check-artefact`**: read-only quality check of one goal, `REQ-STK`, scenario, `REQ-SYS`, `REQ-QLT` issue, or `docs/pohl/system-context.md` against Pohl's rules, system context alignment, and §16.3 criteria. Writing skills also call it as their self-check.
-   - **`check-traceability`** *(planned — #134)*: full traceability check across requirements artefacts. A standalone helper script already exists at `.claude/skills/check-traceability/check-links.py` to check reciprocal `Related scenario` lines and agreement between `Refined by`/`Derives from` fields and GitHub sub-issue links.
+   - **`/check-traceability`**: read-only check of the links across goal, scenario and requirement issues: the goal tree, a scenario for every goal, sources, broken or stale references, and sub-issue links that disagree with the body fields. Runs on the whole set or on one issue's links both ways, through `.claude/skills/check-traceability/check-links.py`.
    - **`check-consistency`** *(planned — #135)*: cross-artefact consistency check.
    - **`quality-check`** *(planned — #136 single-issue, #137 full repo & first report)*: combined quality check across artefact rules, traceability, and consistency.
 

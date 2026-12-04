@@ -100,7 +100,7 @@ Run the traceability link-check script on every created scenario, `#<G>`, `#<N>`
 .claude/skills/check-traceability/check-links.py <created and updated issue numbers>
 ```
 
-Confirm it exits `0` (clean). Then re-read each created scenario issue and `#<G>`, and confirm:
+Confirm it reports no finding the run caused. A finding about a field or link the run didn't write is older than the run: list it for Alef instead of fixing it. Then re-read each created scenario issue and `#<G>`, and confirm:
 
 - Every created scenario's `Goal satisfaction`, `Variant` and `Misuse` match Alef's confirmed values.
 - Every created scenario carries the expected labels (`type:scenario`, `status:proposed`, `area:*`), issue type (`Scenario`), milestone and project board fields, and names `#<G> <ID>` in `Goal satisfied`.
