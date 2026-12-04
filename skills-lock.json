@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "srs-generator": {
+      "commit": "6e8f7e51d473ab953d112607d7cf75bbbf6d0d5b",
+      "computedHash": "f50228e35f3139137a921534499829b10c883c3dc7e746a87961c2221d3bea07",
+      "skillPath": "skills/srs-generator/SKILL.md",
+      "source": "Ronnasayd/aipp",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
