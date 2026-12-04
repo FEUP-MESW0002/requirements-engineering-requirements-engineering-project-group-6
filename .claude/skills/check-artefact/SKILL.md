@@ -1,11 +1,11 @@
 ---
 name: check-artefact
-description: Quality check of one goal, REQ-STK or scenario issue against Pohl's templates, his goal and scenario rules, and the §16.3 quality criteria that one artefact shows. Use when asked to check, review or quality-check a goal, stakeholder requirement or scenario issue, and when a writing skill self-checks its draft.
+description: Quality check of one goal, scenario or requirement (REQ-STK, REQ-SYS, REQ-QLT) issue against Pohl's templates, his documentation rules, and the §16.3 quality criteria that one artefact shows. Use when asked to check, review or quality-check a goal, scenario or requirement issue, and when a writing skill self-checks its draft.
 ---
 
 # Check one artefact against Pohl
 
-A **quality check** of one artefact: one goal, REQ-STK or scenario issue, made from `.github/ISSUE_TEMPLATE/goal.yaml`, `requirement.yaml` or `scenario.yaml`. Terms follow `GLOSSARY.md`. The template decides the artefact's format and Pohl decides its quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). This skill only reads: it prints findings in chat and writes nothing to GitHub, to the issue or anywhere else.
+A **quality check** of one artefact: one goal, scenario or requirement (REQ-STK, REQ-SYS, REQ-QLT) issue, made from `.github/ISSUE_TEMPLATE/goal.yaml`, `scenario.yaml` or `requirement.yaml`. Terms follow `GLOSSARY.md`. The template decides the artefact's format and Pohl decides its quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). This skill only reads: it prints findings in chat and writes nothing to GitHub, to the issue or anywhere else.
 
 Every rule here is quoted from the book, not from memory. The page numbers below say where to read; the book's text decides.
 
@@ -13,7 +13,7 @@ Every rule here is quoted from the book, not from memory. The page numbers below
 
 ```sh
 gh issue view <N> --json number,title,body,labels,comments              # a comment may explain an odd field
-gh api repos/{owner}/{repo}/issues/<N>/parent --jq '.number,.title'      # super-goal, or a scenario's goal; 404 means none
+gh api repos/{owner}/{repo}/issues/<N>/parent --jq '.number,.title'      # super-goal, a scenario's goal, or a requirement's parent; 404 means none
 gh api repos/{owner}/{repo}/issues/<N>/sub_issues --jq '.[] | [.number,.title] | @tsv'
 ```
 
@@ -26,6 +26,8 @@ Its `type:` label, or a draft's template, decides the rules. Read the rules file
 | `type:goal` | `goal.yaml` | goal | [`goal-rules.md`](goal-rules.md), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
 | `type:req-stakeholder` | `requirement.yaml`, Type `stakeholder` | REQ-STK | [`goal-rules.md`](goal-rules.md) (a usage-level goal, decision 8 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md)), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
 | `type:scenario` | `scenario.yaml` | scenario | [`scenario-rules.md`](scenario-rules.md), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
+| `type:req-system` | `requirement.yaml`, Type `system` | REQ-SYS | [`requirement-rules.md`](requirement-rules.md), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
+| `type:req-quality` | `requirement.yaml`, Type `quality` | REQ-QLT | [`requirement-rules.md`](requirement-rules.md), [§16.3 criteria](#163-criteria-judged-from-one-artefact) |
 
 Any other label, no `type:` label, or a label that disagrees with the template the body follows: say no rules of this skill apply yet, and stop.
 
@@ -64,6 +66,18 @@ Scenario:
 | Hint 11-2, narrative first; Tab. 11-2, scenario template; Tab. 11-3, a filled example | pp. 170–173 | `pp-170-171`, `pp-172-173` |
 | §11.4, the eleven rules, Examples 11-3 to 11-12, Hint 11-6 | pp. 178–183 | `pp-178-179`, `pp-180-181`, `pp-182-183` |
 
+REQ-SYS or REQ-QLT:
+
+| Rules | Pages | Spreads |
+|---|---|---|
+| §2.2 Requirement types, Definitions 2-3 to 2-5, Tab. 2-1, Examples 2-3 and 2-4, Hint 2-1 | pp. 17–22 | `pp-16-17` to `pp-22-23`, four spreads |
+| §13.2 Solution-oriented requirements: key differences and relationships | pp. 216–219 | `pp-216-217`, `pp-218-219` |
+| §16.4, §16.4.2 Acceptance criteria for individual functional and quality requirements (Examples 16-6, 16-7) | pp. 302, 304–305 | `pp-302-303`, `pp-304-305` |
+| §17.1 Separating functional and quality requirements (Examples 17-2, 17-3) | pp. 308–309 | `pp-308-309` |
+| §17.4.2 Ambiguity in natural language (Examples 17-6 to 17-11) | pp. 318–323 | `pp-318-319`, `pp-320-321`, `pp-322-323` |
+| §17.5.1–§17.5.2 Glossaries and syntactic requirements patterns (Fig. 17-4, Example 17-13) | pp. 323–326 | `pp-322-323`, `pp-324-325`, `pp-326-327` |
+| §18.3–§18.4 Requirements attributes (Tab. 18-1, 18-2, 18-4, 18-7, 18-8) and information model (Fig. 18-6) | pp. 340–344, 346–351 | `pp-340-341` to `pp-350-351`, six spreads |
+
 Cite a page from the `<!-- p. N -->` marker above the passage, not from the file name. When a finding needs a passage the map doesn't list (glossary use, §17.5, for example), find it through the map's chapter rows, cite it, and name it under **Map gaps** in the report; adding it to the map is a separate change, as the map's "Adding a topic" section says.
 
 ## 4. Apply every rule
@@ -76,7 +90,7 @@ When Pohl needs information that the template has no field for, or defines a fie
 
 Print, in chat:
 
-1. **Findings.** One row per defect; a defect that breaks several rules (vague words under Rule 3 and Verifiable, an empty Priority under Complete and Rated) is one row citing them all. Each row: the issue (`#N ID`, or the ID alone for a draft), the field, the rule with its page (`Rule 3, p. 117`; `Scenario rule 2, p. 179`; `§16.3 Atomic, p. 301`), the problem with the words quoted from the issue, and a suggested fix, rewritten text where the fix is wording. Most severe first: a rule broken outright before a borderline one.
+1. **Findings.** One row per defect; a defect that breaks several rules (vague words under Rule 3 and Verifiable, an empty Priority under Complete and Rated) is one row citing them all. Each row: the issue (`#N ID`, or the ID alone for a draft), the field, the rule with its page (`Rule 3, p. 117`; `Scenario rule 2, p. 179`; `Requirement rule 8, p. 302`; `§16.3 Atomic, p. 301`), the problem with the words quoted from the issue, and a suggested fix, rewritten text where the fix is wording. Most severe first: a rule broken outright before a borderline one.
 2. **Met.** One line naming the rules that hold.
 3. **Scenario types** (scenarios only). One line per classification in [Scenario types](scenario-rules.md#scenario-types): the scenario's value, the words that show it, and the page. "Not shown" when the text doesn't decide it.
 4. **Template suggestion candidates.** For each: the Pohl passage and page, what our template lacks or defines differently, and the field it would take. When step 1 of `docs/agents/template-suggestions.md` finds it raised already, name its issue. These are candidates for the team; raising one as a `type:change` issue is a separate step, with Alef's OK, as `docs/agents/template-suggestions.md` describes.
@@ -92,6 +106,6 @@ Pp. 300–301. Apply each to every artefact.
 - **Complete** (p. 300): every field filled, per the fields table in the artefact's rules file.
 - **Unambiguous** (p. 300): only one valid interpretation. Quote the phrase and give two readings, as Example 16-1 does.
 - **Comprehensible** (pp. 300–301): a stakeholder can read it. A word `GLOSSARY.md` lists under _Avoid_ is a finding; a short form it doesn't list ("helper") is borderline.
-- **Verifiable** (p. 301): a stakeholder can check whether the system fulfils it. A limit "still to be set" makes the artefact unverifiable now; report it and say which open question settles it. On a REQ-STK, each Acceptance Criteria bullet must allow an objective test with no leeway for interpretation (§16.4, p. 302); an open note there is not a criterion. On a scenario, each Post-Condition is a state a stakeholder can check after the scenario ends.
+- **Verifiable** (p. 301): a stakeholder can check whether the system fulfils it. A limit "still to be set" makes the artefact unverifiable now; report it and say which open question settles it. On a requirement (REQ-STK, REQ-SYS or REQ-QLT), each Acceptance Criteria bullet must allow an objective test with no leeway for interpretation (§16.4, p. 302); an open note or scope disclaimer there is not a criterion. On a scenario, each Post-Condition is a state a stakeholder can check after the scenario ends.
 - **Atomic** (p. 301): one coherent fact. Loosely coupled facts that split easily are a finding, as in Example 16-3; an AND-goal whose parts are its sub-goals is not. A scenario with more than one interaction sequence breaks Scenario rule 7 instead.
-- **Rated** (p. 301): relevance or stability documented. On a REQ-STK, Priority; on a goal or scenario, there is no field: a template suggestion candidate, not a finding.
+- **Rated** (p. 301): relevance or stability documented. On a requirement (REQ-STK, REQ-SYS or REQ-QLT), Priority; on a goal or scenario, there is no field: a template suggestion candidate, not a finding.

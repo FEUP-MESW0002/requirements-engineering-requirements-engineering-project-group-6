@@ -118,7 +118,9 @@ The first entries come from the headings and page references of the quote files 
 | 16.3 criteria: comprehensible, consistent, verifiable (Example 16-2), rated, up to date, atomic (Example 16-3) | §16.3 Quality Criteria for Requirements Artefacts | pp. 300–301 | `pp-300-301` |
 | Acceptance criterion | §16.4 Acceptance Criteria | p. 302 | `pp-302-303` |
 | Acceptance criteria for requirements artefacts (Example 16-4) | §16.4.1 Acceptance Criteria for Requirements Artefacts | pp. 302–303 | `pp-302-303` |
-| Acceptance criteria for the system | §16.4.2 Acceptance Criteria for the System | pp. 304–305 | `pp-304-305` |
+| Acceptance criteria for the system (Examples 16-6 and 16-7) | §16.4.2 Acceptance Criteria for the System | pp. 304–305 | `pp-304-305` |
+| Separating functional and quality requirements (Examples 17-2 and 17-3) | §17.1 Natural Language Requirements | pp. 308–309 | `pp-308-309` |
+| Ambiguity in natural language: underspecification, lexical, syntactic, semantic, referential, vagueness (Examples 17-6 to 17-11) | §17.4.2 Key Disadvantages of Using Natural Language | pp. 318–323 | `pp-318-319`, `pp-320-321`, `pp-322-323` |
 | Techniques for avoiding ambiguity | §17.5 Techniques for Avoiding Ambiguity | p. 323 | `pp-322-323` |
 | Definition 17-5: Glossary | §17.5.1 Glossaries | p. 323 | `pp-322-323` |
 | Hint 17-3: Structure of a glossary | §17.5.1 Glossaries | pp. 323–324 | `pp-322-323`, `pp-324-325` |
@@ -140,6 +142,7 @@ The first entries come from the headings and page references of the quote files 
 | Templates for each requirement type | §18.4.1 Template-Based Documentation | p. 349 | `pp-348-349` |
 | Advantages of reference templates | §18.4.1 Template-Based Documentation | pp. 349–350 | `pp-348-349`, `pp-350-351` |
 | Basic and detailed documentation | §18.4.1 Template-Based Documentation | p. 350 | `pp-350-351` |
+| Fig. 18-6: Relationships between goals, scenarios and solution-oriented requirements | §18.4.2 Information Model-Based Documentation | p. 351 | `pp-350-351` |
 
 ## Checked spreads
 
@@ -193,6 +196,9 @@ Each spread was compared with its page images, line by line, by a Claude Opus ag
 | `pp-300-301` | #125, 2026-12-02 | Example 16-1 to 16-3 labels as printed |
 | `pp-302-303` | #125, 2026-12-02 | Example 16-4 label as printed |
 | `pp-304-305` | #125, 2026-12-02 | Example 16-5 to 16-7 labels as printed; italic list labels (R1, A1, R142, A2.1, A2.2); colons after italic labels set upright, as printed |
+| `pp-308-309` | #132, 2026-12-04 | Example 17-1 `R2:` italic as printed |
+| `pp-318-319` | #132, 2026-12-04 | Example 17-6 and 17-7 labels as printed; spurious italics removed on R2 and R21 body text |
+| `pp-320-321` | #132, 2026-12-04 | Semantic Ambiguity set to `####`; Example 17-8 and 17-9 labels as printed; italic/bold on Example 17-9 interpretation lines |
 | `pp-322-323` | #125, 2026-12-02 | clean (blank lines only) |
 | `pp-324-325` | #125, 2026-12-02 | p. 325 `<*When*>` italic as printed |
 | `pp-326-327` | #125, 2026-12-02 | p. 326 italic pattern labels as printed; "a priori" roman |
