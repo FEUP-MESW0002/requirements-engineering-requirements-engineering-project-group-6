@@ -1,12 +1,12 @@
 # Local Service & Errand Helper Network
 
-Connecting FEUP students who need a hand with peers who can help.
+Connecting University of Porto (UPorto) students who need a hand with peers who can help.
 
 Requirements Engineering · Group 6 · 2026/2027
 
 ## About
 
-Students at FEUP often have everyday tasks, such as moving furniture, grocery runs or pet sitting, that are hard to fit around classes, assignments and internships. Today they arrange help informally through friends and messaging groups. We are eliciting the requirements for a platform where a student posts a task and a peer offers to help, as a favor or for a small fee.
+Students at the University of Porto (UPorto) often have everyday tasks, such as moving furniture, grocery runs or pet sitting, that are hard to fit around classes, assignments and internships. Today they arrange help informally through friends and messaging groups. We are eliciting the requirements for a platform where a student posts a task and a peer offers to help, as a favor or for a small fee.
 
 The project is in requirements elicitation: we have run three stakeholder interviews and an elicitation workshop. The interview stakeholders were simulated, so their answers are hypotheses, not evidence.
 
