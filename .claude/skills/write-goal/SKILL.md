@@ -43,7 +43,7 @@ Write the body in the issue-form format: `### <field label>` then the value, fie
 - **Goal statement or Statement:** apply the seven rules and the §16.3 criteria as `check-artefact` gives them. A REQ-STK opens "A <stakeholder> needs …".
 - **Source:** IDs with their short wording, as the existing issues write them.
 - **Refined by / Derives from:** `#<n> <ID>` for each link, matching the sub-issue links.
-- **Changelog:** a revision adds one row; a new issue has the one `Created` row. Version is the newest row's version plus 0.1 (v0.4 then v0.5), as the team's rows count, not the milestone the template's description names (Alef's call, 2026-12-02); a new issue starts at v0.1. Date is today. Author is Alef (`git config user.name`). The Change cell says what changed and why, in one sentence.
+- **Changelog:** a revision adds one row; a new issue has the one `Created` row. Version is the current open milestone the change targets (e.g. `v0.2`), matching the template's description and the issue's GitHub milestone — do not bump the version number per edit (Alef's call, 2026-12-04). Date is today. Author is Alef (`git config user.name`). The Change cell says what changed and why, in one sentence.
 
 On a revision, change what the request or a `check-artefact` finding asks for, and keep the rest of the teammate's wording. A revision changes no label but `status:`, and only when asked.
 

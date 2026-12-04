@@ -82,7 +82,7 @@ Ask Alef which numbered scenarios to write, and to confirm or adjust the propose
 
 For each scenario Alef picks, run `write-scenario` to create it under `#<G>`, using `Related scenario: #<N> <ID> <title>` in `References` (and any other related scenarios), with Alef's confirmed `Goal satisfaction`, `Variant` and `Misuse`. Tell `write-scenario` that its step 1 reading of the rules and Pohl spreads is already done in this run, so the rules are read once.
 
-Each `write-scenario` run handles its own draft, `check-artefact` self-check, `gh` commands, `#<G>` `"Refined by"` + Changelog update, and reciprocal `Related scenario` + `+0.1` Changelog update on `#<N>` (and any other related scenario), waiting for Alef's OK before every write. Do not batch `#<G>` edits across scenarios.
+Each `write-scenario` run handles its own draft, `check-artefact` self-check, `gh` commands, `#<G>` `"Refined by"` + Changelog update, and reciprocal `Related scenario` + Changelog update on `#<N>` (and any other related scenario), waiting for Alef's OK before every write. Do not batch `#<G>` edits across scenarios.
 
 ## 6. Verify
 

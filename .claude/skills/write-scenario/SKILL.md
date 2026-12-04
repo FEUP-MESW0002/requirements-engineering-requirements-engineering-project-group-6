@@ -52,7 +52,7 @@ Write the body in the issue-form format: `### <field label>` then the value, fie
 - **Pre-Conditions / Triggers:** prerequisites in the present tense, and the triggering event. For an alternative or exception scenario, state the related scenario, the steps an alternative replaces (or the Narrative point where it diverges when Steps are absent), and the condition or event during that scenario that starts it (Hint 10-4, p. 163).
 - **Post-Conditions:** verifiable states that hold when the scenario ends (§16.3 Verifiable, p. 301).
 - **References:** `#<n> <ID>` for the goal, every related scenario as `Related scenario: #<n> <ID> <title>` (Tab. 11-2 row 19, Tab. 11-3, pp. 172–173), related requirements (including any `REQ-QLT`), and elicitation `Source:` IDs. Both scenarios name each other reciprocally.
-- **Changelog:** a revision adds one row; a new issue has the one `Created` row. Version is the newest row's version plus 0.1 (`v0.4` then `v0.5`), as the team's rows count, not the milestone the template's description names (Alef's call, 2026-12-02); a new issue starts at `v0.1`. Date is today. Author is Alef (`git config user.name`). The Change cell says what changed and why, in one sentence.
+- **Changelog:** a revision adds one row; a new issue has the one `Created` row. Version is the current open milestone the change targets (e.g. `v0.2`), matching the template's description and the issue's GitHub milestone — do not bump the version number per edit (Alef's call, 2026-12-04). Date is today. Author is Alef (`git config user.name`). The Change cell says what changed and why, in one sentence.
 
 On a revision, change what the request or a `check-artefact` finding asks for, and keep the rest of the teammate's wording. A revision changes no label but `status:`, and only when asked.
 
@@ -64,7 +64,7 @@ Run `check-artefact` on the draft's text. A new issue has no number yet, so skip
 
 Show Alef, in chat, in this order:
 
-1. The whole draft: title, labels, body. On a revision, a diff against the current body too. Also show the diff (the reverse `Related scenario` line and its `+0.1` Changelog row) for every other scenario that will receive a reciprocal link.
+1. The whole draft: title, labels, body. On a revision, a diff against the current body too. Also show the diff (the reverse `Related scenario` line and its Changelog row) for every other scenario that will receive a reciprocal link.
 2. The "Scenario types" lines of the step 4 `check-artefact` report.
 3. Every `gh` command step 6 will run, with its values filled in.
 4. The `check-artefact` findings left, with why each stays.
@@ -79,14 +79,14 @@ Wait for his OK. A change he asks for means a new draft and a new self-check.
 1. `gh issue create --title "<ID>: <name>" --body-file <file> --label type:scenario,status:proposed,<area labels> --assignee @me --parent <goal>`. The `area:` labels are the parent goal's, unless the scenario belongs to another area.
 2. Follow the "Requirements artifacts" section of `docs/agents/issue-tracker.md`: issue type, milestone, board.
 3. Edit the parent goal's body: add the new scenario line (matching the parent's style, e.g. `- Scenario: #<n> <ID>` or `- Exception scenario: #<n> <ID>`) to its "Refined by" and a Changelog row for the addition, with the version, date and author rules of step 3.
-4. For every scenario named in `Related scenario`, edit that scenario's body to add the reciprocal `Related scenario: #<new> <ID> <title>` line in References and a new Changelog row (`newest version + 0.1`, today's date, author), and update its milestone to match the new version.
+4. For every scenario named in `Related scenario`, edit that scenario's body to add the reciprocal `Related scenario: #<new> <ID> <title>` line in References and a new Changelog row for the current open milestone (today's date, author), and set its milestone to match.
 
 **Revise:**
 
 1. `gh issue edit <N> --body-file <file>`, plus `--title` if the name changed.
 2. A `status:` change, when asked: `--remove-label status:<old> --add-label status:<new>`, and the board's Status to match. No other label, and the assignees stay as they are.
 3. If the goal link moved, move the sub-issue link (`replace_parent=true`) and update both goals' "Refined by" fields, each with its own Changelog row.
-4. If `Related scenario` lines were added or removed, update the reciprocal line on each affected scenario, adding a `+0.1` Changelog row and updating its milestone to match.
+4. If `Related scenario` lines were added or removed, update the reciprocal line on each affected scenario, adding a Changelog row for the current open milestone and setting its milestone to match.
 
 Then re-read every issue written and confirm it matches the draft Alef approved, and run the traceability link-check script on every written issue (including the parent goal and any updated related scenarios):
 
