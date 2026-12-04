@@ -1,18 +1,19 @@
 # Local Service & Errand Helper Network
 
-Connecting FEUP students who need a hand with peers who can help.
+Connecting University of Porto (UPorto) students who need a hand with peers who can help.
 
 Requirements Engineering · Group 6 · 2026/2027
 
 ## About
 
-Students at FEUP often have everyday tasks, such as moving furniture, grocery runs or pet sitting, that are hard to fit around classes, assignments and internships. Today they arrange help informally through friends and messaging groups. We are eliciting the requirements for a platform where a student posts a task and a peer offers to help, as a favor or for a small fee.
+Students at the University of Porto (UPorto) often have everyday tasks, such as moving furniture, grocery runs or pet sitting, that are hard to fit around classes, assignments and internships. Today they arrange help informally through friends and messaging groups. We are eliciting the requirements for a platform where a student posts a task and a peer offers to help, as a favor or for a small fee.
 
 The project is in requirements elicitation: we have run three stakeholder interviews and an elicitation workshop. The interview stakeholders were simulated, so their answers are hypotheses, not evidence.
 
 ## Where to start
 
-- **The work so far:** [requirements elicitation](docs/11-requirements-elicitation/), in reading order, from [framing the problem](docs/11-requirements-elicitation/01-context.md) through the interviews and their [synthesis](docs/11-requirements-elicitation/05-synthesis.md) to the [workshop](docs/11-requirements-elicitation/06-workshop/).
+- **The work so far:** [requirements elicitation](docs/11-requirements-elicitation/), in reading order, from [framing the problem](docs/11-requirements-elicitation/01-context.md) through the interviews and their [synthesis](docs/11-requirements-elicitation/05-synthesis.md).
+- **Workshops:** The [requirement elicitation](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/wiki/Workshop-1-%E2%80%90-Requirements-Elicitation) and [requirement validation](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/wiki/Workshop-2-%E2%80%90-Requirements-Validation) cab be found in the Wiki.
 - **Our terms:** the [glossary](GLOSSARY.md) defines the words we use, such as the stakeholder roles.
 - **Assets:** our [project presentation](docs/00.01-assets/group-6-project-presentation.pdf) and the [stakeholder interview lab brief](docs/00.01-assets/Stakeholder_Interview_Lab.pdf).
 

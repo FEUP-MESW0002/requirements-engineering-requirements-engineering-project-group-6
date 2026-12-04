@@ -1,35 +1,42 @@
 # Requirements engineering
 
-Language for eliciting and documenting requirements for a platform where FEUP students help each other with everyday tasks. Documentation terms follow Pohl, *Requirements Engineering* (2010).
+Language for eliciting and documenting requirements for a platform where University of Porto (UPorto) students help each other with everyday tasks. Documentation terms follow Pohl, *Requirements Engineering* (2010).
 
 ## Stakeholders
 
-**FEUP student**:
-The primary using stakeholder: an enrolled FEUP student who participates reciprocally in the peer-help community — both asking for and offering everyday help — rather than only taking help without contributing or using the platform as a gig marketplace.
+**Student**:
+A person currently enrolled at the University of Porto (UPorto), including exchange students. Platform requirements use "student" with this meaning unless a specific faculty is named. The primary using stakeholder: a student participates reciprocally in the peer-help community — both asking for and offering everyday help — rather than only taking help without contributing or using the platform as a gig marketplace.
+_Avoid_: FEUP student (when referring to platform users in general)
 
 **Student seeking help**:
-A situational role that a FEUP student takes for a specific help request when they need an everyday task done and ask a peer for it (not a separate permanent stakeholder group).
+A situational role that a student takes for a specific help request when they need an everyday task done and ask a peer for it (not a separate permanent stakeholder group).
 _Avoid_: Requester, client
 
 **Student providing help**:
-A situational role that a FEUP student takes for a specific help request when they offer to do the task for a peer (not a separate permanent stakeholder group).
+A situational role that a student takes for a specific help request when they offer to do the task for a peer (not a separate permanent stakeholder group).
 _Avoid_: Worker
 
 **FEUP student (generic)**:
-A FEUP student who takes part as themselves and is not given the role of seeking or providing help, so their answers don't assume that students already do either.
+An elicitation-session role: a FEUP student who took part in our initial interviews or workshop as themselves, without being assigned the role of seeking or providing help, so their answers didn't assume they already do either.
 _Avoid_: Unbiased student, neutral student
 
-**FEUP student association (AEFEUP)**:
-The student representative organisation at FEUP that oversees student life, community initiatives, and support programmes for students.
+**Platform maintainer**:
+A stakeholder role: a member of the development and operations team responsible for deploying, operating, and maintaining the platform.
+_Avoid_: DevOps, admin, operator (on its own)
 
-**FEUP community moderator**:
-A designated member of the FEUP community who reviews flagged help requests, offers, or reviews and enforces the platform's appropriateness rules.
+**FEUP student association (AEFEUP)**:
+The student representative organisation at FEUP that oversees student life, community initiatives, and support programmes for students. Other UPorto faculties have their own student associations; requirements name AEFEUP as the example elicited in the workshop.
+
+**Community moderator**:
+A designated member of the UPorto student community who reviews flagged help requests, offers, or reviews and enforces the platform's appropriateness rules.
+_Avoid_: FEUP community moderator
 
 **Local service provider**:
 A commercial provider of everyday services (such as moving, grocery delivery, or pet sitting) operating outside the platform as an alternative to peer help.
 
-**FEUP administration**:
-The university authority responsible for FEUP student enrolment records and institutional IT or authentication services (such as FEUP single sign-on).
+**UPorto administration**:
+The university authority responsible for UPorto student enrolment records and institutional IT or authentication services, including UPorto single sign-on.
+_Avoid_: FEUP administration
 
 **Course instructor**:
 The FEUP MESW0002 teaching staff member who defines course deliverables, rules, and grading criteria for the project.
@@ -194,7 +201,7 @@ A required quality property of the whole platform or of one of its parts, such a
 _Avoid_: Non-functional requirement
 
 **Constraint**:
-An organisational or technological requirement that restricts how the platform is built, such as having to use FEUP's single sign-on. The requirement template has no type for it yet.
+An organisational or technological requirement that restricts how the platform is built, such as having to use UPorto single sign-on. The requirement template has no type for it yet.
 
 **Availability (of a student)**:
 When a student is free to give or receive help, as in "fits her availability".
