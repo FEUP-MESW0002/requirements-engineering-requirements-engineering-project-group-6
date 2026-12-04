@@ -72,6 +72,6 @@ Print, in chat:
 
 1. **Findings.** The script's table, one row per finding, minus the dropped ones: issue (`#N ID`), field, rule with its page or template field, problem, and suggested fix. Group the rows by issue, most severe first: broken references and link disagreements, then the goal tree, then the missing scenarios and sources. When a fix offers two ways, keep both: Alef picks. `quality-check` reuses these rows as they are. In single-issue mode, rows about other issues come after the issue's own rows.
 2. **Dropped.** Each finding dropped in step 3, with the reason. Omit when none.
-3. **Not checked.** Traceability to later development phases (§16.3 Traceable, p. 300): the project has no design, code or tests yet. Whether each source supports the artefact: that needs stakeholders. Contradictions between linked issues belong to `check-consistency` (planned, #135).
+3. **Not checked.** Traceability to later development phases (§16.3 Traceable, p. 300): the project has no design, code or tests yet. Whether each source supports the artefact: that needs stakeholders. Contradictions between linked issues belong to `check-consistency`.
 
 Fixes are made through the writing skills (`write-goal`, `write-scenario`, `decompose-goal`), with Alef's OK on each draft. This skill never fixes anything itself.
