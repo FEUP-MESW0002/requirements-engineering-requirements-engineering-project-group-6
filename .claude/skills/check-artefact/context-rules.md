@@ -1,10 +1,10 @@
 # System context rules
 
-Part of the `check-artefact` skill: read [`SKILL.md`](SKILL.md) for the steps and the §16.3 criteria. These rules apply to `docs/wiki/System-Context.md` (or a draft from `write-system-context`).
+Part of the `check-artefact` skill: read [`SKILL.md`](SKILL.md) for the steps and the §16.3 criteria. These rules apply to `docs/pohl/system-context.md` (or a draft from `write-system-context`).
 
 ## Sections and Pohl ch. 4–6 structure
 
-How `docs/wiki/System-Context.md` lines up with Pohl ch. 4–6 and Decision 6 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md). A required section that is missing, empty, or still holds a placeholder is a §16.3 Complete finding (p. 300). Because `docs/wiki/System-Context.md` is a repo Markdown document rather than a GitHub issue template, missing sections are reported directly as findings, not as template suggestion candidates.
+How `docs/pohl/system-context.md` lines up with Pohl ch. 4–6 and Decision 6 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md). A required section that is missing, empty, or still holds a placeholder is a §16.3 Complete finding (p. 300). Because `docs/pohl/system-context.md` is a repo Markdown document rather than a GitHub issue template, missing sections are reported directly as findings, not as template suggestion candidates.
 
 | Section | Pohl reference | What it must hold |
 |---|---|---|
@@ -56,4 +56,4 @@ Cite rules below as `Context rule N, p. X`.
    - `assumption`: assumed by the team, not yet confirmed by stakeholders.
    - `open decision`: unsettled boundary placement, relevance, or property awaiting decision.
    A missing marker, an unknown marker, or an item marked `evidence` without a supporting source is a finding.
-10. **Stakeholder role names match `GLOSSARY.md`** (§6.2.1 Def. 6-1, p. 79; Hint 6-2, p. 82; §16.3 Comprehensible, pp. 300–301; §17.5.1, pp. 323–324; Decision 11). Every stakeholder role named in `docs/wiki/System-Context.md` must match a role defined in `GLOSSARY.md` (see `## Stakeholders` and `## Requirements` in `GLOSSARY.md`), and the document must not use terms `GLOSSARY.md` lists under _Avoid_ (such as `Requester`, `client`, `Worker`, `Environment`, `domain`, or `Scope`). A stakeholder role missing from `GLOSSARY.md` or named inconsistently with it is a finding: flag the role and suggest either using the canonical `GLOSSARY.md` term or proposing a `GLOSSARY.md` addition with Alef's OK.
+10. **Stakeholder role names match `GLOSSARY.md`** (§6.2.1 Def. 6-1, p. 79; Hint 6-2, p. 82; §16.3 Comprehensible, pp. 300–301; §17.5.1, pp. 323–324; Decision 11). Every stakeholder role named in `docs/pohl/system-context.md` must match a role defined in `GLOSSARY.md` (see `## Stakeholders` and `## Requirements` in `GLOSSARY.md`), and the document must not use terms `GLOSSARY.md` lists under _Avoid_ (such as `Requester`, `client`, `Worker`, `Environment`, `domain`, or `Scope`). A stakeholder role missing from `GLOSSARY.md` or named inconsistently with it is a finding: flag the role and suggest either using the canonical `GLOSSARY.md` term or proposing a `GLOSSARY.md` addition with Alef's OK.

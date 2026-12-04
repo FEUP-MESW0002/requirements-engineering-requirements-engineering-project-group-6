@@ -1,5 +1,7 @@
 # System Vision and System Context
 
+> **Status:** This file is the Pohl skills' working model of the **system vision** and **system context**, used to keep skill drafts inside the **system boundary**. The group has not reviewed it; the group's GitHub Wiki is the team's own view.
+
 This document defines the **system vision** and **system context** for the FEUP peer-help platform following Klaus Pohl, *Requirements Engineering* (2010), Chapters 4–6, and [ADR-0006](../adr/0006-pohl-skills-work-on-the-issues.md). Terms follow [GLOSSARY.md](../../GLOSSARY.md).
 
 Every item below cites its source (`docs/11-requirements-elicitation/00-ids.md`, GitHub issues, workshop decisions, or repository ADRs) and carries one epistemic marker:
@@ -185,13 +187,13 @@ Influences and constraints on the development process — process guidelines, to
 
 #### Systems / processes (context objects, properties, and relationships)
 - **GitHub Issues and templates (requirements repository):** Goals, scenarios, and requirements (`REQ-STK`, `REQ-SYS`, `REQ-QLT`) are authored as GitHub issues using `.github/ISSUE_TEMPLATE/goal.yaml`, `scenario.yaml`, and `requirement.yaml` (`ADR-0006`). Relationship: templates control format; Pohl controls quality (`ADR-0003`, `ADR-0006`) — `evidence`.
-- **Git repository and GitHub Wiki sync process:** Overarching Wiki deliverables (starting with `docs/wiki/System-Context.md`) are versioned in git and manually synced to `.wiki.git` via `scripts/sync-wiki.sh` only after explicit approval (amended `ADR-0006`, `docs/grilling/2026-12-04-system-context-and-wiki.md` Decisions 3–5) — `evidence`.
+- **Group GitHub Wiki and Pohl working model:** The group maintains its own GitHub Wiki directly as the team's own view; the Pohl skills' system context working model lives separately in the repository at `docs/pohl/system-context.md` and is not synced to the Wiki (second amendment to `ADR-0006`, `docs/grilling/2026-12-04-scope-system-context-to-pohl.md` Decisions 1–4) — `evidence`.
 - **AI-assisted Pohl skills and quality-check workflow:** Repository skills under `.claude/skills/` (`write-system-context`, `write-goal`, `decompose-goal`, `write-scenario`, `elaborate-scenarios`, `check-artefact`, `ask-pohl`) read Pohl's book transcription through `docs/references/pohl-2010/map.md` and run automated traceability/elicitation checks (`scripts/trace.sh`, `scripts/check-elicitation.py`, `.claude/skills/check-traceability/check-links.py`) (`ADR-0006`) — `evidence`.
 - **Validation constraint (simulated vs real elicitation):** Interviews 1–3 (`I1`–`I3`) were conducted with AI-simulated personas rather than real FEUP students, so beliefs `B1`–`B5` remain unvalidated assumptions until the planned real-student survey, interviews, and channel observations are completed (`05-synthesis.md`, `04-interviews/s3-tiago/05-synthesis.md`) — `evidence`.
 
 #### Documents / artefacts
 - **Klaus Pohl, *Requirements Engineering* (2010):** First-principles reference read via `docs/references/pohl-2010/map.md` and local gitignored transcription `docs/books/pohl-2010-md/` (`ADR-0003`, `ADR-0006`) — `evidence`.
-- **Architecture Decision Records (`docs/adr/0003`–`0006`):** Binding project decisions on Pohl governance, issue-based artefacts, and `docs/wiki/` deliverables (`docs/adr/`) — `evidence`.
+- **Architecture Decision Records (`docs/adr/0003`–`0006`):** Binding project decisions on Pohl governance, issue-based artefacts, and the Pohl skills' system context working model at `docs/pohl/system-context.md` (`docs/adr/`) — `evidence`.
 - **Traceability ID scheme (`docs/11-requirements-elicitation/00-ids.md`):** Stable ID conventions (`B<n>`, `F-I<n>-<kk>`, `R<n>`, `W-<kk>`, `G-<NNN>`, `SCN-<NNN>`, `REQ-<T>-<NNN>`) (`00-ids.md`) — `evidence`.
-- **Grilling records (`docs/grilling/2026-11-26-pohl-requirements-skills.md`, `2026-12-04-system-context-and-wiki.md`):** Recorded design decisions for Pohl skills, system context, and Wiki workflow — `evidence`.
+- **Grilling records (`docs/grilling/2026-11-26-pohl-requirements-skills.md`, `2026-12-04-system-context-and-wiki.md`, `2026-12-04-scope-system-context-to-pohl.md`):** Recorded design decisions for Pohl skills and the system context working model — `evidence`.
 - **Issue templates (`.github/ISSUE_TEMPLATE/`):** Course-aligned formats for goals, scenarios, and requirements (`ADR-0003`, `ADR-0006`) — `evidence`.
