@@ -79,3 +79,30 @@ with tempfile.TemporaryDirectory() as tmp:
     assert loaded == snap, "round trip changed the snapshot"
     assert cl.check_all(loaded, defined_ids={"B1", "W-01"}) == findings
 print("OK: saved snapshot round-trips")
+
+# A scenario under the wrong kind of parent cites the Goal satisfied rule.
+wrong = {
+    2: issue(2, "REQ-STK-001: Need", "req-stakeholder", body(Source="B1")),
+    3: issue(3, "SCN-001: Main", "scenario", body(Goal_satisfied="#2", References="- Source: B1"), parent=2),
+}
+rules = {f.rule for f in cl.check_all(wrong, defined_ids={"B1"}) if "a scenario under" in f.problem}
+assert rules == {cl.R_GOAL_SAT}, rules
+print("OK: scenario parent kind cites Goal satisfied")
+
+# A connection cut off at its first: limit stops the read instead of making false findings.
+import json
+conn = lambda more: {"pageInfo": {"hasNextPage": more}, "nodes": []}
+node = {"number": 1, "title": "G-001: Root", "state": "OPEN", "body": "", "parent": None,
+        "labels": conn(False), "subIssues": conn(True), "comments": conn(False)}
+cl.run_gh = lambda args: json.dumps([{"data": {"repository": {"issues": {"nodes": [node]}}}}])
+try:
+    cl.read_snapshot("o/r")
+    raise AssertionError("a cut-off subIssues connection was read silently")
+except cl.GhError as exc:
+    assert "subIssues" in str(exc), exc
+print("OK: cut-off connection stops the read")
+
+# A snapshot that cannot be written exits 2, not 1.
+cl.read_snapshot = lambda repo: snap
+assert cl.main(["--save-snapshot", "/nonexistent-dir/snap.json"]) == 2
+print("OK: snapshot write error exits 2")

@@ -99,7 +99,7 @@ Wait for his OK. A change he asks for means a new draft and a new self-check.
 Then re-read every issue written and confirm it matches the draft Alef approved, and run the traceability link-check script on every written issue (including the parent goal and any updated related scenarios):
 
 ```sh
-.claude/skills/check-traceability/check-links.py <written issue numbers>
+python3 .claude/skills/check-traceability/check-links.py <written issue numbers>
 ```
 
-Confirm it reports no finding the run caused. A finding about a field or link the run didn't write is older than the run: list it for Alef instead of fixing it. Then report each issue's URL.
+Read its findings as [`check-traceability` step 2](../check-traceability/SKILL.md#2-run-the-script) says for a writing skill's run. Then report each issue's URL.

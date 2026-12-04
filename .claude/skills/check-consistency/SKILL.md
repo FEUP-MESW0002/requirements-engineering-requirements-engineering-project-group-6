@@ -115,4 +115,4 @@ Print, in chat:
 4. **Not judged.** *Correct* and *agreed*: only stakeholders can confirm them (p. 300), and a goal conflict is settled by negotiation, not by this check. Leads that need a reading the words don't force, one line each. In one-issue mode, add that issues linking to N without N linking back were not read.
 5. **Map gaps.** Each passage cited that `docs/references/pohl-2010/map.md` doesn't list: its section, page and spread. Omit when none.
 
-Fixes go through the writing skills with Alef's OK: `write-goal`, `write-scenario`, `decompose-goal`, the planned `write-requirement` (#133) for REQ-SYS and REQ-QLT, and `mattpocock-skills:domain-modeling` for `GLOSSARY.md`. This skill changes nothing.
+Fixes go through the writing skills with Alef's OK: `write-goal`, `write-scenario`, `decompose-goal`, `write-requirement` for REQ-SYS and REQ-QLT, and `mattpocock-skills:domain-modeling` for `GLOSSARY.md`. This skill changes nothing.
