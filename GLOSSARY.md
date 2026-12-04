@@ -4,17 +4,35 @@ Language for eliciting and documenting requirements for a platform where FEUP st
 
 ## Stakeholders
 
+**FEUP student**:
+The primary using stakeholder: an enrolled FEUP student who participates reciprocally in the peer-help community — both asking for and offering everyday help — rather than only taking help without contributing or using the platform as a gig marketplace.
+
 **Student seeking help**:
-A stakeholder role: the student who needs an everyday task done and asks a peer for it.
+A situational role that a FEUP student takes for a specific help request when they need an everyday task done and ask a peer for it (not a separate permanent stakeholder group).
 _Avoid_: Requester, client
 
 **Student providing help**:
-A stakeholder role: the student who does the task for a peer.
+A situational role that a FEUP student takes for a specific help request when they offer to do the task for a peer (not a separate permanent stakeholder group).
 _Avoid_: Worker
 
 **FEUP student (generic)**:
 A FEUP student who takes part as themselves and is not given the role of seeking or providing help, so their answers don't assume that students already do either.
 _Avoid_: Unbiased student, neutral student
+
+**FEUP student association (AEFEUP)**:
+The student representative organisation at FEUP that oversees student life, community initiatives, and support programmes for students.
+
+**FEUP community moderator**:
+A designated member of the FEUP community who reviews flagged help requests, offers, or reviews and enforces the platform's appropriateness rules.
+
+**Local service provider**:
+A commercial provider of everyday services (such as moving, grocery delivery, or pet sitting) operating outside the platform as an alternative to peer help.
+
+**FEUP administration**:
+The university authority responsible for FEUP student enrolment records and institutional IT or authentication services (such as FEUP single sign-on).
+
+**Course instructor**:
+The FEUP MESW0002 teaching staff member who defines course deliverables, rules, and grading criteria for the project.
 
 ## Getting help
 
