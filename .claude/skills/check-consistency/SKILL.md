@@ -10,9 +10,9 @@ A **quality check** of how the team's requirements artefacts agree with each oth
 It has two modes:
 
 - **Whole set** (no issue given): every artefact in the set against every other.
-- **One issue** (`#N` given, as `quality-check #N` will run it): issue N against the issues it links to.
+- **One issue** (`#N` given, as `quality-check #N` runs it): issue N against the issues it links to.
 
-What other skills check, this one leaves alone. The planned `quality-check` (#136, #137) merges these skills' findings, so a defect reported twice is noise.
+What other skills check, this one leaves alone. `quality-check` merges these skills' findings, so a defect reported twice is noise.
 
 | Not here | Where |
 |---|---|
