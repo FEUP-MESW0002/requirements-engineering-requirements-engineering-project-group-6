@@ -68,3 +68,14 @@ assert not any(i in (1, 5) and "satisfies" in p for i, p in got), "#1 and #5 hav
 about_6 = {f.issue for f in findings if f.involves & {6}}
 assert about_6 == {6}, about_6
 print(f"OK: {len(findings)} findings, all expected")
+
+# A saved snapshot gives the same findings as the snapshot it came from.
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    path = Path(tmp) / "snap.json"
+    cl.save_snapshot(snap, path, "2026-12-04 12:00 UTC")
+    taken, loaded = cl.load_snapshot(path)
+    assert taken == "2026-12-04 12:00 UTC", taken
+    assert loaded == snap, "round trip changed the snapshot"
+    assert cl.check_all(loaded, defined_ids={"B1", "W-01"}) == findings
+print("OK: saved snapshot round-trips")

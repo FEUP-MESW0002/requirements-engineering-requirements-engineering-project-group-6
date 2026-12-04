@@ -1,11 +1,11 @@
 ---
 name: quality-check
-description: Quality check of one goal, scenario or requirement (REQ-STK, REQ-SYS, REQ-QLT) issue with every check that fits - its artefact rules, its traceability and its consistency. Use when asked to quality-check an issue (`quality-check #N`) or to run all the checks on one issue, and when add-requirements verifies an issue it wrote.
+description: Quality check of one goal, scenario or requirement (REQ-STK, REQ-SYS, REQ-QLT) issue with every check that fits - its artefact rules, its traceability and its consistency. Use when asked to quality-check an issue (`quality-check #N`) or to run all the checks on one issue, when add-requirements verifies an issue it wrote, and with no issue (`quality-check`) to check every issue and write the report under docs/quality-checks/.
 ---
 
 # Quality check
 
-The umbrella over the three checking skills (decision 14 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md)). It owns no rule: each rule lives in the skill that applies it. This skill picks the checks that fit, runs them, and merges their findings. Terms follow `GLOSSARY.md`. It only reads: it prints findings in chat and writes nothing to GitHub or to any file.
+The umbrella over the three checking skills (decision 14 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md)). It owns no rule: each rule lives in the skill that applies it. This skill picks the checks that fit, runs them, and merges their findings. Terms follow `GLOSSARY.md`. It only reads GitHub, never writes to it. Checking one issue prints the findings in chat and writes no file; the full check writes one report file.
 
 | Invocation | Mode |
 |---|---|
@@ -93,9 +93,24 @@ Fixes go through the writing skills, with Alef's OK on each draft: `write-goal`,
 
 ## Full check
 
-<!-- Ticket #137 fills this section: the no-argument full check runs as a saved workflow (`.claude/workflows/`), opted into by invoking it, and writes the committed report `docs/quality-checks/<date>.md` (decision 15). -->
+`quality-check` with no issue checks every open goal, scenario and requirement issue (decision 15). The saved workflow [`quality-check-full`](../../workflows/quality-check-full.js) does the work; invoking this mode opts into running it. It:
 
-Not built yet (#137). When `quality-check` runs with no issue, say so and stop. Offer instead:
+1. reads every issue, with its sub-issue links and comments, once into a snapshot file (`check-links.py --save-snapshot`), so every check sees the same state;
+2. runs `check-artefact` with one agent per `area:` label, plus one for the issues with no area, each applying step 1 above to each of its issues first;
+3. runs one agent for `check-traceability` (`check-links.py --snapshot`) and one for `check-consistency` in whole-set mode, both on the snapshot;
+4. merges the rows as step 3 above says, and writes the report `docs/quality-checks/<date>.md`, dated from the snapshot. Each row names the issue, the rule with its page and a suggested fix. The report records the snapshot time and ends with the criteria it couldn't check.
 
-- `check-traceability` and `check-consistency` on the whole set;
-- `quality-check #N` on single issues.
+It never writes to GitHub: no comment, label or edit on any issue.
+
+### Run it
+
+1. **Root.** `git rev-parse --show-toplevel`, the checkout you are in. The root decides which skills and workflow run and where the report lands, so it stays this checkout. It must hold `docs/pohl/system-context.md` and `docs/books/pohl-2010-md/`. The book is gitignored, so a fresh worktree lacks it: get it as `docs/books/README.md` says (another checkout's copy, symlinked or copied in, counts). Without the book, stop and point to that README.
+2. **Run** the `quality-check-full` workflow with `{root, snapshotFile}`, where `snapshotFile` is `issues-snapshot.json` in your scratchpad directory, never inside the repo. Wait for it.
+3. **Read the result.**
+   - `stopped`: a required input is missing (the book, the system context, or the snapshot). Say which, and stop.
+   - `report` empty: the report agent failed. Say so; resuming the run reuses the finished checks.
+   - `gaps`: issues or checks the run didn't cover. Say the report is incomplete there; it lists them under **Checks run**.
+4. **Show** the report's path and row count, and its findings per issue in a line each, as the report states them.
+5. **Commit** the report only on Alef's OK: `docs(quality-checks): add the <date> quality check report`. Never push without asking.
+
+Fixes go through the writing skills, one issue at a time, with Alef's OK on each draft, as in step 4 above.

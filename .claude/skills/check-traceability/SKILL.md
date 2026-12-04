@@ -38,7 +38,14 @@ One issue's links both ways (`quality-check #N` uses this mode): the findings on
 python3 .claude/skills/check-traceability/check-links.py <N> [<M> ...]
 ```
 
-Exit `0` means no findings, and `1` means findings. Exit `2` is a `gh` error or an unknown issue. On `2`, report the error and stop.
+The full `quality-check` reads the issues once and saves them, so every check sees the same state. It runs the script on that saved snapshot instead of on GitHub:
+
+```sh
+python3 .claude/skills/check-traceability/check-links.py --save-snapshot <file>   # read GitHub once, save, check nothing
+python3 .claude/skills/check-traceability/check-links.py --snapshot <file> [<N> ...]
+```
+
+Exit `0` means no findings, and `1` means findings. Exit `2` is a `gh` error, an unknown issue or an unreadable snapshot file. On `2`, report the error and stop.
 
 The script checks:
 
@@ -59,7 +66,7 @@ The stale-reference check skips the ID and Changelog fields, which hold history.
 
 ## 3. Confirm the findings
 
-The script reads text, so it can misread a note. For each finding, read the issue's field the finding names (`gh issue view <N> --json body`). Then do one of these:
+The script reads text, so it can misread a note. For each finding, read the issue's field the finding names (`gh issue view <N> --json body`, or the issue's entry in the snapshot file when the run used one). Then do one of these:
 
 - **Keep it** when the field shows the problem.
 - **Drop it** when the field shows that the script misread it, for example a `#N` inside a quoted ID that isn't a reference. List it under **Dropped**, with the reason.
