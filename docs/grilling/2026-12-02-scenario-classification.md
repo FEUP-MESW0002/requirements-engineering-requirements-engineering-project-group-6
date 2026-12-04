@@ -62,7 +62,7 @@ Terms follow [GLOSSARY.md](../../GLOSSARY.md).
    | #108 SCN-007 | exception | negative (allowed) | exception | no |
    | #39 SCN-006 | misuse | positive | main | yes |
 
-   - #65: failing to agree on compensation is another path through SCN-002, not an exceptional event, so its Variant is `alternative`.
+   - #65: failing to agree on compensation is another path through SCN-002, not an exceptional event, so its Variant is `alternative`. Amended (#163): an alternative scenario still satisfies the goal (Pohl, Definition 10-8, p. 161), so `Variant` gained `none` and #65 SCN-003 is migrated to `negative (allowed)` + `none`.
    - #39: the system blocks the prohibited post, so G-008 is satisfied and the scenario is `positive`. `negative (forbidden)` would describe a scenario in which the post goes through.
 10. **Each migrated scenario gets a Changelog row:** `| v0.2 | <date> | Split Kind into Goal satisfaction, Variant and Misuse (#152) | <author> |`. The version is `v0.2`, matching #108's latest row, although only the `v0.1` milestone exists. Creating a `v0.2` milestone is outside this work. Amended during the migration (#155): a version never goes back, so #43, #18 and #39, whose latest row was already `v0.3`, got `v0.4` instead.
 

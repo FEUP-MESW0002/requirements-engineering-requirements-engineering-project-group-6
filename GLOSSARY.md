@@ -51,7 +51,7 @@ Whether a scenario's interactions satisfy the goal it is linked to: positive (th
 _Avoid_: Kind
 
 **Variant**:
-How a scenario relates to the others for the same goal: the main scenario (the most common way to satisfy it), an alternative scenario or an exception scenario. Pohl gives this classification no name (§10.7); his own "variant" is an option of a product line's variable aspect (Definition 37-3, p. 743), which this project doesn't use.
+How a scenario relates to the others for the same goal: the main scenario (the most common way to satisfy it), an alternative scenario, an exception scenario, or `none` (for a negative scenario that is neither an alternative nor an exception, which §10.7 does not classify). Pohl gives this classification no name (§10.7); his own "variant" is an option of a product line's variable aspect (Definition 37-3, p. 743), which this project doesn't use.
 _Avoid_: Kind
 
 **Alternative scenario**:
