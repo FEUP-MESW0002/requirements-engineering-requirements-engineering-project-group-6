@@ -8,21 +8,20 @@ Language for eliciting requirements for a platform where University of Porto (UP
 A person currently enrolled at the University of Porto (UPorto), including exchange students. Platform requirements use "student" with this meaning unless a specific faculty is named.
 _Avoid_: FEUP student (when referring to platform users in general)
 
-**Student seeking help**:
-A stakeholder role: the student who needs an everyday task done and asks a peer for it.
-_Avoid_: Requester, client
+**Generic student**:
+The core stakeholder since the validation workshop: one student who both requests and offers voluntary help. It replaces the separate stakeholders "student seeking help" and "student providing help", and the compensation-based roles were dropped with G-002 and REQ-STK-004. Inside a single task, "student seeking help" and "student providing help" only say which side a student is on.
+_Avoid_: Student seeking help, student providing help (as separate stakeholders), requester, client, worker
 
-**Student providing help**:
-A stakeholder role: the student who does the task for a peer.
-_Avoid_: Worker
+**Student academic association**:
+A stakeholder such as AEFEUP that promotes voluntary peer solidarity and supports student integration. It does not moderate tasks.
+
+**Moderator / admin**:
+A stakeholder who enforces safety, handles inappropriate requests and behaviour, and keeps the task environment trustworthy (G-005, G-008).
+_Avoid_: Platform maintainer, DevOps
 
 **FEUP student (generic)**:
-An elicitation-session role: a FEUP student who took part in our initial interviews or workshop as themselves, without being assigned the role of seeking or providing help, so their answers didn't assume they already do either.
+An elicitation-session role, not a stakeholder: a FEUP student who took part in our initial interviews or workshop as themselves, without being assigned the role of seeking or providing help, so their answers didn't assume they already do either.
 _Avoid_: Unbiased student, neutral student
-
-**Platform maintainer**:
-A stakeholder role: a member of the development and operations team responsible for deploying, operating, and maintaining the platform.
-_Avoid_: DevOps, admin, operator (on its own)
 
 ## Session records
 
