@@ -22,6 +22,7 @@ An issue labelled `type:goal`, `type:req-*`, `type:scenario` or `type:task` is a
 - **Set its issue type** (Goal, Requirement or Scenario; Task for `type:task`): `gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f type=Requirement`.
 - **Set its milestone** to the version in its newest changelog row (`gh issue edit <n> --milestone v0.1`).
 - **Put every new one on the board**, project 24 "Group 6: requirements" (`gh project item-add 24 --owner FEUP-MESW0002 --url <issue-url>`), and set its fields with `gh project item-edit`: Status to match the `status:*` label, Kind (Goal, Requirement, Scenario or Task), and Source to the IDs in its Source section, comma-separated (e.g. `W-12, F-I12-03`).
+- **Reviewer**: the one team member who validates an item, deciding whether it moves from In validation to Approved or Rejected. It is the board's single-select `Reviewer` field (options are the team's GitHub logins), not the built-in `Reviewers` column, which only shows reviewers of linked PRs. It applies to every Kind and is optional until the item moves to In validation; set it then. The reviewer must not be the item's author or assignee, and only the reviewer moves the item to Approved or Rejected. This is a team convention; nothing enforces it.
 
 ## Pull requests as a triage surface
 
