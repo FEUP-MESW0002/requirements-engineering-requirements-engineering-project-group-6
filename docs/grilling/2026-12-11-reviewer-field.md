@@ -20,3 +20,7 @@
 ## Follow-up
 
 - Create the `Reviewer` single-select field on project 24 with the options in decision 4.
+
+## Amendment
+
+- GitHub refuses `Reviewer` as a project field name ("Name cannot have a reserved value"). The field from decision 4 is named `Validator` instead (#227). The role is still called the reviewer.
