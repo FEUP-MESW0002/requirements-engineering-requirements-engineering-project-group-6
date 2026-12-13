@@ -34,13 +34,13 @@ Never block generation on incomplete answers — generate with what's available,
 | Skill                           | When                                                                                                                                                                                                                                                                        |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `grilling`                      | Input is vague/high-stakes, user wants scope stress-tested. Structures elicitation as rounds with recommended answers. Skip for quick/well-defined requests.                                                                                                                |
-| `prd-get-implicit-requirements` | Input is an existing PRD/long spec, before drafting Section 3. Walks 14 gap categories (error handling, empty/loading states, i18n, a11y, security, observability, legal, deployment) to catch missing NFRs/constraints ahead of time, feeding sections 2.4, 3.4, 3.6, 3.8. |
+| `prd-get-implicit-requirements` | Input is an existing PRD/long spec, before drafting Section 3. Walks 14 gap categories (error handling, empty/loading states, i18n, a11y, security, observability, legal, deployment) to catch missing NFRs/constraints ahead of time, feeding sections 1.3.4, 3.2, 3.6, 3.8. |
 
 ## Generation Rules
 
 - **Requirement IDs**: `FR-XXX` (functional), `NFR-XXX` (non-functional), `UR-XXX` (usability), `PR-XXX` (performance), `DBR-XXX` (database), `INT-XX` (interface).
 - **Priority**: `High` / `Medium` / `Low`.
-- **Verification Method**: every FR/NFR gets one of `Inspection`, `Analysis`, `Demonstration`, `Test` (ISO/IEC/IEEE 29148 §3.9 table in template). Default `Test`; use `Analysis` when perf/security can't be end-to-end tested cheaply.
+- **Verification Method**: every FR/NFR gets one of `Inspection`, `Analysis`, `Demonstration`, `Test` (ISO/IEC/IEEE 29148:2018 §4 / §9.6.19 table in template). Default `Test`; use `Analysis` when perf/security can't be end-to-end tested cheaply.
 - **Gaps**: `> ⚠️ To be defined: [what is missing]` in _italics_ — never invent critical technical info.
 - **Language**: formal English, active voice, "The system shall..." for functional requirements.
 - **Minimum completeness**: ≥3 functional requirements, ≥1 usability, ≥1 performance, all system attributes filled.
