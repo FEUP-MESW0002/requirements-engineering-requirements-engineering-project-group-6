@@ -9,8 +9,8 @@ the template itself - so it stays reusable on any generated SRS.
 
 What it checks (heuristic markdown inspection, not a full parser):
   ERROR  - missing top-level "# SRS — {title}" header
-  ERROR  - a required numbered section (1..4 and their subsections per
-           references/srs-template.md) is absent
+  ERROR  - a required numbered section (1..5 and their subsections per
+           references/srs-template.md / ISO/IEC/IEEE 29148:2018) is absent
   ERROR  - no functional requirement (FR-XXX) found
   ERROR  - fewer than 3 FR, 1 UR (usability), or 1 PR (performance) found
   ERROR  - a requirement id repeats (duplicate FR-001, NFR-002, ...)
@@ -46,19 +46,26 @@ REQUIRED_SECTIONS = [
     r"^##\s*1\.\s*Introduction",
     r"^###\s*1\.1\s*Purpose",
     r"^###\s*1\.2\s*Scope",
-    r"^###\s*1\.3\s*Definitions",
-    r"^###\s*1\.4\s*References",
-    r"^##\s*2\.\s*Overall Description",
-    r"^###\s*2\.1\s*Product Perspective",
-    r"^###\s*2\.2\s*Product Functions",
-    r"^###\s*2\.3\s*User Characteristics",
-    r"^##\s*3\.\s*Specific Requirements",
-    r"^###\s*3\.2\s*Functional Requirements",
+    r"^###\s*1\.3\s*Product Overview",
+    r"^####\s*1\.3\.1\s*Product Perspective",
+    r"^####\s*1\.3\.2\s*Product Functions",
+    r"^####\s*1\.3\.3\s*User Characteristics",
+    r"^####\s*1\.3\.4\s*Limitations",
+    r"^###\s*1\.4\s*Definitions",
+    r"^##\s*2\.\s*References",
+    r"^##\s*3\.\s*Requirements",
+    r"^###\s*3\.1\s*Functions",
+    r"^###\s*3\.2\s*Performance Requirements",
     r"^###\s*3\.3\s*Usability Requirements",
-    r"^###\s*3\.4\s*Performance Requirements",
-    r"^###\s*3\.8\s*System Attributes",
-    r"^##\s*4\.\s*Appendices",
-    r"^###\s*4\.2\s*Glossary",
+    r"^###\s*3\.4\s*Interface Requirements",
+    r"^###\s*3\.5\s*Logical Database Requirements",
+    r"^###\s*3\.6\s*Design Constraints",
+    r"^###\s*3\.7\s*Standards Compliance",
+    r"^###\s*3\.8\s*Software System Attributes",
+    r"^##\s*4\.\s*Verification",
+    r"^##\s*5\.\s*Appendices",
+    r"^###\s*5\.1\s*Assumptions and Dependencies",
+    r"^###\s*5\.2\s*Acronyms and Abbreviations",
 ]
 
 REQ_ID_RE = re.compile(r"^####\s*(FR|NFR|UR|PR|DBR|INT)-(\d+)\b.*$", re.MULTILINE)
@@ -145,8 +152,8 @@ def check_requirement_fields(rid: str, kind: str, body: str) -> CheckResult:
 
     fields = {m.group(1): m.group(2).strip() for m in FIELD_LINE_RE.finditer(body)}
     # why: template only lists Priority/Verification Method fields under
-    # §3.2 Functional Requirements; UR/PR/DBR/INT sections (§3.3-3.5) are
-    # prose-only, so enforcing those fields there would false-positive.
+    # §3.1 Functions; PR/UR/INT/DBR sections (§3.2-3.5) are prose-only, so
+    # enforcing those fields there would false-positive.
     if kind in ("FR", "NFR"):
         if "Priority" not in fields:
             errors.append(f"{rid}: missing '**Priority:**' field")
