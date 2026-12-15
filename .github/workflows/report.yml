@@ -47,6 +47,10 @@ jobs:
         run: sudo tar -xf tex.tar -C / && sudo ldconfig && fc-cache
       - id: build
         name: Build the report
+        env:
+          # Reads the issues and Project 24 for Part I and Part II. GITHUB_TOKEN can't read an organization's
+          # project, so this is a token with the `repo`, `read:org` and `read:project` scopes, stored as a repository secret.
+          GH_TOKEN: ${{ secrets.REPORT_TOKEN }}
         run: |
           scripts/build-report.sh
           echo "version=$(git describe --tags --always --dirty)" >> "$GITHUB_OUTPUT"

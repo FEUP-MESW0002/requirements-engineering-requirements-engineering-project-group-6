@@ -2,13 +2,21 @@
 # Build the report from report/: the PDF, and one GitHub wiki page per section file.
 # Usage: scripts/build-report.sh [output-dir]   (default: build/report)
 # Writes <output-dir>/<git describe>.pdf and <output-dir>/wiki/Report-*.md, with Report-Home linking the others.
+# Part I and Part II get their items from the GitHub issues and Project 24 (scripts/report-items.py), so `gh`
+# must be logged in with the `repo`, `read:org` and `read:project` scopes.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-src="$root/report"
 mkdir -p "${1:-$root/build/report}"
 out="$(cd "${1:-$root/build/report}" && pwd)"
 wiki="$out/wiki"
+case "$out/" in "$root/report/"*) echo "The output directory can't be inside report/" >&2; exit 1 ;; esac
+
+# Build from a copy of report/ whose StRS and SRS sections hold the items.
+src="$out/src"
+rm -rf "$src"
+cp -R "$root/report" "$src"
+python3 "$root/scripts/report-items.py" "$src"
 
 # The section files, in the order report/pandoc.yaml lists them.
 sections=()

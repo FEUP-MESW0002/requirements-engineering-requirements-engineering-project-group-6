@@ -10,15 +10,24 @@ You need pandoc 3, a TeX distribution with xelatex (MacTeX or TeX Live) and `rsv
 scripts/build-report.sh
 ```
 
-This writes to `build/report/`, which Git ignores:
+Part I (StRS) and Part II (SRS) get their Goals, requirements and scenarios from the GitHub issues, so `gh` must be logged in with the `repo`, `read:org` and `read:project` scopes. This writes to `build/report/`, which Git ignores:
 
 - `<version>.pdf`, named with the `git describe` version the title page prints.
 - `wiki/Report-*.md`, one GitHub-flavoured Markdown page per section file, with `Report-Home` linking the others, and `wiki/figures/`.
+- `src/`, the copy of `report/` the outputs are built from, with the items filled in.
 
-Each pull request runs the same build and uploads both outputs as workflow artifacts. Nothing is published to the wiki.
+Each pull request runs the same build and uploads both outputs as workflow artifacts. Nothing is published to the wiki. The workflow reads the issues with the `REPORT_TOKEN` repository secret, a token with the `repo`, `read:org` and `read:project` scopes.
 
 ## Editing
 
 - `pandoc.yaml` lists the section files in order. Add a new section file there. Its wiki page is `Report-<file name without .md>`.
 - Cite with `[@key]`, using the keys in `references.bib`.
 - Put figures in `figures/` as SVG and reference them as `figures/<name>.svg`. Don't use TikZ: the wiki can't show it.
+
+## Items from the issues
+
+Each item has one home, its issue; nothing is written to `docs/strs/` or `docs/srs/`. On every build, [`scripts/report-items.py`](../scripts/report-items.py) replaces each `<!-- items: <option> -->` line in `3-StRS.md` and `4-SRS.md` with the open Goal, `REQ-STK`, `SCN`, `REQ-SYS` and `REQ-QLT` issues whose Project 24 `Spec Section` is that option, sorted by ID. Each shows its status, statement, acceptance or success criteria, rationale and source, as far as its issue form has them.
+
+- Items labelled `status:rejected`, and closed issues (merged into or replaced by others), are left out.
+- The build fails, listing them, if any other item has no `Spec Section`, or isn't on the board.
+- The two files must hold one marker per `Spec Section` option, in the board's order: the `StRS:` options in `3-StRS.md`, the `SRS:` options in `4-SRS.md`. The outline around them follows the `strs-generator` and `srs-generator` templates (ISO/IEC/IEEE 29148:2018 Figures 6 and 8).
