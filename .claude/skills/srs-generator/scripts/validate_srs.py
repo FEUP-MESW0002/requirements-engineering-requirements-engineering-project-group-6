@@ -74,18 +74,20 @@ SECTION_3_8_RE = re.compile(
     r"^###\s*3\.8\s*Software System Attributes\b.*$", re.MULTILINE
 )
 NEXT_MAJOR_HEADING_RE = re.compile(r"^#{1,3}\s", re.MULTILINE)
-SERVICE_AVAILABILITY_RE = re.compile(
-    r"(?:^\|\s*(?:\*\*)?Service availability(?:\*\*)?\s*\|"
-    r"|^#{4,6}\s*(?:3\.8(?:\.\d+)?\s+)?Service availability\b"
-    r"|^-\s*\*\*Service availability:?\*\*:?)",
-    re.MULTILINE | re.IGNORECASE,
-)
-BARE_AVAILABILITY_RE = re.compile(
-    r"(?:^\|\s*(?:\*\*)?Availability(?:\*\*)?\s*\|"
-    r"|^#{4,6}\s*(?:3\.8(?:\.\d+)?\s+)?Availability\b"
-    r"|^-\s*\*\*Availability:?\*\*:?)",
-    re.MULTILINE | re.IGNORECASE,
-)
+
+
+def _attribute_label_re(label: str) -> re.Pattern[str]:
+    escaped = re.escape(label)
+    return re.compile(
+        rf"(?:^\|\s*(?:\*\*)?{escaped}(?:\*\*)?\s*\|"
+        rf"|^#{{4,6}}\s*(?:3\.8(?:\.\d+)?\s+)?{escaped}\b"
+        rf"|^-\s*\*\*{escaped}:?\*\*:?)",
+        re.MULTILINE | re.IGNORECASE,
+    )
+
+
+SERVICE_AVAILABILITY_RE = _attribute_label_re("Service availability")
+BARE_AVAILABILITY_RE = _attribute_label_re("Availability")
 
 REQ_ID_RE = re.compile(r"^####\s*(FR|NFR|UR|PR|DBR|INT)-(\d+)\b.*$", re.MULTILINE)
 FIELD_LINE_RE = re.compile(

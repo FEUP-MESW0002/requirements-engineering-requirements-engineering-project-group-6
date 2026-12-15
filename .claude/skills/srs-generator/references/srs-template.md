@@ -109,7 +109,7 @@ Generate the document following **exactly** this structure (aligned with ISO/IEC
 
 ### 3.8 Software System Attributes
 
-Per ISO/IEC/IEEE 29148:2018 §9.6.18 (with §9.6.18b titled `Service availability` per project glossary):
+Per ISO/IEC/IEEE 29148:2018 §9.6.18 (p. 73; §9.6.18b titled `Service availability` per project glossary):
 
 | Attribute            | Specification          |
 | -------------------- | ---------------------- |

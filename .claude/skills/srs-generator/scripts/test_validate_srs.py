@@ -95,14 +95,19 @@ class TestValidateSrs(unittest.TestCase):
             f"Expected Service availability error, got: {errors}",
         )
 
-    def test_bare_availability_subheading_in_section_3_8_is_rejected(self) -> None:
-        doc = re.sub(
+    def _replace_section_3_8(self, replacement: str) -> str:
+        return re.sub(
             r"### 3\.8 Software System Attributes.*?(?=### 3\.9)",
-            "### 3.8 Software System Attributes\n\n"
-            "#### 3.8.1 Reliability\n\n99.9% successful requests.\n\n"
-            "#### 3.8.2 Availability\n\n99.5% uptime.\n\n",
+            replacement,
             build_valid_srs_from_template(),
             flags=re.DOTALL,
+        )
+
+    def test_bare_availability_subheading_in_section_3_8_is_rejected(self) -> None:
+        doc = self._replace_section_3_8(
+            "### 3.8 Software System Attributes\n\n"
+            "#### 3.8.1 Reliability\n\n99.9% successful requests.\n\n"
+            "#### 3.8.2 Availability\n\n99.5% uptime.\n\n"
         )
         errors, _ = self._run_check(doc)
         self.assertTrue(
@@ -111,14 +116,11 @@ class TestValidateSrs(unittest.TestCase):
         )
 
     def test_service_availability_subheading_in_section_3_8_passes(self) -> None:
-        doc = re.sub(
-            r"### 3\.8 Software System Attributes.*?(?=### 3\.9)",
+        doc = self._replace_section_3_8(
             "### 3.8 Software System Attributes\n\n"
             "#### 3.8.1 Reliability\n\n99.9% successful requests.\n\n"
             "#### 3.8.2 Service availability\n\n"
-            "The platform shall maintain 99.5% service availability.\n\n",
-            build_valid_srs_from_template(),
-            flags=re.DOTALL,
+            "The platform shall maintain 99.5% service availability.\n\n"
         )
         errors, warnings = self._run_check(doc)
         self.assertEqual(errors, [])
@@ -147,12 +149,7 @@ class TestValidateSrs(unittest.TestCase):
         self.assertEqual(warnings, [])
 
     def test_missing_section_3_8_only_reports_missing_section(self) -> None:
-        doc = re.sub(
-            r"### 3\.8 Software System Attributes.*?(?=### 3\.9)",
-            "",
-            build_valid_srs_from_template(),
-            flags=re.DOTALL,
-        )
+        doc = self._replace_section_3_8("")
         errors, _ = self._run_check(doc)
         self.assertTrue(any("3\\.8" in e for e in errors))
         self.assertFalse(any("Service availability" in e for e in errors))
