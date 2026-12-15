@@ -1,2 +1,8 @@
 .DS_Store
 build/
+
+# Local reference library
+docs/books/*
+!docs/books/README.md
+/The_Requirements_Engineering_Framework.pdf
+/references/iso-29148/

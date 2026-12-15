@@ -5,6 +5,18 @@
 - Before committing changes to the elicitation docs (`docs/11-requirements-elicitation/`), run the `elicitation-consistency` skill.
 - Don't push without asking.
 
+## Private references
+
+If a book is missing in a new worktree, run `python3 scripts/setup-books.py` from the repository root. See `docs/books/README.md` for first-time setup. Keep references and local links out of Git.
+
+### ISO/IEC/IEEE 29148:2018
+
+When drafting or reviewing requirements, structuring specifications, or assessing conformance, use `docs/books/iso-29148-md/README.md` to find and read the relevant clauses.
+
+- Cite the clause and printed page when attributing guidance to the standard. Preserve the distinction between “shall”, “should” and “may”.
+- Verify quotations against the PDF. Treat AI figure notes and example outlines as explanatory material.
+- If the Markdown reference is missing, look for `docs/books/ISO-IEC-IEEE-29148-2018.pdf`. Flag any conclusions you could not verify.
+
 ## Agent skills
 
 ### Issue tracker
