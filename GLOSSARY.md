@@ -40,7 +40,7 @@ A stakeholder requirement for a function or operation a student needs to solve a
 _Avoid_: Feature
 
 **Constraint requirement**:
-A stakeholder requirement that limits how the problem may be solved rather than asking for a function, such as who may take part or what must stay changeable. Quality requirements refine it.
+A stakeholder requirement that limits how the problem may be solved rather than asking for a function, such as who may take part or what must stay changeable. System or quality requirements refine it.
 _Avoid_: Non-functional requirement
 
 **Availability (of a student)**:
