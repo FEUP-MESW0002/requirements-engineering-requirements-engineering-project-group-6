@@ -11,6 +11,8 @@ What it checks (heuristic markdown inspection, not a full parser):
   ERROR  - missing top-level "# SRS — {title}" header
   ERROR  - a required numbered section (1..5 and their subsections per
            references/srs-template.md / ISO/IEC/IEEE 29148:2018) is absent
+  ERROR  - section 3.8 uses bare "Availability" or omits "Service availability"
+           (ISO/IEC/IEEE 29148:2018 §9.6.18b / project glossary)
   ERROR  - no functional requirement (FR-XXX) found
   ERROR  - fewer than 3 FR, 1 UR (usability), or 1 PR (performance) found
   ERROR  - a requirement id repeats (duplicate FR-001, NFR-002, ...)
@@ -67,6 +69,25 @@ REQUIRED_SECTIONS = [
     r"^###\s*5\.1\s*Assumptions and Dependencies",
     r"^###\s*5\.2\s*Acronyms and Abbreviations",
 ]
+
+SECTION_3_8_RE = re.compile(
+    r"^###\s*3\.8\s*Software System Attributes\b.*$", re.MULTILINE
+)
+NEXT_MAJOR_HEADING_RE = re.compile(r"^#{1,3}\s", re.MULTILINE)
+
+
+def _attribute_label_re(label: str) -> re.Pattern[str]:
+    escaped = re.escape(label)
+    return re.compile(
+        rf"(?:^\|\s*(?:\*\*)?{escaped}(?:\*\*)?\s*\|"
+        rf"|^#{{4,6}}\s*(?:3\.8(?:\.\d+)?\s+)?{escaped}\b"
+        rf"|^-\s*\*\*{escaped}:?\*\*:?)",
+        re.MULTILINE | re.IGNORECASE,
+    )
+
+
+SERVICE_AVAILABILITY_RE = _attribute_label_re("Service availability")
+BARE_AVAILABILITY_RE = _attribute_label_re("Availability")
 
 REQ_ID_RE = re.compile(r"^####\s*(FR|NFR|UR|PR|DBR|INT)-(\d+)\b.*$", re.MULTILINE)
 FIELD_LINE_RE = re.compile(
@@ -131,6 +152,36 @@ def check_structure(text: str) -> list[str]:
     if "ISO/IEC/IEEE 29148" not in text:
         errors.append("no reference to 'ISO/IEC/IEEE 29148' found in the document")
     return errors
+
+
+def check_system_attributes(text: str) -> list[str]:
+    """Check that §3.8 uses 'Service availability' instead of bare 'Availability'.
+
+    Args:
+        text: Full SRS document source.
+
+    Returns:
+        Error messages if §3.8 is present and uses bare 'Availability' or
+        omits 'Service availability' (ISO/IEC/IEEE 29148:2018 §9.6.18b).
+    """
+    match = SECTION_3_8_RE.search(text)
+    if match is None:
+        return []
+    next_heading = NEXT_MAJOR_HEADING_RE.search(text, match.end())
+    end = next_heading.start() if next_heading else len(text)
+    body = text[match.end() : end]
+
+    if BARE_AVAILABILITY_RE.search(body):
+        return [
+            "section 3.8 uses bare 'Availability'; use 'Service availability' "
+            "per project glossary (ISO/IEC/IEEE 29148:2018 §9.6.18b)"
+        ]
+    if not SERVICE_AVAILABILITY_RE.search(body):
+        return [
+            "section 3.8 missing 'Service availability' attribute "
+            "(ISO/IEC/IEEE 29148:2018 §9.6.18b)"
+        ]
+    return []
 
 
 def check_requirement_fields(rid: str, kind: str, body: str) -> CheckResult:
@@ -256,6 +307,7 @@ def check(path: str) -> CheckResult:
         text = f.read()
 
     errors = check_structure(text)
+    errors.extend(check_system_attributes(text))
     warnings: list[str] = []
 
     req_errors, req_warnings = check_requirements(text)

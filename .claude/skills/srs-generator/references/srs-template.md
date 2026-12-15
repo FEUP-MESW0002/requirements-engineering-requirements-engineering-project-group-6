@@ -29,7 +29,7 @@ Generate the document following **exactly** this structure (aligned with ISO/IEC
 
 ### 1.2 Scope
 
-{scope}
+{scope summary consistent with, and citing, StRS Goal IDs (e.g., G-001) — do not restate full goal specifications}
 
 ### 1.3 Product Overview
 
@@ -39,7 +39,7 @@ Generate the document following **exactly** this structure (aligned with ISO/IEC
 
 #### 1.3.2 Product Functions
 
-{list of functions and scenarios}
+{summary of major software functions citing StRS Operational scenario IDs (e.g., SCN-001) — do not duplicate scenario narratives}
 
 #### 1.3.3 User Characteristics
 
@@ -109,14 +109,16 @@ Generate the document following **exactly** this structure (aligned with ISO/IEC
 
 ### 3.8 Software System Attributes
 
-| Attribute       | Specification     |
-| --------------- | ----------------- |
-| Reliability     | {reliability}     |
-| Availability    | {availability}    |
-| Security        | {security}        |
-| Maintainability | {maintainability} |
-| Portability     | {portability}     |
-| Other           | {other}           |
+Per ISO/IEC/IEEE 29148:2018 §9.6.18 (p. 73; §9.6.18b titled `Service availability` per project glossary):
+
+| Attribute            | Specification          |
+| -------------------- | ---------------------- |
+| Reliability          | {reliability}          |
+| Service availability | {service_availability} |
+| Security             | {security}             |
+| Maintainability      | {maintainability}      |
+| Portability          | {portability}          |
+| Other                | {other}                |
 
 ### 3.9 Supporting Information
 
@@ -153,9 +155,11 @@ Verification approaches and methods planned to qualify the software, parallel to
 
 ### 5.3 Traceability Matrix
 
+Cite `REQ-STK` IDs only; do not restate stakeholder requirement statements.
+
 | Stakeholder Requirement | Related Software Requirements |
 | ----------------------- | ----------------------------- |
-| {REQ_STK_ID}            | {list of requirements}        |
+| {REQ-STK-XXX}           | {list of requirements}        |
 
 ### 5.4 Pending Items and Ambiguities
 
