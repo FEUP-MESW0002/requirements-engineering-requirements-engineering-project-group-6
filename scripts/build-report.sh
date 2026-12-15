@@ -3,7 +3,7 @@
 # Usage: scripts/build-report.sh [output-dir]   (default: build/report)
 # Writes <output-dir>/<git describe>.pdf and <output-dir>/wiki/Report-*.md, with Report-Home linking the others.
 # Part I and Part II get their items from the GitHub issues and Project 24 (scripts/report-items.py), so `gh`
-# must be logged in with the `repo` and `read:project` scopes.
+# must be logged in with the `repo`, `read:org` and `read:project` scopes.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"

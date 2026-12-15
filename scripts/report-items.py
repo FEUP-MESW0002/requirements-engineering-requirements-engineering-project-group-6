@@ -4,7 +4,7 @@
 Usage: scripts/report-items.py <dir>
 Rewrites <dir>/3-StRS.md and <dir>/4-SRS.md (a copy of report/), replacing each `<!-- items: <option> -->`
 marker with the open issues whose Project 24 `Spec Section` is that option. Needs `gh` with a token that can
-read the repository's issues and the organization's project (scopes `repo` and `read:project`).
+read the repository's issues and the organization's project (scopes `repo`, `read:org` and `read:project`).
 """
 import json
 from pathlib import Path
@@ -91,7 +91,7 @@ FILES = {"3-StRS.md": "StRS:", "4-SRS.md": "SRS:"}
 
 
 def gh(*args):
-    return json.loads(subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout)
+    return json.loads(subprocess.run(["gh", *args], check=True, stdout=subprocess.PIPE, text=True).stdout)
 
 
 def fetch():
