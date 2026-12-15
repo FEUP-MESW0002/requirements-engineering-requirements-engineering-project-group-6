@@ -1,0 +1,35 @@
+# Builds the report PDF. Run scripts/build-report.sh, which also builds the wiki pages.
+# Sections are concatenated in this order; a new section file goes here.
+input-files:
+  - ${.}/1-Introduction.md
+  - ${.}/2-Process.md
+  - ${.}/3-StRS.md
+  - ${.}/4-SRS.md
+  - ${.}/5-Appendices.md
+# Image paths in the sections are relative to report/.
+resource-path:
+  - ${.}
+pdf-engine: xelatex
+filters:
+  - ${.}/version.lua
+citeproc: true
+bibliography: ${.}/references.bib
+include-in-header: ${.}/preamble.tex
+number-sections: true
+table-of-contents: true
+metadata:
+  title: Local Service & Errand Helper Network
+  subtitle: "Requirements Engineering — Group 6"
+  author:
+    - João Francisco Costa Cordeiro
+    - Alef Pinto Keuffer
+    - Daniel Tavares da Silva Marques
+    - Pedro André Freitas Monteiro
+    - Nádia Vieira da Silva
+  date: "Requirements Engineering — 2026/2027"
+  link-citations: true
+  reference-section-title: References
+variables:
+  classoption: titlepage
+  geometry: margin=2.5cm
+  colorlinks: true
