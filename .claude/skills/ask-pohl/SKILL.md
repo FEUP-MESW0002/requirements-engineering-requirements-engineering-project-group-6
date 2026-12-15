@@ -22,6 +22,7 @@ A **flow** is a path through the skills. Most RE work travels along one **main f
    - **`/write-system-context`**: create or refine `docs/pohl/system-context.md` (system vision, system boundary, context boundary, grey zones, illustrative irrelevant environment, four context facets × three aspect categories), align stakeholder roles with `GLOSSARY.md`, and self-check with `check-artefact`.
 
 3. **Goals** (`type:goal` and `type:req-stakeholder` issues):
+   - **`/add-requirements`**: the umbrella over steps 3–5. Takes one need (an elicitation finding, say), places it in the goal tree under an existing goal or as a new goal, then runs the skills below in Pohl's order: goal, scenarios, requirements. All writes go through those skills.
    - **`/write-goal`**: draft or revise one goal or `REQ-STK` issue to Pohl's goal rules, check it against `docs/pohl/system-context.md`, and self-check with `check-artefact`.
    - **`/decompose-goal`**: split an abstract or overloaded goal into sub-goals (AND/OR decomposition), assign goal levels, and find goal dependencies across issues. Delegates all issue writes to `write-goal` and `write-scenario`.
 
@@ -30,14 +31,13 @@ A **flow** is a path through the skills. Most RE work travels along one **main f
    - **`/elaborate-scenarios`**: start from one main scenario and find its missing alternative, exception, negative, and misuse scenarios under the same goal. Writes the ones Alef picks via `write-scenario`.
 
 5. **Solution-oriented requirements** (`type:req-system`, `type:req-quality` issues):
-   - **`write-requirement`** *(planned — #133)*: draft or revise one `REQ-SYS` or `REQ-QLT` issue against Pohl's rules and `docs/pohl/system-context.md`.
-   - **`add-requirements`** *(planned — #138)*: derive solution-oriented requirements across goals and scenarios.
+   - **`/write-requirement`**: derive from a scenario or goal, draft or revise one `REQ-SYS` or `REQ-QLT` issue with verifiable acceptance criteria, check it against `docs/pohl/system-context.md`, and self-check with `check-artefact`.
 
 6. **Quality checks** (read-only checks against Pohl, system context, and links):
    - **`/check-artefact`**: read-only quality check of one goal, `REQ-STK`, scenario, `REQ-SYS`, `REQ-QLT` issue, or `docs/pohl/system-context.md` against Pohl's rules, system context alignment, and §16.3 criteria. Writing skills also call it as their self-check.
-   - **`check-traceability`** *(planned — #134)*: full traceability check across requirements artefacts. A standalone helper script already exists at `.claude/skills/check-traceability/check-links.py` to check reciprocal `Related scenario` lines and agreement between `Refined by`/`Derives from` fields and GitHub sub-issue links.
-   - **`check-consistency`** *(planned — #135)*: cross-artefact consistency check.
-   - **`quality-check`** *(planned — #136 single-issue, #137 full repo & first report)*: combined quality check across artefact rules, traceability, and consistency.
+   - **`/check-traceability`**: read-only check of the links across goal, scenario and requirement issues: the goal tree, a scenario for every goal, sources, broken or stale references, and sub-issue links that disagree with the body fields. Runs on the whole set or on one issue's links both ways, through `.claude/skills/check-traceability/check-links.py`.
+   - **`/check-consistency`**: read-only check across goals, scenarios and requirements, or one issue against the issues it links to: contradicting requirements, goal conflicts and obstructions, glossary terms used inconsistently, redundancy (Pohl §17.3, §7.4).
+   - **`/quality-check #N`**: the umbrella over the three checks above for one issue. Picks the checks that fit its `type:` label, runs them, and merges their findings into one table. With no issue (`/quality-check`), it runs the full check of every issue as the saved workflow `quality-check-full`, on one snapshot, and writes the report `docs/quality-checks/<date>.md`.
 
 ## On-ramps & guardrails
 

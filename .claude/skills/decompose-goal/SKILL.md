@@ -109,7 +109,7 @@ Each goal whose sub-issues change gets one revision and one Changelog row for th
 Run the traceability link-check script on every goal and moved sub-issue the run touched:
 
 ```sh
-.claude/skills/check-traceability/check-links.py <touched issue numbers>
+python3 .claude/skills/check-traceability/check-links.py <touched issue numbers>
 ```
 
-Confirm it exits `0` (clean). The script checks that `Refined by`, `Derives from`, GitHub sub-issue links and `Related scenario` links all agree. It cannot check `Refinement` (`leaf` vs `AND`/`OR`) or `Goal satisfied` on moved scenarios: check each goal's `Refinement` (`leaf` exactly when it has no open sub-goal or REQ-STK sub-issue, and `AND`/`OR` matching the plan) and each moved scenario's `Goal satisfied` by eye. Fix any mismatch through step 5. Report each issue's URL, the template suggestions raised or named, and the goal dependencies found between goals.
+Read its findings as [`check-traceability` step 2](../check-traceability/SKILL.md#2-run-the-script) says for a writing skill's run. The script checks that `Refined by`, `Derives from`, `Goal satisfied`, GitHub sub-issue links and `Related scenario` links all agree, and that each goal's `Refinement` is `leaf` exactly when it has no open sub-goal or REQ-STK sub-issue (`check-traceability` lists all its checks). It cannot tell AND from OR: check by eye that each goal's `Refinement` matches the plan. Fix any mismatch through step 5. Report each issue's URL, the template suggestions raised or named, and the goal dependencies found between goals.

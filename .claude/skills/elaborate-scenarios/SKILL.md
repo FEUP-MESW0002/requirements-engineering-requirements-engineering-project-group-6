@@ -81,7 +81,7 @@ Show Alef, in chat:
    - Proposed classification: `Goal satisfaction`, `Variant`, `Misuse`
    - Summary: where it branches or occurs (quoting the Narrative sentence when `#<N>` has no Steps; step numbers only when Steps exist), trigger/condition, and earlier closed work if any
    - Pohl's reason and page
-   - **Follow-ups** (for every candidate proposed as `negative (forbidden)` or `Misuse: yes`): a preventing scenario or a `REQ-QLT` (pp. 151–152) that Alef can pick as another candidate or defer to `write-requirement` (#133). Nothing is written without a pick.
+   - **Follow-ups** (for every candidate proposed as `negative (forbidden)` or `Misuse: yes`): a preventing scenario or a `REQ-QLT` (pp. 151–152) that Alef can pick as another candidate or defer to `write-requirement`. Nothing is written without a pick.
 5. **Template suggestions:** list any new template suggestion candidate the run turns up (none if the `Goal satisfaction` / `Variant` / `Misuse` template covers all candidates).
 
 Ask Alef which numbered scenarios to write, and to confirm or adjust the proposed `Goal satisfaction`, `Variant` and `Misuse` for each pick (plus whether he wants any listed follow-up written now or deferred). Wait for his reply.
@@ -97,10 +97,10 @@ Each `write-scenario` run handles its own draft, `check-artefact` self-check, `g
 Run the traceability link-check script on every created scenario, `#<G>`, `#<N>`, and any other updated related scenario:
 
 ```sh
-.claude/skills/check-traceability/check-links.py <created and updated issue numbers>
+python3 .claude/skills/check-traceability/check-links.py <created and updated issue numbers>
 ```
 
-Confirm it exits `0` (clean). Then re-read each created scenario issue and `#<G>`, and confirm:
+Read its findings as [`check-traceability` step 2](../check-traceability/SKILL.md#2-run-the-script) says for a writing skill's run. Then re-read each created scenario issue and `#<G>`, and confirm:
 
 - Every created scenario's `Goal satisfaction`, `Variant` and `Misuse` match Alef's confirmed values.
 - Every created scenario carries the expected labels (`type:scenario`, `status:proposed`, `area:*`), issue type (`Scenario`), milestone and project board fields, and names `#<G> <ID>` in `Goal satisfied`.

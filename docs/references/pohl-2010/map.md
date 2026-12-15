@@ -127,6 +127,9 @@ The first entries come from the headings and page references of the quote files 
 | Acceptance criterion | §16.4 Acceptance Criteria | p. 302 | `pp-302-303` |
 | Acceptance criteria for requirements artefacts (Example 16-4) | §16.4.1 Acceptance Criteria for Requirements Artefacts | pp. 302–303 | `pp-302-303` |
 | Acceptance criteria for the system (Examples 16-6 and 16-7) | §16.4.2 Acceptance Criteria for the System | pp. 304–305 | `pp-304-305` |
+| Quality criteria for requirements documents: completeness, consistency, modifiability and readability | §17.3 Quality Criteria for Requirements Documents | pp. 315–317 | `pp-314-315`, `pp-316-317` |
+| Three types of inconsistency: description, properties, actions | §17.3 Quality Criteria for Requirements Documents | p. 316 | `pp-316-317` |
+| Hint 17-2: Avoid redundancy in requirements documents | §17.3 Quality Criteria for Requirements Documents | p. 317 | `pp-316-317` |
 | Separating functional and quality requirements (Examples 17-2 and 17-3) | §17.1 Natural Language Requirements | pp. 308–309 | `pp-308-309` |
 | Ambiguity in natural language: underspecification, lexical, syntactic, semantic, referential, vagueness (Examples 17-6 to 17-11) | §17.4.2 Key Disadvantages of Using Natural Language | pp. 318–323 | `pp-318-319`, `pp-320-321`, `pp-322-323` |
 | Techniques for avoiding ambiguity | §17.5 Techniques for Avoiding Ambiguity | p. 323 | `pp-322-323` |
@@ -208,6 +211,8 @@ Each spread was compared with its page images, line by line, by a Claude Opus ag
 | `pp-302-303` | #125, 2026-12-02 | Example 16-4 label as printed |
 | `pp-304-305` | #125, 2026-12-02 | Example 16-5 to 16-7 labels as printed; italic list labels (R1, A1, R142, A2.1, A2.2); colons after italic labels set upright, as printed |
 | `pp-308-309` | #132, 2026-12-04 | Example 17-1 `R2:` italic as printed |
+| `pp-314-315` | #135, 2026-12-04 | Definition 17-4 label as printed (bold number, italic title) |
+| `pp-316-317` | #135, 2026-12-04 | clean |
 | `pp-318-319` | #132, 2026-12-04 | Example 17-6 and 17-7 labels as printed; spurious italics removed on R2 and R21 body text |
 | `pp-320-321` | #132, 2026-12-04 | Semantic Ambiguity set to `####`; Example 17-8 and 17-9 labels as printed; italic/bold on Example 17-9 interpretation lines |
 | `pp-322-323` | #125, 2026-12-02 | clean (blank lines only) |
