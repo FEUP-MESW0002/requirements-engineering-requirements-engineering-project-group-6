@@ -45,6 +45,11 @@ Never block generation on incomplete answers — generate with what's available,
 - **Language**: formal English, active voice, "The system shall..." for functional requirements.
 - **Minimum completeness**: ≥3 functional requirements, ≥1 usability, ≥1 performance, all system attributes filled.
 - **Standard references**: always include `ISO/IEC/IEEE 29148:2018`.
+- **StRS cross-referencing** (ISO/IEC/IEEE 29148:2018 §9.6.3d, §9.6.5 — one home per item, cited by ID without duplicating StRS content):
+  - `§1.2 Scope`: summarize product scope consistently with, and cite, StRS Goals by ID (e.g., `G-001`) rather than restating full goal specifications.
+  - `§1.3.2 Product Functions`: summarize major software functions and cite StRS Operational scenarios by ID (e.g., `SCN-001`) rather than duplicating scenario narratives.
+  - `§5.3 Traceability Matrix`: list `REQ-STK` IDs only (e.g., `REQ-STK-001`) — never restate stakeholder requirement statements.
+- **Glossary terminology (§3.8 Software System Attributes)**: use `Service availability` instead of bare `Availability` (honouring `GLOSSARY.md`: `_Avoid_: Availability (on its own)`), mapping to ISO/IEC/IEEE 29148:2018 §9.6.18b.
 
 ## Quality Checklist (ISO/IEC/IEEE 29148 §5)
 
