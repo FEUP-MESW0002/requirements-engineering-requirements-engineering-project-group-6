@@ -48,6 +48,8 @@
 
 ## User requirements
 
+### Context of use
+
 <!-- items: StRS: User requirements -->
 
 ## Detailed life-cycle concepts of the proposed system

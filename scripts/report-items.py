@@ -85,7 +85,7 @@ def fill(text, items, options):
     return MARKER.sub(replace, text)
 
 
-OWNER, PROJECT = "FEUP-MESW0002", "24"
+OWNER, PROJECT, LIMIT = "FEUP-MESW0002", "24", "1000"
 TYPES = {"type:goal", "type:req-stakeholder", "type:scenario", "type:req-system", "type:req-quality"}
 FILES = {"3-StRS.md": "StRS:", "4-SRS.md": "SRS:"}
 
@@ -98,10 +98,13 @@ def fetch():
     """The Spec Section options in board order, and the open Goal, requirement and scenario issues."""
     fields = gh("project", "field-list", PROJECT, "--owner", OWNER, "--format", "json")["fields"]
     options = [o["name"] for f in fields if f["name"] == "Spec Section" for o in f["options"]]
-    board = gh("project", "item-list", PROJECT, "--owner", OWNER, "--limit", "1000", "--format", "json")["items"]
+    board = gh("project", "item-list", PROJECT, "--owner", OWNER, "--limit", LIMIT, "--format", "json")["items"]
+    # gh lowercases the first letter of a custom field's name in its JSON.
     placed = {i["content"]["url"]: i.get("spec Section") for i in board if "url" in i["content"]}
     # Closed issues were merged into or replaced by others; the board's views hide them too.
-    issues = gh("issue", "list", "--state", "open", "--limit", "1000", "--json", "number,title,body,labels,url")
+    issues = gh("issue", "list", "--state", "open", "--limit", LIMIT, "--json", "number,title,body,labels,url")
+    if max(len(board), len(issues)) >= int(LIMIT):
+        sys.exit(f"More than {LIMIT} board items or open issues; raise LIMIT in {__file__}")
     items = [{**i, "labels": [l["name"] for l in i["labels"]], "spec_section": placed.get(i["url"])}
              for i in issues if any(l["name"] in TYPES for l in i["labels"])]
     return options, items

@@ -10,6 +10,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "${1:-$root/build/report}"
 out="$(cd "${1:-$root/build/report}" && pwd)"
 wiki="$out/wiki"
+case "$out/" in "$root/report/"*) echo "The output directory can't be inside report/" >&2; exit 1 ;; esac
 
 # Build from a copy of report/ whose StRS and SRS sections hold the items.
 src="$out/src"
