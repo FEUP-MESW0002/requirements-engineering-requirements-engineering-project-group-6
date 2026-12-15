@@ -25,6 +25,11 @@ FIELDS = {
                       ("Post-Conditions", "Post-conditions"), ("Goal satisfied", "Goal satisfied"),
                       ("References", "Source")],
 }
+# Per type label other than a Goal: the issue-form field holding the parent's issue number, and the parent's type.
+TRACE = {"type:scenario": ("Goal satisfied", "type:goal"), "type:req-stakeholder": ("Derives from", "type:goal"),
+         "type:req-system": ("Derives from", "type:req-stakeholder"),
+         "type:req-quality": ("Derives from", "type:req-stakeholder")}
+MATRIX = "<!-- traceability matrix -->"
 REQUIREMENT = [("Statement", "Statement"), ("Acceptance Criteria", "Acceptance criteria"),
                ("Rationale", "Rationale"), ("Source", "Source")]
 
@@ -96,13 +101,9 @@ def fill(text, items, options):
     return MARKER.sub(replace, text)
 
 
-PARENT_FIELD = {"type:scenario": "Goal satisfied", "type:goal": None}
-
-
 def parent(item):
-    """The issue number the item's trace field points at: `Goal satisfied` for a scenario, else `Derives from`."""
-    field = PARENT_FIELD.get(type_label(item), "Derives from")
-    found = re.search(r"#(\d+)", sections(item["body"]).get(field, "")) if field else None
+    """The issue number the item's trace field (see TRACE) points at."""
+    found = re.search(r"#(\d+)", sections(item["body"]).get(TRACE[type_label(item)][0], ""))
     return int(found.group(1)) if found else None
 
 
@@ -120,32 +121,34 @@ def matrix(items):
                 refines.setdefault(int(sub), i)
             continue
         up = parent(i)
-        placed = kinds.get(up) == ("type:req-stakeholder" if type_label(i) in software else "type:goal")
-        children.setdefault(up if placed else None, []).append(i)
+        children.setdefault(up if kinds.get(up) == TRACE[type_label(i)][1] else None, []).append(i)
 
     def links(group, *types):
         return ", ".join(f"[{item_id(i)}](#{anchor(i)})" for i in group if type_label(i) in types)
 
-    def rows(goal, under, lost=()):
+    def table_rows(goal_cell, under):
+        """One row per stakeholder requirement in `under`, then one for its software requirements without one;
+        the goal and its scenarios fill only the first row."""
         cells = [[links([i], "type:req-stakeholder"), links(children.get(i["number"], []), *software)]
                  for i in under if type_label(i) == "type:req-stakeholder"]
-        cells += [["—", links(lost, *software)]] if links(lost, *software) else []
-        first = [goal, links(under, "type:scenario")]
+        unplaced = links(under, *software)
+        cells += [["—", unplaced]] if unplaced else []
+        first = [goal_cell, links(under, "type:scenario")]
         return [f"| {' | '.join((first if n == 0 else ['', '']) + c)} |" for n, c in enumerate(cells or [["", ""]])]
 
     out = ["| Goal | Scenarios | Stakeholder requirement | System and quality requirements |", "|---|---|---|---|"]
     for g in (i for i in items if type_label(i) == "type:goal"):
         above = refines.get(g["number"])
-        out += rows(links([g], "type:goal") + (f", refines {links([above], 'type:goal')}" if above else ""),
+        out += table_rows(links([g], "type:goal") + (f", refines {links([above], 'type:goal')}" if above else ""),
                     children.get(g["number"], []))
     if None in children:
-        out += rows("—", children[None], children[None])
+        out += table_rows("—", children[None])
     return "\n".join(out)
+
 
 OWNER, PROJECT, LIMIT = "FEUP-MESW0002", "24", "1000"
 TYPES = {"type:goal", "type:req-stakeholder", "type:scenario", "type:req-system", "type:req-quality"}
 FILES = {"3-StRS.md": "StRS:", "4-SRS.md": "SRS:"}
-MATRIX = "<!-- traceability matrix -->"
 
 
 def gh(*args):

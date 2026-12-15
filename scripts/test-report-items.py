@@ -117,7 +117,6 @@ class Fill(unittest.TestCase):
         self.assertEqual(fill(SECTION, items, OPTIONS), fill(SECTION, items[::-1], OPTIONS))
 
 
-
 def traced(number, iid, link=None, status="in-validation", refined_by=""):
     """An item titled `<iid>: T` (anchor `<iid lowercased>--t`) whose trace field points at issue `link`."""
     kind = {"G": "goal", "SCN": "scenario", "REQ-STK": "req-stakeholder", "REQ-SYS": "req-system",
