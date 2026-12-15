@@ -11,6 +11,7 @@ spec = importlib.util.spec_from_file_location(
 report_items = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(report_items)
 fill = report_items.fill
+matrix = report_items.matrix
 
 OPTIONS = ["StRS: Mission, goals & objectives", "StRS: Operational scenarios", "SRS: Functions"]
 SECTION = """# Part I
@@ -72,6 +73,12 @@ class Fill(unittest.TestCase):
         self.assertNotIn("<!-- items:", out)
         self.assertNotIn("Changelog", out)
 
+    def test_item_heading_has_the_anchor_github_gives_it(self):
+        item = goal(42, "G-003")
+        item["title"] = 'G-003: Students "new" to UPorto get help'
+        self.assertIn('### G-003 — Students "new" to UPorto get help {#g-003--students-new-to-uporto-get-help ',
+                      fill(SECTION, [item], OPTIONS))
+
     def test_id_comes_from_the_title(self):
         item = goal(54, "G-001")
         item["body"] = item["body"].replace("### ID\n\nG-001", "### ID\n\n001")  # as on issue #54
@@ -108,6 +115,57 @@ class Fill(unittest.TestCase):
     def test_same_input_gives_same_output(self):
         items = [goal(42, "G-003"), requirement(10, "REQ-SYS-001"), requirement(9, "REQ-QLT-002")]
         self.assertEqual(fill(SECTION, items, OPTIONS), fill(SECTION, items[::-1], OPTIONS))
+
+
+
+def traced(number, iid, link=None, status="in-validation", refined_by=""):
+    """An item titled `<iid>: T` (anchor `<iid lowercased>--t`) whose trace field points at issue `link`."""
+    kind = {"G": "goal", "SCN": "scenario", "REQ-STK": "req-stakeholder", "REQ-SYS": "req-system",
+            "REQ-QLT": "req-quality"}[iid.rsplit("-", 1)[0]]
+    field = "Goal satisfied" if kind == "scenario" else "Derives from"
+    body = f"### ID\n\n{iid}\n\n### {field}\n\n{f'#{link} X' if link else '_No response_'}\n\n"
+    body += f"### Refined by\n\n{refined_by or '_No response_'}\n"
+    return {"number": number, "url": f"https://example.org/issues/{number}", "title": f"{iid}: T",
+            "labels": [f"type:{kind}", f"status:{status}"], "spec_section": "x", "body": body}
+
+
+def rows(text):
+    return [line for line in text.splitlines() if line.startswith("|")][2:]  # after the header and its rule
+
+
+class Matrix(unittest.TestCase):
+    def test_goal_traces_to_scenario_stakeholder_and_software_requirements(self):
+        out = matrix([traced(1, "G-003"), traced(2, "SCN-001", 1), traced(3, "REQ-STK-001", 1),
+                      traced(4, "REQ-SYS-001", 3), traced(5, "REQ-QLT-002", 3)])
+        self.assertIn("| Goal | Scenarios | Stakeholder requirement | System and quality requirements |", out)
+        self.assertEqual(rows(out), ["| [G-003](#g-003--t) | [SCN-001](#scn-001--t) | [REQ-STK-001](#req-stk-001--t) "
+                                     "| [REQ-QLT-002](#req-qlt-002--t), [REQ-SYS-001](#req-sys-001--t) |"])
+
+    def test_each_stakeholder_requirement_gets_a_row_sorted_by_id_and_the_goal_shows_once(self):
+        out = matrix([traced(1, "G-003"), traced(2, "SCN-001", 1), traced(3, "REQ-STK-002", 1),
+                      traced(4, "REQ-STK-001", 1), traced(5, "REQ-SYS-001", 3), traced(6, "G-001")])
+        self.assertEqual(rows(out), [
+            "| [G-001](#g-001--t) |  |  |  |",
+            "| [G-003](#g-003--t) | [SCN-001](#scn-001--t) | [REQ-STK-001](#req-stk-001--t) |  |",
+            "|  |  | [REQ-STK-002](#req-stk-002--t) | [REQ-SYS-001](#req-sys-001--t) |"])
+
+    def test_a_sub_goal_names_the_goal_it_refines(self):
+        out = matrix([traced(1, "G-001", refined_by="- #2 G-003: T (under it: #3 REQ-STK-001)\n- Some note"),
+                      traced(2, "G-003"), traced(3, "REQ-STK-001", 2)])
+        self.assertEqual(rows(out), [
+            "| [G-001](#g-001--t) |  |  |  |",
+            "| [G-003](#g-003--t), refines [G-001](#g-001--t) |  | [REQ-STK-001](#req-stk-001--t) |  |"])
+
+    def test_rejected_items_are_left_out_and_items_whose_parent_is_missing_go_last(self):
+        out = matrix([traced(1, "G-001", status="rejected"), traced(2, "REQ-STK-001", 1, status="rejected"),
+                      traced(3, "REQ-SYS-001", 2), traced(4, "SCN-001", 1), traced(5, "REQ-STK-002"),
+                      traced(6, "G-002")])
+        self.assertNotIn("G-001", out)
+        self.assertNotIn("REQ-STK-001", out)
+        self.assertEqual(rows(out), [
+            "| [G-002](#g-002--t) |  |  |  |",
+            "| — | [SCN-001](#scn-001--t) | [REQ-STK-002](#req-stk-002--t) |  |",
+            "|  |  | — | [REQ-SYS-001](#req-sys-001--t) |"])
 
 
 if __name__ == "__main__":

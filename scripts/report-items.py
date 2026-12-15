@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Fill the report's StRS and SRS sections with the Goals, requirements and scenarios from the GitHub issues.
+"""Fill the report's StRS and SRS sections with the Goals, requirements and scenarios from the GitHub issues,
+and the appendix with their traceability matrix.
 
 Usage: scripts/report-items.py <dir>
 Rewrites <dir>/3-StRS.md and <dir>/4-SRS.md (a copy of report/), replacing each `<!-- items: <option> -->`
-marker with the open issues whose Project 24 `Spec Section` is that option. Needs `gh` with a token that can
+marker with the open issues whose Project 24 `Spec Section` is that option, and the `<!-- traceability matrix -->`
+line in <dir>/5-Appendices.md with the matrix. Needs `gh` with a token that can
 read the repository's issues and the organization's project (scopes `repo`, `read:org` and `read:project`).
 """
 import json
@@ -51,10 +53,19 @@ def status(item):
     return next((label[len("status:"):] for label in item["labels"] if label.startswith("status:")), "unknown")
 
 
+def item_heading(item):
+    title = item["title"].split(":", 1)[1].strip() if ":" in item["title"] else item["title"]
+    return f"{item_id(item)} — {title}"
+
+
+def anchor(item):
+    """The heading's anchor as GitHub makes it, so one link works in the PDF and on the wiki."""
+    return re.sub(r"[^\w\- ]", "", item_heading(item).lower()).replace(" ", "-")
+
+
 def render(item, level):
     found = sections(item["body"])
-    title = item["title"].split(":", 1)[1].strip() if ":" in item["title"] else item["title"]
-    out = [f"{'#' * level} {item_id(item)} — {title} {{.unnumbered .unlisted}}", "",
+    out = [f"{'#' * level} {item_heading(item)} {{#{anchor(item)} .unnumbered .unlisted}}", "",
            f"**Status:** {status(item)} · [#{item['number']}]({item['url']})", ""]
     for heading, label in FIELDS.get(type_label(item), REQUIREMENT):
         if heading in found:
@@ -85,9 +96,56 @@ def fill(text, items, options):
     return MARKER.sub(replace, text)
 
 
+PARENT_FIELD = {"type:scenario": "Goal satisfied", "type:goal": None}
+
+
+def parent(item):
+    """The issue number the item's trace field points at: `Goal satisfied` for a scenario, else `Derives from`."""
+    field = PARENT_FIELD.get(type_label(item), "Derives from")
+    found = re.search(r"#(\d+)", sections(item["body"]).get(field, "")) if field else None
+    return int(found.group(1)) if found else None
+
+
+def matrix(items):
+    """The traceability matrix: each Goal (and the goal it refines), its scenarios and stakeholder requirements, and the
+    system and quality requirements under each of those, as a table whose IDs link to the items. Rejected items are
+    left out; items whose parent isn't in the report go in the last rows, under `—`."""
+    items = sorted((i for i in items if status(i) != "rejected"), key=lambda i: (item_id(i), i["number"]))
+    kinds = {i["number"]: type_label(i) for i in items}
+    software = ("type:req-system", "type:req-quality")
+    children, refines = {}, {}
+    for i in items:
+        if type_label(i) == "type:goal":
+            for sub in re.findall(r"^- #(\d+)", sections(i["body"]).get("Refined by", ""), re.M):
+                refines.setdefault(int(sub), i)
+            continue
+        up = parent(i)
+        placed = kinds.get(up) == ("type:req-stakeholder" if type_label(i) in software else "type:goal")
+        children.setdefault(up if placed else None, []).append(i)
+
+    def links(group, *types):
+        return ", ".join(f"[{item_id(i)}](#{anchor(i)})" for i in group if type_label(i) in types)
+
+    def rows(goal, under, lost=()):
+        cells = [[links([i], "type:req-stakeholder"), links(children.get(i["number"], []), *software)]
+                 for i in under if type_label(i) == "type:req-stakeholder"]
+        cells += [["—", links(lost, *software)]] if links(lost, *software) else []
+        first = [goal, links(under, "type:scenario")]
+        return [f"| {' | '.join((first if n == 0 else ['', '']) + c)} |" for n, c in enumerate(cells or [["", ""]])]
+
+    out = ["| Goal | Scenarios | Stakeholder requirement | System and quality requirements |", "|---|---|---|---|"]
+    for g in (i for i in items if type_label(i) == "type:goal"):
+        above = refines.get(g["number"])
+        out += rows(links([g], "type:goal") + (f", refines {links([above], 'type:goal')}" if above else ""),
+                    children.get(g["number"], []))
+    if None in children:
+        out += rows("—", children[None], children[None])
+    return "\n".join(out)
+
 OWNER, PROJECT, LIMIT = "FEUP-MESW0002", "24", "1000"
 TYPES = {"type:goal", "type:req-stakeholder", "type:scenario", "type:req-system", "type:req-quality"}
 FILES = {"3-StRS.md": "StRS:", "4-SRS.md": "SRS:"}
+MATRIX = "<!-- traceability matrix -->"
 
 
 def gh(*args):
@@ -121,6 +179,11 @@ def main(directory):
         except ValueError as error:
             sys.exit(f"{path}: {error}")
         path.write_text(text)
+    path = Path(directory) / "5-Appendices.md"
+    text = path.read_text()
+    if text.count(MATRIX) != 1:
+        sys.exit(f"{path}: needs one `{MATRIX}` line")
+    path.write_text(text.replace(MATRIX, matrix(items)))
 
 
 if __name__ == "__main__":
