@@ -6,19 +6,20 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 src="$root/report"
-out="${1:-$root/build/report}"
+mkdir -p "${1:-$root/build/report}"
+out="$(cd "${1:-$root/build/report}" && pwd)"
 wiki="$out/wiki"
-rm -rf "$wiki"
-mkdir -p "$wiki"
-
-cd "$root"
-version="$(git describe --tags --always --dirty)"
-pandoc -d "$src/pandoc.yaml" -o "$out/$version.pdf"
 
 # The section files, in the order report/pandoc.yaml lists them.
 sections=()
 while IFS= read -r f; do sections+=("$f"); done < <(sed -n 's|^ *- \${\.}/\(.*\.md\)$|\1|p' "$src/pandoc.yaml")
 [ ${#sections[@]} -gt 0 ] || { echo "No section files found in $src/pandoc.yaml" >&2; exit 1; }
+
+rm -rf "$wiki"
+mkdir -p "$wiki"
+cd "$root"
+version="$(git describe --tags --always --dirty)"
+pandoc -d "$src/pandoc.yaml" -o "$out/$version.pdf"
 
 home="$wiki/Report-Home.md"
 {
