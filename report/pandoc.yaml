@@ -33,3 +33,5 @@ variables:
   classoption: titlepage
   geometry: margin=2.5cm
   colorlinks: true
+  # Item headings are level 4 and 5; without this LaTeX runs them into the next paragraph.
+  block-headings: true
