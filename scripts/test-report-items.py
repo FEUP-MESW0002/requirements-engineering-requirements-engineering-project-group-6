@@ -2,6 +2,7 @@
 from pathlib import Path
 import importlib.util
 import sys
+import tempfile
 import unittest
 
 sys.dont_write_bytecode = True  # importing report-items.py would otherwise leave scripts/__pycache__/
@@ -12,6 +13,7 @@ report_items = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(report_items)
 fill = report_items.fill
 matrix = report_items.matrix
+records = report_items.records
 
 OPTIONS = ["StRS: Mission, goals & objectives", "StRS: Operational scenarios", "SRS: Functions"]
 SECTION = """# Part I
@@ -165,6 +167,43 @@ class Matrix(unittest.TestCase):
             "| [G-002](#g-002--t) |  |  |  |",
             "| — | [SCN-001](#scn-001--t) | [REQ-STK-002](#req-stk-002--t) |  |",
             "|  |  | — | [REQ-SYS-001](#req-sys-001--t) |"])
+
+
+class Records(unittest.TestCase):
+    APPENDIX = "# Appendices\n\n## Interview records\n\n<!-- interview records -->\n"
+
+    def transcript(self, root, folder, text):
+        path = Path(root) / "docs" / "interviews" / folder / "03-transcript.md"
+        path.parent.mkdir(parents=True)
+        path.write_text(text)
+        return path
+
+    def test_each_record_replaces_the_marker_in_order_with_its_headings_two_levels_down(self):
+        with tempfile.TemporaryDirectory() as root:
+            paths = [self.transcript(root, "s1", "# Interview record: I1\n\n## Transcript\n\n**M1:** Hi #1\n"),
+                     self.transcript(root, "s2", "# Interview record: I2\n")]
+            out = records(self.APPENDIX, paths, root)
+        self.assertNotIn("<!-- interview records -->", out)
+        self.assertLess(out.index("### Interview record: I1"), out.index("### Interview record: I2"))
+        self.assertIn("#### Transcript\n\n**M1:** Hi #1", out)
+        self.assertTrue(out.startswith("# Appendices\n\n## Interview records\n"))
+
+    def test_relative_links_point_to_the_file_in_the_repository_and_others_are_kept(self):
+        with tempfile.TemporaryDirectory() as root:
+            paths = [self.transcript(root, "s2", "# I2\n\nSet up with [the prompt](01-setup-prompt.md), "
+                                     "revised after [the debrief](../s1/04-debrief.md#top). "
+                                     "See [the course](https://example.org/a.md) and [below](#observers-record).\n")]
+            out = records(self.APPENDIX, paths, root)
+        blob = "https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main"
+        self.assertIn(f"[the prompt]({blob}/docs/interviews/s2/01-setup-prompt.md)", out)
+        self.assertIn(f"[the debrief]({blob}/docs/interviews/s1/04-debrief.md#top)", out)
+        self.assertIn("[the course](https://example.org/a.md)", out)
+        self.assertIn("[below](#observers-record)", out)
+
+    def test_marker_must_appear_once(self):
+        for text in ["# Appendices\n", self.APPENDIX * 2]:
+            with self.assertRaises(ValueError):
+                records(text, [], "/")
 
 
 if __name__ == "__main__":
