@@ -33,7 +33,8 @@ jobs:
       version: ${{ steps.build.outputs.version }}
     env:
       # librsvg2-bin provides rsvg-convert, which pandoc uses to put SVG figures in the PDF.
-      PACKAGES: lmodern texlive-xetex texlive-latex-extra texlive-fonts-recommended librsvg2-bin
+      # fonts-dejavu-core and fonts-noto-color-emoji are the fallback fonts report/pandoc.yaml names for symbols and emoji.
+      PACKAGES: lmodern texlive-luatex texlive-latex-extra texlive-fonts-recommended librsvg2-bin fonts-dejavu-core fonts-noto-color-emoji
     steps:
       - uses: actions/checkout@v7
         with:
@@ -51,7 +52,7 @@ jobs:
           path: tex.tar
           # Bump v1 to pick up newer Ubuntu packages.
           key: tex-ubuntu-24.04-v1-${{ env.PACKAGES }}
-      - name: Install xelatex, the LaTeX packages and rsvg-convert
+      - name: Install lualatex, the LaTeX packages, the fonts and rsvg-convert
         if: steps.tex.outputs.cache-hit != 'true'
         run: |
           dpkg-query -W -f '${Package}\n' | sort > "$RUNNER_TEMP/before"
@@ -61,7 +62,7 @@ jobs:
             | while read -r f; do if [ -f "$f" ] || [ -L "$f" ]; then echo "$f"; fi; done > "$RUNNER_TEMP/files"
           # The formats, ls-R and updmap's maps are made by the install's triggers, so dpkg -L doesn't list them.
           sudo tar -cf tex.tar -T "$RUNNER_TEMP/files" /var/lib/texmf /etc/texmf
-      - name: Restore xelatex from the cache
+      - name: Restore lualatex from the cache
         if: steps.tex.outputs.cache-hit == 'true'
         run: sudo tar -xf tex.tar -C / && sudo ldconfig && fc-cache
       - id: build

@@ -4,7 +4,7 @@ The source of the final report: one Markdown file per section, reviewed in pull 
 
 ## Build
 
-You need pandoc 3, a TeX distribution with xelatex (MacTeX or TeX Live) and `rsvg-convert` (librsvg) for the SVG figures. From any directory:
+You need pandoc 3, a TeX distribution with lualatex (MacTeX or TeX Live) and `rsvg-convert` (librsvg) for the SVG figures. The PDF falls back to `DejaVuSans.ttf` for symbols and `NotoColorEmoji.ttf` for emoji, which TeX Live includes; elsewhere install them as system fonts (on Ubuntu, `fonts-dejavu-core` and `fonts-noto-color-emoji`). From any directory:
 
 ```sh
 scripts/build-report.sh

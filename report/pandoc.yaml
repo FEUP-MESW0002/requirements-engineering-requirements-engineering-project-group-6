@@ -9,7 +9,8 @@ input-files:
 # Image paths in the sections are relative to report/.
 resource-path:
   - ${.}
-pdf-engine: xelatex
+# Lualatex, unlike xelatex, falls back to another font for a character the main font lacks, such as ⚠ or 🙂.
+pdf-engine: lualatex
 filters:
   - ${.}/version.lua
 citeproc: true
@@ -30,6 +31,11 @@ metadata:
   link-citations: true
   reference-section-title: References
 variables:
+  mainfont: Latin Modern Roman # pandoc applies mainfontfallback only when mainfont is set
+  # Found by file name: TeX Live ships both, and CI installs them with fonts-dejavu-core and fonts-noto-color-emoji.
+  mainfontfallback:
+    - "DejaVuSans.ttf:" # symbols
+    - "NotoColorEmoji.ttf:mode=harf" # colour emoji
   classoption: titlepage
   geometry: margin=2.5cm
   colorlinks: true
