@@ -18,6 +18,6 @@ We chose this for three reasons:
 ## Consequences
 
 - Grades fall where the records don't show a check. A W counts as confirmed only when its row names the read-back evidence.
-- The build depends on the wiki page's format. Missing metadata degrades the grade and warns, and only an ID defined nowhere fails.
+- The build depends on the wiki page's format. Missing metadata degrades the grade and warns. Only an ID defined nowhere, or a change to the page's format, fails the build.
 - When a finding is confirmed, every requirement citing it is upgraded without anyone editing those requirements.
 - Supersedes the Evidence consequence of [ADR 0002](0002-29148-over-team-conventions.md).

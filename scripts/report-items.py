@@ -154,6 +154,11 @@ W_TYPES = {"Assumption", "Requirement", "Requested solution", "Open question", "
 W_HEADER = "| ID | Type | Statement | Source (record #) | Validation status | Read-back evidence |"
 
 
+def speaker_label(text):
+    """An observer's note label as compared, such as `provider overall` for `Provider, overall`."""
+    return text.replace(",", "").strip().lower()
+
+
 def workshop(page):
     """Parse the wiki's workshop page into a lookup from a workshop ID (R, W or Obs) to its grade, (Origin, Certainty),
     or None if it is defined nowhere; the warnings about missing metadata, which the lookup adds to as it grades
@@ -185,7 +190,7 @@ def workshop(page):
         raise ValueError("workshop page: no `### R<n>` entries")
 
     # Each note's (time, the rest of its label), such as ("~09:53", "seeker") or ("", "provider overall").
-    notes = [(found[1] or "", re.sub(r",", "", found[2]).strip().lower())
+    notes = [(found[1] or "", speaker_label(found[2]))
              for found in re.finditer(r"^- \*\*(?:(~\d{1,2}:\d\d),? *)?(.*?)\.\*\*", section("### Observer's record"),
                                       re.M)]
 
@@ -200,11 +205,11 @@ def workshop(page):
                 raise ValueError(f"workshop page: {wid} has Type `{kind}` and Validation status `{validation}`")
             w_rows[wid] = kind, cites, validation, read_back
 
-    def obs(cid):
+    def obs(cid, warn=warn):
         found = re.fullmatch(r"Obs(?: (~\d{1,2}:\d\d)|, (.+))", cid)
         if not found:
             return (TEAM, STATED) if cid == "Obs" else None
-        time, label = found[1], found[2] and re.sub(r",", "", found[2]).strip().lower()
+        time, label = found[1], found[2] and speaker_label(found[2])
         matches = [speaker for t, speaker in notes if (t == time if time else speaker == label)]
         # A note's speaker is its label's first part ("provider overall" was said by the provider).
         origin = next((o for s, o in SPEAKERS.items() if len(matches) == 1
@@ -215,14 +220,14 @@ def workshop(page):
             origin = TEAM
         return origin, STATED
 
-    def r(rid):
+    def r(rid, warn=warn):
         if rid not in origins:
             return None
         if origins[rid] is None:
             warn(f"{rid} has no Origin bullet on the workshop page, so graded as {ROLE_PLAYED}")
         return origins[rid] or ROLE_PLAYED, STATED
 
-    def w(wid):
+    def w(wid, warn=warn):
         if wid not in w_rows:
             return None
         kind, cites, validation, read_back = w_rows[wid]
@@ -231,7 +236,7 @@ def workshop(page):
         grades = []
         for cid in (c.strip() for c in cited):
             if re.fullmatch(r"R\d+|Obs.*", cid):
-                g = r(cid) if cid.startswith("R") else obs(cid)
+                g = r(cid, warn) if cid.startswith("R") else obs(cid, warn)
                 if g is None:
                     raise ValueError(f"workshop page: {wid} cites {cid}, which is defined nowhere")
                 grades.append(g)
@@ -248,9 +253,8 @@ def workshop(page):
 
     def lookup(cid):
         return r(cid) if re.fullmatch(r"R\d+", cid) else w(cid) if cid.startswith("W-") else obs(cid)
-    for wid in w_rows:  # a W citing an ID defined nowhere fails now, not when it's first cited
-        w(wid)
-    warnings.clear()
+    for wid in w_rows:  # a W citing an ID defined nowhere fails now, not when it's first cited; it warns once cited
+        w(wid, warn=lambda text: None)
     return lookup, warnings, {wid for wid, row in w_rows.items() if row[0] == "Out of scope"}
 
 
@@ -308,7 +312,8 @@ def definitions(root, workshop):
 ARTEFACT = r"(?:G|SCN|REQ-(?:STK|SYS|QLT))-\d+"
 # One ID at the start of a Source line: an issue (`#12`, `#12 REQ-STK-001`, `G-001 (#54)`) or an elicitation ID.
 CITED = re.compile(rf"\s*(?:#(\d+)(?:\s+{ARTEFACT})?|({ARTEFACT})(?:\s*\(#(\d+)\))?"
-                   r"|(F-I\d+-\d+|W-\d+|R\d+|B\d+|Obs(?: ~\d{1,2}:\d\d)?))\s*(?:,|and\b)?")
+                   r"|(F-I\d+-\d+|W-\d+|R\d+|B\d+|Obs(?: ~\d{1,2}:\d\d|, [^\W\d_][^,;:()\n]*?(?=\s*(?:[,;:()]|\band\b|$)))?))"
+                   r"\s*(?:,|and\b)?")
 # Source lines graded as a whole, by how they start (docs/agents/issue-tracker.md).
 WHOLE = [(re.compile(r"Team analysis\b"), (TEAM, ASSUMPTION)), (re.compile(r"Standard:"), (STANDARD, STATED)),
          (re.compile(r"GDPR\b|Regulation \(EU\)|Lei\b"), (REGULATION, STATED))]
@@ -320,13 +325,17 @@ def source(item):
 
 def citations(text):
     """A Source's citations: the elicitation IDs (or `Team analysis`, `Standard: …`, a regulation) each line starts
-    with, the issues it cites (numbers or IDs), and whether it has a `Team decision` line. Text after the leading
-    IDs, such as `(open question)` or a finding's belief tags, is ignored."""
-    cited, issues, value = [], [], False
+    with, the issues it cites (numbers or IDs), whether it has a `Team decision` line, and whether it has a
+    `Stakeholder:` line, which is not a Source form and is dropped. Text after the leading IDs, such as
+    `(open question)` or a finding's belief tags, is ignored."""
+    cited, issues, team_decision, stakeholder = [], [], False, False
     for line in text.splitlines():
         line = re.sub(r"^\s*[-*]\s*", "", line)
         if "Team decision" in line:
-            value = True
+            team_decision = True
+            continue
+        if line.startswith("Stakeholder:"):
+            stakeholder = True
             continue
         whole = next((grade for pattern, grade in WHOLE if pattern.match(line)), None)
         if whole:
@@ -339,7 +348,7 @@ def citations(text):
             issues += [x for x in (found[1], found[2], found[3]) if x]
             cited += [(found[4], None)] if found[4] else []
             line = line[found.end():]
-    return cited, issues, value
+    return cited, issues, team_decision, stakeholder
 
 
 def evidence(items, lookup, out_of_scope=()):
@@ -357,7 +366,9 @@ def evidence(items, lookup, out_of_scope=()):
         if n in found:
             return found[n]
         found[n] = (TEAM, ASSUMPTION, False)  # also ends a cycle of parents
-        cited, issues, value = citations(source(item))
+        cited, issues, team_decision, stakeholder = citations(source(item))
+        if stakeholder:
+            warnings.append(f"#{n} {item_id(item)} has a `Stakeholder:` Source line, which is not a Source")
         grades = []
         for cid, whole in cited:
             g = whole or lookup(cid)
@@ -376,7 +387,9 @@ def evidence(items, lookup, out_of_scope=()):
         cites = {int(x) if x.isdigit() else by_id.get(x) for x in issues}
         if not grades and cites and cites <= parents:
             grades = [grade(by_number[p])[:2] for p in cites if p in by_number]
-        found[n] = (*strongest(grades or [(TEAM, ASSUMPTION)]), value)
+        elif not grades and not team_decision:
+            warnings.append(f"#{n} {item_id(item)} Source cites nothing gradable, so graded as {TEAM}, {ASSUMPTION}")
+        found[n] = (*strongest(grades or [(TEAM, ASSUMPTION)]), team_decision)
         return found[n]
 
     for i in items:
@@ -410,15 +423,14 @@ def legend():
         "value."])
 
 
-def matrix(items, lookup, out_of_scope=(), wiki_commit=None):
+def matrix(items, grades, wiki_commit=None):
     """The traceability matrix: each Goal (and the goal it refines), its scenarios and stakeholder requirements, and the
     system and quality requirements under each of those, as a table whose IDs link to the items, with the Evidence of
-    the items new in each row (graded by `evidence` with `lookup`), then its legend and the wiki commit the workshop
+    the items new in each row (`grades`, by issue number, from `evidence`), then its legend and the wiki commit the workshop
     IDs were graded against. Rejected items are left out;
     items whose parent isn't in the report go in the last rows, under `—`."""
     items = sorted((i for i in items if status(i) != "rejected"), key=lambda i: (item_id(i), i["number"]))
     kinds = {i["number"]: type_label(i) for i in items}
-    grades = evidence(items, lookup, out_of_scope)[0]
     software = ("type:req-system", "type:req-quality")
     children, refines = {}, {}
     for i in items:
@@ -524,14 +536,14 @@ def main(directory, wiki):
     try:
         workshop_lookup, wiki_warnings, out_of_scope = workshop((Path(wiki) / f"{WORKSHOP_PAGE}.md").read_text())
         lookup, warnings = definitions(root, workshop_lookup)
-        warnings += evidence([i for i in items if status(i) != "rejected"], lookup, out_of_scope)[1]
+        grades, evidence_warnings = evidence([i for i in items if status(i) != "rejected"], lookup, out_of_scope)
     except (OSError, ValueError) as error:
         sys.exit(f"Evidence: {error}")
-    for warning in warnings + wiki_warnings:
+    for warning in warnings + evidence_warnings + wiki_warnings:
         print(f"warning: {warning}", file=sys.stderr)
     commit = subprocess.run(["git", "-C", wiki, "rev-parse", "HEAD"], check=True, stdout=subprocess.PIPE,
                             text=True).stdout.strip()
-    text = text.replace(MATRIX, matrix(items, lookup, out_of_scope, commit))
+    text = text.replace(MATRIX, matrix(items, grades, commit))
     transcripts = sorted((root / INTERVIEWS).glob("*/03-transcript.md"))
     try:
         text = records(text, transcripts, root)
