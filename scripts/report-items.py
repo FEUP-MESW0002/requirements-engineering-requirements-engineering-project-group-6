@@ -2,11 +2,12 @@
 """Fill the report's StRS and SRS sections with the Goals, requirements and scenarios from the GitHub issues,
 and the appendix with their traceability matrix and the interview records.
 
-Usage: scripts/report-items.py <dir>
+Usage: scripts/report-items.py <dir> <wiki>
 Rewrites <dir>/3-StRS.md and <dir>/4-SRS.md (a copy of report/), replacing each `<!-- items: <option> -->`
 marker with the open issues whose Project 24 `Spec Section` is that option, and the `<!-- traceability matrix -->`
 line in <dir>/5-Appendices.md with the matrix, and its `<!-- interview records -->` line with the records from
-docs/11-requirements-elicitation/04-interviews/. Needs `gh` with a token that can
+docs/11-requirements-elicitation/04-interviews/. The workshop IDs are graded from the workshop page in <wiki>, a
+clone of the repository's wiki, and the matrix names its commit. Needs `gh` with a token that can
 read the repository's issues and the organization's project (scopes `repo`, `read:org` and `read:project`).
 """
 import json
@@ -15,6 +16,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from urllib.parse import quote
 
 MARKER = re.compile(r"^<!-- items: (.+?) -->$", re.M)
 
@@ -141,13 +143,115 @@ def strongest(grades):
     return min(grades, key=lambda g: (order[0].index(g[0]), order[1].index(g[1])))
 
 
-def workshop_fallback(cid):
-    """The grade of a workshop ID (R, W or Obs), or None if it isn't one.
-    shortcut: grades every R and W as role-played and stated without reading the wiki's workshop page, and an Obs as
-    role-played only when it gives a time or speaker; replace it with a lookup that reads the page (#286)."""
-    if re.fullmatch(r"R\d+|W-\d+|Obs(?: ~\d{1,2}:\d\d|, .+)", cid):
-        return ROLE_PLAYED, STATED
-    return (TEAM, STATED) if cid == "Obs" else None
+# The wiki page holding the workshop record (R, W and Obs); its title has a Unicode dash (U+2010).
+WORKSHOP_PAGE = "Workshop-1-‐-Requirements-Elicitation"
+R_ORIGINS = {"Real": REAL, "Role-played": ROLE_PLAYED}
+# An Obs note's speaker label: the roles were role-played, the generic student spoke as themselves, and the
+# team's own notes are Team.
+SPEAKERS = {"generic student": REAL, "seeker": ROLE_PLAYED, "provider": ROLE_PLAYED, "aefeup": ROLE_PLAYED,
+            **dict.fromkeys(["alef", "pedro", "nádia", "daniel", "joão"], TEAM)}
+W_TYPES = {"Assumption", "Requirement", "Requested solution", "Open question", "Out of scope"}
+W_HEADER = "| ID | Type | Statement | Source (record #) | Validation status | Read-back evidence |"
+
+
+def workshop(page):
+    """Parse the wiki's workshop page into a lookup from a workshop ID (R, W or Obs) to its grade, (Origin, Certainty),
+    or None if it is defined nowhere; the warnings about missing metadata, which the lookup adds to as it grades
+    (an R without Origin is role-played, an Obs that doesn't resolve is Team, and a W marked Confirmed without
+    read-back evidence is Stated); and the IDs of the Out of scope Ws.
+    Raises ValueError if the page's format has changed."""
+    def section(heading):
+        found = re.search(rf"^{re.escape(heading)}[ \t]*\n(.*?)(?=^#{{1,{heading.index(' ')}}} |\Z)", page, re.M | re.S)
+        if not found:
+            raise ValueError(f"workshop page: no `{heading}` section")
+        return found[1]
+
+    warnings = []
+
+    def warn(text):
+        if text not in warnings:
+            warnings.append(text)
+
+    origins = {}
+    for rid, body in re.findall(r"^### (R\d+)[ \t]*\n(.*?)(?=^#|\Z)", section("## Elicitation record"), re.M | re.S):
+        fields = dict(re.findall(r"^- \*\*(.+?):\*\* *(.*?)\s*$", body, re.M))
+        missing = [f for f in ("Stakeholder", "Classification", "Recorded by") if not fields.get(f)]
+        if missing:
+            raise ValueError(f"workshop page: {rid} has no {', '.join(missing)} bullet")
+        if "Origin" in fields and fields["Origin"] not in R_ORIGINS:
+            raise ValueError(f"workshop page: {rid} has Origin `{fields['Origin']}`, not one of {list(R_ORIGINS)}")
+        origins[rid] = R_ORIGINS.get(fields.get("Origin"))
+    if not origins:
+        raise ValueError("workshop page: no `### R<n>` entries")
+
+    # Each note's (time, the rest of its label), such as ("~09:53", "seeker") or ("", "provider overall").
+    notes = [(found[1] or "", re.sub(r",", "", found[2]).strip().lower())
+             for found in re.finditer(r"^- \*\*(?:(~\d{1,2}:\d\d),? *)?(.*?)\.\*\*", section("### Observer's record"),
+                                      re.M)]
+
+    w_rows = {}
+    table = section("## Candidate findings and validation")
+    if W_HEADER not in table:
+        raise ValueError(f"workshop page: the W table's header is not `{W_HEADER}`")
+    for line in table.splitlines():
+        if re.match(r"\| W-\d+ \|", line):
+            wid, kind, _, cites, validation, read_back = [c.strip() for c in line.strip().strip("|").split("|")]
+            if kind not in W_TYPES or not re.match(r"Confirmed|Open|Rejected", validation):
+                raise ValueError(f"workshop page: {wid} has Type `{kind}` and Validation status `{validation}`")
+            w_rows[wid] = kind, cites, validation, read_back
+
+    def obs(cid):
+        found = re.fullmatch(r"Obs(?: (~\d{1,2}:\d\d)|, (.+))", cid)
+        if not found:
+            return (TEAM, STATED) if cid == "Obs" else None
+        time, label = found[1], found[2] and re.sub(r",", "", found[2]).strip().lower()
+        matches = [speaker for t, speaker in notes if (t == time if time else speaker == label)]
+        # A note's speaker is its label's first part ("provider overall" was said by the provider).
+        origin = next((o for s, o in SPEAKERS.items() if len(matches) == 1
+                       and (matches[0] == s or matches[0].startswith(s + " "))), None)
+        if origin is None:
+            warn(f"{cid} resolves to {len(matches)} observer's notes, none with a known speaker, so graded as {TEAM}"
+                 if len(matches) != 1 else f"{cid} has no known speaker, so graded as {TEAM}")
+            origin = TEAM
+        return origin, STATED
+
+    def r(rid):
+        if rid not in origins:
+            return None
+        if origins[rid] is None:
+            warn(f"{rid} has no Origin bullet on the workshop page, so graded as {ROLE_PLAYED}")
+        return origins[rid] or ROLE_PLAYED, STATED
+
+    def w(wid):
+        if wid not in w_rows:
+            return None
+        kind, cites, validation, read_back = w_rows[wid]
+        cited = [p for part in cites.split(";") for p in ([part] if part.strip().startswith("Obs")
+                                                          else part.split(","))]
+        grades = []
+        for cid in (c.strip() for c in cited):
+            if re.fullmatch(r"R\d+|Obs.*", cid):
+                g = r(cid) if cid.startswith("R") else obs(cid)
+                if g is None:
+                    raise ValueError(f"workshop page: {wid} cites {cid}, which is defined nowhere")
+                grades.append(g)
+        origin = strongest(grades or [(TEAM, STATED)])[0]
+        if validation.startswith("Rejected"):
+            return origin, REJECTED
+        if kind in (OPEN_QUESTION, ASSUMPTION):
+            return origin, kind
+        if validation.startswith("Confirmed"):
+            if read_back:
+                return origin, CONFIRMED
+            warn(f"{wid} is marked Confirmed but names no read-back evidence, so graded as {STATED}")
+        return origin, STATED
+
+    def lookup(cid):
+        return r(cid) if re.fullmatch(r"R\d+", cid) else w(cid) if cid.startswith("W-") else obs(cid)
+    for wid in w_rows:  # a W citing an ID defined nowhere fails now, not when it's first cited
+        w(wid)
+    warnings.clear()
+    return lookup, warnings, {wid for wid, row in w_rows.items() if row[0] == "Out of scope"}
 
 
 def finding_rows(root):
@@ -166,7 +270,7 @@ def finding_rows(root):
             yield fid, fields.get("Category", ""), fields.get("Validation status", "")
 
 
-def definitions(root, workshop=workshop_fallback):
+def definitions(root, workshop):
     """A lookup from each cited ID to its grade, (Origin, Certainty), or None if the ID is defined nowhere, and the
     warnings about definitions missing metadata, which grade conservatively. Findings are graded from their log rows,
     beliefs (`**B<n>.**` in the context document) as team assumptions, and workshop IDs by `workshop`."""
@@ -238,9 +342,10 @@ def citations(text):
     return cited, issues, value
 
 
-def evidence(items, lookup):
+def evidence(items, lookup, out_of_scope=()):
     """Each item's Evidence, by issue number, as (Origin, Certainty, whether a Team decision set a value), and the
-    warnings about it. Each cited ID is graded by `lookup` (see `definitions`); an item citing none, and only its
+    warnings about it. Each cited ID is graded by `lookup` (see `definitions`), and citing a rejected ID or one in
+    `out_of_scope` warns; an item citing none, and only its
     parents, takes the strongest parent's grade; one citing nothing is a team assumption.
     Raises ValueError listing every cited ID defined nowhere."""
     by_number = {i["number"]: i for i in items}
@@ -261,6 +366,8 @@ def evidence(items, lookup):
                 continue
             if g[1] == REJECTED:
                 warnings.append(f"#{n} {item_id(item)} cites rejected {cid}")
+            if cid in out_of_scope:
+                warnings.append(f"#{n} {item_id(item)} cites out-of-scope {cid}")
             if cid == "Obs":
                 warnings.append(f"#{n} {item_id(item)} cites an Obs with no time or speaker, so graded as {TEAM}")
             grades.append(g)
@@ -303,14 +410,15 @@ def legend():
         "value."])
 
 
-def matrix(items, lookup=workshop_fallback):
+def matrix(items, lookup, out_of_scope=(), wiki_commit=None):
     """The traceability matrix: each Goal (and the goal it refines), its scenarios and stakeholder requirements, and the
     system and quality requirements under each of those, as a table whose IDs link to the items, with the Evidence of
-    the items new in each row (graded by `evidence` with `lookup`), then its legend. Rejected items are left out;
+    the items new in each row (graded by `evidence` with `lookup`), then its legend and the wiki commit the workshop
+    IDs were graded against. Rejected items are left out;
     items whose parent isn't in the report go in the last rows, under `—`."""
     items = sorted((i for i in items if status(i) != "rejected"), key=lambda i: (item_id(i), i["number"]))
     kinds = {i["number"]: type_label(i) for i in items}
-    grades = evidence(items, lookup)[0]
+    grades = evidence(items, lookup, out_of_scope)[0]
     software = ("type:req-system", "type:req-quality")
     children, refines = {}, {}
     for i in items:
@@ -349,7 +457,9 @@ def matrix(items, lookup=workshop_fallback):
                           children.get(g["number"], []))
     if None in children:
         out += table_rows([], "—", children[None])
-    return "\n".join(out) + "\n\n" + legend()
+    graded = (f"\n\nWorkshop IDs (R, W and Obs) are graded against the workshop wiki page at commit "
+              f"[`{wiki_commit[:7]}`]({REPOSITORY}/wiki/{quote(WORKSHOP_PAGE)}/{wiki_commit})." if wiki_commit else "")
+    return "\n".join(out) + "\n\n" + legend() + graded
 
 
 OWNER, PROJECT, LIMIT = "FEUP-MESW0002", "24", "1000"
@@ -395,7 +505,7 @@ def fetch():
     return options, items
 
 
-def main(directory):
+def main(directory, wiki):
     options, items = fetch()
     if not options:
         sys.exit("Project 24 has no Spec Section options")
@@ -411,14 +521,17 @@ def main(directory):
     if text.count(MATRIX) != 1:
         sys.exit(f"{path}: needs one `{MATRIX}` line")
     root = Path(__file__).resolve().parent.parent
-    lookup, warnings = definitions(root)
     try:
-        warnings += evidence([i for i in items if status(i) != "rejected"], lookup)[1]
-    except ValueError as error:
+        workshop_lookup, wiki_warnings, out_of_scope = workshop((Path(wiki) / f"{WORKSHOP_PAGE}.md").read_text())
+        lookup, warnings = definitions(root, workshop_lookup)
+        warnings += evidence([i for i in items if status(i) != "rejected"], lookup, out_of_scope)[1]
+    except (OSError, ValueError) as error:
         sys.exit(f"Evidence: {error}")
-    for warning in warnings:
+    for warning in warnings + wiki_warnings:
         print(f"warning: {warning}", file=sys.stderr)
-    text = text.replace(MATRIX, matrix(items, lookup))
+    commit = subprocess.run(["git", "-C", wiki, "rev-parse", "HEAD"], check=True, stdout=subprocess.PIPE,
+                            text=True).stdout.strip()
+    text = text.replace(MATRIX, matrix(items, lookup, out_of_scope, commit))
     transcripts = sorted((root / INTERVIEWS).glob("*/03-transcript.md"))
     try:
         text = records(text, transcripts, root)
@@ -428,6 +541,6 @@ def main(directory):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(*sys.argv[1:])
