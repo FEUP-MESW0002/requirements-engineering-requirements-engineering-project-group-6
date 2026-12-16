@@ -13,10 +13,19 @@ scripts/build-report.sh
 Part I (StRS) and Part II (SRS) get their Goals, requirements and scenarios from the GitHub issues, so `gh` must be logged in with the `repo`, `read:org` and `read:project` scopes. This writes to `build/report/`, which Git ignores:
 
 - `<version>.pdf`, named with the `git describe` version the title page prints.
-- `wiki/Report-*.md`, one GitHub-flavoured Markdown page per section file, with `Report-Home` linking the others, and `wiki/figures/`.
+- `wiki/Report-*.md`, one GitHub-flavoured Markdown page per section file, with `Report-Home` linking the others, and `wiki/Report-figures/`.
 - `src/`, the copy of `report/` the outputs are built from, with the items filled in.
 
-Each pull request runs the same build and uploads both outputs as workflow artifacts. Nothing is published to the wiki. The workflow reads the issues with the `REPORT_TOKEN` repository secret, a token with the `repo`, `read:org` and `read:project` scopes.
+Each pull request runs the same build and uploads both outputs as workflow artifacts. The workflow reads the issues with the `REPORT_TOKEN` repository secret, a token with the `repo`, `read:org` and `read:project` scopes.
+
+## Wiki
+
+A push to `main`, a nightly run and a manual run (`workflow_dispatch`) on `main` build the report and then publish it to the wiki with [`scripts/publish-wiki.sh`](../scripts/publish-wiki.sh). Pull requests and manual runs on other branches never publish.
+
+- A run writes every built `Report-*` page, deletes the `Report-*` pages no longer built, and commits only if something changed. Pages without the prefix (`Home`, `_Sidebar`, `_Footer`, Goals, Requirements, Scenarios, the Workshop pages) are never touched, and the wiki's navigation doesn't link the report.
+- The runs share one concurrency group, so the newest cancels an older one and the wiki never goes back to older pages.
+- If a hand edit lands on the wiki during a run, the push is rejected; the script fetches, rebases and retries, and fails the run after 5 rejected pushes, or at once if the rebase conflicts because someone edited a `Report-*` page.
+- It pushes with the workflow's `GITHUB_TOKEN`, given `contents: write` for that job.
 
 ## Editing
 
