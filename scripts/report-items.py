@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Fill the report's StRS and SRS sections with the Goals, requirements and scenarios from the GitHub issues.
+"""Fill the report's StRS and SRS sections with the Goals, requirements and scenarios from the GitHub issues,
+and the appendix with their traceability matrix.
 
 Usage: scripts/report-items.py <dir>
 Rewrites <dir>/3-StRS.md and <dir>/4-SRS.md (a copy of report/), replacing each `<!-- items: <option> -->`
-marker with the open issues whose Project 24 `Spec Section` is that option. Needs `gh` with a token that can
+marker with the open issues whose Project 24 `Spec Section` is that option, and the `<!-- traceability matrix -->`
+line in <dir>/5-Appendices.md with the matrix. Needs `gh` with a token that can
 read the repository's issues and the organization's project (scopes `repo`, `read:org` and `read:project`).
 """
 import json
@@ -23,6 +25,11 @@ FIELDS = {
                       ("Post-Conditions", "Post-conditions"), ("Goal satisfied", "Goal satisfied"),
                       ("References", "Source")],
 }
+# Per type label other than a Goal: the issue-form field holding the parent's issue number, and the parent's type.
+TRACE = {"type:scenario": ("Goal satisfied", "type:goal"), "type:req-stakeholder": ("Derives from", "type:goal"),
+         "type:req-system": ("Derives from", "type:req-stakeholder"),
+         "type:req-quality": ("Derives from", "type:req-stakeholder")}
+MATRIX = "<!-- traceability matrix -->"
 REQUIREMENT = [("Statement", "Statement"), ("Acceptance Criteria", "Acceptance criteria"),
                ("Rationale", "Rationale"), ("Source", "Source")]
 
@@ -51,10 +58,19 @@ def status(item):
     return next((label[len("status:"):] for label in item["labels"] if label.startswith("status:")), "unknown")
 
 
+def item_heading(item):
+    title = item["title"].split(":", 1)[1].strip() if ":" in item["title"] else item["title"]
+    return f"{item_id(item)} — {title}"
+
+
+def anchor(item):
+    """The heading's anchor as GitHub makes it, so one link works in the PDF and on the wiki."""
+    return re.sub(r"[^\w\- ]", "", item_heading(item).lower()).replace(" ", "-")
+
+
 def render(item, level):
     found = sections(item["body"])
-    title = item["title"].split(":", 1)[1].strip() if ":" in item["title"] else item["title"]
-    out = [f"{'#' * level} {item_id(item)} — {title} {{.unnumbered .unlisted}}", "",
+    out = [f"{'#' * level} {item_heading(item)} {{#{anchor(item)} .unnumbered .unlisted}}", "",
            f"**Status:** {status(item)} · [#{item['number']}]({item['url']})", ""]
     for heading, label in FIELDS.get(type_label(item), REQUIREMENT):
         if heading in found:
@@ -83,6 +99,51 @@ def fill(text, items, options):
                       key=lambda i: (item_id(i), i["number"]))
         return "\n".join(render(i, level) for i in here).rstrip("\n")
     return MARKER.sub(replace, text)
+
+
+def parent(item):
+    """The issue number the item's trace field (see TRACE) points at."""
+    found = re.search(r"#(\d+)", sections(item["body"]).get(TRACE[type_label(item)][0], ""))
+    return int(found.group(1)) if found else None
+
+
+def matrix(items):
+    """The traceability matrix: each Goal (and the goal it refines), its scenarios and stakeholder requirements, and the
+    system and quality requirements under each of those, as a table whose IDs link to the items. Rejected items are
+    left out; items whose parent isn't in the report go in the last rows, under `—`."""
+    items = sorted((i for i in items if status(i) != "rejected"), key=lambda i: (item_id(i), i["number"]))
+    kinds = {i["number"]: type_label(i) for i in items}
+    software = ("type:req-system", "type:req-quality")
+    children, refines = {}, {}
+    for i in items:
+        if type_label(i) == "type:goal":
+            for sub in re.findall(r"^- #(\d+)", sections(i["body"]).get("Refined by", ""), re.M):
+                refines.setdefault(int(sub), i)
+            continue
+        up = parent(i)
+        children.setdefault(up if kinds.get(up) == TRACE[type_label(i)][1] else None, []).append(i)
+
+    def links(group, *types):
+        return ", ".join(f"[{item_id(i)}](#{anchor(i)})" for i in group if type_label(i) in types)
+
+    def table_rows(goal_cell, under):
+        """One row per stakeholder requirement in `under`, then one for its software requirements without one;
+        the goal and its scenarios fill only the first row."""
+        cells = [[links([i], "type:req-stakeholder"), links(children.get(i["number"], []), *software)]
+                 for i in under if type_label(i) == "type:req-stakeholder"]
+        unplaced = links(under, *software)
+        cells += [["—", unplaced]] if unplaced else []
+        first = [goal_cell, links(under, "type:scenario")]
+        return [f"| {' | '.join((first if n == 0 else ['', '']) + c)} |" for n, c in enumerate(cells or [["", ""]])]
+
+    out = ["| Goal | Scenarios | Stakeholder requirement | System and quality requirements |", "|---|---|---|---|"]
+    for g in (i for i in items if type_label(i) == "type:goal"):
+        above = refines.get(g["number"])
+        out += table_rows(links([g], "type:goal") + (f", refines {links([above], 'type:goal')}" if above else ""),
+                    children.get(g["number"], []))
+    if None in children:
+        out += table_rows("—", children[None])
+    return "\n".join(out)
 
 
 OWNER, PROJECT, LIMIT = "FEUP-MESW0002", "24", "1000"
@@ -121,6 +182,11 @@ def main(directory):
         except ValueError as error:
             sys.exit(f"{path}: {error}")
         path.write_text(text)
+    path = Path(directory) / "5-Appendices.md"
+    text = path.read_text()
+    if text.count(MATRIX) != 1:
+        sys.exit(f"{path}: needs one `{MATRIX}` line")
+    path.write_text(text.replace(MATRIX, matrix(items)))
 
 
 if __name__ == "__main__":

@@ -45,4 +45,10 @@ for f in "${sections[@]}"; do
 done
 cp -R "$src/figures" "$wiki/figures"
 
+# A link to a heading's {#id} on another wiki page needs that page's name, e.g. the matrix's links to the items.
+links="$(for f in "${sections[@]}"; do
+  grep -o '{#[^ }]*' "$src/$f" | sed "s|^{#\(.*\)|s/](#\1)/](Report-${f%.md}#\1)/g|" || true
+done)"
+for page in "$wiki"/Report-*.md; do sed "$links" "$page" > "$page.tmp" && mv "$page.tmp" "$page"; done
+
 echo "Wrote $out/$version.pdf and $((${#sections[@]} + 1)) wiki pages in $wiki"

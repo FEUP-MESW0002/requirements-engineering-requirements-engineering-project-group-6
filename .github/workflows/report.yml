@@ -1,9 +1,12 @@
-# Builds the report PDF and its wiki pages on each pull request, with scripts/build-report.sh.
+# Builds the report PDF and its wiki pages on each pull request and push to main, with scripts/build-report.sh.
 # The run's page lists both under Artifacts. A failed build fails the run. Nothing is pushed to the wiki.
 name: Report
 
 on:
   pull_request:
+  # A pull request can restore only its own caches and main's, so main's run keeps the TeX cache for all of them.
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -12,6 +15,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    # A cached run takes about 2 minutes; a hung apt mirror otherwise holds the runner for the 6-hour default.
+    timeout-minutes: 15
     env:
       # librsvg2-bin provides rsvg-convert, which pandoc uses to put SVG figures in the PDF.
       PACKAGES: lmodern texlive-xetex texlive-latex-extra texlive-fonts-recommended librsvg2-bin
