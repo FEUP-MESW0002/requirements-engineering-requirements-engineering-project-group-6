@@ -51,7 +51,7 @@ def setup(source):
     if not hooks_path and all(p.name.endswith(".sample") for p in hooks.glob("*")):
         git("config", "--local", "core.hooksPath", ".githooks")
     elif hooks_path != ".githooks":
-        print("New worktrees need this script. See docs/books/README.md")
+        print("Run this script in each new worktree. See docs/books/README.md")
     print(f"{len(entries)} references available, {len(pending)} new links")
 
 

@@ -53,6 +53,7 @@ with tempfile.TemporaryDirectory() as tmp:
     fresh = root / "fresh"
     run(repo, "git", "worktree", "add", "--detach", fresh)
     assert (fresh / "docs/books/book one.pdf").is_symlink()
+    # A later checkout must not rerun setup or fail.
     run(fresh, "git", "checkout", "-q", "--detach", "HEAD")
     (library / "addition").touch()
     (library / "conflict").touch()
