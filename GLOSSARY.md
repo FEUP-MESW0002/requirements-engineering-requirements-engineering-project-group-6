@@ -19,6 +19,10 @@ A stakeholder such as AEFEUP that promotes voluntary peer solidarity and support
 A stakeholder who enforces safety, handles inappropriate requests and behaviour, and keeps the task environment trustworthy (G-005, G-008).
 _Avoid_: Platform maintainer, DevOps
 
+**Data protection authority**:
+A regulatory stakeholder: the authority that supervises how the platform processes students' personal data under the GDPR (in Portugal, the CNPD). Its requirements come from the law, not from elicitation.
+_Avoid_: Regulator (on its own), GDPR (as a stakeholder)
+
 **FEUP student (generic)**:
 An elicitation-session role, not a stakeholder: a FEUP student who took part in our initial interviews or workshop as themselves, without being assigned the role of seeking or providing help, so their answers didn't assume they already do either.
 _Avoid_: Unbiased student, neutral student
@@ -42,6 +46,10 @@ _Avoid_: Feature
 **Constraint requirement**:
 A stakeholder requirement that limits how the problem may be solved rather than asking for a function, such as who may take part or what must stay changeable. System or quality requirements refine it.
 _Avoid_: Non-functional requirement
+
+**Evidence (of a requirement)**:
+The strongest support a requirement's Source gives it, from strongest to weakest: stakeholder statement (a workshop or interview record, or a finding built on records), regulation (a law), unconfirmed (only beliefs or open questions), or team analysis (nothing outside the team). A requirement that cites only its parent takes the parent's evidence.
+_Avoid_: Source type, provenance
 
 **Availability (of a student)**:
 When a student is free to give or receive help, as in "fits her availability".
