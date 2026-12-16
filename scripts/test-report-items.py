@@ -12,10 +12,16 @@ spec = importlib.util.spec_from_file_location(
 report_items = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(report_items)
 fill = report_items.fill
-matrix = report_items.matrix
 records = report_items.records
 definitions = report_items.definitions
 evidence = report_items.evidence
+
+
+def matrix(items, lookup, wiki_commit=None):
+    """The matrix of `items`, graded by `lookup` as the build grades them."""
+    graded = [i for i in items if report_items.status(i) != "rejected"]
+    return report_items.matrix(items, evidence(graded, lookup)[0], wiki_commit)
+
 
 AI, ROLE, REAL, TEAM = "AI-simulated stakeholder", "Role-played stakeholder", "Real stakeholder", "Team"
 
@@ -433,6 +439,26 @@ class Evidence(unittest.TestCase):
         grades, warnings = graded(traced(1, "G-001", source="- Obs"), traced(2, "G-002", source="- Obs ~09:53"))
         self.assertEqual(grades, {1: "team, stated", 2: "role-played, stated"})
         self.assertIn("#1 G-001", "\n".join(warnings))
+
+    def test_an_obs_citing_a_speaker_resolves_on_the_wiki(self):
+        grades, warnings = graded(traced(1, "G-001", source="- Obs, generic student: Asked about scope"),
+                                  traced(2, "G-002", source="- Obs, seeker"))
+        self.assertEqual(grades, {1: "real, stated", 2: "team, stated"})  # three notes are the seeker's
+
+    def test_a_source_line_with_no_gradable_citation_warns(self):
+        grades, warnings = graded(traced(1, "G-001", source="- Stakeholder: AEFEUP\n- W-08"),
+                                  traced(2, "G-002", source="- OWASP ASVS V2.1.1"),
+                                  traced(3, "REQ-STK-001", source="- W-08"),
+                                  traced(4, "REQ-SYS-001", link=3, source="- #3 REQ-STK-001: Text"),
+                                  traced(5, "REQ-SYS-002", link=3, rationale="Why.", source="- Team decision: 2 hours"),
+                                  traced(6, "REQ-SYS-003", link=3, rationale="Why.", source="- #1 G-001"))
+        self.assertEqual(grades[1], "role-played, stated")
+        text = "\n".join(warnings)
+        self.assertIn("#1 G-001 has a `Stakeholder:` Source line, which is not a Source", text)
+        self.assertIn("#2 G-002 Source cites nothing gradable, so graded as Team, Assumption", text)
+        self.assertIn("#6 REQ-SYS-003 Source cites nothing gradable", text)  # #1 is not its parent
+        for quiet in ["REQ-STK-001", "REQ-SYS-001", "REQ-SYS-002"]:
+            self.assertNotIn(quiet, text)
 
 
 def from_wiki(page=PAGE):
