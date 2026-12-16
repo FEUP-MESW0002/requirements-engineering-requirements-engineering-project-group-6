@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build the report from report/: the PDF, and one GitHub wiki page per section file.
 # Usage: scripts/build-report.sh [output-dir]   (default: build/report)
-# Writes <output-dir>/<git describe>.pdf and <output-dir>/wiki/Report-*.md, with Report-Home linking the others.
+# Writes <output-dir>/<git describe>.pdf and <output-dir>/wiki/Report-*.md, with Report-Home linking the others,
+# and the figures in <output-dir>/wiki/Report-figures/.
 # Part I and Part II get their items from the GitHub issues and Project 24 (scripts/report-items.py), so `gh`
 # must be logged in with the `repo`, `read:org` and `read:project` scopes.
 set -euo pipefail
@@ -43,12 +44,15 @@ for f in "${sections[@]}"; do
     --resource-path "$src" -t gfm -o "$wiki/$page.md"
   echo "- [$(sed -n 's/^# //p' "$src/$f" | head -1)]($page)" >> "$home"
 done
-cp -R "$src/figures" "$wiki/figures"
+# The wiki's figures go in Report-figures/, since publish-wiki.sh touches only Report-* paths.
+cp -R "$src/figures" "$wiki/Report-figures"
 
 # A link to a heading's {#id} on another wiki page needs that page's name, e.g. the matrix's links to the items.
 links="$(for f in "${sections[@]}"; do
   grep -o '{#[^ }]*' "$src/$f" | sed "s|^{#\(.*\)|s/](#\1)/](Report-${f%.md}#\1)/g|" || true
 done)"
+# And each figure's path needs Report-figures/.
+links+=$'\ns|src="figures/|src="Report-figures/|g\ns|](figures/|](Report-figures/|g'
 for page in "$wiki"/Report-*.md; do sed "$links" "$page" > "$page.tmp" && mv "$page.tmp" "$page"; done
 
 echo "Wrote $out/$version.pdf and $((${#sections[@]} + 1)) wiki pages in $wiki"

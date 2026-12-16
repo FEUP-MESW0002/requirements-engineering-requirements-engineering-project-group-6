@@ -1,5 +1,6 @@
-# Builds the report PDF and its wiki pages on each pull request and push to main, with scripts/build-report.sh.
-# The run's page lists both under Artifacts. A failed build fails the run. Nothing is pushed to the wiki.
+# Builds the report PDF and its wiki pages with scripts/build-report.sh, and lists both under the run's Artifacts.
+# A failed build fails the run. Pull requests only build; every other run then publishes the Report-* pages
+# to the wiki with scripts/publish-wiki.sh, which never touches a page without the Report- prefix.
 name: Report
 
 on:
@@ -7,16 +8,27 @@ on:
   # A pull request can restore only its own caches and main's, so main's run keeps the TeX cache for all of them.
   push:
     branches: [main]
+  # Issue edits trigger no push, so a nightly run picks them up.
+  schedule:
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# Publishing runs share one group, so the newest run, which built the latest main, cancels an older one
+# before it can overwrite the wiki with older pages. Each pull request gets a group of its own.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('report-{0}', github.ref) || 'report-publish' }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-24.04
     # A cached run takes about 2 minutes; a hung apt mirror otherwise holds the runner for the 6-hour default.
     timeout-minutes: 15
+    outputs:
+      version: ${{ steps.build.outputs.version }}
     env:
       # librsvg2-bin provides rsvg-convert, which pandoc uses to put SVG figures in the PDF.
       PACKAGES: lmodern texlive-xetex texlive-latex-extra texlive-fonts-recommended librsvg2-bin
@@ -70,3 +82,27 @@ jobs:
           name: report-wiki-${{ steps.build.outputs.version }}
           path: build/report/wiki/
           if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # pushes to the wiki repository
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: wiki
+          fetch-depth: 0 # so a rebase onto a concurrent edit finds the common commit
+      - uses: actions/download-artifact@v8
+        with:
+          name: report-wiki-${{ needs.build.outputs.version }}
+          path: built
+      - name: Publish the Report- pages to the wiki
+        run: |
+          git -C wiki config user.name "github-actions[bot]"
+          git -C wiki config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/publish-wiki.sh built wiki
