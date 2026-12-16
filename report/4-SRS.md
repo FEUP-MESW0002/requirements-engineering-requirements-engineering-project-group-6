@@ -8,7 +8,7 @@
 
 This part specifies the software of the Local Service & Errand Helper Network: what it must do, and how well, so that the stakeholder requirements of [Part I](#part-i-stakeholder-requirements-specification-strs) are met. It is the basis for designing and verifying the software.
 
-There is no system requirements specification (SyRS): the platform is software only, containing essentially all the project's functionality, and the standard calls for a specification above the SRS when the software is part of a larger system [@iso29148, sec. 8.5.1, p. 56].
+There is no system requirements specification (SyRS): the platform is software only, containing essentially all the project's functionality, and the standard describes a system-level specification as what there would typically be when the software is part of a larger system [@iso29148, sec. 8.5.1, p. 56].
 
 ### Scope
 
@@ -45,14 +45,14 @@ The software's major functions, with the operational scenarios of Part I that sh
 
 #### Limitations
 
-- **Regulation:** the software handles students' personal data, so EU data protection law applies; and it must keep illegal content off the platform.
+- **Regulation:** the software handles students' personal data, so EU data protection law applies, although no requirement addresses it yet; and it must keep illegal content off the platform.
 - **Interfaces to other applications:** sign-in and enrolment status depend on UPorto's services, whose protocol for this application is not yet confirmed.
 - **Safety and security:** tasks happen in person, sometimes in a student's home, so whom a student meets matters; this is why only enrolled students take part and why reliability can be judged before committing.
 - **Criticality:** the application is not safety-critical: when it fails, students fall back on the channels they use today.
 
 ### Definitions
 
-The definitions and acronyms of [Part I](#part-i-stakeholder-requirements-specification-strs) apply. As there, *service availability* is the platform being up and usable when a student needs it, and *availability* alone is when a student is free to help.
+The definitions and acronyms of [Part I](#part-i-stakeholder-requirements-specification-strs) apply. As there, *service availability* is the platform being up and usable when a student needs it, and *availability* alone is when a student is free to give or receive help.
 
 ## References
 

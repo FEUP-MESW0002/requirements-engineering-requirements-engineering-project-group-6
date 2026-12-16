@@ -71,7 +71,7 @@ Two groups from the first stakeholder map are not stakeholders of the system. Th
 ### Business environment
 
 - **The university.** UPorto has many faculties, and its students include exchange students and students who enrol late. The interviews and Workshop 1 suggested that the need for help is greatest among renters and newcomers (`F-I12-06`, `F-I3-04`, `W-15`).
-- **Existing channels.** Students already arrange help through WhatsApp, which is free and where everyone is (`F-I12-05`, `F-I3-02`). A new platform competes with it for attention.
+- **Existing channels.** Students already arrange help through WhatsApp, a free channel where everyone already is (`F-I12-05`). A new platform competes with it for attention.
 - **Culture of favours.** Help is given as a favour or for reimbursement, not for a fee (`F-I12-01`, `F-I3-01`), and trust depends on knowing the person and on the risk of the task (`F-I12-04`).
 - **Laws and social responsibility.** Requests and offers must stay legal and appropriate (`G-008`). The platform handles students' personal data, so EU data protection law applies; no requirement addresses it yet.
 - **Technology base.** UPorto runs a single sign-on for its students, which the platform relies on to tell who is enrolled.
@@ -118,7 +118,7 @@ Every process is open only to students currently enrolled at UPorto (`REQ-STK-01
 
 The platform has one mode of operation. No peak, degraded or maintenance mode was elicited.
 
-A help request moves through these states: open, while it waits for offers; accepted, once the student seeking help accepts an offer, which closes it to other helpers; and completed, once the help was given (`REQ-SYS-010`). If the helper cancels an accepted request, it is open again (`REQ-SYS-020`).
+Each task has a status, set out in Part II (`REQ-SYS-010`): proposed, while no helper has been accepted; in progress, once a helper is accepted; and then completed or not completed, depending on whether the help was given as agreed. A task whose helper cancels goes back to waiting for a helper (`SCN-007`).
 
 ### System operational quality
 
