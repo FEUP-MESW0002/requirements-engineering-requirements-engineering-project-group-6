@@ -7,7 +7,7 @@
 
 ## Private references
 
-If a book is missing in a new worktree, run `python3 scripts/setup-books.py` from the repository root. See `docs/books/README.md` for first-time setup. Keep references and local links out of Git.
+New worktrees link the books automatically through the `post-checkout` hook in `.githooks/`. If a book is still missing, run `python3 scripts/setup-books.py` from the repository root. See `docs/books/README.md` for first-time setup. Keep references and local links out of Git.
 
 ### ISO/IEC/IEEE 29148:2018
 
