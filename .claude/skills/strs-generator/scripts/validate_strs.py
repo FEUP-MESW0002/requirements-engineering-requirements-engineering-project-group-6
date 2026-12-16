@@ -98,7 +98,7 @@ ITEM_HEADING_RE = re.compile(
     re.MULTILINE,
 )
 FIELD_LINE_RE = re.compile(
-    r"^-\s*\*\*([^*:]+?):?\*\*:?\s*(.*)$",
+    r"^-\s*\*\*([^*:]+?):?\*\*:?[ \t]*(.*)$",
     re.MULTILINE,
 )
 PLACEHOLDER_RE = re.compile(r"\{[A-Za-z0-9_ /|&.,:-]+\}")
@@ -283,8 +283,7 @@ def check_item_fields(item_id: str, kind: str, body: str) -> CheckResult:
                 f"{item_id}: invalid Priority value {fields['Priority']!r} "
                 "(want Critical/High/Medium/Low)"
             )
-        if not fields.get("Derives from"):
-            errors.append(f"{item_id}: missing '**Derives from:**' field")
+        # No 'Derives from' check: a REQ-STK need not derive from a goal (ADR 0002).
         if not fields.get("Source"):
             errors.append(f"{item_id}: missing '**Source:**' field")
         if "Kind" in fields and fields["Kind"].lower() not in VALID_REQ_KIND:

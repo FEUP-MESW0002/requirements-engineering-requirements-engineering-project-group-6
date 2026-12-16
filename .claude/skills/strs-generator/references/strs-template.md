@@ -107,7 +107,7 @@ Per ISO/IEC/IEEE 29148:2018 §9.4.11 (p. 62) — `Spec Section`: `StRS: Operatio
 
 - **Kind:** {Capability requirement | Constraint requirement}
 - **Priority:** {Critical | High | Medium | Low}
-- **Derives from:** {G-XXX}
+- **Derives from:** {G-XXX, or omit the line if no goal is the parent}
 - **Source:** {elicitation source IDs}
 - **Rationale:** {rationale}
 - **Acceptance Criteria:** {stakeholder validation conditions}
@@ -145,7 +145,7 @@ Per ISO/IEC/IEEE 29148:2018 §9.4.15 (p. 63) — `Spec Section`: `StRS: User req
 
 - **Kind:** {Capability requirement | Constraint requirement}
 - **Priority:** {Critical | High | Medium | Low}
-- **Derives from:** {G-XXX}
+- **Derives from:** {G-XXX, or omit the line if no goal is the parent}
 - **Source:** {elicitation source IDs}
 - **Rationale:** {rationale}
 - **Acceptance Criteria:** {stakeholder validation conditions}

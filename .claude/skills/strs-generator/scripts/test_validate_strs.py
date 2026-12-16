@@ -132,7 +132,7 @@ def build_valid_strs_from_template() -> str:
         "{stakeholder requirement statement in stakeholder terms}\n\n"
         "- **Kind:** {Capability requirement | Constraint requirement}\n"
         "- **Priority:** {Critical | High | Medium | Low}\n"
-        "- **Derives from:** {G-XXX}\n"
+        "- **Derives from:** {G-XXX, or omit the line if no goal is the parent}\n"
         "- **Source:** {elicitation source IDs}\n"
         "- **Rationale:** {rationale}\n"
         "- **Acceptance Criteria:** {stakeholder validation conditions}\n"
@@ -231,6 +231,18 @@ class TestValidateStrs(unittest.TestCase):
         errors, warnings = self._run_check(doc)
         self.assertEqual(errors, [])
         self.assertEqual(warnings, [])
+
+    def test_req_stk_without_derives_from_passes(self) -> None:
+        # ADR 0002: a stakeholder requirement need not sit under a goal.
+        doc = build_valid_strs_from_template()
+        self.assertIn("- **Derives from:** G-001\n", doc)
+        for label, replacement in (("absent", ""), ("empty", "- **Derives from:**\n")):
+            with self.subTest(label):
+                errors, warnings = self._run_check(
+                    doc.replace("- **Derives from:** G-001\n", replacement)
+                )
+                self.assertEqual(errors, [])
+                self.assertEqual(warnings, [])
 
     def test_software_phrasing_in_req_stk_warns(self) -> None:
         doc = build_valid_strs_from_template().replace(
