@@ -8,7 +8,7 @@
 
 This part specifies the software of the Local Service & Errand Helper Network: what it must do, and how well, so that the stakeholder requirements of [Part I](#part-i-stakeholder-requirements-specification-strs) are met. It is the basis for designing and verifying the software.
 
-There is no system requirements specification (SyRS): the platform is software only, containing essentially all the project's functionality, and the standard describes a system-level specification as what there would typically be when the software is part of a larger system [@iso29148, sec. 8.5.1, p. 56].
+There is no system requirements specification (SyRS): the standard notes one would typically state the interfaces between a larger system and its software [@iso29148, sec. 8.5.1, p. 56], but the platform is software only, so a SyRS would repeat this SRS.
 
 ### Scope
 
