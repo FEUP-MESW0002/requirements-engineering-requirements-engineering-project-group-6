@@ -113,12 +113,204 @@ def parent(item):
     return int(found.group(1)) if found else None
 
 
-def matrix(items):
+# Evidence is graded per cited ID on two axes ([ADR 0007](docs/adr/0007-evidence-graded-per-id-on-two-axes.md)):
+# (value, label in the matrix, meaning), strongest or most settled first. The matrix's legend is printed from these.
+ORIGINS = [("Real stakeholder", "real", "someone speaking as themselves, such as the FEUP student (generic)."),
+           ("Regulation", "regulation", "a law, whose authority is a stakeholder (ISO/IEC/IEEE 29148:2018 §5.2.2)."),
+           ("Standard", "standard", "a published standard or catalog the team chose to apply, such as OWASP ASVS."),
+           ("Role-played stakeholder", "role-played",
+            "a person playing a stakeholder they are not, as the fellow students in the elicitation workshop."),
+           ("AI-simulated stakeholder", "AI-simulated",
+            "a chatbot persona answering as a stakeholder, as in Interviews 1 to 3."),
+           ("Team", "team", "the team's own beliefs, analysis and decisions.")]
+CERTAINTIES = [("Confirmed", "confirmed", "checked with the people it came from, with a record of the check."),
+               ("Stated", "stated", "said but not checked."),
+               ("Open question", "open question", "raised but not answered."),
+               ("Assumption", "assumption", "taken as true without being said, such as a belief."),
+               ("Rejected", "rejected", "checked and found wrong.")]
+REAL, REGULATION, STANDARD, ROLE_PLAYED, AI_SIMULATED, TEAM = (o[0] for o in ORIGINS)
+CONFIRMED, STATED, OPEN_QUESTION, ASSUMPTION, REJECTED = (c[0] for c in CERTAINTIES)
+# The interviews whose findings are cited F-I<n>-…: I1–I3 were ChatGPT personas.
+SESSIONS = {"1": AI_SIMULATED, "2": AI_SIMULATED, "3": AI_SIMULATED}
+ELICITATION = "docs/11-requirements-elicitation"
+
+
+def strongest(grades):
+    """The strongest Origin, then the most settled Certainty within that Origin."""
+    order = [o[0] for o in ORIGINS], [c[0] for c in CERTAINTIES]
+    return min(grades, key=lambda g: (order[0].index(g[0]), order[1].index(g[1])))
+
+
+def workshop_fallback(cid):
+    """The grade of a workshop ID (R, W or Obs), or None if it isn't one.
+    shortcut: grades every R and W as role-played and stated without reading the wiki's workshop page, and an Obs as
+    role-played only when it gives a time or speaker; replace it with a lookup that reads the page (#286)."""
+    if re.fullmatch(r"R\d+|W-\d+|Obs(?: ~\d{1,2}:\d\d|, .+)", cid):
+        return ROLE_PLAYED, STATED
+    return (TEAM, STATED) if cid == "Obs" else None
+
+
+def finding_rows(root):
+    """Each finding's (ID, category, validation status) from the findings logs: the rows of a `| **F-…** |` table,
+    whose category is the cell's last bold text and whose status is the last cell, and the `### F-…` sections."""
+    for path in sorted((Path(root) / ELICITATION).rglob("05-synthesis.md")):
+        text = path.read_text()
+        for line in text.splitlines():
+            found = re.match(r"\| \*\*(F-I\d+-\d+)\*\*(.*)\|$", line)
+            if found:
+                cells = found[2].split("|")
+                yield found[1], re.findall(r"\*\*(.+?)\*\*", cells[0])[-1], cells[-1].strip()
+        parts = re.split(r"^### (F-I\d+-\d+)[ \t]*$", text, flags=re.M)
+        for fid, body in zip(parts[1::2], parts[2::2]):
+            fields = dict(re.findall(r"^#### (.+?)\n+(.*?)\s*(?=^#|\Z)", body, re.M | re.S))
+            yield fid, fields.get("Category", ""), fields.get("Validation status", "")
+
+
+def definitions(root, workshop=workshop_fallback):
+    """A lookup from each cited ID to its grade, (Origin, Certainty), or None if the ID is defined nowhere, and the
+    warnings about definitions missing metadata, which grade conservatively. Findings are graded from their log rows,
+    beliefs (`**B<n>.**` in the context document) as team assumptions, and workshop IDs by `workshop`."""
+    grades, warnings = {}, []
+    context = Path(root) / ELICITATION / "01-context.md"
+    for belief in re.findall(r"\*\*(B\d+)\.\*\*", context.read_text() if context.exists() else ""):
+        grades[belief] = TEAM, ASSUMPTION
+    for fid, category, validation in finding_rows(root):
+        sessions = re.match(r"F-I(\d+)-", fid)[1]
+        if all(s in SESSIONS for s in sessions):
+            origin = strongest((SESSIONS[s], STATED) for s in sessions)[0]
+        else:
+            origin = TEAM
+            warnings.append(f"{fid}: interview(s) {sessions} not in SESSIONS, so graded as {TEAM}")
+        status, _, cited = validation.partition("(")
+        status = status.strip().lower()
+        # shortcut: a confirmer is looked up as a workshop ID only; widen it if a finding is confirmed by another.
+        confirmers = [g for g in (workshop(c.strip()) for c in cited.rstrip(")").split(",")) if g]
+        if status == "rejected":
+            certainty = REJECTED
+        elif status == "confirmed" and confirmers:
+            origin, certainty = strongest(confirmers)[0], CONFIRMED
+        else:
+            certainty = STATED
+            if status != "open":
+                warnings.append(f"{fid}: validation status `{validation}` is not open, rejected, or confirmed "
+                                "citing what confirmed it, so graded as stated")
+        category = re.match(r"[^(]*", category)[0].strip()
+        if certainty != REJECTED and category in (OPEN_QUESTION, ASSUMPTION):
+            certainty = category
+        grades[fid] = origin, certainty
+    return (lambda cid: grades.get(cid) or workshop(cid)), warnings
+
+
+ARTEFACT = r"(?:G|SCN|REQ-(?:STK|SYS|QLT))-\d+"
+# One ID at the start of a Source line: an issue (`#12`, `#12 REQ-STK-001`, `G-001 (#54)`) or an elicitation ID.
+CITED = re.compile(rf"\s*(?:#(\d+)(?:\s+{ARTEFACT})?|({ARTEFACT})(?:\s*\(#(\d+)\))?"
+                   r"|(F-I\d+-\d+|W-\d+|R\d+|B\d+|Obs(?: ~\d{1,2}:\d\d)?))\s*(?:,|and\b)?")
+# Source lines graded as a whole, by how they start (docs/agents/issue-tracker.md).
+WHOLE = [(re.compile(r"Team analysis\b"), (TEAM, ASSUMPTION)), (re.compile(r"Standard:"), (STANDARD, STATED)),
+         (re.compile(r"GDPR\b|Regulation \(EU\)|Lei\b"), (REGULATION, STATED))]
+
+
+def source(item):
+    return sections(item["body"]).get("References" if type_label(item) == "type:scenario" else "Source", "")
+
+
+def citations(text):
+    """A Source's citations: the elicitation IDs (or `Team analysis`, `Standard: …`, a regulation) each line starts
+    with, the issues it cites (numbers or IDs), and whether it has a `Team decision` line. Text after the leading
+    IDs, such as `(open question)` or a finding's belief tags, is ignored."""
+    cited, issues, value = [], [], False
+    for line in text.splitlines():
+        line = re.sub(r"^\s*[-*]\s*", "", line)
+        if "Team decision" in line:
+            value = True
+            continue
+        whole = next((grade for pattern, grade in WHOLE if pattern.match(line)), None)
+        if whole:
+            cited.append((line.split(":")[0], whole))
+            continue
+        line = re.sub(r"^[A-Z][A-Za-z ]*:", "", line)  # a label such as `Source:` or `Goal:`
+        while found := CITED.match(line):
+            if not found[0].strip():
+                break
+            issues += [x for x in (found[1], found[2], found[3]) if x]
+            cited += [(found[4], None)] if found[4] else []
+            line = line[found.end():]
+    return cited, issues, value
+
+
+def evidence(items, lookup):
+    """Each item's Evidence, by issue number, as (Origin, Certainty, whether a Team decision set a value), and the
+    warnings about it. Each cited ID is graded by `lookup` (see `definitions`); an item citing none, and only its
+    parents, takes the strongest parent's grade; one citing nothing is a team assumption.
+    Raises ValueError listing every cited ID defined nowhere."""
+    by_number = {i["number"]: i for i in items}
+    by_id = {item_id(i): i["number"] for i in items}
+    found, warnings, undefined = {}, [], []
+
+    def grade(item):
+        n = item["number"]
+        if n in found:
+            return found[n]
+        found[n] = (TEAM, ASSUMPTION, False)  # also ends a cycle of parents
+        cited, issues, value = citations(source(item))
+        grades = []
+        for cid, whole in cited:
+            g = whole or lookup(cid)
+            if g is None:
+                undefined.append(f"#{n} {item_id(item)} cites {cid}")
+                continue
+            if g[1] == REJECTED:
+                warnings.append(f"#{n} {item_id(item)} cites rejected {cid}")
+            if cid == "Obs":
+                warnings.append(f"#{n} {item_id(item)} cites an Obs with no time or speaker, so graded as {TEAM}")
+            grades.append(g)
+        parents = set(map(int, re.findall(r"#(\d+)", sections(item["body"]).get(TRACE.get(type_label(item),
+                                                                                           ("",))[0], ""))))
+        cites = {int(x) if x.isdigit() else by_id.get(x) for x in issues}
+        if not grades and cites and cites <= parents:
+            grades = [grade(by_number[p])[:2] for p in cites if p in by_number]
+        found[n] = (*strongest(grades or [(TEAM, ASSUMPTION)]), value)
+        return found[n]
+
+    for i in items:
+        grade(i)
+    if undefined:
+        raise ValueError("Source cites an ID defined nowhere: " + "; ".join(undefined))
+    warnings += [f"#{i['number']} {item_id(i)} is {found[i['number']][0]} evidence with no Rationale"
+                 for i in items if found[i["number"]][0] in (TEAM, STANDARD)
+                 and type_label(i) != "type:scenario" and not sections(i["body"]).get("Rationale")]
+    return found, warnings
+
+
+def evidence_text(grade):
+    """A grade as the matrix shows it, such as `role-played, stated; value: team`."""
+    labels = {value: label for value, label, _ in ORIGINS + CERTAINTIES}
+    return f"{labels[grade[0]]}, {labels[grade[1]]}" + ("; value: team" if grade[2] else "")
+
+
+def legend():
+    """The matrix's legend, printed from the tables the grader uses."""
+    def values(table):
+        return [f"- **{label}** ({value}): {meaning}" for value, label, meaning in table]
+    return "\n".join([
+        "Each item's **Evidence** is written `ID: origin, certainty`, graded from where each ID its Source cites is "
+        "defined ([ADR 0007]"
+        f"({REPOSITORY}/blob/main/docs/adr/0007-evidence-graded-per-id-on-two-axes.md)): the strongest origin among "
+        "them, then the most settled certainty within that origin. An item citing only its parents takes the "
+        "strongest parent's evidence.", "", "**Origin**, who a cited statement comes from, strongest first:", "",
+        *values(ORIGINS), "", "**Certainty**, how settled it is, most settled first:", "", *values(CERTAINTIES), "",
+        "`value: team` marks a Source with a Team decision: the evidence covers the need, but the team chose the "
+        "value."])
+
+
+def matrix(items, lookup=workshop_fallback):
     """The traceability matrix: each Goal (and the goal it refines), its scenarios and stakeholder requirements, and the
-    system and quality requirements under each of those, as a table whose IDs link to the items. Rejected items are
-    left out; items whose parent isn't in the report go in the last rows, under `—`."""
+    system and quality requirements under each of those, as a table whose IDs link to the items, with the Evidence of
+    the items new in each row (graded by `evidence` with `lookup`), then its legend. Rejected items are left out;
+    items whose parent isn't in the report go in the last rows, under `—`."""
     items = sorted((i for i in items if status(i) != "rejected"), key=lambda i: (item_id(i), i["number"]))
     kinds = {i["number"]: type_label(i) for i in items}
+    grades = evidence(items, lookup)[0]
     software = ("type:req-system", "type:req-quality")
     children, refines = {}, {}
     for i in items:
@@ -132,24 +324,32 @@ def matrix(items):
     def links(group, *types):
         return ", ".join(f"[{item_id(i)}](#{anchor(i)})" for i in group if type_label(i) in types)
 
-    def table_rows(goal_cell, under):
+    def table_rows(goal, goal_cell, under):
         """One row per stakeholder requirement in `under`, then one for its software requirements without one;
         the goal and its scenarios fill only the first row."""
-        cells = [[links([i], "type:req-stakeholder"), links(children.get(i["number"], []), *software)]
-                 for i in under if type_label(i) == "type:req-stakeholder"]
-        unplaced = links(under, *software)
-        cells += [["—", unplaced]] if unplaced else []
-        first = [goal_cell, links(under, "type:scenario")]
-        return [f"| {' | '.join((first if n == 0 else ['', '']) + c)} |" for n, c in enumerate(cells or [["", ""]])]
+        groups = [([i], [c for c in children.get(i["number"], []) if type_label(c) in software])
+                  for i in under if type_label(i) == "type:req-stakeholder"]
+        unplaced = [i for i in under if type_label(i) in software]
+        groups += [([], unplaced)] if unplaced else []
+        scenarios = [i for i in under if type_label(i) == "type:scenario"]
+        out = []
+        for n, (stakeholder, below) in enumerate(groups or [([], [])]):
+            shown = (goal + scenarios if n == 0 else []) + stakeholder + below
+            cells = [goal_cell, links(scenarios, "type:scenario")] if n == 0 else ["", ""]
+            cells += [links(stakeholder, "type:req-stakeholder") or ("—" if below else ""), links(below, *software),
+                      "; ".join(f"{item_id(i)}: {evidence_text(grades[i['number']])}" for i in shown)]
+            out.append(f"| {' | '.join(cells)} |")
+        return out
 
-    out = ["| Goal | Scenarios | Stakeholder requirement | System and quality requirements |", "|---|---|---|---|"]
+    out = ["| Goal | Scenarios | Stakeholder requirement | System and quality requirements | Evidence |",
+           "|---|---|---|---|---|"]
     for g in (i for i in items if type_label(i) == "type:goal"):
         above = refines.get(g["number"])
-        out += table_rows(links([g], "type:goal") + (f", refines {links([above], 'type:goal')}" if above else ""),
-                    children.get(g["number"], []))
+        out += table_rows([g], links([g], "type:goal") + (f", refines {links([above], 'type:goal')}" if above else ""),
+                          children.get(g["number"], []))
     if None in children:
-        out += table_rows("—", children[None])
-    return "\n".join(out)
+        out += table_rows([], "—", children[None])
+    return "\n".join(out) + "\n\n" + legend()
 
 
 OWNER, PROJECT, LIMIT = "FEUP-MESW0002", "24", "1000"
@@ -210,8 +410,15 @@ def main(directory):
     text = path.read_text()
     if text.count(MATRIX) != 1:
         sys.exit(f"{path}: needs one `{MATRIX}` line")
-    text = text.replace(MATRIX, matrix(items))
     root = Path(__file__).resolve().parent.parent
+    lookup, warnings = definitions(root)
+    try:
+        warnings += evidence([i for i in items if status(i) != "rejected"], lookup)[1]
+    except ValueError as error:
+        sys.exit(f"Evidence: {error}")
+    for warning in warnings:
+        print(f"warning: {warning}", file=sys.stderr)
+    text = text.replace(MATRIX, matrix(items, lookup))
     transcripts = sorted((root / INTERVIEWS).glob("*/03-transcript.md"))
     try:
         text = records(text, transcripts, root)
