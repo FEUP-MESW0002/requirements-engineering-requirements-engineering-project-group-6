@@ -45,6 +45,13 @@ def setup(source):
     for item, dest in pending:
         dest.symlink_to(item, target_is_directory=item.is_dir())
     git("config", "--local", "books.directory", str(library))
+    # Run this script in each new worktree, unless that would disable other hooks.
+    hooks_path = git("config", "--get", "--default", "", "core.hooksPath")
+    hooks = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir")) / "hooks"
+    if not hooks_path and all(p.name.endswith(".sample") for p in hooks.glob("*")):
+        git("config", "--local", "core.hooksPath", ".githooks")
+    elif hooks_path != ".githooks":
+        print("Run this script in each new worktree. See docs/books/README.md")
     print(f"{len(entries)} references available, {len(pending)} new links")
 
 

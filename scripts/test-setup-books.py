@@ -11,7 +11,7 @@ script = Path(__file__).resolve().with_name("setup-books.py")
 def run(directory, *args, success=True):
     result = subprocess.run(args, cwd=directory, text=True, capture_output=True)
     assert (result.returncode == 0) == success, result
-    return result.stdout.strip()
+    return (result.stdout + result.stderr).strip()
 
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -21,11 +21,19 @@ with tempfile.TemporaryDirectory() as tmp:
     repo = root / "repo"
     other = root / "other"
     run(root, "git", "init", "-q", repo)
-    shutil.copy(script.parent.parent / ".gitignore", repo)
-    run(repo, "git", "add", ".gitignore")
+    source = script.parent.parent
+    shutil.copy(source / ".gitignore", repo)
+    shutil.copytree(source / ".githooks", repo / ".githooks")
+    (repo / "scripts").mkdir()
+    shutil.copy(script, repo / "scripts")
+    run(repo, "git", "add", ".")
     run(repo, "git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
         "commit", "-qm", "fixture")
     run(repo, "git", "worktree", "add", "--detach", other)
+    unset = root / "unset"
+    run(repo, "git", "config", "core.hooksPath", ".githooks")
+    assert "hint" in run(repo, "git", "worktree", "add", "--detach", unset)
+    run(repo, "git", "config", "--unset", "core.hooksPath")
     setup = [sys.executable, script]
     run(repo, *setup, success=False)
     run(repo, *setup, library, success=False)
@@ -41,6 +49,12 @@ with tempfile.TemporaryDirectory() as tmp:
         assert (books / "book one.pdf").read_text() == "sample"
         assert (books / "chapters").is_symlink()
         assert not run(checkout, "git", "status", "--porcelain")
+    assert run(repo, "git", "config", "core.hooksPath") == ".githooks"
+    fresh = root / "fresh"
+    run(repo, "git", "worktree", "add", "--detach", fresh)
+    assert (fresh / "docs/books/book one.pdf").is_symlink()
+    # A later checkout must not rerun setup or fail.
+    run(fresh, "git", "checkout", "-q", "--detach", "HEAD")
     (library / "addition").touch()
     (library / "conflict").touch()
     (books / "conflict").write_text("keep")

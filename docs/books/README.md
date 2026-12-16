@@ -12,13 +12,21 @@ python3 scripts/setup-books.py "/path/to/synced/books"
 
 The script saves the absolute path in the clone's local Git setting `books.directory`, shared by its worktrees. It links each top-level file and directory into `docs/books/`, skipping hidden entries and the library's own README. Only this README belongs in Git.
 
+The script also sets the clone's `core.hooksPath` to `.githooks`. It skips this step if `core.hooksPath` is already set or `.git/hooks` holds an active hook. The setting would disable those hooks. In that case, call `.githooks/post-checkout` from your own hook, or run setup by hand in each new worktree.
+
 ## New worktrees and updates
+
+The committed `post-checkout` hook runs setup when `git worktree add` creates a worktree. Where `books.directory` is unset, the hook prints a one-line hint and the worktree is still created. Run setup by hand in these cases:
+
+- an existing worktree, or one of a branch without `.githooks/`
+- a new top-level entry in the library
+- a clone set up before the hook existed, to enable the hook
 
 ```sh
 python3 scripts/setup-books.py
 ```
 
-Run this once in each new worktree and again when the team adds a top-level entry. Edits inside linked folders appear as the sync client updates them. Treat linked files as shared originals. To disconnect a worktree, remove only its symbolic links. If a name conflicts, check the existing file or link before moving it aside and rerunning setup.
+Edits inside linked folders appear as the sync client updates them. Treat linked files as shared originals. To disconnect a worktree, remove only its symbolic links. If a name conflicts, check the existing file or link before moving it aside and rerunning setup.
 
 ## Lookups
 
