@@ -1,6 +1,7 @@
 # Builds the report PDF and its wiki pages with scripts/build-report.sh, and lists both under the run's Artifacts.
 # A failed build fails the run. Pull requests only build; every run on main then publishes the Report-* pages
 # to the wiki with scripts/publish-wiki.sh, which never touches a page without the Report- prefix.
+# A pushed delivery-* tag attaches the PDF to a GitHub release of that tag.
 name: Report
 
 on:
@@ -8,6 +9,7 @@ on:
   # A pull request can restore only its own caches and main's, so main's run keeps the TeX cache for all of them.
   push:
     branches: [main]
+    tags: ["delivery-*"]
   # Issue edits trigger no push, so a nightly run picks them up.
   schedule:
     - cron: "17 4 * * *"
@@ -107,3 +109,32 @@ jobs:
           git -C wiki config user.name "github-actions[bot]"
           git -C wiki config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           scripts/publish-wiki.sh built wiki
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/delivery-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # creates the release and uploads the PDF
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      # git describe picks one tag when several name the commit, so the title page may show another one.
+      - name: Check that the title page shows the tag
+        run: |
+          if [ "$VERSION" != "$TAG" ]; then
+            echo "::error::The PDF is version $VERSION, not $TAG. Push $TAG to a commit with no other tag."
+            exit 1
+          fi
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.version }}.pdf
+      # A re-run finds the release and replaces the PDF.
+      - name: Attach the PDF to the release
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes
+          gh release upload "$TAG" "$TAG.pdf" --clobber
