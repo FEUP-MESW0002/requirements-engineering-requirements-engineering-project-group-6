@@ -15,8 +15,6 @@ After this introduction, the report has four parts:
 - [Part II, the Software Requirements Specification (SRS)](#part-ii-software-requirements-specification-srs), gives the software's view of the solution: the system and quality requirements derived from the stakeholder requirements, in the outline of the standard's example SRS [@iso29148, fig. 8, p. 56].
 - The [appendices](#appendices) hold the traceability matrix, which links each goal to its scenarios and requirements, and the records of the three interviews.
 
-There is no system requirements specification (SyRS). The standard notes that when the software is part of a larger system, there would typically be a requirement specification stating the interfaces between the system and its software [@iso29148, sec. 8.5.1, p. 56]. The platform is software only, so a SyRS would repeat the SRS.
-
 ## How this report is built
 
 Each goal, requirement and scenario has one home: its GitHub issue. Parts I and II and the traceability matrix are generated from the issues on every build, so they show each item's statement, criteria, rationale, source and status as they stood when the report was built. Every item that hasn't been rejected is included, so some items are still proposed or in validation. The prose sections are written by hand in the repository's `report/` folder, which builds both this PDF and the report's pages on the project wiki.
