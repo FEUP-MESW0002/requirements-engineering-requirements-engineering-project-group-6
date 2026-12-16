@@ -95,6 +95,19 @@ class TestValidateSrs(unittest.TestCase):
             f"Expected Service availability error, got: {errors}",
         )
 
+    def test_empty_priority_line_does_not_swallow_next_field(self) -> None:
+        doc = build_valid_srs_from_template().replace(
+            "- **Priority:** High\n- **Dependencies:** None\n",
+            "- **Dependencies:** None\n- **Priority:**\n",
+            1,
+        )
+        errors, _ = self._run_check(doc)
+        self.assertIn("FR-001: missing '**Priority:**' field", errors)
+        self.assertFalse(
+            any("Verification Method" in e for e in errors),
+            f"Expected no Verification Method error, got: {errors}",
+        )
+
     def _replace_section_3_8(self, replacement: str) -> str:
         return re.sub(
             r"### 3\.8 Software System Attributes.*?(?=### 3\.9)",

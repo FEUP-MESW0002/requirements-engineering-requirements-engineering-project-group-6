@@ -91,7 +91,7 @@ BARE_AVAILABILITY_RE = _attribute_label_re("Availability")
 
 REQ_ID_RE = re.compile(r"^####\s*(FR|NFR|UR|PR|DBR|INT)-(\d+)\b.*$", re.MULTILINE)
 FIELD_LINE_RE = re.compile(
-    r"^-\s*\*\*(Priority|Verification Method):?\*\*:?\s*(.+)$", re.MULTILINE
+    r"^-\s*\*\*(Priority|Verification Method):?\*\*:?[ \t]*(.+)$", re.MULTILINE
 )
 VALID_PRIORITY = {"high", "medium", "low"}
 VALID_VERIFICATION = {"inspection", "analysis", "demonstration", "test"}
