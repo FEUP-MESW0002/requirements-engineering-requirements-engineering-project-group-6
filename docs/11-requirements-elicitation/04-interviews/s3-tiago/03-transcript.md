@@ -16,7 +16,7 @@ The choice to use an AI Bot to conduct the interview was due to the fact that we
 
 ## Transcript
 
-Interview ID **I3**. Messages are cited elsewhere as I3-<n>, e.g. [I3-28].
+Interview ID **I3**. Messages are cited elsewhere as I3-&lt;n&gt;, e.g. [I3-28].
 
 **[1] Interviewer:** Hi Tiago, thanks for your time. We're a Requirements Engineering group trying to understand how FEUP students manage everyday life outside classes. There are no right answers and we're not selling anything. Is it OK if my colleague takes notes while we talk?
 

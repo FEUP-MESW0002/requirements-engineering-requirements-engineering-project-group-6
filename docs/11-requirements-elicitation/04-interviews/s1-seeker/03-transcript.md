@@ -4,7 +4,7 @@ Simulated stakeholder, set up with [the setup prompt](01-setup-prompt.md) and in
 
 ## Transcript
 
-Interview ID **I1**. Messages are cited elsewhere as I1-M<n>, e.g. I1-M13.
+Interview ID **I1**. Messages are cited elsewhere as I1-M&lt;n&gt;, e.g. I1-M13.
 
 **M1 - Persona:** I'm a university student living in a shared apartment near campus, and between classes, assignments and my internship, I don't always have time to handle everything myself. Usually, I ask friends or post in WhatsApp groups when I need help, but it can be unreliable.
 

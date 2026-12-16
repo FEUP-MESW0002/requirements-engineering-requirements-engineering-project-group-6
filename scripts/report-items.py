@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Fill the report's StRS and SRS sections with the Goals, requirements and scenarios from the GitHub issues,
-and the appendix with their traceability matrix.
+and the appendix with their traceability matrix and the interview records.
 
 Usage: scripts/report-items.py <dir>
 Rewrites <dir>/3-StRS.md and <dir>/4-SRS.md (a copy of report/), replacing each `<!-- items: <option> -->`
 marker with the open issues whose Project 24 `Spec Section` is that option, and the `<!-- traceability matrix -->`
-line in <dir>/5-Appendices.md with the matrix. Needs `gh` with a token that can
+line in <dir>/5-Appendices.md with the matrix, and its `<!-- interview records -->` line with the records from
+docs/11-requirements-elicitation/04-interviews/. Needs `gh` with a token that can
 read the repository's issues and the organization's project (scopes `repo`, `read:org` and `read:project`).
 """
 import json
+import posixpath
 from pathlib import Path
 import re
 import subprocess
@@ -30,6 +32,10 @@ TRACE = {"type:scenario": ("Goal satisfied", "type:goal"), "type:req-stakeholder
          "type:req-system": ("Derives from", "type:req-stakeholder"),
          "type:req-quality": ("Derives from", "type:req-stakeholder")}
 MATRIX = "<!-- traceability matrix -->"
+RECORDS = "<!-- interview records -->"
+# The interview records, each folder's `03-transcript.md`, in folder order (I1, I2, I3).
+INTERVIEWS = "docs/11-requirements-elicitation/04-interviews"
+REPOSITORY = "https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6"
 REQUIREMENT = [("Statement", "Statement"), ("Acceptance Criteria", "Acceptance criteria"),
                ("Rationale", "Rationale"), ("Source", "Source")]
 
@@ -151,6 +157,24 @@ TYPES = {"type:goal", "type:req-stakeholder", "type:scenario", "type:req-system"
 FILES = {"3-StRS.md": "StRS:", "4-SRS.md": "SRS:"}
 
 
+def records(text, paths, root):
+    """Replace the `<!-- interview records -->` line with each interview record in `paths`, in order,
+    its headings two levels down so each record sits under the appendix's `## Interview records`, and its
+    links to other files in the repository (`root`) made into links to them on GitHub."""
+    if text.count(RECORDS) != 1:
+        raise ValueError(f"needs one `{RECORDS}` line")
+    parts = []
+    for p in paths:
+        folder = Path(p).parent.relative_to(root).as_posix()
+        # shortcut: also shifts a `#` line inside a code block; the records have none, so parse the Markdown if one gets one.
+        record = re.sub(r"^#", "###", Path(p).read_text(), flags=re.M)
+        # A target with no scheme and not starting with `#` is a file path relative to the record.
+        record = re.sub(r"\]\((?![a-z][a-z0-9+.-]*:|#)([^)\s]+)\)",
+                        lambda m: f"]({REPOSITORY}/blob/main/{posixpath.normpath(f'{folder}/{m[1]}')})", record)
+        parts.append(record.strip())
+    return text.replace(RECORDS, "\n\n".join(parts))
+
+
 def gh(*args):
     return json.loads(subprocess.run(["gh", *args], check=True, stdout=subprocess.PIPE, text=True).stdout)
 
@@ -186,7 +210,14 @@ def main(directory):
     text = path.read_text()
     if text.count(MATRIX) != 1:
         sys.exit(f"{path}: needs one `{MATRIX}` line")
-    path.write_text(text.replace(MATRIX, matrix(items)))
+    text = text.replace(MATRIX, matrix(items))
+    root = Path(__file__).resolve().parent.parent
+    transcripts = sorted((root / INTERVIEWS).glob("*/03-transcript.md"))
+    try:
+        text = records(text, transcripts, root)
+    except ValueError as error:
+        sys.exit(f"{path}: {error}")
+    path.write_text(text)
 
 
 if __name__ == "__main__":
