@@ -18,6 +18,8 @@ All findings below come from one simulated interview ([transcript](03-transcript
 
 To tell a constraint from a need, ask whether the stakeholder is trying to get rid of it. If yes, it's a need. If no, and it just limits what will work, it's a constraint.
 
+Each finding also has a validation status: `confirmed`, `rejected` or `open`, as defined in the [synthesis across interviews](../../05-synthesis.md#findings-log). Every finding below is `open`.
+
 No finding below is a requested solution or a conflict. Tiago never asked for a fix (the plan forbade mentioning one), and he never contradicted himself.
 
 ### F-I3-01
@@ -29,6 +31,10 @@ The help Tiago gives inside his circle is unpaid: as he put it, "you kind of pas
 #### Category
 
 Open question (B3, B4, B5)
+
+#### Validation status
+
+open
 
 #### Persona
 
@@ -56,6 +62,10 @@ Constraint (B2, B4)
 
 Nobody is complaining about going through people they know. It's simply how students behave today, and we can't make them stop. They did post: Diogo in the year's WhatsApp group [I3-20], and Tiago in the off-topic channel of his team's Discord, where the two replies didn't fit and the post got buried [I3-22]. The room came through a friend of a friend [I3-20]. When asked about the last thing he arranged with someone he didn't know, Tiago described a sale, where he was the one offering [I3-34]. Our idea has to live with this: it can't count on strangers answering open requests for practical help.
 
+#### Validation status
+
+open
+
 #### Persona
 
 Tiago Moreira, generic FEUP student (stakeholder 3, simulated). The housing story is about his friend Diogo and was told secondhand.
@@ -80,6 +90,10 @@ Tiago's own costly problems were FEUP bureaucracy and seeing information in time
 
 Need, outside the current scope of our idea (evidence on B1)
 
+#### Validation status
+
+open
+
 #### Persona
 
 Tiago Moreira, generic FEUP student (stakeholder 3, simulated)
@@ -103,6 +117,10 @@ How much practical help a student needs seems to depend on where they live. For 
 #### Category
 
 Open question (B1)
+
+#### Validation status
+
+open
 
 #### Persona
 
@@ -129,6 +147,10 @@ The one arrangement with someone he didn't know (selling books on the L.EIC Disc
 Constraint (B4)
 
 This isn't a problem we're asked to fix. It's a limit: if each exchange is worth around €15, the hassle of arranging it with someone you don't know may stop people from bothering.
+
+#### Validation status
+
+open
 
 #### Persona
 
