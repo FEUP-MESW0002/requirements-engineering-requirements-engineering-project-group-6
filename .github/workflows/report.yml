@@ -65,6 +65,11 @@ jobs:
       - name: Restore lualatex from the cache
         if: steps.tex.outputs.cache-hit == 'true'
         run: sudo tar -xf tex.tar -C / && sudo ldconfig && fc-cache
+      # The workshop IDs (R, W and Obs) are graded from the wiki's workshop page.
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: build/wiki-source
       - name: Test the report scripts
         run: python3 scripts/test-report-items.py
       - id: build
@@ -73,6 +78,7 @@ jobs:
           # Reads the issues and Project 24 for Part I and Part II. GITHUB_TOKEN can't read an organization's
           # project, so this is a token with the `repo`, `read:org` and `read:project` scopes, stored as a repository secret.
           GH_TOKEN: ${{ secrets.REPORT_TOKEN }}
+          REPORT_WIKI: build/wiki-source
         run: |
           scripts/build-report.sh
           echo "version=$(git describe --tags --always --dirty)" >> "$GITHUB_OUTPUT"

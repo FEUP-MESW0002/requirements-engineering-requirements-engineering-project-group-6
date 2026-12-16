@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Build the report from report/: the PDF, and one GitHub wiki page per section file.
 # Usage: scripts/build-report.sh [output-dir]   (default: build/report)
+# The workshop IDs are graded from the wiki: set REPORT_WIKI to a clone of the repository's wiki, or the script
+# clones it into <output-dir>/wiki-source.
 # Writes <output-dir>/<git describe>.pdf and <output-dir>/wiki/Report-*.md, with Report-0-Contents linking the others,
 # and the figures in <output-dir>/wiki/Report-figures/.
 # Part I and Part II get their items from the GitHub issues and Project 24 (scripts/report-items.py), so `gh`
@@ -17,7 +19,13 @@ case "$out/" in "$root/report/"*) echo "The output directory can't be inside rep
 src="$out/src"
 rm -rf "$src"
 cp -R "$root/report" "$src"
-python3 "$root/scripts/report-items.py" "$src"
+wiki_source="${REPORT_WIKI:-}"
+if [ -z "$wiki_source" ]; then
+  wiki_source="$out/wiki-source"
+  rm -rf "$wiki_source"
+  git clone --quiet "$(git -C "$root" remote get-url origin | sed 's/\.git$//').wiki.git" "$wiki_source"
+fi
+python3 "$root/scripts/report-items.py" "$src" "$wiki_source"
 
 # The section files, in the order report/pandoc.yaml lists them.
 sections=()
