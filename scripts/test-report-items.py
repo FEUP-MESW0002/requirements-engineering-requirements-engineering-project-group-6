@@ -14,6 +14,10 @@ spec.loader.exec_module(report_items)
 fill = report_items.fill
 matrix = report_items.matrix
 records = report_items.records
+definitions = report_items.definitions
+evidence = report_items.evidence
+
+AI, ROLE, REAL, TEAM = "AI-simulated stakeholder", "Role-played stakeholder", "Real stakeholder", "Team"
 
 OPTIONS = ["StRS: Mission, goals & objectives", "StRS: Operational scenarios", "SRS: Functions"]
 SECTION = """# Part I
@@ -119,13 +123,15 @@ class Fill(unittest.TestCase):
         self.assertEqual(fill(SECTION, items, OPTIONS), fill(SECTION, items[::-1], OPTIONS))
 
 
-def traced(number, iid, link=None, status="in-validation", refined_by=""):
+def traced(number, iid, link=None, status="in-validation", refined_by="", source="", rationale=""):
     """An item titled `<iid>: T` (anchor `<iid lowercased>--t`) whose trace field points at issue `link`."""
     kind = {"G": "goal", "SCN": "scenario", "REQ-STK": "req-stakeholder", "REQ-SYS": "req-system",
             "REQ-QLT": "req-quality"}[iid.rsplit("-", 1)[0]]
     field = "Goal satisfied" if kind == "scenario" else "Derives from"
     body = f"### ID\n\n{iid}\n\n### {field}\n\n{f'#{link} X' if link else '_No response_'}\n\n"
-    body += f"### Refined by\n\n{refined_by or '_No response_'}\n"
+    body += f"### Refined by\n\n{refined_by or '_No response_'}\n\n"
+    body += f"### {'References' if kind == 'scenario' else 'Source'}\n\n{source or '_No response_'}\n\n"
+    body += f"### Rationale\n\n{rationale or '_No response_'}\n"
     return {"number": number, "url": f"https://example.org/issues/{number}", "title": f"{iid}: T",
             "labels": [f"type:{kind}", f"status:{status}"], "spec_section": "x", "body": body}
 
@@ -138,24 +144,31 @@ class Matrix(unittest.TestCase):
     def test_goal_traces_to_scenario_stakeholder_and_software_requirements(self):
         out = matrix([traced(1, "G-003"), traced(2, "SCN-001", 1), traced(3, "REQ-STK-001", 1),
                       traced(4, "REQ-SYS-001", 3), traced(5, "REQ-QLT-002", 3)])
-        self.assertIn("| Goal | Scenarios | Stakeholder requirement | System and quality requirements |", out)
+        self.assertIn("| Goal | Scenarios | Stakeholder requirement | System and quality requirements | Evidence |",
+                      out)
         self.assertEqual(rows(out), ["| [G-003](#g-003--t) | [SCN-001](#scn-001--t) | [REQ-STK-001](#req-stk-001--t) "
-                                     "| [REQ-QLT-002](#req-qlt-002--t), [REQ-SYS-001](#req-sys-001--t) |"])
+                                     "| [REQ-QLT-002](#req-qlt-002--t), [REQ-SYS-001](#req-sys-001--t) "
+                                     "| G-003: team, assumption; SCN-001: team, assumption; "
+                                     "REQ-STK-001: team, assumption; REQ-QLT-002: team, assumption; "
+                                     "REQ-SYS-001: team, assumption |"])
 
     def test_each_stakeholder_requirement_gets_a_row_sorted_by_id_and_the_goal_shows_once(self):
         out = matrix([traced(1, "G-003"), traced(2, "SCN-001", 1), traced(3, "REQ-STK-002", 1),
                       traced(4, "REQ-STK-001", 1), traced(5, "REQ-SYS-001", 3), traced(6, "G-001")])
         self.assertEqual(rows(out), [
-            "| [G-001](#g-001--t) |  |  |  |",
-            "| [G-003](#g-003--t) | [SCN-001](#scn-001--t) | [REQ-STK-001](#req-stk-001--t) |  |",
-            "|  |  | [REQ-STK-002](#req-stk-002--t) | [REQ-SYS-001](#req-sys-001--t) |"])
+            "| [G-001](#g-001--t) |  |  |  | G-001: team, assumption |",
+            "| [G-003](#g-003--t) | [SCN-001](#scn-001--t) | [REQ-STK-001](#req-stk-001--t) |  "
+            "| G-003: team, assumption; SCN-001: team, assumption; REQ-STK-001: team, assumption |",
+            "|  |  | [REQ-STK-002](#req-stk-002--t) | [REQ-SYS-001](#req-sys-001--t) "
+            "| REQ-STK-002: team, assumption; REQ-SYS-001: team, assumption |"])
 
     def test_a_sub_goal_names_the_goal_it_refines(self):
         out = matrix([traced(1, "G-001", refined_by="- #2 G-003: T (under it: #3 REQ-STK-001)\n- Some note"),
                       traced(2, "G-003"), traced(3, "REQ-STK-001", 2)])
         self.assertEqual(rows(out), [
-            "| [G-001](#g-001--t) |  |  |  |",
-            "| [G-003](#g-003--t), refines [G-001](#g-001--t) |  | [REQ-STK-001](#req-stk-001--t) |  |"])
+            "| [G-001](#g-001--t) |  |  |  | G-001: team, assumption |",
+            "| [G-003](#g-003--t), refines [G-001](#g-001--t) |  | [REQ-STK-001](#req-stk-001--t) |  "
+            "| G-003: team, assumption; REQ-STK-001: team, assumption |"])
 
     def test_rejected_items_are_left_out_and_items_whose_parent_is_missing_go_last(self):
         out = matrix([traced(1, "G-001", status="rejected"), traced(2, "REQ-STK-001", 1, status="rejected"),
@@ -164,9 +177,23 @@ class Matrix(unittest.TestCase):
         self.assertNotIn("G-001", out)
         self.assertNotIn("REQ-STK-001", out)
         self.assertEqual(rows(out), [
-            "| [G-002](#g-002--t) |  |  |  |",
-            "| — | [SCN-001](#scn-001--t) | [REQ-STK-002](#req-stk-002--t) |  |",
-            "|  |  | — | [REQ-SYS-001](#req-sys-001--t) |"])
+            "| [G-002](#g-002--t) |  |  |  | G-002: team, assumption |",
+            "| — | [SCN-001](#scn-001--t) | [REQ-STK-002](#req-stk-002--t) |  "
+            "| SCN-001: team, assumption; REQ-STK-002: team, assumption |",
+            "|  |  | — | [REQ-SYS-001](#req-sys-001--t) | REQ-SYS-001: team, assumption |"])
+
+    def test_evidence_is_graded_from_the_cited_ids(self):
+        out = matrix([traced(1, "G-001", source="- W-08: Priority (R9)\n- Team decision, 4 Dec 2026: half")],
+                     lookup)
+        self.assertEqual(rows(out), ["| [G-001](#g-001--t) |  |  |  | G-001: role-played, stated; value: team |"])
+
+    def test_a_legend_under_the_matrix_defines_every_value_of_both_axes(self):
+        out = matrix([traced(1, "G-001")])
+        legend = out[out.rindex("|"):]
+        for value, label, meaning in report_items.ORIGINS + report_items.CERTAINTIES:
+            self.assertIn(f"**{label}** ({value}): {meaning}", legend)
+        self.assertLess(legend.index("**real**"), legend.index("**team**"))
+        self.assertIn("value: team", legend)
 
 
 class Records(unittest.TestCase):
@@ -204,6 +231,197 @@ class Records(unittest.TestCase):
         for text in ["# Appendices\n", self.APPENDIX * 2]:
             with self.assertRaises(ValueError):
                 records(text, [], "/")
+
+
+LOG = """### Findings log
+
+| Finding and category | Persona + message / excerpt | Implication | How to validate | Validation status |
+|---|---|---|---|---|
+| **F-I12-01** Help is a favour. **Open question** (B3, B5) | I1-M7 | x | y | open |
+| **F-I12-02** Vague scope wastes time. **Need** (B3) | I2-M17 | x | y | open |
+| **F-I12-03** Availability varies. **Constraint** (B1, B3) | I2-M7 | x | y | rejected |
+| **F-I12-04** Trust depends on risk. **Constraint** (B2) | I1-M7 | x | y | confirmed (R1) |
+| **F-I12-05** WhatsApp. **Open question** (B2) | I1-M17 | x | y | confirmed (R1) |
+| **F-I12-06** Uncovered students. **Need** (B1) | I2-M27 | x | y | |
+| **F-I12-07** Confirmed by nobody. **Need** (B1) | I2-M27 | x | y | confirmed |
+"""
+TIAGO = """### F-I3-01
+
+#### Finding
+
+Help is unpaid.
+
+#### Category
+
+Open question (B3, B4)
+
+#### Validation status
+
+open
+
+### F-I3-02
+
+#### Finding
+
+Rooms come through friends.
+
+#### Category
+
+Need (B1)
+
+#### Validation status
+
+open
+"""
+CONTEXT = "- **B1.** Enough students need help (A)\n- **B3.** Peers help as favours (A)\n"
+
+
+def real_r1(cid):
+    """A workshop lookup in which R1 is the FEUP student (generic), speaking as themselves."""
+    return (REAL, "Stated") if cid == "R1" else report_items.workshop_fallback(cid)
+
+
+class Definitions(unittest.TestCase):
+    def lookup(self, workshop=report_items.workshop_fallback):
+        with tempfile.TemporaryDirectory() as root:
+            elic = Path(root) / "docs/11-requirements-elicitation"
+            (elic / "04-interviews/s3-tiago").mkdir(parents=True)
+            (elic / "05-synthesis.md").write_text(LOG)
+            (elic / "04-interviews/s3-tiago/05-synthesis.md").write_text(TIAGO)
+            (elic / "01-context.md").write_text(CONTEXT)
+            return definitions(root, workshop)
+
+    def test_an_open_finding_from_the_interviews_is_ai_simulated_and_stated(self):
+        lookup, _ = self.lookup()
+        self.assertEqual(lookup("F-I12-02"), (AI, "Stated"))
+        self.assertEqual(lookup("F-I3-02"), (AI, "Stated"))
+
+    def test_an_open_question_finding_stays_an_open_question_even_when_confirmed(self):
+        lookup, _ = self.lookup()
+        self.assertEqual(lookup("F-I12-01"), (AI, "Open question"))
+        self.assertEqual(lookup("F-I3-01"), (AI, "Open question"))
+        self.assertEqual(lookup("F-I12-05"), (ROLE, "Open question"))
+
+    def test_a_confirmed_finding_takes_its_confirmers_origin(self):
+        self.assertEqual(self.lookup()[0]("F-I12-04"), (ROLE, "Confirmed"))
+        self.assertEqual(self.lookup(real_r1)[0]("F-I12-04"), (REAL, "Confirmed"))
+
+    def test_a_rejected_finding_is_rejected(self):
+        self.assertEqual(self.lookup()[0]("F-I12-03"), (AI, "Rejected"))
+
+    def test_missing_status_or_confirmer_grades_stated_and_warns(self):
+        lookup, warnings = self.lookup()
+        self.assertEqual(lookup("F-I12-06"), (AI, "Stated"))
+        self.assertEqual(lookup("F-I12-07"), (AI, "Stated"))
+        self.assertTrue(any("F-I12-06" in w for w in warnings))
+        self.assertTrue(any("F-I12-07" in w for w in warnings))
+        self.assertFalse(any("F-I12-02" in w for w in warnings))
+
+    def test_a_belief_is_a_team_assumption(self):
+        self.assertEqual(self.lookup()[0]("B3"), (TEAM, "Assumption"))
+
+    def test_an_id_defined_nowhere_has_no_grade(self):
+        lookup, _ = self.lookup()
+        for cid in ["F-I12-99", "B9"]:
+            self.assertIsNone(lookup(cid))
+
+    def test_the_axes_values_in_order(self):
+        self.assertEqual([o[0] for o in report_items.ORIGINS],
+                         [REAL, "Regulation", "Standard", ROLE, AI, TEAM])
+        self.assertEqual([c[0] for c in report_items.CERTAINTIES],
+                         ["Confirmed", "Stated", "Open question", "Assumption", "Rejected"])
+
+    def test_the_repositorys_findings_and_beliefs_all_parse(self):
+        lookup, warnings = definitions(Path(__file__).resolve().parent.parent)
+        self.assertEqual(warnings, [])
+        for fid in [f"F-I12-0{n}" for n in range(1, 7)] + [f"F-I3-0{n}" for n in range(1, 6)]:
+            self.assertEqual(lookup(fid)[0], AI, fid)
+        self.assertEqual(lookup("F-I12-01"), (AI, "Open question"))
+        self.assertEqual(lookup("B5"), (TEAM, "Assumption"))
+
+    def test_workshop_ids_grade_by_the_fallback(self):
+        lookup, _ = self.lookup()
+        for cid in ["R5", "W-08", "Obs ~09:53"]:
+            self.assertEqual(lookup(cid), (ROLE, "Stated"))
+        self.assertEqual(lookup("Obs"), (TEAM, "Stated"))
+
+
+GRADES = {"F-I12-02": (AI, "Stated"), "F-I12-01": (AI, "Open question"), "F-I12-04": (REAL, "Confirmed"),
+          "F-I12-03": (AI, "Rejected"), "B1": (TEAM, "Assumption"), "B3": (TEAM, "Assumption")}
+
+
+def lookup(cid):
+    return GRADES.get(cid) or report_items.workshop_fallback(cid)
+
+
+def graded(*items):
+    grades, warnings = evidence(list(items), lookup)
+    return {n: report_items.evidence_text(g) for n, g in grades.items()}, warnings
+
+
+class Evidence(unittest.TestCase):
+    def test_a_belief_grades_as_an_assumption(self):
+        self.assertEqual(graded(traced(1, "G-001", source="- B1: Enough students need help"))[0][1],
+                         "team, assumption")
+
+    def test_text_after_an_id_does_not_change_the_grade(self):
+        grades, _ = graded(traced(1, "G-001", source="- F-I12-02: Vague scope (Need, B3)"),
+                           traced(2, "G-002", source="- F-I12-02 (I2-M17)"),
+                           traced(3, "G-003", source="- F-I12-02: Vague scope (open question, R4)"))
+        self.assertEqual(set(grades.values()), {"AI-simulated, stated"})
+
+    def test_citations_combine_into_the_strongest_origin_then_the_most_settled_certainty(self):
+        grades, _ = graded(traced(1, "G-001", source="- F-I12-01: Help\n- W-08: Priority (R9)\n- B1"),
+                           traced(2, "G-002", source="- F-I12-01, F-I12-02, B1"),
+                           traced(3, "G-003", source="- Source: W-12, F-I12-04"))
+        self.assertEqual(grades, {1: "role-played, stated", 2: "AI-simulated, stated", 3: "real, confirmed"})
+
+    def test_regulation_standard_and_team_analysis(self):
+        grades, _ = graded(traced(1, "G-001", source="- GDPR Art. 17\n- B1"),
+                           traced(2, "REQ-QLT-001", source="- Standard: OWASP ASVS V2.1.1", rationale="Why."),
+                           traced(3, "REQ-SYS-001", source="- Team analysis, no elicitation evidence",
+                                  rationale="Why."))
+        self.assertEqual(grades, {1: "regulation, stated", 2: "standard, stated", 3: "team, assumption"})
+
+    def test_an_item_citing_only_its_parents_takes_the_strongest_parents_value(self):
+        grades, _ = graded(traced(1, "REQ-STK-001", source="- W-08"), traced(2, "REQ-STK-002", source="- B1"),
+                           traced(3, "REQ-SYS-001", link="1, #2", source="- #1 REQ-STK-001: Text\n- REQ-STK-002 (#2)"),
+                           traced(4, "REQ-SYS-002", link=2, source="- #1 REQ-STK-001"),
+                           traced(5, "REQ-SYS-003", link=2, rationale="Why."))
+        self.assertEqual(grades[3], "role-played, stated")
+        self.assertEqual(grades[4], "team, assumption")  # #1 is not its parent
+        self.assertEqual(grades[5], "team, assumption")  # an empty Source cites no parent
+
+    def test_a_team_decision_line_adds_value_team(self):
+        grades, _ = graded(traced(1, "REQ-SYS-001", source="- W-16 (Obs ~09:55)\n- Team decision, 4 Dec 2026 "
+                                  "(value not validated with stakeholders): half of the time (#33 REQ-SYS-003)"))
+        self.assertEqual(grades[1], "role-played, stated; value: team")
+
+    def test_an_id_defined_nowhere_fails_listing_each(self):
+        with self.assertRaises(ValueError) as caught:
+            graded(traced(1, "G-001", source="- F-I12-99: Typo\n- B9"), traced(2, "G-002", source="- B1"))
+        self.assertIn("#1 G-001 cites F-I12-99", str(caught.exception))
+        self.assertIn("#1 G-001 cites B9", str(caught.exception))
+        self.assertNotIn("G-002", str(caught.exception))
+
+    def test_warns_on_a_rejected_finding_and_on_team_or_standard_with_no_rationale(self):
+        _, warnings = graded(traced(1, "REQ-STK-001", source="- F-I12-03\n- W-08"),
+                             traced(2, "REQ-SYS-001", source="- Standard: arc42 §10"),
+                             traced(3, "REQ-SYS-002", source="- B1"),
+                             traced(4, "REQ-SYS-003", source="- B1", rationale="Why."),
+                             traced(5, "SCN-001", source="- B1"),
+                             traced(6, "REQ-SYS-004", source="- W-08"))
+        text = "\n".join(warnings)
+        self.assertIn("#1 REQ-STK-001 cites rejected F-I12-03", text)
+        self.assertIn("#2 REQ-SYS-001", text)
+        self.assertIn("#3 REQ-SYS-002", text)
+        for quiet in ["REQ-SYS-003", "SCN-001", "REQ-SYS-004"]:
+            self.assertNotIn(quiet, text)
+
+    def test_an_obs_with_no_time_or_speaker_grades_as_team_and_warns(self):
+        grades, warnings = graded(traced(1, "G-001", source="- Obs"), traced(2, "G-002", source="- Obs ~09:53"))
+        self.assertEqual(grades, {1: "team, stated", 2: "role-played, stated"})
+        self.assertIn("#1 G-001", "\n".join(warnings))
 
 
 if __name__ == "__main__":

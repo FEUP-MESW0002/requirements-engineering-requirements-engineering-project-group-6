@@ -65,6 +65,8 @@ jobs:
       - name: Restore lualatex from the cache
         if: steps.tex.outputs.cache-hit == 'true'
         run: sudo tar -xf tex.tar -C / && sudo ldconfig && fc-cache
+      - name: Test the report scripts
+        run: python3 scripts/test-report-items.py
       - id: build
         name: Build the report
         env:
