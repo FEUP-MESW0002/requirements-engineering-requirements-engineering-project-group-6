@@ -98,7 +98,7 @@ ITEM_HEADING_RE = re.compile(
     re.MULTILINE,
 )
 FIELD_LINE_RE = re.compile(
-    r"^-\s*\*\*([^*:]+?):?\*\*:?\s*(.*)$",
+    r"^-\s*\*\*([^*:]+?):?\*\*:?[ \t]*(.*)$",
     re.MULTILINE,
 )
 PLACEHOLDER_RE = re.compile(r"\{[A-Za-z0-9_ /|&.,:-]+\}")
