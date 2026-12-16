@@ -26,7 +26,7 @@ Terms follow [GLOSSARY.md](../../GLOSSARY.md). The specification model follows [
 
 7. **PDF:** copy the `feup.devops.places` setup: pandoc 3, xelatex, `report/pandoc.yaml` listing the section files in order, citeproc with `report/references.bib` (29148, Pohl, Wiegers, the course material), `report/preamble.tex`, and `report/version.lua` putting `git describe` and the repository link on the title page. Leave out its Moodle zip jobs.
 8. **Wiki output:** `pandoc --citeproc -t gfm` turns each section file into one wiki page, so citations read the same on the wiki as in the PDF. Diagrams are SVG files in `report/figures/`, included as images in both outputs; no TikZ, which the wiki can't render.
-9. **Separate `Report-` pages.** Every generated page is named `Report-…` (for example `Report-Home`, `Report-3-StRS`), with `Report-Home` as the entry page. CI writes and deletes only `Report-*` pages. `Home`, `_Sidebar`, `_Footer`, Goals, Requirements, Scenarios and the Workshop pages stay untouched, and the navigation doesn't link the report until the group agrees.
+9. **Separate `Report-` pages.** Every generated page is named `Report-…` (for example `Report-Home`, `Report-3-StRS`), with `Report-Home` as the entry page (renamed `Report-0-Contents` on 2026-12-16, so it sorts first in the wiki's alphabetical Pages list). CI writes and deletes only `Report-*` pages. `Home`, `_Sidebar`, `_Footer`, Goals, Requirements, Scenarios and the Workshop pages stay untouched, and the navigation doesn't link the report until the group agrees.
 
 ### CI
 
