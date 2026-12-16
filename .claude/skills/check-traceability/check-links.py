@@ -440,7 +440,7 @@ def check_all(
                 add(("src-none", num), num, field,
                     f"{R_SOURCE}; {R_SCN_GOAL}" if itype == "scenario" else R_SOURCE,
                     "no `Source:` line" if itype == "scenario" else "Source is empty",
-                    "Name the findings, beliefs or stakeholders it comes from (00-ids.md)"
+                    "Name the elicitation IDs (00-ids.md), regulation, standard or team analysis it comes from"
                     + (" in a `- Source:` line" if itype == "scenario" else ""))
             elif defined_ids is not None:
                 for sid in sorted(set(SOURCE_ID_RE.findall(source))):
