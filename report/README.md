@@ -13,7 +13,7 @@ scripts/build-report.sh
 Part I (StRS) and Part II (SRS) get their Goals, requirements and scenarios from the GitHub issues, so `gh` must be logged in with the `repo`, `read:org` and `read:project` scopes. This writes to `build/report/`, which Git ignores:
 
 - `<version>.pdf`, named with the `git describe` version the title page prints.
-- `wiki/Report-*.md`, one GitHub-flavoured Markdown page per section file, with `Report-Home` linking the others, and `wiki/Report-figures/`.
+- `wiki/Report-*.md`, one GitHub-flavoured Markdown page per section file, with `Report-0-Contents` linking the others, and `wiki/Report-figures/`.
 - `src/`, the copy of `report/` the outputs are built from, with the items filled in.
 
 Each pull request runs the same build and uploads both outputs as workflow artifacts. The workflow reads the issues with the `REPORT_TOKEN` repository secret, a token with the `repo`, `read:org` and `read:project` scopes.

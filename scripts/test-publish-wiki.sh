@@ -25,7 +25,7 @@ new_wiki() {
 
 built="$tmp/built"
 mkdir -p "$built/Report-figures"
-echo "entry" > "$built/Report-Home.md"
+echo "entry" > "$built/Report-0-Contents.md"
 echo "strs" > "$built/Report-3-StRS.md"
 echo "<svg/>" > "$built/Report-figures/a.svg"
 
@@ -34,7 +34,7 @@ commits() { git -C "$tmp/wiki.git" rev-list --count master; }
 
 new_wiki
 "$publish" "$built" "$tmp/clone" > /dev/null
-check "writes every built Report- page" test "$(remote_file Report-Home.md)$(remote_file Report-3-StRS.md)$(remote_file Report-figures/a.svg)" = "entrystrs<svg/>"
+check "writes every built Report- page" test "$(remote_file Report-0-Contents.md)$(remote_file Report-3-StRS.md)$(remote_file Report-figures/a.svg)" = "entrystrs<svg/>"
 check "deletes a Report- page no longer built" test -z "$(remote_file Report-Old.md)"
 check "leaves pages without the prefix alone" test "$(remote_file Home.md)$(remote_file _Sidebar.md)" = "homenav"
 
@@ -49,7 +49,7 @@ echo "edited home" > "$tmp/editor/Home.md"
 git -C "$tmp/editor" commit -qam "hand edit" && git -C "$tmp/editor" push -q origin master
 rm -rf "$tmp/editor"
 "$publish" "$built" "$tmp/clone" > /dev/null 2>&1
-check "rebases onto a concurrent edit and pushes" test "$(remote_file Home.md)$(remote_file Report-Home.md)" = "edited homeentry"
+check "rebases onto a concurrent edit and pushes" test "$(remote_file Home.md)$(remote_file Report-0-Contents.md)" = "edited homeentry"
 
 # A wiki that rejects every push.
 new_wiki
