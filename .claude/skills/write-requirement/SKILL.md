@@ -54,10 +54,10 @@ Write the body in the issue-form format: `### <field label>` then the value, fie
 - **ID and title:** `REQ-SYS-<NNN>` or `REQ-QLT-<NNN>`, the same in the ID field and the title's prefix. The title names the requirement in a few words.
 - **Type:** `system` or `quality`, matching the ID.
 - **Derives from:** `#<n> <ID>` of the parent, matching the sub-issue link.
-- **Source:** elicitation IDs with their short wording, as the existing issues write them. Add the goal or REQ-STK the need comes from when the elicitation IDs alone don't show it.
+- **Source:** only the forms in `docs/agents/issue-tracker.md` (Source): elicitation IDs with their short wording, a regulation with its article, `Standard: <name and section>`, or `Team analysis, no elicitation evidence`. Never a `Stakeholder:` line. Add the goal or REQ-STK the need comes from when the elicitation IDs alone don't show it. A value the team chose gets the `Team decision, <YYYY-MM-DD> (value not validated with stakeholders): [<record title>](<link>)` line, linking its grilling record, ADR or meeting note.
 - **Author / Responsible:** Alef (`git config user.name`) on a new issue; on a revision it stays.
 - **Statement:** one requirement, in Pohl's pattern `[<When>] the system shall <process> <object>` (Rules 5–7): `shall` for a requirement, `may` for a wish, the system as subject, `GLOSSARY.md` terms, no vague words, and a limit stated once. A REQ-QLT names its quality property in the Rationale (`Quality attribute: security.`), as the existing issues do.
-- **Rationale:** why the system needs it, tracing to the parent and source.
+- **Rationale:** why the system needs it, tracing to the parent and source. A `Standard` or team-analysis Source needs one; for a `Standard`, say why we adopt it.
 - **Acceptance Criteria:** bullets, each an objective test with concrete inputs, outputs, conditions or target values (Rule 8). Every vague term the Statement keeps gets its bound here. A limit still to be set stays out of the bullets: say in the Rationale which open question settles it, and report it in step 5.
 - **Dependencies / Related Links:** `- Derives from: #<n> <ID> (under #<goal> <G-ID>)`, `- Scenario: #<n> <SCN-ID>` for every scenario it derives from or relates to (Rule 4), then related requirements. If no scenario covers it, say why in one line.
 - **Priority:** `critical`, `high`, `medium` or `low`, matching the `priority:` label. Take the parent's when nothing says otherwise.

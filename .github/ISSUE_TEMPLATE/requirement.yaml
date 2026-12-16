@@ -19,7 +19,7 @@ body:
   - type: textarea
     attributes:
       label: Source
-      description: "Findings, beliefs or stakeholders this requirement comes from (e.g. F-I12-04, F-I3-02, B3, Stakeholder 2), a regulation with its article (e.g. GDPR Art. 17), or exactly \"Team analysis, no elicitation evidence\" when nothing outside the team supports it. See docs/11-requirements-elicitation/00-ids.md"
+      description: "Elicitation IDs this requirement comes from (e.g. F-I12-04, W-08, B3), a regulation with its article (e.g. GDPR Art. 17), a standard or catalog (e.g. Standard: OWASP ASVS V2.1.1), or exactly \"Team analysis, no elicitation evidence\" when nothing outside the team supports it. A stakeholder enters only through IDs; no \"Stakeholder:\" lines. A value the team chose adds \"Team decision, <YYYY-MM-DD> (value not validated with stakeholders): [<record title>](<link to grilling record, ADR or meeting note>)\". See docs/11-requirements-elicitation/00-ids.md"
     validations:
       required: true
   - type: input
@@ -32,7 +32,7 @@ body:
   - type: textarea
     attributes:
       label: Rationale
-      description: "Why the requirement is needed. Required when Source is \"Team analysis, no elicitation evidence\""
+      description: "Why the requirement is needed. Required when Source is \"Team analysis, no elicitation evidence\" or a Standard; for a Standard, say why we adopt it"
   - type: textarea
     attributes:
       label: Acceptance Criteria
