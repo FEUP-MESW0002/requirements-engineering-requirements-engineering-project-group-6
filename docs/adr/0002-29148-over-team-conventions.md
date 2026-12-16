@@ -12,4 +12,3 @@ Where our issue templates and board conventions are stricter than ISO/IEC/IEEE 2
 ## Consequences
 
 - Reviewers can no longer assume a requirement has elicitation evidence. The report's traceability matrix shows each item's **Evidence**, calculated from its Source, and flags a team-analysis item with no Rationale.
-- Clause and page references were checked against the PDF on 2026-12-16. §6.4.3.3 is on p. 37, not p. 38 as first written; the same sentence also appears in §6.3.3.7, p. 34.
