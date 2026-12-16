@@ -56,7 +56,7 @@ Terms follow [GLOSSARY.md](../../GLOSSARY.md). Clause references were read in `d
 
 ### Evidence
 
-11. **Grade each requirement's Evidence, calculated, not typed.** `scripts/report-items.py` derives it from the IDs in Source and prints it as a column in the report's traceability matrix. No board field: nothing to backfill and nothing to drift. Values, strongest first; the strongest one present wins, and an item citing only its parent takes the parent's value:
+11. *Superseded by the [evidence grilling record](2026-12-16-evidence-redesign.md): Evidence is now an Origin and a Certainty, graded from where each cited ID is defined.* **Grade each requirement's Evidence, calculated, not typed.** `scripts/report-items.py` derives it from the IDs in Source and prints it as a column in the report's traceability matrix. No board field: nothing to backfill and nothing to drift. Values, strongest first; the strongest one present wins, and an item citing only its parent takes the parent's value:
     - `Stakeholder statement`: `R…`, `I…-M…`, `Obs`, or a finding `F-…` built on them;
     - `Regulation`: a law;
     - `Unconfirmed`: only beliefs `B…` or workshop open questions (`W-…` marked "open question");

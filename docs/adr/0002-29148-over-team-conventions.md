@@ -11,4 +11,4 @@ Where our issue templates and board conventions are stricter than ISO/IEC/IEEE 2
 
 ## Consequences
 
-- Reviewers can no longer assume a requirement has elicitation evidence. The report's traceability matrix shows each item's **Evidence**, calculated from its Source, and flags a team-analysis item with no Rationale.
+- Reviewers can no longer assume a requirement has elicitation evidence. The report's traceability matrix shows each item's **Evidence**, calculated from its Source, and flags a team-analysis item with no Rationale. [ADR 0007](0007-evidence-graded-per-id-on-two-axes.md) replaces how Evidence is graded.

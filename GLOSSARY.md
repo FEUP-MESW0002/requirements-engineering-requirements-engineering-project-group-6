@@ -61,6 +61,26 @@ _Avoid_: Minutes, workshop notes
 The observer's notes from a session: how we asked questions, what we missed, and anything stakeholders said that the recorders didn't capture. It sits beside the transcript or elicitation record, and findings may cite it ("Obs ~09:53"); a reflection is never a source.
 _Avoid_: Observer notes, observer's reflection, live notes
 
+**Role-played stakeholder**:
+A person playing a stakeholder they are not, as the fellow students who played the student seeking help, the student providing help and AEFEUP in the first elicitation workshop. A person improvises the answers, but they are not the stakeholder's own.
+_Avoid_: Simulated stakeholder (on its own)
+
+**AI-simulated stakeholder**:
+A chatbot persona answering as a stakeholder, as in Interviews 1 to 3. The team wrote the persona, so its answers are hypotheses.
+_Avoid_: Simulated stakeholder (on its own), interviewee
+
+**Finding**:
+A conclusion drawn from a session's records, with a **Finding category**, the records it rests on, and a validation status (confirmed, rejected or open). Interview findings are cited F-…; the workshop's candidate findings are cited W-…. A corrected finding gets a new ID, and the old one is rejected.
+_Avoid_: Insight, result
+
+**Finding category**:
+The kind of statement a **Finding** is, such as a need, a constraint, a requested solution, a conflict, an assumption, an open question or out of scope. An open question or an assumption sets its **Certainty**; an out-of-scope finding is not a source for requirements.
+_Avoid_: Type (on its own)
+
+**Read-back**:
+The end of a workshop, where the analyst reads the findings back to the stakeholders to confirm or correct them. A finding counts as confirmed by it only if the record names the read-back as its evidence.
+_Avoid_: Summary, recap
+
 ## System context
 
 **System vision**:
@@ -184,8 +204,20 @@ A stakeholder requirement that limits how the problem may be solved rather than 
 _Avoid_: Non-functional requirement
 
 **Evidence (of a requirement)**:
-The strongest support a requirement's Source gives it, from strongest to weakest: stakeholder statement (a workshop or interview record, or a finding built on records), regulation (a law), unconfirmed (only beliefs or open questions), or team analysis (nothing outside the team). A requirement that cites only its parent takes the parent's evidence.
-_Avoid_: Source type, provenance
+The support a goal, scenario or requirement's Source gives it, stated as an **Origin** and a **Certainty**, as in "role-played, confirmed". It is the strongest Origin among the cited statements, then the most settled Certainty within that Origin; an item that cites only its parents takes the strongest parent's evidence. It covers the need, not a value the team chose (**Team decision**).
+_Avoid_: Source type, provenance, stakeholder statement (as a grade)
+
+**Origin**:
+Who a cited statement comes from, strongest first: a real stakeholder speaking as themselves (such as the **FEUP student (generic)**), a regulation (a law, whose authority is a stakeholder), a standard (a published standard or catalog the team chose to apply, such as OWASP ASVS), a **role-played stakeholder**, an **AI-simulated stakeholder**, or the team (its own beliefs, analysis and **Team decisions**).
+_Avoid_: Source (that is the issue field), provenance
+
+**Certainty**:
+How settled a cited statement is: confirmed (checked with the people it came from, with a record of the check, such as a **Read-back**), stated (said but not checked), open question (raised but not answered), assumption (taken as true without being said, such as a belief), or rejected (checked and found wrong).
+_Avoid_: Status, validation status (those are the issue label and the findings' column)
+
+**Team decision**:
+A value or rule the team chose where elicitation gave the need but not the number, such as a reply limit, recorded in a grilling record, ADR or meeting note. A requirement holding one shows "value: team" beside its **Evidence**, because its evidence covers the need but not that value.
+_Avoid_: Team analysis (that is a requirement with no outside support at all)
 
 **System requirement**:
 What the platform does to meet a stakeholder requirement ("The system shall ..."), documented as a REQ-SYS issue. In Pohl's terms it is usually a functional requirement.
