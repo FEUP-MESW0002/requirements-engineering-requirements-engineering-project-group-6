@@ -10,16 +10,16 @@ body:
   - type: dropdown
     attributes:
       label: Type
-      description: "stakeholder: a concrete need of a stakeholder, in their terms (\"A student needs ...\"), validated with them; make it a sub-issue of the goal it refines. system: what the system does to meet a stakeholder requirement (\"The system shall ...\"); make it a sub-issue of that REQ-STK. quality: how well the system does it (performance, usability, security...). Also add the matching label: type:req-stakeholder, type:req-system or type:req-quality"
+      description: "stakeholder: a concrete need of a stakeholder, in their terms (\"A student needs ...\"), validated with them; make it a sub-issue of the goal it refines, if any. system: what the system does to meet one or more stakeholder requirements (\"The system shall ...\"); make it a sub-issue of the first of them. quality: how well the system does it (performance, usability, security...). Also add the matching label: type:req-stakeholder, type:req-system or type:req-quality"
       options: ["stakeholder", "system", "quality"]
   - type: textarea
     attributes:
       label: Derives from
-      description: "Parent issue: the goal (for REQ-STK) or the REQ-STK (for REQ-SYS and REQ-QLT), e.g. #31. Also add it as a sub-issue of that parent"
+      description: "Parent issues, e.g. #75, #17. REQ-STK: the goal it refines, or blank if no goal has its own Source. REQ-SYS and REQ-QLT: one or more REQ-STK, or blank if it traces straight to the stakeholder need in its Source (ISO/IEC/IEEE 29148 §6.4.3.5). GitHub gives a sub-issue only one parent: make it a sub-issue of the first parent listed"
   - type: textarea
     attributes:
       label: Source
-      description: "Findings, beliefs or stakeholders this requirement comes from (e.g. F-I12-04, F-I3-02, B3, Stakeholder 2). See docs/11-requirements-elicitation/00-ids.md"
+      description: "Findings, beliefs or stakeholders this requirement comes from (e.g. F-I12-04, F-I3-02, B3, Stakeholder 2), a regulation with its article (e.g. GDPR Art. 17), or exactly \"Team analysis, no elicitation evidence\" when nothing outside the team supports it. See docs/11-requirements-elicitation/00-ids.md"
     validations:
       required: true
   - type: input
@@ -32,6 +32,7 @@ body:
   - type: textarea
     attributes:
       label: Rationale
+      description: "Why the requirement is needed. Required when Source is \"Team analysis, no elicitation evidence\""
   - type: textarea
     attributes:
       label: Acceptance Criteria
