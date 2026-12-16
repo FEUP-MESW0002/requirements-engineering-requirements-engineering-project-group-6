@@ -2,7 +2,7 @@
 
 Status: proposed. One team member is building it to show the group; adopting it is the group's decision.
 
-The report's source is Markdown in `report/`, reviewed in pull requests. Its StRS and SRS items are generated from the GitHub issues on every build, so the issues stay the single source of truth. CI builds a PDF with pandoc and xelatex and publishes the same sections to the wiki as GitHub-flavoured Markdown, under a `Report-` prefix that CI alone writes. We chose this because the wiki has no pull requests or review, can't run Actions of its own, and renders neither citeproc citations nor LaTeX, while the PDF needs all three.
+The report's source is Markdown in `report/`, reviewed in pull requests. Its StRS and SRS items are generated from the GitHub issues on every build, so the issues stay the single source of truth. CI builds a PDF with pandoc and lualatex and publishes the same sections to the wiki as GitHub-flavoured Markdown, under a `Report-` prefix that CI alone writes. We chose this because the wiki has no pull requests or review, can't run Actions of its own, and renders neither citeproc citations nor LaTeX, while the PDF needs all three.
 
 ## Considered Options
 

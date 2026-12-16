@@ -9,7 +9,7 @@
   <rect x="20" y="55" width="160" height="50" rx="6" fill="#e8f0fe" stroke="#333"/>
   <text x="100" y="85" text-anchor="middle">report/*.md</text>
   <rect x="380" y="15" width="160" height="50" rx="6" fill="#fdecea" stroke="#333"/>
-  <text x="460" y="45" text-anchor="middle">PDF (xelatex)</text>
+  <text x="460" y="45" text-anchor="middle">PDF (lualatex)</text>
   <rect x="380" y="95" width="160" height="50" rx="6" fill="#e6f4ea" stroke="#333"/>
   <text x="460" y="125" text-anchor="middle">Wiki pages (GFM)</text>
   <line x1="180" y1="80" x2="378" y2="40" stroke="#333" marker-end="url(#arrow)"/>
