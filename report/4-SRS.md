@@ -1,0 +1,125 @@
+# Part II: Software Requirements Specification (SRS) {#part-ii-software-requirements-specification-srs}
+
+<!-- Outline: ISO/IEC/IEEE 29148:2018 Figure 8, as in the srs-generator template. Each `items:` marker is replaced at build time by the open issues whose Project 24 `Spec Section` is that option; see report/README.md. -->
+
+## Introduction
+
+### Purpose
+
+This part specifies the software of the Local Service & Errand Helper Network: what it must do, and how well, so that the stakeholder requirements of [Part I](#part-i-stakeholder-requirements-specification-strs) are met. It is the basis for designing and verifying the software.
+
+There is no system requirements specification (SyRS): the standard notes one would typically state the interfaces between a larger system and its software [@iso29148, sec. 8.5.1, p. 56], but the platform is software only, so a SyRS would repeat this SRS.
+
+### Scope
+
+The software product is the **Local Service & Errand Helper Network**, a platform for UPorto students. It lets a student publish a help request for an everyday task, lets other students find requests that fit their availability and the kinds of task they are willing to do, and supports offering help, agreeing the task, cancelling, confirming completion and leaving feedback. It admits only students currently enrolled at UPorto, blocks illegal and inappropriate content, and lists the active support initiatives of the student associations.
+
+Its application is voluntary peer help: students get timely help from a peer who is free (`G-003`), agree what a task involves before committing (`G-006`), can judge whether a peer is reliable (`G-007`), and deal only with legal and appropriate requests (`G-008`) in an environment they can trust (`G-005`); and students new to UPorto are not left out (`G-004`, `G-011`). Together these serve `G-001`, in Part I.
+
+### Product overview
+
+#### Product perspective
+
+The platform is a new, self-contained product. It replaces no existing system; students now arrange help in WhatsApp groups, which stay available to them. It is not part of a larger system, so no system specification allocates requirements to it.
+
+It depends on two UPorto services: the single sign-on, through which every user signs in (`REQ-SYS-025`), and the record of who is currently enrolled (`REQ-SYS-028`). It notifies students of new requests, offers, changes and cancellations; the channel for those notifications is not yet specified. The user, hardware and communications interfaces, the memory limits and the site adaptation are not yet specified, and no interface requirement exists yet.
+
+#### Product functions
+
+The software's major functions, with the operational scenarios of Part I that show them:
+
+- **Help requests:** publish a request with its category, description, time window and duration, and reject one that lacks them (`SCN-004`, `SCN-008`).
+- **Matching:** store each helper's weekly availability, list first the requests that fit it, filter by category or by the "New to UPorto" indicator, and notify helpers whose availability covers a new request (`SCN-001`, `SCN-004`, `SCN-010`).
+- **Offers and agreement:** track each offer's state, notify the helper when it changes, and ask the helper to confirm again when an accepted request changes (`SCN-008`).
+- **Cancellation:** tell the other side at once, and reopen a request whose helper cancelled (`SCN-007`, `SCN-009`).
+- **Timeliness:** warn the student seeking help when a request still has no offer halfway to the task (`SCN-001`).
+- **Completion:** record whether each task was completed (`SCN-005`).
+- **Moderation:** block illegal or inappropriate requests and offers (`SCN-006`).
+- **Access:** sign in through UPorto's single sign-on, and admit only students currently enrolled.
+- **Support initiatives:** show students the student associations' active initiatives (`SCN-010`).
+
+#### User characteristics
+
+- **Generic students** are UPorto students of any faculty and year, including exchange students. They use the platform occasionally, around a busy timetable, and some use it for the first time with nobody to show them how; hence a usability requirement on how fast a first-time student publishes a request (`REQ-QLT-023`). Students new to UPorto may know nobody locally, hence the "New to UPorto" indicator.
+- **Moderators / admins** act on blocked and reported content; their training and number were not elicited.
+
+#### Limitations
+
+- **Regulation:** the software handles students' personal data, so EU data protection law applies, although no requirement addresses it yet; and it must keep illegal content off the platform.
+- **Interfaces to other applications:** sign-in and enrolment status depend on UPorto's services, whose protocol for this application is not yet confirmed.
+- **Safety and security:** tasks happen in person, sometimes in a student's home, so whom a student meets matters; this is why only enrolled students take part and why reliability can be judged before committing.
+- **Criticality:** the application is not safety-critical: when it fails, students fall back on the channels they use today.
+
+### Definitions
+
+The definitions and acronyms of [Part I](#part-i-stakeholder-requirements-specification-strs) apply. As there, *service availability* is the platform being up and usable when a student needs it, and *availability* alone is when a student is free to give or receive help.
+
+## References
+
+- ISO/IEC/IEEE 29148:2018, whose example SRS outline this part follows [@iso29148, fig. 8, p. 56].
+- [Part I](#part-i-stakeholder-requirements-specification-strs), the StRS, whose stakeholder requirements each system and quality requirement derives from.
+- The issues on the [requirements board](https://github.com/orgs/FEUP-MESW0002/projects/24), each item's single source of truth.
+
+## Requirements
+
+### Functions
+
+<!-- items: SRS: Functions -->
+
+### Performance requirements
+
+<!-- items: SRS: Performance -->
+
+### Usability requirements
+
+<!-- items: SRS: Usability -->
+
+### Interface requirements
+
+<!-- items: SRS: Interface requirements -->
+
+### Logical database requirements
+
+<!-- items: SRS: Logical database -->
+
+### Design constraints
+
+<!-- items: SRS: Design constraints -->
+
+### Standards compliance
+
+<!-- items: SRS: Standards compliance -->
+
+### Software system attributes
+
+#### Reliability
+
+<!-- items: SRS: Software system attributes / Reliability -->
+
+#### Service availability
+
+<!-- items: SRS: Software system attributes / Service availability -->
+
+#### Security
+
+<!-- items: SRS: Software system attributes / Security -->
+
+#### Maintainability
+
+<!-- items: SRS: Software system attributes / Maintainability -->
+
+#### Portability
+
+<!-- items: SRS: Software system attributes / Portability -->
+
+#### Other attributes
+
+<!-- items: SRS: Software system attributes / Other -->
+
+### Supporting information
+
+The background to these requirements, the problem they address and the elicitation they came from, is in the [Process](#process), in Part I and in the [interview records](#interview-records). That information explains the requirements but is not part of them; only the system and quality requirements in this part are.
+
+## Verification
+
+Each system and quality requirement states its acceptance criteria on its issue, and these are the conditions for verifying it. The intended method is test for functions, and measurement of the stated limit for performance and usability requirements, such as the notification delay (`REQ-QLT-022`) or a first-time student's publishing time (`REQ-QLT-023`). A requirement is done only once its verification evidence is linked, as the Definition of Done in the [Process](#process) requires. The platform is not built in this project, so no requirement has been verified yet.

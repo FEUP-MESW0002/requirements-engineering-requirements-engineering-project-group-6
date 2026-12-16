@@ -34,17 +34,22 @@ Never block generation on incomplete answers — generate with what's available,
 | Skill                           | When                                                                                                                                                                                                                                                                        |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `grilling`                      | Input is vague/high-stakes, user wants scope stress-tested. Structures elicitation as rounds with recommended answers. Skip for quick/well-defined requests.                                                                                                                |
-| `prd-get-implicit-requirements` | Input is an existing PRD/long spec, before drafting Section 3. Walks 14 gap categories (error handling, empty/loading states, i18n, a11y, security, observability, legal, deployment) to catch missing NFRs/constraints ahead of time, feeding sections 2.4, 3.4, 3.6, 3.8. |
+| `prd-get-implicit-requirements` | Input is an existing PRD/long spec, before drafting Section 3. Walks 14 gap categories (error handling, empty/loading states, i18n, a11y, security, observability, legal, deployment) to catch missing NFRs/constraints ahead of time, feeding sections 1.3.4, 3.2, 3.6, 3.8. |
 
 ## Generation Rules
 
 - **Requirement IDs**: `FR-XXX` (functional), `NFR-XXX` (non-functional), `UR-XXX` (usability), `PR-XXX` (performance), `DBR-XXX` (database), `INT-XX` (interface).
 - **Priority**: `High` / `Medium` / `Low`.
-- **Verification Method**: every FR/NFR gets one of `Inspection`, `Analysis`, `Demonstration`, `Test` (ISO/IEC/IEEE 29148 §3.9 table in template). Default `Test`; use `Analysis` when perf/security can't be end-to-end tested cheaply.
+- **Verification Method**: every FR/NFR gets one of `Inspection`, `Analysis`, `Demonstration`, `Test` (ISO/IEC/IEEE 29148:2018 §4 / §9.6.19 table in template). Default `Test`; use `Analysis` when perf/security can't be end-to-end tested cheaply.
 - **Gaps**: `> ⚠️ To be defined: [what is missing]` in _italics_ — never invent critical technical info.
 - **Language**: formal English, active voice, "The system shall..." for functional requirements.
 - **Minimum completeness**: ≥3 functional requirements, ≥1 usability, ≥1 performance, all system attributes filled.
 - **Standard references**: always include `ISO/IEC/IEEE 29148:2018`.
+- **StRS cross-referencing** (ISO/IEC/IEEE 29148:2018 §9.6.3d p. 67, §9.6.4.4b p. 69, §9.6.5 pp. 69–70 — one home per item, cited by ID without duplicating StRS content):
+  - `§1.2 Scope`: summarize product scope consistently with, and cite, StRS Goals by ID (e.g., `G-001`) rather than restating full goal specifications.
+  - `§1.3.2 Product Functions`: summarize major software functions and cite StRS Operational scenarios by ID (e.g., `SCN-001`) rather than duplicating scenario narratives.
+  - `§5.3 Traceability Matrix`: list `REQ-STK` IDs only (e.g., `REQ-STK-001`) — never restate stakeholder requirement statements.
+- **Glossary terminology (§3.8 Software System Attributes)**: use `Service availability` instead of bare `Availability` (honouring `GLOSSARY.md`: `_Avoid_: Availability (on its own)`), mapping to ISO/IEC/IEEE 29148:2018 §9.6.18b (p. 73).
 
 ## Quality Checklist (ISO/IEC/IEEE 29148 §5)
 

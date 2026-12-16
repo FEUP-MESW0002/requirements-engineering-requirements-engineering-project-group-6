@@ -1,8 +1,9 @@
 .DS_Store
 build/
+__pycache__/
 
-# Copyrighted books and their transcriptions stay local; only the README that says how to get them is committed
+# Local reference library
 docs/books/*
 !docs/books/README.md
 /The_Requirements_Engineering_Framework.pdf
-__pycache__/
+/references/iso-29148/

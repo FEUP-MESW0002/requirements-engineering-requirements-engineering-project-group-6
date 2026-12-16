@@ -1,0 +1,141 @@
+# Builds the report PDF and its wiki pages with scripts/build-report.sh, and lists both under the run's Artifacts.
+# A failed build fails the run. Pull requests only build; every run on main then publishes the Report-* pages
+# to the wiki with scripts/publish-wiki.sh, which never touches a page without the Report- prefix.
+# A pushed delivery-* tag attaches the PDF to a GitHub release of that tag.
+name: Report
+
+on:
+  pull_request:
+  # A pull request can restore only its own caches and main's, so main's run keeps the TeX cache for all of them.
+  push:
+    branches: [main]
+    tags: ["delivery-*"]
+  # Issue edits trigger no push, so a nightly run picks them up.
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Publishing runs share one group, so the newest run, which built the latest main, cancels an older one
+# before it can overwrite the wiki with older pages. Each pull request and other branch gets a group of its own.
+concurrency:
+  group: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && 'report-publish' || format('report-{0}', github.ref) }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    # A cached run takes about 2 minutes; a hung apt mirror otherwise holds the runner for the 6-hour default.
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.build.outputs.version }}
+    env:
+      # librsvg2-bin provides rsvg-convert, which pandoc uses to put SVG figures in the PDF.
+      # fonts-dejavu-core and fonts-noto-color-emoji are the fallback fonts report/pandoc.yaml names for symbols and emoji.
+      PACKAGES: lmodern texlive-luatex texlive-latex-extra texlive-fonts-recommended librsvg2-bin fonts-dejavu-core fonts-noto-color-emoji
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the tags and the history to them, for the version report/version.lua prints
+      # The release's static binary; installing its .deb spent ~25 s in apt and dpkg.
+      - name: Install pandoc
+        run: gh release download 3.14 --repo jgm/pandoc --pattern '*linux-amd64.tar.gz' --output - | sudo tar -xz -C /usr/local/bin --strip-components 2 pandoc-3.14/bin/pandoc
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # Installing takes about a minute, most of it tex-common building every TeX format,
+      # so the first run tars the installed files and the formats, and later runs untar them.
+      - id: tex
+        uses: actions/cache@v6
+        with:
+          path: tex.tar
+          # Bump v1 to pick up newer Ubuntu packages.
+          key: tex-ubuntu-24.04-v1-${{ env.PACKAGES }}
+      - name: Install lualatex, the LaTeX packages, the fonts and rsvg-convert
+        if: steps.tex.outputs.cache-hit != 'true'
+        run: |
+          dpkg-query -W -f '${Package}\n' | sort > "$RUNNER_TEMP/before"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends $PACKAGES
+          dpkg-query -W -f '${Package}\n' | sort | comm -13 "$RUNNER_TEMP/before" - | xargs dpkg -L \
+            | while read -r f; do if [ -f "$f" ] || [ -L "$f" ]; then echo "$f"; fi; done > "$RUNNER_TEMP/files"
+          # The formats, ls-R and updmap's maps are made by the install's triggers, so dpkg -L doesn't list them.
+          sudo tar -cf tex.tar -T "$RUNNER_TEMP/files" /var/lib/texmf /etc/texmf
+      - name: Restore lualatex from the cache
+        if: steps.tex.outputs.cache-hit == 'true'
+        run: sudo tar -xf tex.tar -C / && sudo ldconfig && fc-cache
+      - id: build
+        name: Build the report
+        env:
+          # Reads the issues and Project 24 for Part I and Part II. GITHUB_TOKEN can't read an organization's
+          # project, so this is a token with the `repo`, `read:org` and `read:project` scopes, stored as a repository secret.
+          GH_TOKEN: ${{ secrets.REPORT_TOKEN }}
+        run: |
+          scripts/build-report.sh
+          echo "version=$(git describe --tags --always --dirty)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build.outputs.version }}.pdf
+          path: build/report/${{ steps.build.outputs.version }}.pdf
+          archive: false
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: report-wiki-${{ steps.build.outputs.version }}
+          path: build/report/wiki/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    # A manual run on another branch only builds, so unreviewed pages never reach the wiki.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # pushes to the wiki repository
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: wiki
+          fetch-depth: 0 # so a rebase onto a concurrent edit finds the common commit
+      - uses: actions/download-artifact@v8
+        with:
+          name: report-wiki-${{ needs.build.outputs.version }}
+          path: built
+      - name: Publish the Report- pages to the wiki
+        run: |
+          git -C wiki config user.name "github-actions[bot]"
+          git -C wiki config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/publish-wiki.sh built wiki
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/delivery-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # creates the release and uploads the PDF
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      # git describe picks one tag when several name the commit, so the title page may show another one.
+      - name: Check that the title page shows the tag
+        run: |
+          if [ "$VERSION" != "$TAG" ]; then
+            echo "::error::The PDF is version $VERSION, not $TAG: another tag names the commit, or the build changed tracked files."
+            exit 1
+          fi
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.VERSION }}.pdf
+      # A re-run finds the release and replaces the PDF.
+      - name: Attach the PDF to the release
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes
+          gh release upload "$TAG" "$TAG.pdf" --clobber

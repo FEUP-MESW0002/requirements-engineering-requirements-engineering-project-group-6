@@ -9,8 +9,10 @@ the template itself - so it stays reusable on any generated SRS.
 
 What it checks (heuristic markdown inspection, not a full parser):
   ERROR  - missing top-level "# SRS — {title}" header
-  ERROR  - a required numbered section (1..4 and their subsections per
-           references/srs-template.md) is absent
+  ERROR  - a required numbered section (1..5 and their subsections per
+           references/srs-template.md / ISO/IEC/IEEE 29148:2018) is absent
+  ERROR  - section 3.8 uses bare "Availability" or omits "Service availability"
+           (ISO/IEC/IEEE 29148:2018 §9.6.18b / project glossary)
   ERROR  - no functional requirement (FR-XXX) found
   ERROR  - fewer than 3 FR, 1 UR (usability), or 1 PR (performance) found
   ERROR  - a requirement id repeats (duplicate FR-001, NFR-002, ...)
@@ -46,24 +48,50 @@ REQUIRED_SECTIONS = [
     r"^##\s*1\.\s*Introduction",
     r"^###\s*1\.1\s*Purpose",
     r"^###\s*1\.2\s*Scope",
-    r"^###\s*1\.3\s*Definitions",
-    r"^###\s*1\.4\s*References",
-    r"^##\s*2\.\s*Overall Description",
-    r"^###\s*2\.1\s*Product Perspective",
-    r"^###\s*2\.2\s*Product Functions",
-    r"^###\s*2\.3\s*User Characteristics",
-    r"^##\s*3\.\s*Specific Requirements",
-    r"^###\s*3\.2\s*Functional Requirements",
+    r"^###\s*1\.3\s*Product Overview",
+    r"^####\s*1\.3\.1\s*Product Perspective",
+    r"^####\s*1\.3\.2\s*Product Functions",
+    r"^####\s*1\.3\.3\s*User Characteristics",
+    r"^####\s*1\.3\.4\s*Limitations",
+    r"^###\s*1\.4\s*Definitions",
+    r"^##\s*2\.\s*References",
+    r"^##\s*3\.\s*Requirements",
+    r"^###\s*3\.1\s*Functions",
+    r"^###\s*3\.2\s*Performance Requirements",
     r"^###\s*3\.3\s*Usability Requirements",
-    r"^###\s*3\.4\s*Performance Requirements",
-    r"^###\s*3\.8\s*System Attributes",
-    r"^##\s*4\.\s*Appendices",
-    r"^###\s*4\.2\s*Glossary",
+    r"^###\s*3\.4\s*Interface Requirements",
+    r"^###\s*3\.5\s*Logical Database Requirements",
+    r"^###\s*3\.6\s*Design Constraints",
+    r"^###\s*3\.7\s*Standards Compliance",
+    r"^###\s*3\.8\s*Software System Attributes",
+    r"^##\s*4\.\s*Verification",
+    r"^##\s*5\.\s*Appendices",
+    r"^###\s*5\.1\s*Assumptions and Dependencies",
+    r"^###\s*5\.2\s*Acronyms and Abbreviations",
 ]
+
+SECTION_3_8_RE = re.compile(
+    r"^###\s*3\.8\s*Software System Attributes\b.*$", re.MULTILINE
+)
+NEXT_MAJOR_HEADING_RE = re.compile(r"^#{1,3}\s", re.MULTILINE)
+
+
+def _attribute_label_re(label: str) -> re.Pattern[str]:
+    escaped = re.escape(label)
+    return re.compile(
+        rf"(?:^\|\s*(?:\*\*)?{escaped}(?:\*\*)?\s*\|"
+        rf"|^#{{4,6}}\s*(?:3\.8(?:\.\d+)?\s+)?{escaped}\b"
+        rf"|^-\s*\*\*{escaped}:?\*\*:?)",
+        re.MULTILINE | re.IGNORECASE,
+    )
+
+
+SERVICE_AVAILABILITY_RE = _attribute_label_re("Service availability")
+BARE_AVAILABILITY_RE = _attribute_label_re("Availability")
 
 REQ_ID_RE = re.compile(r"^####\s*(FR|NFR|UR|PR|DBR|INT)-(\d+)\b.*$", re.MULTILINE)
 FIELD_LINE_RE = re.compile(
-    r"^-\s*\*\*(Priority|Verification Method):?\*\*:?\s*(.+)$", re.MULTILINE
+    r"^-\s*\*\*(Priority|Verification Method):?\*\*:?[ \t]*(.+)$", re.MULTILINE
 )
 VALID_PRIORITY = {"high", "medium", "low"}
 VALID_VERIFICATION = {"inspection", "analysis", "demonstration", "test"}
@@ -126,6 +154,36 @@ def check_structure(text: str) -> list[str]:
     return errors
 
 
+def check_system_attributes(text: str) -> list[str]:
+    """Check that §3.8 uses 'Service availability' instead of bare 'Availability'.
+
+    Args:
+        text: Full SRS document source.
+
+    Returns:
+        Error messages if §3.8 is present and uses bare 'Availability' or
+        omits 'Service availability' (ISO/IEC/IEEE 29148:2018 §9.6.18b).
+    """
+    match = SECTION_3_8_RE.search(text)
+    if match is None:
+        return []
+    next_heading = NEXT_MAJOR_HEADING_RE.search(text, match.end())
+    end = next_heading.start() if next_heading else len(text)
+    body = text[match.end() : end]
+
+    if BARE_AVAILABILITY_RE.search(body):
+        return [
+            "section 3.8 uses bare 'Availability'; use 'Service availability' "
+            "per project glossary (ISO/IEC/IEEE 29148:2018 §9.6.18b)"
+        ]
+    if not SERVICE_AVAILABILITY_RE.search(body):
+        return [
+            "section 3.8 missing 'Service availability' attribute "
+            "(ISO/IEC/IEEE 29148:2018 §9.6.18b)"
+        ]
+    return []
+
+
 def check_requirement_fields(rid: str, kind: str, body: str) -> CheckResult:
     """Check one requirement block's fields and description quality.
 
@@ -145,8 +203,8 @@ def check_requirement_fields(rid: str, kind: str, body: str) -> CheckResult:
 
     fields = {m.group(1): m.group(2).strip() for m in FIELD_LINE_RE.finditer(body)}
     # why: template only lists Priority/Verification Method fields under
-    # §3.2 Functional Requirements; UR/PR/DBR/INT sections (§3.3-3.5) are
-    # prose-only, so enforcing those fields there would false-positive.
+    # §3.1 Functions; PR/UR/INT/DBR sections (§3.2-3.5) are prose-only, so
+    # enforcing those fields there would false-positive.
     if kind in ("FR", "NFR"):
         if "Priority" not in fields:
             errors.append(f"{rid}: missing '**Priority:**' field")
@@ -249,6 +307,7 @@ def check(path: str) -> CheckResult:
         text = f.read()
 
     errors = check_structure(text)
+    errors.extend(check_system_attributes(text))
     warnings: list[str] = []
 
     req_errors, req_warnings = check_requirements(text)

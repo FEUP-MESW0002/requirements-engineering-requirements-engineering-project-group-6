@@ -1,0 +1,52 @@
+# Report
+
+The source of the final report: one Markdown file per section, reviewed in pull requests. [ADR 0001](../docs/adr/0001-report-authored-in-repo-published-to-wiki.md) (proposed) explains the setup.
+
+## Build
+
+You need pandoc 3, a TeX distribution with lualatex (MacTeX or TeX Live) and `rsvg-convert` (librsvg) for the SVG figures. The PDF falls back to `DejaVuSans.ttf` for symbols and `NotoColorEmoji.ttf` for emoji, which TeX Live includes; elsewhere install them as system fonts (on Ubuntu, `fonts-dejavu-core` and `fonts-noto-color-emoji`). From any directory:
+
+```sh
+scripts/build-report.sh
+```
+
+Part I (StRS) and Part II (SRS) get their Goals, requirements and scenarios from the GitHub issues, so `gh` must be logged in with the `repo`, `read:org` and `read:project` scopes. This writes to `build/report/`, which Git ignores:
+
+- `<version>.pdf`, named with the `git describe` version the title page prints.
+- `wiki/Report-*.md`, one GitHub-flavoured Markdown page per section file, with `Report-0-Contents` linking the others, and `wiki/Report-figures/`.
+- `src/`, the copy of `report/` the outputs are built from, with the items filled in.
+
+Each pull request runs the same build and uploads both outputs as workflow artifacts. The workflow reads the issues with the `REPORT_TOKEN` repository secret, a token with the `repo`, `read:org` and `read:project` scopes.
+
+## Wiki
+
+A push to `main`, a nightly run and a manual run (`workflow_dispatch`) on `main` build the report and then publish it to the wiki with [`scripts/publish-wiki.sh`](../scripts/publish-wiki.sh). Pull requests and manual runs on other branches never publish.
+
+- A run writes every built `Report-*` page, deletes the `Report-*` pages no longer built, and commits only if something changed. Pages without the prefix (`Home`, `_Sidebar`, `_Footer`, Goals, Requirements, Scenarios, the Workshop pages) are never touched, and the wiki's navigation doesn't link the report.
+- The runs share one concurrency group, so the newest cancels an older one and the wiki never goes back to older pages.
+- If a hand edit lands on the wiki during a run, the push is rejected; the script fetches, rebases and retries, and fails the run after 5 rejected pushes, or at once if the rebase conflicts because someone edited a `Report-*` page.
+- It pushes with the workflow's `GITHUB_TOKEN`, given `contents: write` for that job.
+
+## Releases
+
+Pushing a `delivery-*` tag (for example `git tag delivery-1 && git push origin delivery-1`) builds the report from that tag and attaches `<tag>.pdf` to a GitHub release of the tag, creating the release if it doesn't exist. Other tags and branches create no release.
+
+- The run fails without releasing if the title page would show another version, which happens when another tag names the same commit, since `git describe` picks one of them.
+- Re-running the workflow replaces the PDF on the release.
+
+## Editing
+
+- `pandoc.yaml` lists the section files in order. Add a new section file there. Its wiki page is `Report-<file name without .md>`.
+- Cite with `[@key]`, using the keys in `references.bib`.
+- Put figures in `figures/` as SVG and reference them as `figures/<name>.svg`. Don't use TikZ: the wiki can't show it.
+
+## Items from the issues
+
+Each item has one home, its issue; nothing is written to `docs/strs/` or `docs/srs/`. On every build, [`scripts/report-items.py`](../scripts/report-items.py) replaces each `<!-- items: <option> -->` line in `3-StRS.md` and `4-SRS.md` with the open Goal, `REQ-STK`, `SCN`, `REQ-SYS` and `REQ-QLT` issues whose Project 24 `Spec Section` is that option, sorted by ID. Each shows its status, statement, acceptance or success criteria, rationale and source, as far as its issue form has them.
+
+- Items labelled `status:rejected`, and closed issues (merged into or replaced by others), are left out.
+- The build fails, listing them, if any other item has no `Spec Section`, or isn't on the board.
+- The same run replaces the `<!-- traceability matrix -->` line in `5-Appendices.md` with a table tracing each Goal to its scenarios (`Goal satisfied`) and stakeholder requirements (`Derives from`), and each of those to its system and quality requirements (`Derives from`). A sub-goal names the Goal whose `Refined by` list holds it. Items whose parent isn't in the report are listed last, under "—".
+- The same run replaces the `<!-- interview records -->` line in `5-Appendices.md` with each interview's `03-transcript.md` from `docs/11-requirements-elicitation/04-interviews/`, in folder order, its headings two levels down and its relative links made into links to the file on GitHub. Edit the records there, not in the report.
+- Each item heading gets the anchor GitHub gives it, so the matrix's links work in the PDF; on the wiki, `build-report.sh` adds the page name to each link to a heading with an explicit `{#id}`, since the wiki shows each section on its own page.
+- The two files must hold one marker per `Spec Section` option, in the board's order: the `StRS:` options in `3-StRS.md`, the `SRS:` options in `4-SRS.md`. The outline around them follows the `strs-generator` and `srs-generator` templates (ISO/IEC/IEEE 29148:2018 Figures 6 and 8).

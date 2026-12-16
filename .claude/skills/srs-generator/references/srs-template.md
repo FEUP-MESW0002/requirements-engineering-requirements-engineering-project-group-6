@@ -1,6 +1,6 @@
 # SRS Markdown Template
 
-Generate the document following **exactly** this structure:
+Generate the document following **exactly** this structure (aligned with ISO/IEC/IEEE 29148:2018 §8.5.2 Figure 8 and §9.6):
 
 ```markdown
 # SRS — {Software Title}
@@ -29,63 +29,45 @@ Generate the document following **exactly** this structure:
 
 ### 1.2 Scope
 
-{scope}
+{scope summary consistent with, and citing, StRS Goal IDs (e.g., G-001) — do not restate full goal specifications}
 
-### 1.3 Definitions, Acronyms, and Abbreviations
+### 1.3 Product Overview
 
-| Term   | Description   |
-| ------ | ------------- |
-| {term} | {description} |
-
-### 1.4 References
-
-{list of references}
-
-### 1.5 Document Overview
-
-{overview}
-
----
-
-## 2. Overall Description
-
-### 2.1 Product Perspective
+#### 1.3.1 Product Perspective
 
 {product_perspective}
 
-### 2.2 Product Functions
+#### 1.3.2 Product Functions
 
-{list of functions}
+{summary of major software functions citing StRS Operational scenario IDs (e.g., SCN-001) — do not duplicate scenario narratives}
 
-### 2.3 User Characteristics
+#### 1.3.3 User Characteristics
 
 | User Type | Skills/Profile |
 | --------- | -------------- |
 | {type}    | {skills}       |
 
-### 2.4 Constraints
+#### 1.3.4 Limitations
 
-{list of constraints}
+{list of limitations}
 
-### 2.5 Assumptions and Dependencies
+### 1.4 Definitions
 
-{list of assumptions}
-
-### 2.6 Apportioning of Requirements
-
-{apportioning}
+| Term   | Description   |
+| ------ | ------------- |
+| {term} | {description} |
 
 ---
 
-## 3. Specific Requirements
+## 2. References
 
-### 3.1 External Interfaces
+{list of references — always include ISO/IEC/IEEE 29148:2018}
 
-#### {id} — {type}
+---
 
-**Description:** {description}
+## 3. Requirements
 
-### 3.2 Functional Requirements
+### 3.1 Functions
 
 #### {id} — {description}
 
@@ -93,19 +75,25 @@ Generate the document following **exactly** this structure:
 - **Dependencies:** {dependencies}
 - **Verification Method:** {verification_method}
 
+### 3.2 Performance Requirements
+
+#### {id}
+
+{description}
+
 ### 3.3 Usability Requirements
 
 #### {id}
 
 {description}
 
-### 3.4 Performance Requirements
+### 3.4 Interface Requirements
 
-#### {id}
+#### {id} — {type}
 
-{description}
+**Description:** {description}
 
-### 3.5 Database Requirements
+### 3.5 Logical Database Requirements
 
 #### {id}
 
@@ -119,18 +107,28 @@ Generate the document following **exactly** this structure:
 
 {list of standards}
 
-### 3.8 System Attributes
+### 3.8 Software System Attributes
 
-| Attribute       | Specification     |
-| --------------- | ----------------- |
-| Reliability     | {reliability}     |
-| Security        | {security}        |
-| Maintainability | {maintainability} |
-| Portability     | {portability}     |
+Per ISO/IEC/IEEE 29148:2018 §9.6.18 (p. 73; §9.6.18b titled `Service availability` per project glossary):
 
-### 3.9 Verification
+| Attribute            | Specification          |
+| -------------------- | ---------------------- |
+| Reliability          | {reliability}          |
+| Service availability | {service_availability} |
+| Security             | {security}             |
+| Maintainability      | {maintainability}      |
+| Portability          | {portability}          |
+| Other                | {other}                |
 
-Each requirement above is tagged with one of four verification methods per ISO/IEC/IEEE 29148:
+### 3.9 Supporting Information
+
+{list of supporting artifacts}
+
+---
+
+## 4. Verification
+
+Verification approaches and methods planned to qualify the software, parallel to Section 3 per ISO/IEC/IEEE 29148:2018 §9.6.19:
 
 | Method        | When to use                                                      |
 | ------------- | ---------------------------------------------------------------- |
@@ -139,35 +137,33 @@ Each requirement above is tagged with one of four verification methods per ISO/I
 | Demonstration | Practical run showing behavior qualitatively, no instrumentation |
 | Test          | Formal execution with instrumentation, measurable pass/fail      |
 
-{list of verification criteria}
-
-### 3.10 Supporting Information
-
-{list of supporting artifacts}
+{list of verification criteria parallel to Section 3}
 
 ---
 
-## 4. Appendices
+## 5. Appendices
 
-### 4.1 Traceability Matrix
+### 5.1 Assumptions and Dependencies
 
-| User Story | Related Requirements   |
-| ---------- | ---------------------- |
-| {US_ID}    | {list of requirements} |
+{list of assumptions and dependencies}
 
-### 4.2 Glossary
+### 5.2 Acronyms and Abbreviations
 
-| Term   | Definition   |
-| ------ | ------------ |
-| {term} | {definition} |
+| Acronym   | Expansion   |
+| --------- | ----------- |
+| {acronym} | {expansion} |
 
-### 4.3 Pending Items and Ambiguities
+### 5.3 Traceability Matrix
+
+Cite `REQ-STK` IDs only; do not restate stakeholder requirement statements.
+
+| Stakeholder Requirement | Related Software Requirements |
+| ----------------------- | ----------------------------- |
+| {REQ-STK-XXX}           | {list of requirements}        |
+
+### 5.4 Pending Items and Ambiguities
 
 {list of open items}
-
-### 4.4 Additional References
-
-{list of references}
 ```
 
 ## Example of a Well-Written Functional Requirement

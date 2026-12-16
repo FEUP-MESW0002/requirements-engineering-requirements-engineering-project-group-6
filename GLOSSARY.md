@@ -8,28 +8,24 @@ Language for eliciting and documenting requirements for a platform where Univers
 A person currently enrolled at the University of Porto (UPorto), including exchange students. Platform requirements use "student" with this meaning unless a specific faculty is named. The primary using stakeholder: a student participates reciprocally in the peer-help community — both asking for and offering everyday help — rather than only taking help without contributing or using the platform as a gig marketplace.
 _Avoid_: FEUP student (when referring to platform users in general)
 
-**Student seeking help**:
-A situational role that a student takes for a specific help request when they need an everyday task done and ask a peer for it (not a separate permanent stakeholder group).
-_Avoid_: Requester, client
+**Generic student**:
+The core stakeholder since the validation workshop: one student who both requests and offers voluntary help. It replaces the separate stakeholders "student seeking help" and "student providing help", and the compensation-based roles were dropped with G-002 and REQ-STK-004. Inside a single task, "student seeking help" and "student providing help" only say which side a student is on.
+_Avoid_: Student seeking help, student providing help (as separate stakeholders), requester, client, worker
 
-**Student providing help**:
-A situational role that a student takes for a specific help request when they offer to do the task for a peer (not a separate permanent stakeholder group).
-_Avoid_: Worker
+**Student academic association**:
+A stakeholder such as AEFEUP that promotes voluntary peer solidarity and supports student integration. It does not moderate tasks.
+
+**Moderator / admin**:
+A stakeholder who enforces safety, handles inappropriate requests and behaviour, and keeps the task environment trustworthy (G-005, G-008).
+_Avoid_: Platform maintainer, DevOps
+
+**Data protection authority**:
+A regulatory stakeholder: the authority that supervises how the platform processes students' personal data under the GDPR (in Portugal, the CNPD). Its requirements come from the law, not from elicitation.
+_Avoid_: Regulator (on its own), GDPR (as a stakeholder)
 
 **FEUP student (generic)**:
-An elicitation-session role: a FEUP student who took part in our initial interviews or workshop as themselves, without being assigned the role of seeking or providing help, so their answers didn't assume they already do either.
+An elicitation-session role, not a stakeholder: a FEUP student who took part in our initial interviews or workshop as themselves, without being assigned the role of seeking or providing help, so their answers didn't assume they already do either.
 _Avoid_: Unbiased student, neutral student
-
-**Platform maintainer**:
-A stakeholder role: a member of the development and operations team responsible for deploying, operating, and maintaining the platform.
-_Avoid_: DevOps, admin, operator (on its own)
-
-**FEUP student association (AEFEUP)**:
-The student representative organisation at FEUP that oversees student life, community initiatives, and support programmes for students. Other UPorto faculties have their own student associations; requirements name AEFEUP as the example elicited in the workshop.
-
-**Community moderator**:
-A designated member of the UPorto student community who reviews flagged help requests, offers, or reviews and enforces the platform's appropriateness rules.
-_Avoid_: FEUP community moderator
 
 **Local service provider**:
 A commercial provider of everyday services (such as moving, grocery delivery, or pet sitting) operating outside the platform as an alternative to peer help.
@@ -184,8 +180,12 @@ A stakeholder requirement for a function or operation a student needs to solve a
 _Avoid_: Feature
 
 **Constraint requirement**:
-A stakeholder requirement that limits how the problem may be solved rather than asking for a function, such as who may take part or what must stay changeable. Quality requirements refine it.
+A stakeholder requirement that limits how the problem may be solved rather than asking for a function, such as who may take part or what must stay changeable. System or quality requirements refine it.
 _Avoid_: Non-functional requirement
+
+**Evidence (of a requirement)**:
+The strongest support a requirement's Source gives it, from strongest to weakest: stakeholder statement (a workshop or interview record, or a finding built on records), regulation (a law), unconfirmed (only beliefs or open questions), or team analysis (nothing outside the team). A requirement that cites only its parent takes the parent's evidence.
+_Avoid_: Source type, provenance
 
 **System requirement**:
 What the platform does to meet a stakeholder requirement ("The system shall ..."), documented as a REQ-SYS issue. In Pohl's terms it is usually a functional requirement.
