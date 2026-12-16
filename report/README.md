@@ -20,11 +20,11 @@ Each pull request runs the same build and uploads both outputs as workflow artif
 
 ## Wiki
 
-A push to `main`, a nightly run and a manual run (`workflow_dispatch`) build the report and then publish it to the wiki with [`scripts/publish-wiki.sh`](../scripts/publish-wiki.sh). Pull requests never publish.
+A push to `main`, a nightly run and a manual run (`workflow_dispatch`) on `main` build the report and then publish it to the wiki with [`scripts/publish-wiki.sh`](../scripts/publish-wiki.sh). Pull requests and manual runs on other branches never publish.
 
 - A run writes every built `Report-*` page, deletes the `Report-*` pages no longer built, and commits only if something changed. Pages without the prefix (`Home`, `_Sidebar`, `_Footer`, Goals, Requirements, Scenarios, the Workshop pages) are never touched, and the wiki's navigation doesn't link the report.
 - The runs share one concurrency group, so the newest cancels an older one and the wiki never goes back to older pages.
-- If a hand edit lands on the wiki during a run, the push is rejected; the script fetches, rebases and retries, and fails the run after 5 rejected pushes.
+- If a hand edit lands on the wiki during a run, the push is rejected; the script fetches, rebases and retries, and fails the run after 5 rejected pushes, or at once if the rebase conflicts because someone edited a `Report-*` page.
 - It pushes with the workflow's `GITHUB_TOKEN`, given `contents: write` for that job.
 
 ## Editing

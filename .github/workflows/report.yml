@@ -1,5 +1,5 @@
 # Builds the report PDF and its wiki pages with scripts/build-report.sh, and lists both under the run's Artifacts.
-# A failed build fails the run. Pull requests only build; every other run then publishes the Report-* pages
+# A failed build fails the run. Pull requests only build; every run on main then publishes the Report-* pages
 # to the wiki with scripts/publish-wiki.sh, which never touches a page without the Report- prefix.
 name: Report
 
@@ -17,9 +17,9 @@ permissions:
   contents: read
 
 # Publishing runs share one group, so the newest run, which built the latest main, cancels an older one
-# before it can overwrite the wiki with older pages. Each pull request gets a group of its own.
+# before it can overwrite the wiki with older pages. Each pull request and other branch gets a group of its own.
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('report-{0}', github.ref) || 'report-publish' }}
+  group: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && 'report-publish' || format('report-{0}', github.ref) }}
   cancel-in-progress: true
 
 jobs:
@@ -85,7 +85,8 @@ jobs:
 
   publish:
     needs: build
-    if: github.event_name != 'pull_request'
+    # A manual run on another branch only builds, so unreviewed pages never reach the wiki.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
