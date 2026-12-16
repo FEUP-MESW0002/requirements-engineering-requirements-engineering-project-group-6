@@ -109,7 +109,7 @@ Every item is on the board [Group 6: requirements](https://github.com/orgs/FEUP-
 
 - **Status:** Proposed, Analyzed, In validation, Approved or Rejected, matching the `status:*` label.
 - **Kind:** Goal, Requirement, Scenario or Task.
-- **Source:** the finding IDs the item comes from, such as `W-12, F-I12-03`; a regulation, such as `GDPR Art. 17`, since a regulatory authority is a stakeholder [@iso29148, sec. 5.2.2, p. 10]; or `Team analysis` for an item with no elicitation evidence. A team-analysis item gives a Rationale [@iso29148, sec. 6.4.3.3, p. 37], and review approves or rejects it.
+- **Source:** the finding, belief or stakeholder IDs the item comes from, such as `W-12, F-I12-03`; a regulation, such as `GDPR Art. 17`, since a regulatory authority is a stakeholder [@iso29148, sec. 5.2.2, p. 10]; or `Team analysis` for an item with no elicitation evidence. A team-analysis item gives a Rationale [@iso29148, sec. 6.4.3.3, p. 37], and review approves or rejects it.
 - **Validator:** the team member who reviews the item.
 - **Spec Section:** the section of Part I or Part II that is the item's home. Goals, stakeholder requirements and scenarios belong to the StRS, and system and quality requirements to the SRS.
 

@@ -236,10 +236,13 @@ class TestValidateStrs(unittest.TestCase):
         # ADR 0002: a stakeholder requirement need not sit under a goal.
         doc = build_valid_strs_from_template()
         self.assertIn("- **Derives from:** G-001\n", doc)
-        doc = doc.replace("- **Derives from:** G-001\n", "")
-        errors, warnings = self._run_check(doc)
-        self.assertEqual(errors, [])
-        self.assertEqual(warnings, [])
+        for label, replacement in (("absent", ""), ("empty", "- **Derives from:**\n")):
+            with self.subTest(label):
+                errors, warnings = self._run_check(
+                    doc.replace("- **Derives from:** G-001\n", replacement)
+                )
+                self.assertEqual(errors, [])
+                self.assertEqual(warnings, [])
 
     def test_software_phrasing_in_req_stk_warns(self) -> None:
         doc = build_valid_strs_from_template().replace(
