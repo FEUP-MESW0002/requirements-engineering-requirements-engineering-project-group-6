@@ -6,7 +6,7 @@ The requirements came out of three steps: interviews with simulated stakeholders
 
 ### Framing the problem
 
-We started from the problem as we saw it: students at FEUP often have practical everyday tasks, such as moving furniture, grocery runs or pet sitting, that are hard to fit around classes, assignments and internships, and they seem to arrange help informally through friends and messaging groups. We wrote down five beliefs about it, all assumed, none supported by evidence:
+We first framed the problem for FEUP, the faculty we study at; the platform now serves every UPorto student. As we first saw it, students at FEUP often have practical everyday tasks, such as moving furniture, grocery runs or pet sitting, that are hard to fit around classes, assignments and internships, and they seem to arrange help informally through friends and messaging groups. We wrote down five beliefs about it, all assumed, none supported by evidence:
 
 - **B1.** Enough students need help.
 - **B2.** Enough of them would use a software application to get it.
@@ -18,7 +18,7 @@ The first learning goal was to find out whether these beliefs hold.
 
 ### Stakeholders
 
-We mapped five stakeholder groups: the student seeking help, the student providing help, the FEUP student association (AEFEUP), local providers of moving, grocery delivery or pet-sitting services, and the FEUP student taking part as themselves (*FEUP student (generic)*). We interviewed the two sides of a task, the student seeking help and the student providing help, and added the FEUP student (generic) so that one interview didn't assume the student already seeks or provides help. At this stage the two sides were separate stakeholders; Workshop 2 later merged them into one, the generic student.
+We mapped four stakeholder groups: the student seeking help, the student providing help, the FEUP student association (AEFEUP), and local providers of moving, grocery delivery or pet-sitting services. We interviewed the two sides of a task, the student seeking help and the student providing help. We also interviewed a *FEUP student (generic)*, an elicitation-session role rather than a stakeholder: a student taking part as themselves, so that one interview didn't assume the student already seeks or provides help. At this stage the two sides were separate stakeholders; after Workshop 2 the generic student replaced them.
 
 ### Interviews
 
@@ -39,12 +39,12 @@ The transcripts and observer's records are in the appendix, under [Interview rec
 We classified each finding as a need, a requested solution, a constraint, a conflict or an open question, and linked it to the beliefs it bears on and the messages it rests on. Findings `F-I12-01` to `F-I12-06` come from I1 and I2, and `F-I3-01` to `F-I3-05` from I3. The main ones:
 
 - Help was given as a favour, or for reimbursement, never for a fee, in all three interviews (`F-I12-01`, `F-I3-01`). B3 held inside the personas' circles; B5 found no support.
-- A vague scope when help is asked for wastes the helper's time (`F-I12-02`), and helpers' variable free time makes same-day help unreliable (`F-I12-03`).
+- A vague scope when help is asked for wastes the helper's time (`F-I12-02`), and helpers' variable availability makes same-day help unreliable (`F-I12-03`).
 - Trust depends on knowing the person and on the risk of the task: buying groceries is not handing over your keys (`F-I12-04`).
 - Students already arrange help through WhatsApp, where everyone is, and open posts get buried (`F-I12-05`, `F-I3-02`).
 - The need may be concentrated in students away from their family, such as renters and newcomers (`F-I12-06`, `F-I3-04`).
 
-The revised problem statement: students who need or offer practical help with everyday tasks waste time and meet unreliable availability and mismatched expectations when help is arranged informally and its scope, timing or availability are unclear. Any solution must live with trust that varies with the task's risk, helpers' limited free time, help exchanged mostly as favours, and a free channel everyone already uses.
+The revised problem statement: students who need or offer practical help with everyday tasks waste time and meet unreliable availability and mismatched expectations when help is arranged informally and its scope, timing or availability are unclear. Any solution must live with trust that varies with the task's risk, helpers' limited availability, help exchanged mostly as favours, and a free channel everyone already uses.
 
 ## Workshop 1
 
@@ -64,7 +64,7 @@ The elicitation workshop took place on 6 Nov 2026 and was planned to last 35 min
 - Filters against illegal or inappropriate requests, with moderation by the FEUP community (`W-07`), and priority for asking for help over advertising it (`W-08`), were requested.
 - Transport to FEUP and promoting tutoring were out of scope (`W-13`, `W-14`). Six questions, such as how a helper shows when they are free (`W-09`), were left open because the read-back ran out of time.
 
-**What we learned.** Giving each stakeholder time to think, and putting one stakeholder's concern to another, worked: it surfaced the rating conflict (`W-04`). Introducing the topic to each stakeholder in turn took about half the session, so cancellations and compensation got less time than planned. Examples we gave in questions (groceries, pet sitting) shaped the answers, and vague words such as "safety" and "high price" went unexplored. The workshop's findings became the source of the first goals, requirements and scenarios, baseline v0.1.
+**What we learned.** Giving each stakeholder time to think, and putting one stakeholder's concern to another, worked: it surfaced the open question of whether favours should be rated (`W-04`). Introducing the topic to each stakeholder in turn took about half the session, so cancellations and compensation got less time than planned. Examples we gave in questions (groceries, pet sitting) may have shaped the answers, and vague words such as "safety" and "high price" went unexplored. The workshop's findings became the source of the first goals, requirements and scenarios, baseline v0.1.
 
 ## Workshop 2
 
@@ -129,4 +129,4 @@ We use the guide's quality gates [@leanrmgithub, sec. 10]. A requirement is **re
 - its upstream links (goal or scenario) are identified or justified;
 - it has a priority and an owner.
 
-A requirement is **done** when it is implemented and verified, with the test or validation evidence linked; its traceability is complete, upstream and downstream; the documentation (wiki and specifications) is updated; and it is approved by the designated stakeholders, with `status:done`.
+A requirement is **done** when it is implemented and verified, with the test or validation evidence linked; its traceability is complete, upstream and downstream; the documentation (wiki and specifications) is updated; and it is approved by the designated stakeholders, with `status:done`. The project specifies the platform but doesn't build it, so no requirement is implemented, and the board's Status field has no Done option.

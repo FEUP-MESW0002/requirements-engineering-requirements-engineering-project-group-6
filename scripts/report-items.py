@@ -166,6 +166,7 @@ def records(text, paths, root):
     parts = []
     for p in paths:
         folder = Path(p).parent.relative_to(root).as_posix()
+        # shortcut: also shifts a `#` line inside a code block; the records have none, so parse the Markdown if one gets one.
         record = re.sub(r"^#", "###", Path(p).read_text(), flags=re.M)
         # A target with no scheme and not starting with `#` is a file path relative to the record.
         record = re.sub(r"\]\((?![a-z][a-z0-9+.-]*:|#)([^)\s]+)\)",

@@ -4,7 +4,7 @@
 
 This report specifies the requirements of the Local Service & Errand Helper Network: a platform where students of the University of Porto (UPorto) help each other with everyday tasks, such as moving furniture or a grocery run, as voluntary peer help. It records what the stakeholders need from the platform, what the software must do to meet those needs, and how we found and manage both.
 
-The report follows the requirements engineering standard ISO/IEC/IEEE 29148:2018 [@iso29148]. Terms such as *student*, *generic student*, *capability requirement* and *goal satisfaction* have the meanings given in the project's [glossary](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/GLOSSARY.md).
+The report follows the requirements engineering standard ISO/IEC/IEEE 29148:2018 [@iso29148]. Terms such as *student*, *generic student*, *moderator / admin* and *observer's record* have the meanings given in the project's [glossary](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/GLOSSARY.md).
 
 ## Scope
 
