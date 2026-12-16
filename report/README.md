@@ -27,6 +27,13 @@ A push to `main`, a nightly run and a manual run (`workflow_dispatch`) on `main`
 - If a hand edit lands on the wiki during a run, the push is rejected; the script fetches, rebases and retries, and fails the run after 5 rejected pushes, or at once if the rebase conflicts because someone edited a `Report-*` page.
 - It pushes with the workflow's `GITHUB_TOKEN`, given `contents: write` for that job.
 
+## Releases
+
+Pushing a `delivery-*` tag (for example `git tag delivery-1 && git push origin delivery-1`) builds the report from that tag and attaches `<tag>.pdf` to a GitHub release of the tag, creating the release if it doesn't exist. Other tags and branches create no release.
+
+- The run fails without releasing if the title page would show another version, which happens when another tag names the same commit, since `git describe` picks one of them.
+- Re-running the workflow replaces the PDF on the release.
+
 ## Editing
 
 - `pandoc.yaml` lists the section files in order. Add a new section file there. Its wiki page is `Report-<file name without .md>`.
