@@ -80,7 +80,7 @@ Never block generation on incomplete answers — generate with what is available
   - Use `Elicitation record` and `Observer's record` (avoid `Minutes`, `Workshop notes`, `Observer notes`).
 - **Item metadata**:
   - `G-XXX`: `Refinement` (`leaf` | `AND` | `OR`), `Source`, `Success Criteria / KPIs`, `Refined by`.
-  - `REQ-STK-XXX`: `Kind` (`Capability requirement` | `Constraint requirement`), `Priority` (`Critical` | `High` | `Medium` | `Low`), `Derives from`, `Source`, `Rationale`, `Acceptance Criteria`, `Traced SRS IDs`.
+  - `REQ-STK-XXX`: `Kind` (`Capability requirement` | `Constraint requirement`), `Priority` (`Critical` | `High` | `Medium` | `Low`), `Derives from` (optional: the parent goal, if any; a stakeholder requirement need not derive from a goal, per `docs/adr/0002-29148-over-team-conventions.md`), `Source`, `Rationale`, `Acceptance Criteria`, `Traced SRS IDs`.
   - `SCN-XXX`: `Goal satisfaction` (`positive` | `negative (allowed)` | `negative (forbidden)`), `Variant` (`main` | `alternative` | `exception` | `none`), `Misuse` (`no` | `yes`), `Goal satisfied`, `Actors`, `Pre-Conditions / Triggers`, `Post-Conditions`, `References` (plus optional `Steps`).
 - **Gaps**: mark missing content with `> ⚠️ To be defined: [what is missing]` — never invent stakeholder evidence or operational facts.
 - **Standard references**: always cite `ISO/IEC/IEEE 29148:2018` in `§2. References`.

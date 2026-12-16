@@ -99,7 +99,7 @@ Every goal, stakeholder requirement, system requirement, quality requirement and
 
 - **IDs.** The title starts with the item's ID, as the guide recommends [@leanrmgithub, sec. 2]: `G-<NNN>` for a goal, `REQ-STK-<NNN>`, `REQ-SYS-<NNN>` and `REQ-QLT-<NNN>` for stakeholder, system and quality requirements, and `SCN-<NNN>` for a scenario. Requirements are numbered separately per type, and an ID is never reused.
 - **Labels.** Each issue has a `type:*` label, a `status:*` label (`proposed`, `analyzed`, `in-validation`, `approved` or `rejected`), and, where set, a `priority:*` and an `area:*` label, from the guide's labelling scheme [@leanrmgithub, sec. 3].
-- **Traceability.** A stakeholder requirement names the goal it derives from, a system or quality requirement the stakeholder requirement it derives from, and a scenario the goal it satisfies, and each is a sub-issue of that parent. A goal refined into sub-goals lists them. The [traceability matrix](#traceability-matrix) in the appendix is generated from these links.
+- **Traceability.** A system or quality requirement names the stakeholder requirements it derives from. It may derive from several, or from none when it traces straight to the stakeholder need in its Source [@iso29148, sec. 6.4.3.5, pp. 40–41]. A stakeholder requirement names the goal it derives from, if any; it need not sit under a goal. A scenario names the goal it satisfies. Each item is a sub-issue of the first parent it lists, since GitHub gives a sub-issue only one parent. A goal refined into sub-goals lists them. The [traceability matrix](#traceability-matrix) in the appendix is generated from these links.
 - **Changelog.** Each issue keeps a changelog table, one row per change, with the version of the change.
 - **Rejection.** A rejected item stays open, labelled `status:rejected`, so its history and links are kept. Items are never closed to mark work done.
 
@@ -109,7 +109,7 @@ Every item is on the board [Group 6: requirements](https://github.com/orgs/FEUP-
 
 - **Status:** Proposed, Analyzed, In validation, Approved or Rejected, matching the `status:*` label.
 - **Kind:** Goal, Requirement, Scenario or Task.
-- **Source:** the finding IDs the item comes from, such as `W-12, F-I12-03`.
+- **Source:** the finding IDs the item comes from, such as `W-12, F-I12-03`; a regulation, such as `GDPR Art. 17`, since a regulatory authority is a stakeholder [@iso29148, sec. 5.2.2, p. 10]; or `Team analysis` for an item with no elicitation evidence. A team-analysis item gives a Rationale [@iso29148, sec. 6.4.3.3, p. 37], and review approves or rejects it.
 - **Validator:** the team member who reviews the item.
 - **Spec Section:** the section of Part I or Part II that is the item's home. Goals, stakeholder requirements and scenarios belong to the StRS, and system and quality requirements to the SRS.
 
