@@ -18,14 +18,18 @@ body:
   - type: textarea
     attributes:
       label: Source
-      description: "Beliefs, findings or stakeholders this goal comes from (e.g. B1, F-I12-04, F-I3-02). See docs/11-requirements-elicitation/00-ids.md"
+      description: "Beliefs, findings or stakeholders this goal comes from (e.g. B1, F-I12-04, F-I3-02), a regulation with its article (e.g. GDPR Art. 5), or exactly \"Team analysis, no elicitation evidence\". Create a goal only when it has its own Source, never just to give requirements a parent. See docs/11-requirements-elicitation/00-ids.md"
+  - type: textarea
+    attributes:
+      label: Rationale
+      description: "Why the goal matters. Required when Source is \"Team analysis, no elicitation evidence\""
   - type: textarea
     attributes:
       label: Success Criteria / KPIs
   - type: textarea
     attributes:
       label: Refined by
-      description: "Sub-goals and stakeholder requirements (REQ-STK) that refine this goal; system and quality requirements sit under those REQ-STK"
+      description: "Sub-goals and stakeholder requirements (REQ-STK) that refine this goal; system and quality requirements trace to those REQ-STK"
   - type: textarea
     attributes:
       label: Changelog

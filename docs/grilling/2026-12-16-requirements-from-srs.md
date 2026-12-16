@@ -4,7 +4,7 @@
 
 **Problem:** Part II of the report (`report/4-SRS.md`) follows the ISO/IEC/IEEE 29148:2018 §9.6 outline, and many of its sections have no items on Project 24. We wanted to add requirements for what we are missing without repeating the failure that rejected #176 REQ-STK-013, #185 REQ-STK-014, #190 REQ-STK-018, #191 REQ-STK-015 and their subtrees, whose Source named only catalogs (arc42, OWASP ASVS).
 
-Terms follow [GLOSSARY.md](../../GLOSSARY.md). Clause references were read in `docs/books/iso-29148-md` and not yet checked against the PDF.
+Terms follow [GLOSSARY.md](../../GLOSSARY.md). Clause references were read in `docs/books/iso-29148-md` and checked against the PDF for #261: §5.2.2 (p. 10) and §6.4.3.5 (pp. 40–41) are correct; §6.4.3.3 is on p. 37, corrected from p. 38.
 
 ## Gaps found (Project 24, 2026-12-16)
 
@@ -21,7 +21,7 @@ Terms follow [GLOSSARY.md](../../GLOSSARY.md). Clause references were read in `d
    - A requirement may trace to more than one parent, or straight to a stakeholder need (§6.4.3.5, pp. 40–41: "…system requirement(s)…", "…or to the stakeholder needs from which it was transformed").
    - A stakeholder requirement need not sit under a goal.
    - A regulator is a stakeholder (§5.2.2, p. 10), so a law is a valid Source.
-3. **Requirements without evidence are allowed, labelled honestly.** Their Source says "Team analysis, no elicitation evidence" and they must give a Rationale (§6.4.3.3, p. 38: "both the source and rationale for each requirement need to be captured"). Review approves or rejects them. A goal may be created only when it has its own Source; no goal exists just to give requirements a parent.
+3. **Requirements without evidence are allowed, labelled honestly.** Their Source says "Team analysis, no elicitation evidence" and they must give a Rationale (§6.4.3.3, p. 37: "both the source and rationale for each requirement need to be captured"). Review approves or rejects them. A goal may be created only when it has its own Source; no goal exists just to give requirements a parent.
 4. **A section with nothing to propose says "No requirements identified" and why**, instead of being filled.
 5. **No new stakeholder requirement from elicitation without a finding.** No new elicitation session is planned, so StRS Operational constraints and Operational quality stay empty unless an existing finding supports an item. The GDPR stakeholder requirement (decision 9) is the exception, because its source is the law.
 6. **Rejected issues stay rejected; new items start from zero.** None gained a source since rejection. A new item covering similar ground notes "Related: #N (rejected)". The OWASP session and password items (#177, #197–#201 and siblings) stay dead: UPorto single sign-on covers sessions and passwords.
@@ -67,7 +67,7 @@ Terms follow [GLOSSARY.md](../../GLOSSARY.md). Clause references were read in `d
 ## Open points for the tickets
 
 - Verify the GDPR article numbers against Regulation (EU) 2016/679, and whether to name the CNPD or "the supervisory authority".
-- Verify the 29148 quotations above against the PDF.
+- ~~Verify the 29148 quotations above against the PDF.~~ Done in #261; one page corrected.
 
 ## Glossary and ADR
 

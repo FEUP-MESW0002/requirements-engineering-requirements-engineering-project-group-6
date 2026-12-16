@@ -2,7 +2,7 @@
 
 Status: proposed, pending the group's review of the 2026-12-16 grilling record.
 
-Where our issue templates and board conventions are stricter than ISO/IEC/IEEE 29148:2018, the standard wins. A system or quality requirement may trace to more than one parent, or straight to a stakeholder need (§6.4.3.5, pp. 40–41). A stakeholder requirement need not sit under a goal. A requirement with no elicitation evidence may be proposed if its Source says so ("Team analysis, no elicitation evidence") and it gives a Rationale (§6.4.3.3, p. 38; §5.2.8.2, p. 15); review then approves or rejects it. A regulator is a stakeholder (§5.2.2, p. 10), so a law is a valid Source. We chose this because filling the SRS's empty sections needs requirements that our conventions forbid but the standard allows, and the course grades conformance to the standard.
+Where our issue templates and board conventions are stricter than ISO/IEC/IEEE 29148:2018, the standard wins. A system or quality requirement may trace to more than one parent, or straight to a stakeholder need (§6.4.3.5, pp. 40–41). A stakeholder requirement need not sit under a goal. A requirement with no elicitation evidence may be proposed if its Source says so ("Team analysis, no elicitation evidence") and it gives a Rationale (§6.4.3.3, p. 37; §5.2.8.2, p. 15); review then approves or rejects it. A regulator is a stakeholder (§5.2.2, p. 10), so a law is a valid Source. We chose this because filling the SRS's empty sections needs requirements that our conventions forbid but the standard allows, and the course grades conformance to the standard.
 
 ## Considered Options
 
