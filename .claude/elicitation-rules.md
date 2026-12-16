@@ -4,7 +4,7 @@ Read by the `elicitation-audit` and `elicitation-fix` workflows and the `elicita
 
 ## Scope
 
-Everything under `docs/11-requirements-elicitation/`, plus the root `README.md` where it describes it. IDs are defined in `docs/11-requirements-elicitation/00-ids.md`; finding categories in `docs/11-requirements-elicitation/04-interviews/s3-tiago/05-synthesis.md`.
+Everything under `docs/11-requirements-elicitation/`, plus the root `README.md` where it describes it. IDs are defined in `docs/11-requirements-elicitation/00-ids.md`; finding categories in `docs/11-requirements-elicitation/04-interviews/s3-tiago/05-synthesis.md` (F) and in the category table under **Finding category** in `GLOSSARY.md` (F and W).
 
 ## What may change
 
