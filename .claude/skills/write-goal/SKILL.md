@@ -49,7 +49,7 @@ Before writing the body, check the proposed goal or REQ-STK against `docs/pohl/s
 Write the body in the issue-form format: `### <field label>` then the value, fields in the template's order, `_No response_` for an empty one. Fill only the template's fields; Pohl's rules shape what goes in them, and information Pohl wants with no field to hold it becomes a template suggestion (step 5). The body never gains a section.
 
 - **Goal statement or Statement:** apply the seven rules and the §16.3 criteria as `check-artefact` gives them. A REQ-STK opens "A <stakeholder> needs …".
-- **Source:** IDs with their short wording, as the existing issues write them.
+- **Source:** only the forms in `docs/agents/issue-tracker.md` (Source): elicitation IDs with their short wording, a regulation with its article, `Standard: <name and section>`, or `Team analysis, no elicitation evidence`. Never a `Stakeholder:` line. A value the team chose gets the `Team decision, <YYYY-MM-DD> (value not validated with stakeholders): [<record title>](<link>)` line, linking its grilling record, ADR or meeting note. A `Standard` or team-analysis Source needs a Rationale; for a `Standard`, it says why we adopt it.
 - **Refined by / Derives from:** `#<n> <ID>` for each link, matching the sub-issue links.
 - **Changelog:** a revision adds one row; a new issue has the one `Created` row. Version is the current open milestone the change targets (e.g. `v0.2`), matching the template's description and the issue's GitHub milestone — do not bump the version number per edit (Alef's call, 2026-12-04). Date is today. Author is Alef (`git config user.name`). The Change cell says what changed and why, in one sentence.
 
