@@ -77,6 +77,19 @@ _Avoid_: Insight, result
 The kind of statement a **Finding** is, such as a need, a constraint, a requested solution, a conflict, an assumption, an open question or out of scope. An open question or an assumption sets its **Certainty**; an out-of-scope finding is not a source for requirements.
 _Avoid_: Type (on its own)
 
+Interview findings (F) and workshop candidate findings (W) share this vocabulary. The F meanings are those in [Tiago's synthesis](docs/11-requirements-elicitation/04-interviews/s3-tiago/05-synthesis.md#categories); the workshop table names its categories in the "Type" column.
+
+| Category | Used by | Meaning | Effect on Evidence |
+|---|---|---|---|
+| Need | F | A problem or goal the stakeholder actually has, stated without any particular fix. | None |
+| Requirement | W | The workshop's name for a need: something a stakeholder needs to achieve or avoid, stated without a particular fix, as in W-02 (judging whether a helper is reliable). | None |
+| Requested solution | F, W | A specific fix the stakeholder asks for, such as reviews and ratings. We record it separately so we go back to the need behind it instead of building it as asked. | None |
+| Constraint | F | A condition any answer has to live with, like a habit, rule, limit or cost. It isn't something to solve; it limits what will work. | None |
+| Conflict | F | Two stakeholders, or two things one stakeholder said, pull in opposite directions and can't both be satisfied as stated. | None |
+| Open question | F, W | Something the evidence touches but doesn't settle, usually because we didn't ask or didn't follow up. It needs more elicitation. | Sets **Certainty** to open question, even if the finding is marked confirmed |
+| Assumption | W | A statement about the problem that the team takes as true without having checked it, such as a pattern read from the session that bears on a belief, as in W-01. | Sets **Certainty** to assumption |
+| Out of scope | W | Something a stakeholder raised that lies outside the [workshop scope](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/wiki/Workshop-1-%E2%80%90-Requirements-Elicitation#workshop-scope). It is recorded so it isn't lost. | Not a source: a requirement citing it gets a warning |
+
 **Read-back**:
 The end of a workshop, where the analyst reads the findings back to the stakeholders to confirm or correct them. A finding counts as confirmed by it only if the record names the read-back as its evidence.
 _Avoid_: Summary, recap

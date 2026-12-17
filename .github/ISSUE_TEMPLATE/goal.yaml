@@ -18,11 +18,11 @@ body:
   - type: textarea
     attributes:
       label: Source
-      description: "Beliefs, findings or stakeholders this goal comes from (e.g. B1, F-I12-04, F-I3-02), a regulation with its article (e.g. GDPR Art. 5), or exactly \"Team analysis, no elicitation evidence\". Create a goal only when it has its own Source, never just to give requirements a parent. See docs/11-requirements-elicitation/00-ids.md"
+      description: "Elicitation IDs this goal comes from (e.g. B1, F-I12-04, W-08), a regulation with its article (e.g. GDPR Art. 5), a standard or catalog (e.g. Standard: OWASP ASVS V2.1.1), or exactly \"Team analysis, no elicitation evidence\". A stakeholder enters only through IDs; no \"Stakeholder:\" lines. A value the team chose adds \"Team decision, <YYYY-MM-DD> (value not validated with stakeholders): [<record title>](<link to grilling record, ADR or meeting note>)\". Create a goal only when it has its own Source, never just to give requirements a parent. See docs/11-requirements-elicitation/00-ids.md"
   - type: textarea
     attributes:
       label: Rationale
-      description: "Why the goal matters. Required when Source is \"Team analysis, no elicitation evidence\""
+      description: "Why the goal matters. Required when Source is \"Team analysis, no elicitation evidence\" or a Standard; for a Standard, say why we adopt it"
   - type: textarea
     attributes:
       label: Success Criteria / KPIs

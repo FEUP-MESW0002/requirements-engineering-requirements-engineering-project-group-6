@@ -21,10 +21,21 @@ An issue labelled `type:goal`, `type:req-*`, `type:scenario` or `type:task` is a
 - **Never close one to mark work done.** Its lifecycle is the `status:*` label and the board's Status, and the board's views hide closed issues. Only work tickets (the ones that ask for artifacts to be written) get closed. If asked to close an artifact, say what it is and confirm first.
 - **Parents** ([ADR 0002](../adr/0002-29148-over-team-conventions.md)): a system or quality requirement may derive from several stakeholder requirements, or from none when it traces straight to the stakeholder need in its Source (ISO/IEC/IEEE 29148:2018 §6.4.3.5, pp. 40–41). A stakeholder requirement need not sit under a goal. List every parent in `Derives from`; GitHub gives a sub-issue only one parent, so make it a sub-issue of the first one listed.
 - **Goals**: create a goal only when it has its own Source, never just to give requirements a parent.
-- **Source**: findings, beliefs or stakeholders (IDs in `docs/11-requirements-elicitation/00-ids.md`); a regulation with its article, since a regulatory authority is a stakeholder (§5.2.2, p. 10); or exactly `Team analysis, no elicitation evidence`. A team-analysis item must give a Rationale (§6.4.3.3, p. 37), and review approves or rejects it.
+- **Source**: only these forms ([grilling record](../grilling/2026-12-16-evidence-redesign.md), decisions 13–14; [ADR 0007](../adr/0007-evidence-graded-per-id-on-two-axes.md)):
+  - **Elicitation IDs** defined in `docs/11-requirements-elicitation/00-ids.md`, such as `F-I12-03` or `W-08`. A stakeholder enters a Source only through these IDs; a `Stakeholder: X` line is not a Source.
+  - **A regulation with its article**, such as `GDPR Art. 17`, since a regulatory authority is a stakeholder (§5.2.2, p. 10).
+  - **A standard or catalog**, written `Standard: <name and section>`, such as `Standard: OWASP ASVS V2.1.1` or `Standard: arc42 §10`.
+  - **Team analysis**, written exactly `Team analysis, no elicitation evidence`.
+  - The goal or REQ-STK an item derives from, when the IDs alone don't show the need.
+
+  A `Standard` or team-analysis item must give a Rationale (§6.4.3.3, p. 37). For a `Standard`, the Rationale says why we adopt the standard. Review approves or rejects both.
+
+  When the team chose a value the stakeholders did not give, such as a limit or a count, add this line to the Source, with the date and a link to the grilling record, ADR or meeting note that records the decision:
+
+  `Team decision, <YYYY-MM-DD> (value not validated with stakeholders): [<record title>](<link>)`
 - **Set its issue type** (Goal, Requirement or Scenario; Task for `type:task`): `gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f type=Requirement`.
 - **Set its milestone** to the version in its newest changelog row (`gh issue edit <n> --milestone v0.1`).
-- **Put every new one on the board**, project 24 "Group 6: requirements" (`gh project item-add 24 --owner FEUP-MESW0002 --url <issue-url>`), and set its fields with `gh project item-edit`: Status to match the `status:*` label, Kind (Goal, Requirement, Scenario or Task), Source to the IDs in its Source section, comma-separated (e.g. `W-12, F-I12-03`; a regulation as cited, e.g. `GDPR Art. 17`; or `Team analysis`), and `Spec Section` (for every Kind except Task).
+- **Put every new one on the board**, project 24 "Group 6: requirements" (`gh project item-add 24 --owner FEUP-MESW0002 --url <issue-url>`), and set its fields with `gh project item-edit`: Status to match the `status:*` label, Kind (Goal, Requirement, Scenario or Task), Source to the IDs in its Source section, comma-separated (e.g. `W-12, F-I12-03`; a regulation as cited, e.g. `GDPR Art. 17`; a standard as cited, e.g. `OWASP ASVS V2.1.1`; or `Team analysis`), and `Spec Section` (for every Kind except Task).
 - **Spec Section**: single-select field mapping each non-Task board item to its home section in either the Stakeholder Requirements Specification (StRS, ISO/IEC/IEEE 29148:2018 §9.4) or the Software Requirements Specification (SRS, §9.6). Set when the item is added to the board, and required before moving to `In validation` (team convention; no automation enforces it).
   - **Viewpoint and prefix rules**: every item has one home document based on viewpoint, and its option prefix must match its type:
     - **StRS** (`StRS:` prefix — stakeholder / problem-and-context-of-use viewpoint, validated with stakeholders): `Goal`, `REQ-STK`, and `Scenario`.
