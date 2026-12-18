@@ -1,5 +1,5 @@
 ---
-status: accepted, amended twice on 2026-12-04
+status: accepted, amended twice on 2026-12-04, amended by ADR-0008 on 2026-12-18
 ---
 
 # Pohl's skills work on the team's issues, and the file track is retired
