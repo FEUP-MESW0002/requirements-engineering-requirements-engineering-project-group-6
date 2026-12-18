@@ -4,11 +4,11 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Every card is a `<details>` block whose summary shows the number, title and blocker badges, as today.
-- [ ] An opened card shows the ticket file rendered with `pandoc -f gfm -t html`, and the ticket's path.
-- [ ] The snapshot and `--serve` both show the expandable cards, from one renderer.
-- [ ] Rendering is cached by path and modification time: an unchanged ticket is not passed to pandoc again.
-- [ ] Without pandoc on the PATH, the script stops with a clear error that names pandoc.
-- [ ] `test-tickets-board.py` covers the rendered details and the cache.
+- [x] Every card is a `<details>` block whose summary shows the number, title and blocker badges, as today.
+- [x] An opened card shows the ticket file rendered with `pandoc -f gfm -t html`, and the ticket's path.
+- [x] The snapshot and `--serve` both show the expandable cards, from one renderer.
+- [x] Rendering is cached by path and modification time: an unchanged ticket is not passed to pandoc again.
+- [x] Without pandoc on the PATH, the script stops with a clear error that names pandoc.
+- [x] `test-tickets-board.py` covers the rendered details and the cache.
