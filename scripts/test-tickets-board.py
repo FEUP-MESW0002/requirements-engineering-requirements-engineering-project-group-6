@@ -1,6 +1,8 @@
 """Checks tickets-board.py's parser and frontier rule on fixture tickets in a temporary .scratch/."""
 from pathlib import Path
 import importlib.util
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -74,6 +76,36 @@ with tempfile.TemporaryDirectory() as tmp:
         ("way", "03", False),
     ], open_now
 
+    # Each card is a <details> block: the summary keeps number, title and badges; the body is pandoc's HTML.
+    page = board.render(tickets)
+    second = scratch / "alpha/issues/02-second.md"
+    assert ('<details class="card next"><summary><strong>02</strong> Second'
+            '<div><span class="badge">blocked by 01</span></div></summary>') in page, page
+    assert "<p><strong>What to build:</strong> Something.</p>" in page, page
+    assert f"<code>{second}</code>" in page, page
+    assert '<input type="checkbox" />A criterion.' in page, page
+
+    # The rendering is cached by path and mtime: only a changed file reaches pandoc again.
+    calls = []
+    real_run = board.subprocess.run
+    board.subprocess.run = lambda args, **kw: calls.append(args[-1]) or real_run(args, **kw)
+    try:
+        board.render(tickets)
+        assert calls == [], calls
+        os.utime(second, (1, 1))
+        board.render(tickets)
+        assert calls == [str(second)], calls
+    finally:
+        board.subprocess.run = real_run
+
+    # Without pandoc on the PATH, the script stops with an error that names pandoc.
+    bare = root / "bin"
+    bare.mkdir()
+    (bare / "git").symlink_to(shutil.which("git"))
+    failed = subprocess.run([sys.executable, script], cwd=root, text=True, capture_output=True,
+                            env={**os.environ, "PATH": str(bare)})
+    assert failed.returncode != 0 and "pandoc" in failed.stderr, failed
+
     # Running with no flags writes one self-contained page and prints its path.
     out = subprocess.run([sys.executable, script], cwd=root, text=True,
                          capture_output=True, check=True).stdout.strip()
@@ -89,6 +121,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert url.startswith("http://localhost:"), url
         live = urllib.request.urlopen(url).read().decode()
         assert '<meta http-equiv="refresh"' in live and "needs-info" in live, live
+        assert "<details" in live and "<p><strong>What to build:</strong>" in live, live
         (scratch / "beta/issues/01-only.md").write_text(
             ticket("01: Only", "None (can start immediately)", "ready-for-human"))
         live = urllib.request.urlopen(url).read().decode()
