@@ -3,6 +3,7 @@
 Run from anywhere inside a checkout; it reads that checkout's .scratch/ and writes
 build/tickets-board.html, then prints the file's path. With `--serve [PORT]` it instead serves
 a live board on localhost (default port 8765), re-parsed on every request, and prints its URL.
+Each card expands to its ticket file, rendered by pandoc (required on the PATH).
 Read-only: the ticket files are the only source. See docs/agents/issue-tracker.md for the ticket format.
 """
 import argparse
@@ -10,7 +11,9 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import re
+import shutil
 import subprocess
+import sys
 
 # Column order for the statuses the triage-label doc defines; any other status found follows them.
 STATUSES = ["needs-triage", "needs-info", "ready-for-agent", "ready-for-human", "done", "wontfix"]
@@ -62,6 +65,20 @@ def frontier(all_tickets):
     return ready
 
 
+_rendered = {}  # path -> (mtime_ns, html), so a reload re-runs pandoc only on changed tickets
+
+
+def ticket_html(path):
+    """The ticket file rendered as HTML by pandoc, cached by path and modification time."""
+    mtime = path.stat().st_mtime_ns
+    cached = _rendered.get(path)
+    if not cached or cached[0] != mtime:
+        html = subprocess.run(["pandoc", "-f", "gfm", "-t", "html", str(path)], text=True,
+                              capture_output=True, check=True).stdout
+        cached = _rendered[path] = (mtime, html)
+    return cached[1]
+
+
 CSS = """
 :root { color-scheme: light dark; --bg: #fff; --fg: #1f2328; --muted: #656d76; --card: #f6f8fa;
   --line: #d0d7de; --accent: #0969da; --badge: #fff1e5; }
@@ -72,7 +89,8 @@ h1 { font-size: 20px; } h2 { font-size: 16px; margin-top: 24px; } .muted { color
 .columns { display: flex; gap: 12px; overflow-x: auto; }
 .column { flex: 1 0 200px; } .column h3 { font-size: 13px; color: var(--muted); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin-bottom: 8px; }
-.card.next { border: 2px solid var(--accent); }
+.card.next { border: 2px solid var(--accent); } .card summary { cursor: pointer; }
+.card .body { border-top: 1px solid var(--line); margin-top: 8px; overflow-wrap: anywhere; }
 .badge { display: inline-block; background: var(--badge); border-radius: 10px; padding: 0 6px; font-size: 12px; margin-right: 4px; }
 ul.frontier { padding-left: 20px; } li.next { font-weight: 600; color: var(--accent); }
 """
@@ -80,8 +98,10 @@ ul.frontier { padding-left: 20px; } li.next { font-weight: 600; color: var(--acc
 
 def card(t, cls="card"):
     badges = "".join(f'<span class="badge">blocked by {escape(b)}</span>' for b in t["blocked_by"])
-    return (f'<div class="{cls}"><strong>{escape(t["number"])}</strong> {escape(t["title"])}'
-            f'{"<div>" + badges + "</div>" if badges else ""}</div>')
+    return (f'<details class="{cls}"><summary><strong>{escape(t["number"])}</strong> {escape(t["title"])}'
+            f'{"<div>" + badges + "</div>" if badges else ""}</summary>'
+            f'<div class="body"><p class="muted"><code>{escape(str(Path(".scratch", t["feature"], "issues", t["path"].name)))}</code></p>'
+            f'{ticket_html(t["path"])}</div></details>')
 
 
 def render(all_tickets, refresh=None):
@@ -127,7 +147,7 @@ def serve(scratch, port):
         def do_GET(self):
             try:
                 body = render(tickets(scratch), refresh=REFRESH)
-            except (OSError, ValueError) as error:
+            except (OSError, ValueError, subprocess.CalledProcessError) as error:
                 # A file can vanish or be half-written mid `git pull`; keep reloading until it settles.
                 body = f'<meta http-equiv="refresh" content="{REFRESH}"><p>{escape(str(error))}</p>'
             body = body.encode()
@@ -153,6 +173,9 @@ def main():
     parser.add_argument("--serve", nargs="?", const=8765, type=int, metavar="PORT",
                         help="serve a live board on localhost instead of writing a file")
     args = parser.parse_args()
+    if not shutil.which("pandoc"):
+        sys.exit("tickets-board.py: pandoc not found on the PATH; it renders the ticket details. "
+                 "Install it (https://pandoc.org/installing.html) and run again.")
     root = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], text=True,
                                capture_output=True, check=True).stdout.strip())
     if args.serve is not None:
