@@ -98,19 +98,38 @@ ul.frontier { padding-left: 20px; } li.next { font-weight: 600; color: var(--acc
 
 def card(t, cls="card"):
     badges = "".join(f'<span class="badge">blocked by {escape(b)}</span>' for b in t["blocked_by"])
-    return (f'<details class="{cls}"><summary><strong>{escape(t["number"])}</strong> {escape(t["title"])}'
+    return (f'<details class="{cls}" id="{escape(t["feature"])}-{escape(t["number"])}"><summary><strong>{escape(t["number"])}</strong> {escape(t["title"])}'
             f'{"<div>" + badges + "</div>" if badges else ""}</summary>'
             f'<div class="body"><p class="muted"><code>{escape(str(Path(".scratch", t["feature"], "issues", t["path"].name)))}</code></p>'
             f'{ticket_html(t["path"])}</div></details>')
 
 
+# Saves the open cards and the scroll position, reloads, and restores them in the reloaded page.
+# Without sessionStorage the reload still happens; only the saved state is lost.
+RELOAD = """<script>
+try {
+  const saved = JSON.parse(sessionStorage.getItem("board"));
+  if (saved) {
+    for (const id of saved.open) document.getElementById(id)?.setAttribute("open", "");
+    scrollTo(0, saved.y);
+  }
+} catch {}
+setTimeout(() => {
+  try {
+    const open = [...document.querySelectorAll("details[open]")].map(d => d.id);
+    sessionStorage.setItem("board", JSON.stringify({open, y: scrollY}));
+  } catch {}
+  location.reload();
+}, %d000);
+</script>"""
+
+
 def render(all_tickets, refresh=None):
     """The board and the frontier as one HTML page with inline CSS and no external requests.
 
-    `refresh` makes the page re-fetch itself every that many seconds.
+    `refresh` adds a script that reloads the page every that many seconds and keeps its state.
     """
     parts = ["<!doctype html><html lang=en><head><meta charset=utf-8>",
-             f'<meta http-equiv="refresh" content="{refresh}">' if refresh else "",
              '<meta name=viewport content="width=device-width, initial-scale=1">',
              f"<title>Tickets board</title><style>{CSS}</style></head><body><h1>Tickets board</h1>"]
     ready = frontier(all_tickets)
@@ -138,6 +157,8 @@ def render(all_tickets, refresh=None):
         parts.append("</div>")
     if not all_tickets:
         parts.append('<p class="muted">No tickets in .scratch/.</p>')
+    if refresh:
+        parts.append(RELOAD % refresh)
     parts.append("</body></html>\n")
     return "\n".join(parts)
 

@@ -4,11 +4,11 @@
 
 **Blocked by:** 01 (Expandable ticket cards with rendered details)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The served board has no meta refresh. An inline script reloads it every 5 seconds.
-- [ ] Before each reload the script saves the open cards and the scroll position to `sessionStorage`. After the reload they are restored.
-- [ ] The error page shown while a file is half-written still reloads until it settles.
-- [ ] The static snapshot has no reload script.
-- [ ] A browser without `sessionStorage` still gets the reload, without the saved state.
-- [ ] `test-tickets-board.py` checks that only the served page carries the reload script.
+- [x] The served board has no meta refresh. An inline script reloads it every 5 seconds.
+- [x] Before each reload the script saves the open cards and the scroll position to `sessionStorage`. After the reload they are restored.
+- [x] The error page shown while a file is half-written still reloads until it settles.
+- [x] The static snapshot has no reload script.
+- [x] A browser without `sessionStorage` still gets the reload, without the saved state.
+- [x] `test-tickets-board.py` checks that only the served page carries the reload script.
