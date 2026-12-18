@@ -93,13 +93,13 @@ with tempfile.TemporaryDirectory() as tmp:
     assert set(links) <= ids, (links, ids)
     assert "<script>" in page and ".open = true" in page, page
     # An open ticket's card shows its implement command with a Copy button; a closed one shows neither.
-    assert ('<p class="implement"><code>/implement alpha/02</code> <button type="button" '
+    assert ('<p><code>/implement alpha/02</code> <button type="button" '
             'onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">Copy</button></p>') in page, page
     for open_id in ["alpha/04", "beta/01", "way/02", "way/03"]:
         assert f"<code>/implement {open_id}</code>" in page, open_id
     for closed_id in ["alpha/01", "alpha/05", "way/01"]:
         assert f"/implement {closed_id}" not in page, closed_id
-    assert page.count("<button") == 6, page.count("<button")
+    assert page.count("<button") == 6, page.count("<button")  # one per open card: 6 of the 9 tickets
 
     # The rendering is cached by path and mtime: only a changed file reaches pandoc again.
     calls = []

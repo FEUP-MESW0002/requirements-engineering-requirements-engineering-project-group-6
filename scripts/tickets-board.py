@@ -122,12 +122,12 @@ def card(t, cls="card"):
     return (f'<details class="{cls}" id="{anchor(t)}"><summary><strong>{escape(t["number"])}</strong> {escape(t["title"])}'
             f'{"<div>" + badges + "</div>" if badges else ""}</summary>'
             f'<div class="body"><p class="muted"><code>{escape(str(Path(".scratch", t["feature"], "issues", t["path"].name)))}</code></p>'
-            f'{"" if t["status"] in CLOSED else implement(t)}{ticket_html(t["path"])}</div></details>')
+            f'{"" if t["status"] in CLOSED else implement_html(t)}{ticket_html(t["path"])}</div></details>')
 
 
-def implement(t):
+def implement_html(t):
     """The ticket's `/implement <feature-slug>/<NN>` command with a button that copies it."""
-    return (f'<p class="implement"><code>/implement {escape(t["feature"])}/{escape(t["number"])}</code> '
+    return (f'<p><code>/implement {escape(t["feature"])}/{escape(t["number"])}</code> '
             '<button type="button" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">'
             'Copy</button></p>')
 
