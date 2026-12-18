@@ -17,7 +17,7 @@ They need bash, perl, awk and Python 3 (the report also needs pandoc, lualatex a
 
 | Script | What it does |
 |---|---|
-| [`tickets-board.py`](tickets-board.py) | Writes `build/tickets-board.html`, a self-contained board of the local work tickets in `.scratch/<feature>/issues/`, and prints its path. The board groups tickets by feature with one column per status and shows blockers as badges. The frontier lists the open, unblocked tickets and highlights the lowest-numbered one in each feature. An agent can show the file in a thread with `html_render`. Reads the checkout it runs from; skips `.scratch/drafts/`. Tested by `test-tickets-board.py`. |
+| [`tickets-board.py`](tickets-board.py) | Writes `build/tickets-board.html`, a self-contained board of the local work tickets in `.scratch/<feature>/issues/`, and prints its path. The board groups tickets by feature with one column per status and shows blockers as badges. The frontier lists the open, unblocked tickets and highlights the lowest-numbered one in each feature. An agent can show the file in a thread with `html_render`. Reads the checkout it runs from; skips `.scratch/drafts/`. With `--serve [PORT]` (default 8765) it serves a live board on `localhost` instead and prints its URL: every request re-parses `.scratch/`, and the page reloads every 5 seconds, so open it in a T3 Code preview tab. Start it from the main checkout; ticket edits made in a worktree appear once they're merged and pulled. Tested by `test-tickets-board.py`. |
 
 It needs only Python 3 and git.
 

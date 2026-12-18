@@ -4,6 +4,7 @@ import importlib.util
 import subprocess
 import sys
 import tempfile
+import urllib.request
 
 sys.dont_write_bytecode = True  # importing tickets-board.py would otherwise leave scripts/__pycache__/
 
@@ -79,5 +80,21 @@ with tempfile.TemporaryDirectory() as tmp:
     page = Path(out).read_text()
     assert Path(out).is_absolute() and "Second" in page and "Draft" not in page, out
     assert "http://" not in page and "https://" not in page and "<link" not in page
+
+    # --serve on port 0 prints its localhost URL and re-parses .scratch/ on every request.
+    server = subprocess.Popen([sys.executable, script, "--serve", "0"], cwd=root, text=True,
+                              stdout=subprocess.PIPE)
+    try:
+        url = server.stdout.readline().strip()
+        assert url.startswith("http://localhost:"), url
+        live = urllib.request.urlopen(url).read().decode()
+        assert '<meta http-equiv="refresh"' in live and "needs-info" in live, live
+        (scratch / "beta/issues/01-only.md").write_text(
+            ticket("01: Only", "None (can start immediately)", "ready-for-human"))
+        live = urllib.request.urlopen(url).read().decode()
+        assert "needs-info" not in live and "ready-for-human" in live, live
+    finally:
+        server.terminate()
+        server.wait()
 
 print("Tickets board checks passed")
