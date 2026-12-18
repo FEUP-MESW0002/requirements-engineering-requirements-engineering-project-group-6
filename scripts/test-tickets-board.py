@@ -28,12 +28,15 @@ def ticket(title, blocked, status):
 
 FIXTURES = {
     "alpha/issues/01-first.md": ticket("01: First", "None (can start immediately)", "done"),
-    "alpha/issues/02-second.md": ticket("02: Second", "01 (First)", "ready-for-agent"),
+    "alpha/issues/02-second.md": ticket("02: Second", "01 (Split into 10 parts)", "ready-for-agent"),
     "alpha/issues/03-third.md": ticket("03: Third", "01, 02", "ready-for-agent"),
     "alpha/issues/04-fourth.md": ticket("04: Fourth", "None (can start immediately)", "ready-for-human"),
     "alpha/issues/05-dropped.md": ticket("05: Dropped", "None (can start immediately)", "wontfix"),
     "alpha/spec.md": "# Spec, not a ticket\n",
     "beta/issues/01-only.md": ticket("01: Only", "None (can start immediately)", "needs-info"),
+    "way/issues/01-asked.md": ticket("01: Asked", "None (can start immediately)", "resolved"),
+    "way/issues/02-follow.md": ticket("02: Follow", "01", "claimed"),
+    "way/issues/03-bare.md": "# 03: Bare\n",
     "drafts/issues/01-draft.md": ticket("01: Draft", "None (can start immediately)", "ready-for-agent"),
     "gamma/notes.md": "# No issues folder\n",
 }
@@ -55,14 +58,19 @@ with tempfile.TemporaryDirectory() as tmp:
         ("alpha", "04", "Fourth", "ready-for-human", []),
         ("alpha", "05", "Dropped", "wontfix", []),
         ("beta", "01", "Only", "needs-info", []),
+        ("way", "01", "Asked", "resolved", []),
+        ("way", "02", "Follow", "claimed", ["01"]),
+        ("way", "03", "Bare", "(no status)", []),
     ], found
 
-    # 03 waits on 02, which isn't done; 01 is done and 05 is wontfix.
+    # 03 waits on 02, which isn't done; 01 is done, 05 is wontfix, and a wayfinder's resolved 01 is closed.
     open_now = [(t["feature"], t["number"], t["next"]) for t in board.frontier(tickets)]
     assert open_now == [
         ("alpha", "02", True),
         ("alpha", "04", False),
         ("beta", "01", True),
+        ("way", "02", True),
+        ("way", "03", False),
     ], open_now
 
     # Running with no flags writes one self-contained page and prints its path.

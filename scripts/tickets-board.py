@@ -11,7 +11,10 @@ import subprocess
 
 # Column order for the statuses the triage-label doc defines; any other status found follows them.
 STATUSES = ["needs-triage", "needs-info", "ready-for-agent", "ready-for-human", "done", "wontfix"]
-CLOSED = {"done", "wontfix"}
+MISSING = "(no status)"
+# `resolved` is how /wayfinder children in the same folders close (issue-tracker.md).
+DONE = {"done", "resolved"}
+CLOSED = DONE | {"wontfix"}
 
 
 def field(text, name):
@@ -34,9 +37,10 @@ def tickets(scratch):
             "feature": feature,
             "number": path.name[:2],
             "title": title,
-            "status": field(text, "Status") or "needs-triage",
+            "status": field(text, "Status") or MISSING,
             # "None (can start immediately)" has no numbers; "02 (Title)" and "02, 04" do.
-            "blocked_by": re.findall(r"\b\d{2}\b", blocked),
+            # Titles in brackets are dropped first, so a number inside one is not a blocker.
+            "blocked_by": re.findall(r"\b\d{2}\b", re.sub(r"\([^)]*\)", "", blocked)),
             "path": path,
         })
     return found
@@ -44,7 +48,7 @@ def tickets(scratch):
 
 def frontier(all_tickets):
     """Open tickets whose blockers are all done; `next` marks the lowest number per feature."""
-    done = {(t["feature"], t["number"]) for t in all_tickets if t["status"] == "done"}
+    done = {(t["feature"], t["number"]) for t in all_tickets if t["status"] in DONE}
     ready, seen = [], set()
     for t in all_tickets:
         if t["status"] in CLOSED or any((t["feature"], b) not in done for b in t["blocked_by"]):
