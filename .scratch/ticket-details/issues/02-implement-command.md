@@ -4,9 +4,9 @@
 
 **Blocked by:** 01 (Expandable ticket cards with rendered details)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] An opened card of an open ticket shows `/implement <feature-slug>/<NN>` as code.
-- [ ] Its Copy button puts that command on the clipboard, in the snapshot and in the served board.
-- [ ] A card whose status is `done`, `resolved` or `wontfix` shows no command and no button.
-- [ ] `test-tickets-board.py` checks that open tickets get the command and closed tickets don't.
+- [x] An opened card of an open ticket shows `/implement <feature-slug>/<NN>` as code.
+- [x] Its Copy button puts that command on the clipboard, in the snapshot and in the served board.
+- [x] A card whose status is `done`, `resolved` or `wontfix` shows no command and no button.
+- [x] `test-tickets-board.py` checks that open tickets get the command and closed tickets don't.
