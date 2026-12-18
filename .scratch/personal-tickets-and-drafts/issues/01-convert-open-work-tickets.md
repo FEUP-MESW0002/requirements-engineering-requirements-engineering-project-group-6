@@ -16,6 +16,7 @@ Group the tickets into one feature folder per originating grilling record, named
 **Status:** ready-for-agent
 
 - [ ] Each issue is one file in the local-ticket template: `# NN: Title`, **What to build:**, **Blocked by:**, **Status:** and checkbox criteria, not the GitHub issue's section headings.
+- [ ] Context links from the issue body (Parent, Decisions, grilling record, ADRs) are kept in **What to build:**.
 - [ ] Each file carries a `Was: #N` line near the top.
 - [ ] Within each folder, tickets are numbered from `01` in dependency order (blockers first), not by old issue number.
 - [ ] Every `Blocked by #N` in an issue body is rewritten to the new `NN` in the same folder. If a blocker would cross folders, stop and ask Alef.
