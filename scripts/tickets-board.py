@@ -1,10 +1,13 @@
 """Write a self-contained HTML board of the local work tickets in .scratch/<feature>/issues/.
 
 Run from anywhere inside a checkout; it reads that checkout's .scratch/ and writes
-build/tickets-board.html, then prints the file's path. Read-only: the ticket files are the
-only source. See docs/agents/issue-tracker.md for the ticket format.
+build/tickets-board.html, then prints the file's path. With `--serve [PORT]` it instead serves
+a live board on localhost (default port 8765), re-parsed on every request, and prints its URL.
+Read-only: the ticket files are the only source. See docs/agents/issue-tracker.md for the ticket format.
 """
 from html import escape
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import argparse
 from pathlib import Path
 import re
 import subprocess
@@ -80,9 +83,13 @@ def card(t, cls="card"):
             f'{"<div>" + badges + "</div>" if badges else ""}</div>')
 
 
-def render(all_tickets):
-    """The board and the frontier as one HTML page with inline CSS and no external requests."""
+def render(all_tickets, refresh=None):
+    """The board and the frontier as one HTML page with inline CSS and no external requests.
+
+    `refresh` makes the page re-fetch itself every that many seconds.
+    """
     parts = ["<!doctype html><html lang=en><head><meta charset=utf-8>",
+             f'<meta http-equiv="refresh" content="{refresh}">' if refresh else "",
              '<meta name=viewport content="width=device-width, initial-scale=1">',
              f"<title>Tickets board</title><style>{CSS}</style></head><body><h1>Tickets board</h1>"]
     ready = frontier(all_tickets)
@@ -114,9 +121,37 @@ def render(all_tickets):
     return "\n".join(parts)
 
 
+def serve(scratch, port):
+    class Board(BaseHTTPRequestHandler):
+        def do_GET(self):
+            body = render(tickets(scratch), refresh=5).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass  # a request every 5 s per open tab would flood the terminal
+
+    with ThreadingHTTPServer(("localhost", port), Board) as server:
+        print(f"http://localhost:{server.server_address[1]}/", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--serve", nargs="?", const=8765, type=int, metavar="PORT",
+                        help="serve a live board on localhost instead of writing a file")
+    args = parser.parse_args()
     root = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], text=True,
                                capture_output=True, check=True).stdout.strip())
+    if args.serve is not None:
+        serve(root / ".scratch", args.serve)
+        return
     out = root / "build" / "tickets-board.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(render(tickets(root / ".scratch")))

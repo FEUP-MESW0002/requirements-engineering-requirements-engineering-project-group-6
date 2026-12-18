@@ -4,10 +4,10 @@
 
 **Blocked by:** 02 (Static board snapshot of the local tickets)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `--serve` starts a standard-library HTTP server bound to `localhost` and prints its URL.
-- [ ] Every request re-parses `.scratch/`. A changed `**Status:**` line appears on the next refresh.
-- [ ] The served page re-fetches every few seconds with no user action.
-- [ ] Serving and the snapshot share one parser and one renderer. Nothing is duplicated.
-- [ ] The scripts README says to start the board from the main checkout, and that worktree edits appear after merge and pull.
+- [x] `--serve` starts a standard-library HTTP server bound to `localhost` and prints its URL.
+- [x] Every request re-parses `.scratch/`. A changed `**Status:**` line appears on the next refresh.
+- [x] The served page re-fetches every few seconds with no user action.
+- [x] Serving and the snapshot share one parser and one renderer. Nothing is duplicated.
+- [x] The scripts README says to start the board from the main checkout, and that worktree edits appear after merge and pull.
