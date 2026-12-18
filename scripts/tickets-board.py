@@ -120,7 +120,7 @@ setTimeout(() => {
     sessionStorage.setItem("board", JSON.stringify({open, y: scrollY}));
   } catch {}
   location.reload();
-}, %d000);
+}, %d);
 </script>"""
 
 
@@ -158,7 +158,7 @@ def render(all_tickets, refresh=None):
     if not all_tickets:
         parts.append('<p class="muted">No tickets in .scratch/.</p>')
     if refresh:
-        parts.append(RELOAD % refresh)
+        parts.append(RELOAD % (refresh * 1000))
     parts.append("</body></html>\n")
     return "\n".join(parts)
 
