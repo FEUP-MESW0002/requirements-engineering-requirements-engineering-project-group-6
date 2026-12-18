@@ -5,9 +5,9 @@ build/tickets-board.html, then prints the file's path. With `--serve [PORT]` it 
 a live board on localhost (default port 8765), re-parsed on every request, and prints its URL.
 Read-only: the ticket files are the only source. See docs/agents/issue-tracker.md for the ticket format.
 """
+import argparse
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-import argparse
 from pathlib import Path
 import re
 import subprocess
@@ -18,6 +18,7 @@ MISSING = "(no status)"
 # `resolved` is how /wayfinder children in the same folders close (issue-tracker.md).
 DONE = {"done", "resolved"}
 CLOSED = DONE | {"wontfix"}
+REFRESH = 5  # seconds between reloads of the served board
 
 
 def field(text, name):
@@ -124,7 +125,12 @@ def render(all_tickets, refresh=None):
 def serve(scratch, port):
     class Board(BaseHTTPRequestHandler):
         def do_GET(self):
-            body = render(tickets(scratch), refresh=5).encode()
+            try:
+                body = render(tickets(scratch), refresh=REFRESH)
+            except (OSError, ValueError) as error:
+                # A file can vanish or be half-written mid `git pull`; keep reloading until it settles.
+                body = f'<meta http-equiv="refresh" content="{REFRESH}"><p>{escape(str(error))}</p>'
+            body = body.encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
@@ -132,7 +138,7 @@ def serve(scratch, port):
             self.wfile.write(body)
 
         def log_message(self, *args):
-            pass  # a request every 5 s per open tab would flood the terminal
+            pass  # a request every REFRESH seconds per open tab would flood the terminal
 
     with ThreadingHTTPServer(("localhost", port), Board) as server:
         print(f"http://localhost:{server.server_address[1]}/", flush=True)
