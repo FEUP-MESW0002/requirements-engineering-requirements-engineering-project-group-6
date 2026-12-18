@@ -13,7 +13,7 @@ Group the tickets into one feature folder per originating grilling record, named
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [x] Each issue is one file in the local-ticket template: `# NN: Title`, **What to build:**, **Blocked by:**, **Status:** and checkbox criteria, not the GitHub issue's section headings.
 - [x] Context links from the issue body (Parent, Decisions, grilling record, ADRs) are kept in **What to build:**.
@@ -21,5 +21,5 @@ Group the tickets into one feature folder per originating grilling record, named
 - [x] Within each folder, tickets are numbered from `01` in dependency order (blockers first), not by old issue number.
 - [x] Every `Blocked by #N` in an issue body is rewritten to the new `NN` in the same folder. If a blocker would cross folders, stop and ask Alef.
 - [x] The issue's comments (#139 has one) are copied under a `## Comments` heading at the bottom of the file.
-- [ ] Each converted issue is closed with a comment linking to its file on `main`. Closed tickets are left untouched.
-- [ ] `gh issue list --label ready-for-agent --state open` returns nothing.
+- [x] Each converted issue is closed with a comment linking to its file on `main`. Closed tickets are left untouched.
+- [x] `gh issue list --label ready-for-agent --state open` returns nothing.
