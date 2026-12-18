@@ -82,7 +82,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert ('<details class="card next"><summary><strong>02</strong> Second'
             '<div><span class="badge">blocked by 01</span></div></summary>') in page, page
     assert "<p><strong>What to build:</strong> Something.</p>" in page, page
-    assert f"<code>{second}</code>" in page, page
+    assert "<code>.scratch/alpha/issues/02-second.md</code>" in page, page
     assert '<input type="checkbox" />A criterion.' in page, page
 
     # The rendering is cached by path and mtime: only a changed file reaches pandoc again.

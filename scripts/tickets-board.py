@@ -68,7 +68,7 @@ def frontier(all_tickets):
 _rendered = {}  # path -> (mtime_ns, html), so a reload re-runs pandoc only on changed tickets
 
 
-def details(path):
+def ticket_html(path):
     """The ticket file rendered as HTML by pandoc, cached by path and modification time."""
     mtime = path.stat().st_mtime_ns
     cached = _rendered.get(path)
@@ -100,8 +100,8 @@ def card(t, cls="card"):
     badges = "".join(f'<span class="badge">blocked by {escape(b)}</span>' for b in t["blocked_by"])
     return (f'<details class="{cls}"><summary><strong>{escape(t["number"])}</strong> {escape(t["title"])}'
             f'{"<div>" + badges + "</div>" if badges else ""}</summary>'
-            f'<div class="body"><p class="muted"><code>{escape(str(t["path"]))}</code></p>'
-            f'{details(t["path"])}</div></details>')
+            f'<div class="body"><p class="muted"><code>{escape(str(Path(".scratch", t["feature"], "issues", t["path"].name)))}</code></p>'
+            f'{ticket_html(t["path"])}</div></details>')
 
 
 def render(all_tickets, refresh=None):
