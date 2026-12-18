@@ -4,9 +4,9 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The triage-label doc lists `done` as a sixth status and says only local tickets use it.
-- [ ] The issue-tracker doc's **Work tickets** section says a ticket is finished by setting `Status: done` in the commit that finishes it.
-- [ ] The `Blocked by` rule there says a ticket counts as closed when its status is `done`.
-- [ ] GitHub issues are unaffected: no `done` label is created.
+- [x] The triage-label doc lists `done` as a sixth status and says only local tickets use it.
+- [x] The issue-tracker doc's **Work tickets** section says a ticket is finished by setting `Status: done` in the commit that finishes it.
+- [x] The `Blocked by` rule there says a ticket counts as closed when its status is `done`.
+- [x] GitHub issues are unaffected: no `done` label is created.
