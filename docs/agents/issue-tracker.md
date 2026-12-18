@@ -12,8 +12,9 @@ The tracker has two parts ([ADR 0008](../adr/0008-personal-tickets-and-drafts-li
 - One feature per directory: `.scratch/<feature-slug>/`.
 - The spec is `.scratch/<feature-slug>/spec.md`.
 - Implementation tickets are one file per ticket, at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`. They are numbered from `01`, never kept in a single combined tickets file. Commits cite a ticket as `<feature-slug>/<NN>`.
-- Triage state is a `Status:` line near the top of each ticket file. `triage-labels.md` lists the role strings.
-- Blocking is a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every ticket it lists is closed.
+- Triage state is a `Status:` line near the top of each ticket file. `triage-labels.md` lists the role strings, plus `done`, which only local work tickets use.
+- A ticket is finished by setting `Status: done` in the commit that finishes it.
+- Blocking is a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every ticket it lists is closed, which for a work ticket means its status is `done`.
 - Comments and the conversation history go at the bottom of the file, under a `## Comments` heading.
 - A ticket converted from a GitHub issue records the old number on a `Was: #<n>` line.
 
@@ -35,7 +36,7 @@ Infer the repo from `git remote -v`; `gh` does this automatically when run insid
 
 An issue labelled `type:goal`, `type:req-*`, `type:scenario` or `type:task` is a requirements artifact, not a work ticket.
 
-- **Never close one to mark work done.** Its lifecycle is the `status:*` label and the board's Status, and the board's views hide closed issues. Only work tickets (the ones that ask for artifacts to be written) get closed. If asked to close an artifact, say what it is and confirm first.
+- **Never close one to mark work done.** Its lifecycle is the `status:*` label and the board's Status, and the board's views hide closed issues. Only GitHub issues that are work tickets (the ones that ask for artifacts to be written) get closed. A local work ticket in `.scratch/` is never closed with `gh`: it is finished with `Status: done`. If asked to close an artifact, say what it is and confirm first.
 - **Parents** ([ADR 0002](../adr/0002-29148-over-team-conventions.md)): a system or quality requirement may derive from several stakeholder requirements, or from none when it traces straight to the stakeholder need in its Source (ISO/IEC/IEEE 29148:2018 §6.4.3.5, pp. 40–41). A stakeholder requirement need not sit under a goal. List every parent in `Derives from`; GitHub gives a sub-issue only one parent, so make it a sub-issue of the first one listed.
 - **Goals**: create a goal only when it has its own Source, never just to give requirements a parent.
 - **Source**: only these forms ([grilling record](../grilling/2026-12-16-evidence-redesign.md), decisions 13–14; [ADR 0007](../adr/0007-evidence-graded-per-id-on-two-axes.md)):
