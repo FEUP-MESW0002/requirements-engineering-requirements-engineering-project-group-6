@@ -4,9 +4,9 @@
 
 **Blocked by:** 01 (Expandable ticket cards with rendered details)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Each card has a stable anchor built from its feature and number.
-- [ ] Each frontier entry links to that anchor.
-- [ ] Following the link scrolls to the card and opens it, in the snapshot and in the served board.
-- [ ] `test-tickets-board.py` checks that every frontier link points at an existing card.
+- [x] Each card has a stable anchor built from its feature and number.
+- [x] Each frontier entry links to that anchor.
+- [x] Following the link scrolls to the card and opens it, in the snapshot and in the served board.
+- [x] `test-tickets-board.py` checks that every frontier link points at an existing card.
