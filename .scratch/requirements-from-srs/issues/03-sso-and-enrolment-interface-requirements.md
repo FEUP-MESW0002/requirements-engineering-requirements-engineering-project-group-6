@@ -9,7 +9,7 @@ Was: #265
 
 The notification channel stays an open issue under Interface requirements in the report, not a requirement: its evidence (F-I12-05, an open question) points to WhatsApp, which we cannot promise to integrate with.
 
-Decisions: [grilling record 2026-12-16](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/grilling/2026-12-16-requirements-from-srs.md), [ADR 0002](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/adr/0002-29148-over-team-conventions.md).
+Decisions: [grilling record 2026-12-16](../../../docs/grilling/2026-12-16-requirements-from-srs.md), [ADR 0002](../../../docs/adr/0002-29148-over-team-conventions.md).
 
 **Blocked by:** None (can start immediately)
 

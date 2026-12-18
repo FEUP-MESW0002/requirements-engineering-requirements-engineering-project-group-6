@@ -12,7 +12,7 @@ First settle the grilling record's open points: verify the article numbers (Art.
 
 Out of scope: data portability, consent mechanics, Art. 32 security measures, new visibility rules (#74 needs helpers to see the flag).
 
-Decisions: [grilling record 2026-12-16](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/grilling/2026-12-16-requirements-from-srs.md), [ADR 0002](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/adr/0002-29148-over-team-conventions.md).
+Decisions: [grilling record 2026-12-16](../../../docs/grilling/2026-12-16-requirements-from-srs.md), [ADR 0002](../../../docs/adr/0002-29148-over-team-conventions.md).
 
 **Blocked by:** None (can start immediately)
 

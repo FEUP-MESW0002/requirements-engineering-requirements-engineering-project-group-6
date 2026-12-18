@@ -11,9 +11,9 @@ Was: #139
 
 Write the survey to a committed Markdown file. Each proposed skill gets its chapter and pages, what it would do, and how it fits the skills already decided. The survey builds no skill: it is the input for a grilling session.
 
-Context: Decision 19 in the [grilling record](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/t3/pohl-requirements-skills/docs/grilling/2026-11-26-pohl-requirements-skills.md), and [ADR-0006](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/t3/pohl-requirements-skills/docs/adr/0006-pohl-skills-work-on-the-issues.md). Terms follow `GLOSSARY.md`.
+Context: Decision 19 in the [grilling record](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md), and [ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md). Terms follow `GLOSSARY.md`.
 
-**Branch:** start from `t3/pohl-requirements-skills` and open the PR against that branch, not `main`. Ask Alef before pushing.
+**Branch:** the issue said to start from `t3/pohl-requirements-skills`; that branch is merged and deleted, so start from `main`.
 
 **Blocked by:** None (can start immediately)
 

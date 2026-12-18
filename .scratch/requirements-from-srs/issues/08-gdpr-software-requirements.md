@@ -11,7 +11,7 @@ Was: #270
 
 Each Source cites its article. 29148 §6.4 transforms stakeholder requirements into system/software requirements and traces each back (§6.4.2 f), p. 35). Choose the §9.6 section from what the requirement says.
 
-Decisions: [grilling record 2026-12-16](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/grilling/2026-12-16-requirements-from-srs.md), [ADR 0002](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/adr/0002-29148-over-team-conventions.md).
+Decisions: [grilling record 2026-12-16](../../../docs/grilling/2026-12-16-requirements-from-srs.md), [ADR 0002](../../../docs/adr/0002-29148-over-team-conventions.md).
 
 **Blocked by:** 06 (it transforms the stakeholder requirement that 06 adds)
 
