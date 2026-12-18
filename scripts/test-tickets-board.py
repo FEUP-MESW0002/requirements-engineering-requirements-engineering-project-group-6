@@ -79,7 +79,7 @@ with tempfile.TemporaryDirectory() as tmp:
     # Each card is a <details> block: the summary keeps number, title and badges; the body is pandoc's HTML.
     page = board.render(tickets)
     second = scratch / "alpha/issues/02-second.md"
-    assert ('<details class="card next"><summary><strong>02</strong> Second'
+    assert ('<details class="card next" id="alpha-02"><summary><strong>02</strong> Second'
             '<div><span class="badge">blocked by 01</span></div></summary>') in page, page
     assert "<p><strong>What to build:</strong> Something.</p>" in page, page
     assert "<code>.scratch/alpha/issues/02-second.md</code>" in page, page
@@ -112,6 +112,8 @@ with tempfile.TemporaryDirectory() as tmp:
     page = Path(out).read_text()
     assert Path(out).is_absolute() and "Second" in page and "Draft" not in page, out
     assert "http://" not in page and "https://" not in page and "<link" not in page
+    # Only the served board reloads, and it does so with a script that keeps open cards, not a meta refresh.
+    assert "<script" not in page and "http-equiv" not in page, page
 
     # --serve on port 0 prints its localhost URL and re-parses .scratch/ on every request.
     server = subprocess.Popen([sys.executable, script, "--serve", "0"], cwd=root, text=True,
@@ -120,7 +122,9 @@ with tempfile.TemporaryDirectory() as tmp:
         url = server.stdout.readline().strip()
         assert url.startswith("http://localhost:"), url
         live = urllib.request.urlopen(url).read().decode()
-        assert '<meta http-equiv="refresh"' in live and "needs-info" in live, live
+        assert "http-equiv" not in live and "needs-info" in live, live
+        assert "location.reload()" in live and "sessionStorage" in live, live
+        assert '<details class="card next" id="beta-01">' in live, live
         assert "<details" in live and "<p><strong>What to build:</strong>" in live, live
         (scratch / "beta/issues/01-only.md").write_text(
             ticket("01: Only", "None (can start immediately)", "ready-for-human"))
