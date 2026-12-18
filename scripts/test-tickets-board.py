@@ -134,7 +134,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert "location.reload()" in live and "sessionStorage" in live, live
         assert '<details class="card next" id="beta-01">' in live, live
         assert "<details" in live and "<p><strong>What to build:</strong>" in live, live
-        assert '<a href="#beta-01">' in live and "openCard(location.hash)" in live, live
+        assert '<a href="#beta-01">' in live and "history.replaceState" in live, live
         (scratch / "beta/issues/01-only.md").write_text(
             ticket("01: Only", "None (can start immediately)", "ready-for-human"))
         live = urllib.request.urlopen(url).read().decode()

@@ -101,14 +101,18 @@ def anchor(t):
     return escape(f'{t["feature"]}-{t["number"]}')
 
 
-# Opens the card a frontier link (or the URL's #fragment on load) points at; the browser then scrolls to it.
+# Opens and scrolls to the card a frontier link (or a #fragment on load) points at. The hash is kept out of
+# the URL, or the served board's reload every REFRESH seconds would jump back to that card.
 OPEN_TARGET = """<script>
 function openCard(hash) {
-  const card = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+  const card = document.getElementById(hash.slice(1));
   if (card && card.tagName === "DETAILS") { card.open = true; card.scrollIntoView(); }
 }
-document.addEventListener("click", (e) => { const a = e.target.closest("ul.frontier a"); if (a) openCard(a.hash); });
-openCard(location.hash);
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("ul.frontier a");
+  if (a) { e.preventDefault(); openCard(a.getAttribute("href")); }
+});
+if (location.hash) { openCard(decodeURIComponent(location.hash)); history.replaceState(null, "", location.pathname + location.search); }
 </script>"""
 
 
