@@ -92,6 +92,14 @@ with tempfile.TemporaryDirectory() as tmp:
     assert links == ["alpha-02", "alpha-04", "beta-01", "way-02", "way-03"], links
     assert set(links) <= ids, (links, ids)
     assert "<script>" in page and ".open = true" in page, page
+    # An open ticket's card shows its implement command with a Copy button; a closed one shows neither.
+    assert ('<p><code>/implement alpha/02</code> <button type="button" '
+            'onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">Copy</button></p>') in page, page
+    for open_id in ["alpha/04", "beta/01", "way/02", "way/03"]:
+        assert f"<code>/implement {open_id}</code>" in page, open_id
+    for closed_id in ["alpha/01", "alpha/05", "way/01"]:
+        assert f"/implement {closed_id}" not in page, closed_id
+    assert page.count("<button") == 6, page.count("<button")  # one per open card: 6 of the 9 tickets
 
     # The rendering is cached by path and mtime: only a changed file reaches pandoc again.
     calls = []
@@ -135,6 +143,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert '<details class="card next" id="beta-01">' in live, live
         assert "<details" in live and "<p><strong>What to build:</strong>" in live, live
         assert '<a href="#beta-01">' in live and "history.replaceState" in live, live
+        assert "<code>/implement alpha/02</code> <button" in live, live
         (scratch / "beta/issues/01-only.md").write_text(
             ticket("01: Only", "None (can start immediately)", "ready-for-human"))
         live = urllib.request.urlopen(url).read().decode()

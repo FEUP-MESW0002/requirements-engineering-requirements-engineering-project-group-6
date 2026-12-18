@@ -3,7 +3,8 @@
 Run from anywhere inside a checkout; it reads that checkout's .scratch/ and writes
 build/tickets-board.html, then prints the file's path. With `--serve [PORT]` it instead serves
 a live board on localhost (default port 8765), re-parsed on every request, and prints its URL.
-Each card expands to its ticket file, rendered by pandoc (required on the PATH).
+Each card expands to its ticket file, rendered by pandoc (required on the PATH), and an open
+ticket's card also shows its /implement command with a Copy button.
 Read-only: the ticket files are the only source. See docs/agents/issue-tracker.md for the ticket format.
 """
 import argparse
@@ -121,7 +122,14 @@ def card(t, cls="card"):
     return (f'<details class="{cls}" id="{anchor(t)}"><summary><strong>{escape(t["number"])}</strong> {escape(t["title"])}'
             f'{"<div>" + badges + "</div>" if badges else ""}</summary>'
             f'<div class="body"><p class="muted"><code>{escape(str(Path(".scratch", t["feature"], "issues", t["path"].name)))}</code></p>'
-            f'{ticket_html(t["path"])}</div></details>')
+            f'{"" if t["status"] in CLOSED else implement_html(t)}{ticket_html(t["path"])}</div></details>')
+
+
+def implement_html(t):
+    """The ticket's `/implement <feature-slug>/<NN>` command with a button that copies it."""
+    return (f'<p><code>/implement {escape(t["feature"])}/{escape(t["number"])}</code> '
+            '<button type="button" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">'
+            'Copy</button></p>')
 
 
 # Saves the open cards and the scroll position, reloads, and restores them in the reloaded page.
