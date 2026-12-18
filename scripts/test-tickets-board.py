@@ -2,6 +2,7 @@
 from pathlib import Path
 import importlib.util
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -85,6 +86,13 @@ with tempfile.TemporaryDirectory() as tmp:
     assert "<code>.scratch/alpha/issues/02-second.md</code>" in page, page
     assert '<input type="checkbox" />A criterion.' in page, page
 
+    # Every frontier entry links to the anchor of an existing card, and a script opens the target card.
+    links = re.findall(r'<li[^>]*><a href="#([^"]+)">', page)
+    ids = set(re.findall(r'<details class="card[^"]*" id="([^"]+)"', page))
+    assert links == ["alpha-02", "alpha-04", "beta-01", "way-02", "way-03"], links
+    assert set(links) <= ids, (links, ids)
+    assert "<script>" in page and ".open = true" in page, page
+
     # The rendering is cached by path and mtime: only a changed file reaches pandoc again.
     calls = []
     real_run = board.subprocess.run
@@ -113,7 +121,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert Path(out).is_absolute() and "Second" in page and "Draft" not in page, out
     assert "http://" not in page and "https://" not in page and "<link" not in page
     # Only the served board reloads, and it does so with a script that keeps open cards, not a meta refresh.
-    assert "<script" not in page and "http-equiv" not in page, page
+    assert "location.reload" not in page and "http-equiv" not in page, page
 
     # --serve on port 0 prints its localhost URL and re-parses .scratch/ on every request.
     server = subprocess.Popen([sys.executable, script, "--serve", "0"], cwd=root, text=True,
@@ -126,6 +134,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert "location.reload()" in live and "sessionStorage" in live, live
         assert '<details class="card next" id="beta-01">' in live, live
         assert "<details" in live and "<p><strong>What to build:</strong>" in live, live
+        assert '<a href="#beta-01">' in live and "openCard(location.hash)" in live, live
         (scratch / "beta/issues/01-only.md").write_text(
             ticket("01: Only", "None (can start immediately)", "ready-for-human"))
         live = urllib.request.urlopen(url).read().decode()
