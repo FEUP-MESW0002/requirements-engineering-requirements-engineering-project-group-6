@@ -11,13 +11,13 @@ The view is read-only. The files are the only source, and status comes from the 
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Running the script with no flags writes one HTML file with inline CSS and no external requests. It prints the file's path.
-- [ ] The parser reads the title, `**Status:**` and `**Blocked by:**` lines that the `/to-tickets` template writes. It treats `None (can start immediately)` as no blockers.
-- [ ] The board groups tickets by feature folder, with one column per status found. Each card shows its blockers as badges.
-- [ ] The frontier lists tickets that are not `done` or `wontfix` and whose blockers are all `done`. The lowest-numbered ticket in each feature is highlighted.
-- [ ] The script skips `.scratch/drafts/` and any folder without an `issues/` subfolder.
-- [ ] The script uses only the Python standard library.
-- [ ] One test, following the repo's existing `test-*.py` scripts, covers the parser and the frontier rule on fixture tickets.
-- [ ] The scripts README has an entry for the script.
+- [x] Running the script with no flags writes one HTML file with inline CSS and no external requests. It prints the file's path.
+- [x] The parser reads the title, `**Status:**` and `**Blocked by:**` lines that the `/to-tickets` template writes. It treats `None (can start immediately)` as no blockers.
+- [x] The board groups tickets by feature folder, with one column per status found. Each card shows its blockers as badges.
+- [x] The frontier lists tickets that are not `done` or `wontfix` and whose blockers are all `done`. The lowest-numbered ticket in each feature is highlighted.
+- [x] The script skips `.scratch/drafts/` and any folder without an `issues/` subfolder.
+- [x] The script uses only the Python standard library.
+- [x] One test, following the repo's existing `test-*.py` scripts, covers the parser and the frontier rule on fixture tickets.
+- [x] The scripts README has an entry for the script.
