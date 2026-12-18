@@ -12,9 +12,9 @@ The tracker has two parts ([ADR 0008](../adr/0008-personal-tickets-and-drafts-li
 - One feature per directory: `.scratch/<feature-slug>/`.
 - The spec is `.scratch/<feature-slug>/spec.md`.
 - Implementation tickets are one file per ticket, at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`. They are numbered from `01`, never kept in a single combined tickets file. Commits cite a ticket as `<feature-slug>/<NN>`.
-- Triage state is a `Status:` line near the top of each ticket file. `triage-labels.md` lists the role strings, plus `done`, which only local tickets use.
-- A ticket is finished by setting `Status: done` in the commit that finishes it. Nothing else closes a local ticket.
-- Blocking is a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every ticket it lists is closed, which for a local ticket means its status is `done`.
+- Triage state is a `Status:` line near the top of each ticket file. `triage-labels.md` lists the role strings, plus `done`, which only local work tickets use.
+- A ticket is finished by setting `Status: done` in the commit that finishes it.
+- Blocking is a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every ticket it lists is closed, which for a work ticket means its status is `done`.
 - Comments and the conversation history go at the bottom of the file, under a `## Comments` heading.
 - A ticket converted from a GitHub issue records the old number on a `Was: #<n>` line.
 

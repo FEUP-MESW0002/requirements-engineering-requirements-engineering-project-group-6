@@ -1,6 +1,6 @@
 # Triage Labels
 
-The skills speak in terms of five canonical triage roles. This file maps those roles to the actual label strings used in this repo's issue tracker.
+The skills speak in terms of five canonical triage roles. This file maps those roles to the actual label strings used in this repo's issue tracker, and adds a sixth status, `done`, for local work tickets.
 
 | Label in mattpocock/skills | Label in our tracker | Meaning                                  |
 | -------------------------- | -------------------- | ---------------------------------------- |
@@ -9,9 +9,9 @@ The skills speak in terms of five canonical triage roles. This file maps those r
 | `ready-for-agent`          | `ready-for-agent`    | Fully specified, ready for an AFK agent  |
 | `ready-for-human`          | `ready-for-human`    | Requires human implementation            |
 | `wontfix`                  | `wontfix`            | Will not be actioned                     |
-| —                          | `done`               | Finished (local tickets only)            |
+| —                          | `done`               | Finished (local work tickets only)       |
 
-`done` is a sixth status that only local work tickets in `.scratch/` use. The commit that finishes a ticket sets `Status: done` (see **Work tickets** in `issue-tracker.md`). GitHub issues don't use it, and no `done` label exists or should be created. The `status:done` label on requirement artifacts is unrelated.
+`done` is a status that only local work tickets in `.scratch/` use. See **Work tickets** in `issue-tracker.md` for when to set it. GitHub issues don't use it, and no `done` label exists or should be created. The `status:done` label on requirement artifacts is unrelated.
 
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
 
