@@ -96,9 +96,29 @@ ul.frontier { padding-left: 20px; } li.next { font-weight: 600; color: var(--acc
 """
 
 
+def anchor(t):
+    """The card's stable id, which frontier links point at."""
+    return escape(f'{t["feature"]}-{t["number"]}')
+
+
+# Opens and scrolls to the card a frontier link (or a #fragment on load) points at. The hash is kept out of
+# the URL, or the served board's reload every REFRESH seconds would jump back to that card.
+OPEN_TARGET = """<script>
+function openCard(hash) {
+  const card = document.getElementById(hash.slice(1));
+  if (card && card.tagName === "DETAILS") { card.open = true; card.scrollIntoView(); }
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("ul.frontier a");
+  if (a) { e.preventDefault(); openCard(a.getAttribute("href")); }
+});
+if (location.hash) { openCard(decodeURIComponent(location.hash)); history.replaceState(null, "", location.pathname + location.search); }
+</script>"""
+
+
 def card(t, cls="card"):
     badges = "".join(f'<span class="badge">blocked by {escape(b)}</span>' for b in t["blocked_by"])
-    return (f'<details class="{cls}" id="{escape(t["feature"])}-{escape(t["number"])}"><summary><strong>{escape(t["number"])}</strong> {escape(t["title"])}'
+    return (f'<details class="{cls}" id="{anchor(t)}"><summary><strong>{escape(t["number"])}</strong> {escape(t["title"])}'
             f'{"<div>" + badges + "</div>" if badges else ""}</summary>'
             f'<div class="body"><p class="muted"><code>{escape(str(Path(".scratch", t["feature"], "issues", t["path"].name)))}</code></p>'
             f'{ticket_html(t["path"])}</div></details>')
@@ -138,8 +158,8 @@ def render(all_tickets, refresh=None):
         parts.append('<ul class="frontier">')
         for t in ready:
             cls = ' class="next"' if t["next"] else ""
-            parts.append(f'<li{cls}>{escape(t["feature"])}/{escape(t["number"])} {escape(t["title"])}'
-                         f'{" (next)" if t["next"] else ""}</li>')
+            parts.append(f'<li{cls}><a href="#{anchor(t)}">{escape(t["feature"])}/{escape(t["number"])} '
+                         f'{escape(t["title"])}</a>{" (next)" if t["next"] else ""}</li>')
         parts.append("</ul>")
     else:
         parts.append('<p class="muted">No open, unblocked tickets.</p>')
@@ -159,7 +179,8 @@ def render(all_tickets, refresh=None):
         parts.append('<p class="muted">No tickets in .scratch/.</p>')
     if refresh:
         parts.append(RELOAD % (refresh * 1000))
-    parts.append("</body></html>\n")
+    # After RELOAD, so a followed link wins over the scroll position it restores.
+    parts.append(f"{OPEN_TARGET}</body></html>\n")
     return "\n".join(parts)
 
 
