@@ -14,6 +14,6 @@
 
 2026-12-19, checked against the wiki published after #310 and #311:
 
-- The preview browser never scrolled to an anchor, not even to a heading such as `Report-3-StRS#definitions`, so it can't confirm the scroll. Alef clicked `G-001` in a normal browser: it opened `Report-3-StRS#g-001` and landed on the item.
-- Every type uses the same id form and the same link rewrite. Each target is on the right page as `user-content-<id>`: `g-004`, `scn-010` and `req-stk-024` on `Report-3-StRS`, `req-sys-014` and `req-qlt-023` on `Report-4-SRS`. Only `G-001` was clicked; the other types were checked through their ids, not by clicking.
+- The preview browser never scrolled to an anchor, not even to a heading such as `Report-3-StRS#definitions`, so it can't confirm the scroll. Alef clicked one link of each type in a normal browser: `G-001`, then a scenario, a REQ-STK, a REQ-SYS and a REQ-QLT link. Each opened the right `Report-*` page and landed on the item.
+- Every type uses the same id form and the same link rewrite. Each target is on the right page as `user-content-<id>`: `g-004`, `scn-010` and `req-stk-024` on `Report-3-StRS`, `req-sys-014` and `req-qlt-023` on `Report-4-SRS`.
 - No link failed, so no fix was needed.
