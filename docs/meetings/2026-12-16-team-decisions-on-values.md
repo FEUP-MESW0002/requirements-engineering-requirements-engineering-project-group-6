@@ -71,9 +71,9 @@ Used by: #67 REQ-STK-005, #71 REQ-SYS-010.
 
 Alef Keuffer chose the values for two of the team-analysis proposals of [grilling decision 10](../grilling/2026-12-16-requirements-from-srs.md#what-to-add-in-order), which no elicitation finding supports. Review approves or rejects them with their requirements.
 
-### D9. Service availability target
+### D9. Service availability target and its factors
 
-The platform answers at least 99% of checks made every 5 minutes from outside the hosting network, in each calendar month of the UPorto academic term (lecture and exam periods).
+The platform answers at least 99% of checks made every 5 minutes from outside the hosting network, in each calendar month of the UPorto academic term (lecture and exam periods). The factors that guarantee it (ISO/IEC/IEEE 29148:2018 §9.6.18b): a backup of all stored data at least every 24 hours, restore from the latest backup within 4 hours, and automatic restart after a process failure within 5 minutes.
 
 Used by: draft D-71daa0 (service availability).
 

@@ -1,10 +1,9 @@
 ---
 id: D-34b908
 title: "Meet WCAG 2.1 Level AA"
-type: quality
 derives_from: "#54"
 priority: medium
-labels: [type:req-quality, status:proposed, priority:medium]
+labels: [status:proposed, priority:medium]
 milestone: v0.2
 spec_section: "SRS: Usability"
 board_source: Team analysis
@@ -16,7 +15,7 @@ D-34b908
 
 ### Type
 
-quality
+_No response_
 
 ### Derives from
 

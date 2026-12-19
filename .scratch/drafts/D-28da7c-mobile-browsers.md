@@ -1,10 +1,9 @@
 ---
 id: D-28da7c
 title: "Work in current mobile browsers"
-type: quality
 derives_from: "#54"
 priority: medium
-labels: [type:req-quality, status:proposed, priority:medium]
+labels: [status:proposed, priority:medium]
 milestone: v0.2
 spec_section: "SRS: Software system attributes / Portability"
 board_source: Team analysis
@@ -16,7 +15,7 @@ D-28da7c
 
 ### Type
 
-quality
+_No response_
 
 ### Derives from
 
