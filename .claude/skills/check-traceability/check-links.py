@@ -363,7 +363,7 @@ def check_all(
             if not derives and parent is None:
                 add(("der-none", num), num, "Derives from", f"{R_TRACEABLE}; {R_DERIVES}",
                     "no Derives from and no GitHub parent: the requirement has no source artefact",
-                    "Name the goal (REQ-STK) or REQ-STK (REQ-SYS, REQ-QLT) it derives from, "
+                    "Name the goal (REQ-STK) or the REQ-STK or goal with its own Source (REQ-SYS, REQ-QLT) it derives from, "
                     "and add it as a sub-issue there")
 
         # Links: Goal satisfied vs parent; coverage: every scenario names its goal.
@@ -391,8 +391,14 @@ def check_all(
                 add(("tree-closed", num, parent), num, PARENT_FIELD[itype], R_TRACEABLE,
                     f"GitHub parent {lab(parent)} is {p['state']}",
                     "Move the sub-issue link to the open issue that replaced it", parent)
-            elif ptype not in PARENT_TYPES[itype]:
+            elif ptype not in PARENT_TYPES[itype] and not (
+                # A goal with its own Source is a stakeholder need (ADR 0009, decision 6).
+                itype in ("req-system", "req-quality") and ptype == "goal"
+                and parse_sections(p.get("body")).get("Source", "").strip()
+            ):
                 want = " or ".join(sorted(PARENT_TYPES[itype]))
+                if itype in ("req-system", "req-quality"):
+                    want += " or a goal with its own Source"
                 add(("tree-type", num, parent), num, PARENT_FIELD[itype],
                     R_DERIVES if itype.startswith("req-")
                     else R_GOAL_SAT if itype == "scenario" else R_REFINED,
