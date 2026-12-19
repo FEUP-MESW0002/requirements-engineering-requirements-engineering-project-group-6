@@ -1,11 +1,11 @@
 ---
 name: write-goal
-description: Write a new goal or REQ-STK issue, or revise an existing one, with Pohl's goal template and seven goal rules, and post it to GitHub only on Alef's OK. Use when asked to add, write, draft, revise, fix or update a goal or stakeholder requirement issue.
+description: Write a new goal issue, or revise an existing one, with Pohl's goal template and seven goal rules, and post it to GitHub only on Alef's OK; a REQ-STK only in Pohl mode. Use when asked to add, write, draft, revise, fix or update a goal, or a stakeholder requirement in Pohl's frame.
 ---
 
-# Write or revise one goal or REQ-STK issue
+# Write or revise one goal issue
 
-One artefact per run: a goal issue (`.github/ISSUE_TEMPLATE/goal.yaml`) or a REQ-STK issue (`requirement.yaml`, Type `stakeholder`). Terms follow `GLOSSARY.md`. The template decides the format; Pohl decides the quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). The rules live in the `check-artefact` skill, its `goal-rules.md`; this skill drafts to them and runs that skill as its self-check.
+One artefact per run: a goal issue (`.github/ISSUE_TEMPLATE/goal.yaml`). A REQ-STK issue (`requirement.yaml`, Type `stakeholder`) is a requirement, written in ISO/IEC/IEEE 29148 terms by the `write-requirement` skill ([ADR-0009](../../../docs/adr/0009-requirement-drafts-classified-by-29148-clause.md)). This skill writes a REQ-STK only when Alef asks for Pohl's frame (**Pohl mode**), as a usage-level goal; read "goal or REQ-STK" below as "goal" otherwise. Terms follow `GLOSSARY.md`. The template decides the format; Pohl decides the quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). The rules live in the `check-artefact` skill, its `goal-rules.md`; this skill drafts to them and runs that skill as its self-check.
 
 Every `gh` write waits for Alef's OK on the exact draft. Reading is free.
 
@@ -30,7 +30,7 @@ Then read every issue the body names, by number or by ID. A reference is **stale
 **Create** (a need is given, such as an elicitation finding):
 
 - Read the parent: the super-goal for a goal, the goal for a REQ-STK. If none is named, propose one from the open goals and say why.
-- Read the parent's other sub-issues, so the new one doesn't repeat a sibling and sits at their goal level (`GLOSSARY.md`). One stakeholder's concrete need is a REQ-STK under a goal; a goal gathers several such needs.
+- Read the parent's other sub-issues, so the new one doesn't repeat a sibling and sits at their goal level (`GLOSSARY.md`). One stakeholder's concrete need is a REQ-STK under a goal, which `write-requirement` writes outside Pohl mode; a goal gathers several such needs.
 - Read the Source IDs in `docs/11-requirements-elicitation/`.
 - Find the **next free ID**: one more than the highest ID an open issue in the series (`G-`, `REQ-STK-`) holds, three digits. If a closed issue already holds that ID, go one higher: IDs are never reused.
 

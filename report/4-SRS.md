@@ -22,7 +22,7 @@ Its application is voluntary peer help: students get timely help from a peer who
 
 The platform is a new, self-contained product. It replaces no existing system; students now arrange help in WhatsApp groups, which stay available to them. It is not part of a larger system, so no system specification allocates requirements to it.
 
-It depends on two UPorto services: the single sign-on, through which every user signs in (`REQ-SYS-025`), and the record of who is currently enrolled (`REQ-SYS-028`). It notifies students of new requests, offers, changes and cancellations; the channel for those notifications is not yet specified. The user, hardware and communications interfaces, the memory limits and the site adaptation are not yet specified, and no interface requirement exists yet.
+It depends on two UPorto services: the single sign-on, through which every user signs in (`REQ-SYS-025`), and the record of who is currently enrolled (`REQ-SYS-028`, `REQ-QLT-024`). It notifies students of new requests, offers, changes and cancellations; the channel for those notifications is not yet specified. The user, hardware and communications interfaces, the memory limits and the site adaptation are not yet specified, and no interface requirement exists yet.
 
 #### Product functions
 

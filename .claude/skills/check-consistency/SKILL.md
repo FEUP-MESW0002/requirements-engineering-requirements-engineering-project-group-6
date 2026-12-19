@@ -1,6 +1,6 @@
 ---
 name: check-consistency
-description: Quality check of consistency across goal, scenario and requirement (REQ-STK, REQ-SYS, REQ-QLT) issues, on the whole set or on one issue against the issues it links to. Use when asked to find contradicting requirements, goal conflicts, inconsistent glossary terms or duplicate artefacts across issues, and when quality-check runs it.
+description: Quality check of consistency across goal, scenario and requirement (REQ-STK, REQ-SYS, REQ-QLT) issues, on the whole set or on one issue against the issues it links to. Requirements are compared in ISO/IEC/IEEE 29148 terms by default, and in Pohl's only on request. Use when asked to find contradicting requirements, goal conflicts, inconsistent glossary terms or duplicate artefacts across issues, and when quality-check runs it.
 ---
 
 # Check consistency across the set
@@ -21,7 +21,9 @@ What other skills check, this one leaves alone. `quality-check` merges these ski
 | Clashes with `docs/pohl/system-context.md` | `check-artefact`, system context alignment |
 | Broken, stale or one-way links; a goal with no scenario; a requirement with no source | `check-traceability` and `.claude/skills/check-traceability/check-links.py` |
 
-Every rule here is quoted from the book, not from memory. The page numbers below say where to read; the book's text decides.
+**Which frame.** Goals and scenarios take Pohl's rules; requirements take 29148, as [`requirement-rules-29148.md`](../check-artefact/requirement-rules-29148.md) sets out. A finding whose artefacts are all requirements cites only 29148, through Consistency rule 6. A finding that involves a goal or a scenario cites Pohl. When Alef asks for a Pohl check, requirements take Pohl's rules too.
+
+Every rule here is quoted from the book or the standard, not from memory. The page numbers below say where to read; the text decides.
 
 ## 1. Read Pohl
 
@@ -35,6 +37,12 @@ Read these spreads in full from `docs/books/pohl-2010-md/`, found through `docs/
 | §17.5.1 Glossaries: synonyms, homonyms, the risks a glossary reduces | pp. 323–324 | `pp-322-323`, `pp-324-325` |
 
 Read `GLOSSARY.md` in full too.
+
+When the set holds a requirement, also read, in full:
+
+- Characteristics of a set of requirements [@iso29148, sec. 5.2.6, p. 13], in `docs/books/iso-29148-md/05-concepts.md`. Find the standard as **Find the standard** in [`requirement-rules-29148.md`](../check-artefact/requirement-rules-29148.md) says.
+- The **Clause-to-type table**, **Reclassification** and **Identification** in `docs/agents/issue-tracker.md`.
+- The divergence register, `docs/references/29148-divergences.md`. A divergence it lists is known: name its entry, never report it as new.
 
 Cite a page from the `<!-- p. N -->` marker above the passage, not from the file name.
 
@@ -69,6 +77,8 @@ gh issue list --state open --limit 500 --json number,title,body,labels \
 
 Compare the artefacts in pairs, and in chains for Rule 2, over what their fields state: a goal's Goal Statement, Refinement and Success Criteria / KPIs; a scenario's Goal satisfaction, Narrative, Steps, Pre-Conditions / Triggers and Post-Conditions; a requirement's Statement, Rationale and Acceptance Criteria. Rule 3 also reads titles. Changelogs are history: skip them. In whole-set mode, compare across areas as well as within one: two areas can describe the same object. In one-issue mode, every pair includes issue N: N against each linked issue, and chains through N for Rule 2. A pair of linked issues without N is left to whole-set mode.
 
+For each requirement, also take its 29148 clause as `check-artefact`'s [`requirement-rules-29148.md`](../check-artefact/requirement-rules-29148.md) (**Read first**, item 3) finds it: the clause the Rationale quotes, else the one the board's Spec Section maps to through the table.
+
 Report what the texts show. Two artefacts that could clash under some reading are not a finding; quote the words that clash. A clash that needs a reading the words don't force goes under **Not judged** as a lead.
 
 ### Consistency rule 1: inconsistent properties (§17.3, p. 316)
@@ -91,7 +101,7 @@ Report the term once, listing every artefact that shows it, not once per artefac
 
 ### Consistency rule 4: goal conflict and obstruction (§7.4.3–§7.4.4, Definitions 7-3 and 7-4, p. 110)
 
-Check pairs of goals and REQ-STK (a REQ-STK is a usage-level goal, `GLOSSARY.md`; its Statement and Acceptance Criteria both state it):
+Check pairs of goals, and each goal against the REQ-STK that derive from it or that it names (a REQ-STK is a usage-level goal in Pohl's frame, `GLOSSARY.md`; its Statement and Acceptance Criteria both state it). Two REQ-STK alone are requirements: compare them under Consistency rule 6, unless Alef asked for a Pohl check.
 
 - **Conflict** (Def. 7-4): satisfying either one excludes satisfying the other, both ways.
 - **Obstruction** (Def. 7-3): satisfying one hinders satisfying the other.
@@ -104,15 +114,27 @@ Requires, supports and equivalent dependencies (Definitions 7-1, 7-2, 7-5) are n
 
 Two artefacts that state the same thing: duplicate requirements, or goals equivalent in Def. 7-5's sense whose statements say the same. Hint 17-2: redundant aspects "may easily be overlooked when integrating the change". Suggested fix: merge them, or, where both must stay, make each name the other. Equivalent goals worded differently, with different scope, are not redundant (p. 111): not a finding. A parent goal whose statement restates its AND sub-issues word for word is redundant with them: one copy drifts when a sub-issue changes. Suggested fix: state the parent at its own goal level and let "Refined by" carry the parts.
 
+### Consistency rule 6: the set characteristics [@iso29148, sec. 5.2.6, p. 13]
+
+Compare the requirements (REQ-STK, REQ-SYS, REQ-QLT) of the set, or issue N and the requirements it links to, against §5.2.6. "Each set of requirements for a system, software or service shall possess" these characteristics, so a break is a finding, not a recommendation. Rules 1 to 3 and 5 say what to look for; between requirements, cite this rule instead of Pohl's pages:
+
+- **Consistent:** each requirement is unique, and none conflicts or overlaps with another. A conflict of properties or actions is what Rules 1 and 2 describe; a duplicate is Rule 5's. The units and measurement systems are homogeneous: one availability stated as a percentage and another as hours of downtime per month is a finding. The same term means the same thing across the set (Rule 3).
+- **Clauses across the set:** two requirements that state the same thing under different clauses overlap; name the clause whose text fits each. A Type, label or Spec Section that disagrees with an issue's own clause is `check-artefact`'s rule 3: leave it there. A name tag whose prefix differs from the type is met, not a finding (`docs/agents/issue-tracker.md`, **Identification**).
+- **Complete:** the set holds no TBD, TBS or TBR item, such as a limit "still to be set". Report each one with the open question that settles it. Whether the set covers every need is not judged here.
+- **Feasible, Comprehensible, Able to be validated:** report only what the texts show, such as two requirements that together demand what no one requirement does and that a constraint in a third rules out. Otherwise they go under **Not judged**.
+
+Each row names every requirement involved and its clause. A conflict that only stakeholders can settle names who must decide.
+
 ## 4. Report
 
 Print, in chat:
 
 0. **Set.** The mode, issue N for one-issue mode, the issues read (`#N ID` each in one-issue mode; a count in whole-set mode), and when the set was read.
-1. **Findings.** A table, one row per inconsistency, with columns Artefacts (field), Rule, Problem, Suggested fix; an inconsistency that breaks several rules is one row citing them all. Each row: the artefacts involved (`#N ID` each, every one of them), the field of each, the rule with its page (`Consistency rule 1, p. 316`; `Consistency rule 4, Def. 7-4, p. 110`), the problem with the clashing words quoted from each artefact, and a suggested fix: which artefact changes and to what wording, or, for a conflict only stakeholders can settle, who must decide and the options. Most severe first: a contradiction outright (Rules 1, 2, a conflict) before an obstruction, a term mismatch or a redundancy.
+1. **Findings.** A table, one row per inconsistency, with columns Artefacts (field), Rule, Problem, Suggested fix; an inconsistency that breaks several rules is one row citing them all. Each row: the artefacts involved (`#N ID` each, every one of them), the field of each, the rule with its page (`Consistency rule 1, p. 316`; `Consistency rule 4, Def. 7-4, p. 110`; `Consistency rule 6, Consistent [@iso29148, sec. 5.2.6, p. 13]`), the problem with the clashing words quoted from each artefact, and a suggested fix: which artefact changes and to what wording, or, for a conflict only stakeholders can settle, who must decide and the options. Most severe first: a contradiction outright (Rules 1, 2, a conflict) before an obstruction, a term mismatch or a redundancy.
 2. **Met.** One line naming the rules that hold over the issues read, and, for a rule with findings, the part of it that holds.
-3. **Template suggestion candidates.** Goal dependencies have no field: #149. Name it when a Rule 4 finding is reported, and list any other the run turns up. Omit when none.
-4. **Not judged.** *Correct* and *agreed*: only stakeholders can confirm them (p. 300), and a goal conflict is settled by negotiation, not by this check. Leads that need a reading the words don't force, one line each. In one-issue mode, add that issues linking to N without N linking back were not read.
-5. **Map gaps.** Each passage cited that `docs/references/pohl-2010/map.md` doesn't list: its section, page and spread. Omit when none.
+3. **Divergences** (when the set held a requirement). Each place where a requirement, a template field or one of our rules differs from 29148: our term and what 29148 calls it, or that 29148 never mentions it, with the clause, page and consequence. Name a listed one by its register entry heading; mark one the register lacks **new**. Adding it to the register is a separate change. Omit when none.
+4. **Template suggestion candidates.** Goal dependencies have no field: #149. Name it when a Rule 4 finding is reported, and list any other the run turns up. Omit when none.
+5. **Not judged.** *Correct* and *agreed*: only stakeholders can confirm them (p. 300; _Correct_ [@iso29148, sec. 5.2.5, p. 13] for requirements), and a goal conflict is settled by negotiation, not by this check. Leads that need a reading the words don't force, one line each. In one-issue mode, add that issues linking to N without N linking back were not read.
+6. **Map gaps.** Each passage cited that `docs/references/pohl-2010/map.md` doesn't list: its section, page and spread. Omit when none.
 
-Fixes go through the writing skills with Alef's OK: `write-goal`, `write-scenario`, `decompose-goal`, `write-requirement` for REQ-SYS and REQ-QLT, and `mattpocock-skills:domain-modeling` for `GLOSSARY.md`. This skill changes nothing.
+Fixes go through the writing skills with Alef's OK: `write-goal`, `write-scenario`, `decompose-goal`, `write-requirement` for requirements (REQ-STK, REQ-SYS and REQ-QLT), and `mattpocock-skills:domain-modeling` for `GLOSSARY.md`. This skill changes nothing.

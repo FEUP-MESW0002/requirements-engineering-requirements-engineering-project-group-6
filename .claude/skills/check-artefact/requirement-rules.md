@@ -1,6 +1,6 @@
 # Requirement rules (REQ-SYS and REQ-QLT)
 
-Part of the `check-artefact` skill: read [`SKILL.md`](SKILL.md) for the steps, the §16.3 criteria, and the system context alignment checks. These rules apply to a system requirement (`type:req-system`, `REQ-SYS`) or quality requirement (`type:req-quality`, `REQ-QLT`) issue.
+Part of the `check-artefact` skill: read [`SKILL.md`](SKILL.md) for the steps, the §16.3 criteria, and the system context alignment checks. These rules apply to a system requirement (`type:req-system`, `REQ-SYS`) or quality requirement (`type:req-quality`, `REQ-QLT`) issue. They run only when Alef asks for a Pohl check; by default a requirement is checked against [`requirement-rules-29148.md`](requirement-rules-29148.md) ([ADR 0009](../../../docs/adr/0009-requirement-drafts-classified-by-29148-clause.md)).
 
 ## Fields and §18.3 attributes
 
@@ -27,7 +27,7 @@ Fields with no Tab. 18-x row: Acceptance Criteria (serves §16.3 Verifiable, p. 
 
 The template's own field descriptions are the course's rules (decision 7 of the [Pohl grilling](../../../docs/grilling/2026-11-26-pohl-requirements-skills.md)) and are checked too, citing the template:
 
-- `ID` prefix (`REQ-SYS-` or `REQ-QLT-`), `Type` (`system` or `quality`) and `type:` label (`type:req-system` or `type:req-quality`) agree.
+- `Type` (`system` or `quality`) and `type:` label (`type:req-system` or `type:req-quality`) agree. The `ID` prefix doesn't have to match them: the REQ-… ID is a name tag that stays unchanged when a requirement is reclassified (`docs/agents/issue-tracker.md`, **Identification**).
 - `Derives from` names the parent issue (`#N REQ-STK-…`, or the goal/scenario it derives from) and agrees with the parent sub-issue link.
 - `Statement` uses `"shall"` for a requirement and `"may"` for a wish, states one requirement per issue, and avoids magic numbers (state a limit once and refer to it).
 - `Acceptance Criteria` uses bullet points that define verification conditions.

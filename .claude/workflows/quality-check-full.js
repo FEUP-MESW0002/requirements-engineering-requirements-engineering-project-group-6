@@ -1,7 +1,7 @@
 export const meta = {
   name: 'quality-check-full',
   description: 'Quality-check every goal, scenario and requirement issue from one snapshot and write the report docs/quality-checks/<date>.md',
-  whenToUse: 'The full check of /quality-check with no issue (decision 15). args: {root, snapshotFile} — root: a checkout holding docs/books/pohl-2010-md/; snapshotFile: a JSON file outside the repo for the issue snapshot. Read-only on GitHub; writes only the report file, uncommitted.',
+  whenToUse: 'The full check of /quality-check with no issue (decision 15). args: {root, snapshotFile} — root: a checkout holding docs/books/pohl-2010-md/ and 29148 (docs/books/iso-29148-md/, or else docs/books/ISO-IEC-IEEE-29148-2018.pdf); snapshotFile: a JSON file outside the repo for the issue snapshot. Read-only on GitHub; writes only the report file, uncommitted.',
   phases: [
     { title: 'Snapshot', detail: 'read every issue once, check the inputs, group the artefacts by area' },
     { title: 'Check', detail: 'check-artefact per area, plus check-traceability and check-consistency on the whole set' },
@@ -14,7 +14,7 @@ const SNAP = args.snapshotFile
 const SKILLS = `${ROOT}/.claude/skills`
 
 const READ_ONLY = `Repo root: ${ROOT}. Work from it.
-Read-only: never write to GitHub (no issue comment, label, edit, or anything else) and never run \`gh\` to read issues. Read every issue from the snapshot ${SNAP} instead. It is JSON: {"taken": "<UTC time>", "issues": [{number, title, state, body, labels, parent, subs: [[number, state]], comments: [{author, createdAt, body}]}]}. A parent's or sub-issue's title is that issue's entry in the snapshot. Edit no file.`
+Read-only: never write to GitHub (no issue comment, label, edit, or anything else) and never run \`gh\` to read issues. Read every issue from the snapshot ${SNAP} instead. It is JSON: {"taken": "<UTC time>", "issues": [{number, title, state, body, labels, parent, subs: [[number, state]], comments: [{author, createdAt, body}]}]}. A parent's or sub-issue's title is that issue's entry in the snapshot. The one exception: a requirement's board Spec Section is not in the snapshot, so read it with the read-only \`gh api graphql\` query in ${SKILLS}/check-artefact/requirement-rules-29148.md (Read first). Edit no file.`
 
 const ROW = {
   type: 'object',
@@ -32,6 +32,7 @@ const EXTRAS = {
   templateSuggestions: { type: 'array', items: { type: 'string' } },
   mapGaps: { type: 'array', items: { type: 'string' } },
   leads: { type: 'array', items: { type: 'string' }, description: 'the skill\'s Not judged leads, one line each' },
+  divergences: { type: 'array', items: { type: 'string' }, description: 'each place a requirement, field or rule differs from 29148: known ones by their entry in docs/references/29148-divergences.md, new ones marked new with clause and page' },
 }
 
 // --- Snapshot -------------------------------------------------------------
@@ -52,12 +53,13 @@ const snap = await agent(
   `In ${ROOT}, run these commands in order and report what they print. Edit nothing in the repo.
 1. \`test -d docs/books/pohl-2010-md && ls docs/books/pohl-2010-md | wc -l\` — missing or 0 means Pohl's transcription is missing.
 2. \`test -f docs/pohl/system-context.md && echo present\` — no output means the system context is missing.
-3. \`python3 .claude/skills/check-traceability/check-links.py --save-snapshot "${SNAP}"\` — it reads every issue from GitHub once (read-only).
-4. This command, verbatim:
+3. \`test -f docs/books/iso-29148-md/README.md && echo markdown || { test -f docs/books/ISO-IEC-IEEE-29148-2018.pdf && echo pdf; }\` — no output means 29148 is missing. \`pdf\` is enough: the checks then read the PDF, as **Find the standard** in \`.claude/skills/check-artefact/requirement-rules-29148.md\` says.
+4. \`python3 .claude/skills/check-traceability/check-links.py --save-snapshot "${SNAP}"\` — it reads every issue from GitHub once (read-only).
+5. This command, verbatim:
 \`\`\`sh
 ${GROUP}
 \`\`\`
-Report its JSON as taken and groups. If step 1, 2 or 3 fails, say which in "missing" and skip the rest.`,
+Report its JSON as taken and groups. If step 1, 2, 3 or 4 fails, say which in "missing" and skip the rest.`,
   {
     label: 'snapshot', phase: 'Snapshot', effort: 'low',
     schema: {
@@ -107,8 +109,8 @@ const areaPrompt = (g, extra) => `${READ_ONLY}
 Quality-check these issues of ${g.area}, one by one: ${g.issues.map(n => `#${n}`).join(', ')}.
 For each issue:
 1. Decide whether checks apply with step 1 of ${SKILLS}/quality-check/SKILL.md, from the snapshot. If none applies, return it with checked=false and the reason.
-2. Otherwise follow ${SKILLS}/check-artefact/SKILL.md in full on it: its rules file, the system context alignment and the §16.3 criteria, citing pages from Pohl's book. Read the issue, its parent, sub-issues and comments from the snapshot, not with the commands in its step 1. Read Pohl, docs/pohl/system-context.md and GLOSSARY.md once, for all the issues.
-Return exactly one entry per issue, in the order given, with that skill's report: its findings as rows, Met, template suggestion candidates, Not judged leads and map gaps.${extra || ''}`
+2. Otherwise follow ${SKILLS}/check-artefact/SKILL.md in full on it. A requirement (type:req-*) takes ${SKILLS}/check-artefact/requirement-rules-29148.md by default, citing 29148 in the Pandoc form, such as [@iso29148, sec. 5.2.5, p. 12]; Pohl's requirement rules are not applied. A goal or scenario takes its Pohl rules file, the system context alignment and the §16.3 criteria, citing pages from Pohl's book. Read the issue, its parent, sub-issues and comments from the snapshot, not with the commands in its step 1. Read Pohl, the 29148 clauses, docs/references/29148-divergences.md, docs/pohl/system-context.md and GLOSSARY.md once, for all the issues.
+Return exactly one entry per issue, in the order given, with that skill's report: its findings as rows, Met, divergences, template suggestion candidates, Not judged leads and map gaps.${extra || ''}`
 const areaCheck = g => async () => {
   let r = await agent(areaPrompt(g), { label: `artefact:${g.area}`, phase: 'Check', schema: AREA })
   const covered = n => r ? r.issues.filter(i => g.issues.includes(i.number)).length : 0
@@ -141,7 +143,7 @@ Return the kept rows, the dropped rows with the reason, and the report's other s
 const consistency = () => agent(
   `${READ_ONLY}
 
-Follow ${SKILLS}/check-consistency/SKILL.md in whole-set mode. Read the set from the snapshot (quality-check passes it), not with the command in its step 2. Return its findings as rows (issue: every artefact involved, \`#N ID\` each; field: each artefact's field), and the report's other sections.`,
+Follow ${SKILLS}/check-consistency/SKILL.md in whole-set mode. Read the set from the snapshot (quality-check passes it), not with the command in its step 2. Requirements are compared in 29148 terms (its Consistency rule 6), goals and scenarios with Pohl's rules. Return its findings as rows (issue: every artefact involved, \`#N ID\` each; field: each artefact's field), and the report's other sections, divergences included.`,
   { label: 'consistency', phase: 'Check', schema: SET },
 )
 
@@ -173,6 +175,7 @@ const results = {
   },
   dropped: trace ? trace.dropped || [] : [],
   templateSuggestions: reports.flatMap(x => x.templateSuggestions || []),
+  divergences: reports.flatMap(x => x.divergences || []),
   mapGaps: reports.flatMap(x => x.mapGaps || []),
   leads: reports.flatMap(x => x.leads || []),
   gaps,
@@ -197,10 +200,11 @@ ${JSON.stringify(results, null, 1)}
    - \`## Not applicable\`: each issue no check applied to, with the reason. Omit when none.
    - \`## Met\`: one line for traceability, one for consistency, and per artefact group the rules that held on every issue in it.
    - \`## Dropped\`: each dropped traceability finding with its reason. Omit when none.
+   - \`## Divergences from 29148\`: each once; known ones by their entry in docs/references/29148-divergences.md, new ones marked **new** with clause and page. Omit when none.
    - \`## Template suggestion candidates\`: each once, naming the issue that raised it already, such as #149. Omit when none.
    - \`## Map gaps\`: each once. Omit when none.
    - \`## Fixing\`: one line: findings are fixed through the writing skills (write-goal, write-scenario, write-requirement, decompose-goal; GLOSSARY.md through mattpocock-skills:domain-modeling), with Alef's OK on each draft; this report changes no issue.
-   - \`## Not checked\`, last: *Correct* and *agreed*: only stakeholders can confirm them (§16.3, p. 300). *Up to date* (p. 301). Traceability to later phases: the project has no design, code or tests. Then the leads, each once, one line each.
+   - \`## Not checked\`, last: *Correct* and *agreed*: only stakeholders can confirm them (§16.3, p. 300; for requirements, Correct [@iso29148, sec. 5.2.5, p. 13]). *Up to date* (p. 301). Traceability to later phases: the project has no design, code or tests. Then the leads, each once, one line each.
 Return the report's path and the merged row count.`,
   {
     label: 'report', phase: 'Report',

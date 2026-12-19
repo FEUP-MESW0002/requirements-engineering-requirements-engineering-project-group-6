@@ -74,6 +74,8 @@ PARENT_TYPES = {
     "req-quality": {"req-stakeholder"},
     "scenario": {"goal"},
 }
+# A goal with its own Source is a stakeholder need, so these may derive from it (ADR 0009, decision 6).
+NEED_PARENT_TYPES = {"req-system", "req-quality"}
 PARENT_FIELD = {
     "goal": "sub-issue link",
     "req-stakeholder": "Derives from",
@@ -124,6 +126,15 @@ def issue_type(issue: dict[str, Any]) -> str | None:
         if label.startswith("type:"):
             return label[len("type:"):]
     return None
+
+
+def parent_allowed(itype: str, parent: dict[str, Any] | None) -> bool:
+    """Whether `parent` may be the GitHub parent of an `itype` issue: PARENT_TYPES, or a stakeholder need."""
+    ptype = issue_type(parent) if parent else None
+    if ptype in PARENT_TYPES[itype]:
+        return True
+    return (itype in NEED_PARENT_TYPES and ptype == "goal"
+            and bool(parse_sections(parent.get("body")).get("Source", "").strip()))
 
 
 def is_open(issue: dict[str, Any] | None) -> bool:
@@ -363,7 +374,7 @@ def check_all(
             if not derives and parent is None:
                 add(("der-none", num), num, "Derives from", f"{R_TRACEABLE}; {R_DERIVES}",
                     "no Derives from and no GitHub parent: the requirement has no source artefact",
-                    "Name the goal (REQ-STK) or REQ-STK (REQ-SYS, REQ-QLT) it derives from, "
+                    "Name the goal (REQ-STK) or the REQ-STK or goal with its own Source (REQ-SYS, REQ-QLT) it derives from, "
                     "and add it as a sub-issue there")
 
         # Links: Goal satisfied vs parent; coverage: every scenario names its goal.
@@ -391,8 +402,10 @@ def check_all(
                 add(("tree-closed", num, parent), num, PARENT_FIELD[itype], R_TRACEABLE,
                     f"GitHub parent {lab(parent)} is {p['state']}",
                     "Move the sub-issue link to the open issue that replaced it", parent)
-            elif ptype not in PARENT_TYPES[itype]:
+            elif not parent_allowed(itype, p):
                 want = " or ".join(sorted(PARENT_TYPES[itype]))
+                if itype in NEED_PARENT_TYPES:
+                    want += " or a goal with its own Source"
                 add(("tree-type", num, parent), num, PARENT_FIELD[itype],
                     R_DERIVES if itype.startswith("req-")
                     else R_GOAL_SAT if itype == "scenario" else R_REFINED,

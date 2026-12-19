@@ -36,7 +36,10 @@ snap = {i["number"]: i for i in [
     issue(7, "SCN-301: Old", "scenario", body(), state="CLOSED"),
     # REQ-SYS straight under a goal, and a requirement with no source artefact.
     issue(8, "REQ-SYS-001: Do", "req-system", body(Derives_from="#5", Source="W-01"), parent=5),
-    issue(10, "G-003: Uncovered", "goal", body(Refinement="leaf", Source="B1")),
+    issue(10, "G-003: Uncovered", "goal", body(Refinement="leaf", Source="B1"), subs=(11,)),
+    # A goal with its own Source is a stakeholder need, so a requirement may derive from it
+    # (decision 6, docs/grilling/2026-12-19-29148-only-requirements.md).
+    issue(11, "REQ-QLT-002: Fast", "req-quality", body(Derives_from="#10", Source="B1"), parent=10),
     issue(9, "REQ-QLT-001: Well", "req-quality", body(Derives_from="", Source="B1, see #999")),
 ]}
 findings = cl.check_all(snap, defined_ids={"B1", "W-01"})
@@ -56,7 +59,8 @@ has(2, "names `REQ-STK-301`")            # stale ID
 has(3, "GitHub parent is #1 G-001")      # Goal satisfied disagrees with parent
 has(6, "#3 SCN-001 names #6 SCN-002 as related")
 has(5, "Source is empty")
-has(8, "a req-system under #5 G-002")
+has(8, "a req-system under #5 G-002")   # #5 has no Source of its own
+assert not any(i == 11 and "under" in p for i, p in got), "#10 G-003 has its own Source"
 has(9, "no Derives from and no GitHub parent")
 has(9, "names #999")
 has(6, "no `Source:` line")

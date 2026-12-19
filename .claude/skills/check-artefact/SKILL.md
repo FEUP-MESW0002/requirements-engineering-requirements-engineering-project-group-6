@@ -1,13 +1,13 @@
 ---
 name: check-artefact
-description: Quality check of one goal, scenario, requirement (REQ-STK, REQ-SYS, REQ-QLT) issue, or the system context document (docs/pohl/system-context.md) against Pohl's templates, his documentation rules, system context alignment, and the §16.3 quality criteria that one artefact shows. Use when asked to check, review or quality-check a goal, scenario, requirement issue or system context, and when a writing skill self-checks its draft.
+description: Quality check of one goal, scenario, requirement (REQ-STK, REQ-SYS, REQ-QLT) issue or draft, or the system context document (docs/pohl/system-context.md). Requirements are checked against ISO/IEC/IEEE 29148 by default, and against Pohl only on request; goals, scenarios and the system context against Pohl's templates, his documentation rules, system context alignment, and the §16.3 quality criteria. Use when asked to check, review or quality-check a goal, scenario, requirement or system context, and when a writing skill self-checks its draft.
 ---
 
-# Check one artefact against Pohl
+# Check one artefact
 
-A **quality check** of one artefact: one goal, scenario or requirement (REQ-STK, REQ-SYS, REQ-QLT) issue made from `.github/ISSUE_TEMPLATE/goal.yaml`, `scenario.yaml` or `requirement.yaml`, or the system context document `docs/pohl/system-context.md` (decision 6 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Terms follow `GLOSSARY.md`. For issues, the template decides the artefact's format and Pohl decides its quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). This skill only reads: it prints findings in chat and writes nothing to GitHub, to the issue or anywhere else.
+A **quality check** of one artefact: one goal, scenario or requirement (REQ-STK, REQ-SYS, REQ-QLT) issue made from `.github/ISSUE_TEMPLATE/goal.yaml`, `scenario.yaml` or `requirement.yaml`, or the system context document `docs/pohl/system-context.md` (decision 6 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Terms follow `GLOSSARY.md`. For goals and scenarios, the template decides the artefact's format and Pohl decides its quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). For requirements, ISO/IEC/IEEE 29148 decides: follow [`requirement-rules-29148.md`](requirement-rules-29148.md), which also says when Pohl's requirement rules run. This skill only reads: it prints findings in chat and writes nothing to GitHub, to the issue or anywhere else.
 
-Every rule here is quoted from the book, not from memory. The page numbers below say where to read; the book's text decides.
+Every rule here is quoted from the book or the standard, not from memory. The page numbers say where to read; the text decides.
 
 ## 1. Read the artefact
 
@@ -23,7 +23,7 @@ For `docs/pohl/system-context.md`, read the file directly (no `gh issue` command
 
 A draft from a writing skill has no number or labels (or file on disk) yet: read its text instead, take its type from the template or document structure the writing skill drafted it with, and skip what needs issue links (parent, sub-issues).
 
-Its `type:` label, file path, or a draft's template decides the rules. Read the rules file for its type in full:
+Its `type:` label, file path, or a draft's template decides the rules. A requirement (`type:req-*`, or a draft from `requirement.yaml`) takes [`requirement-rules-29148.md`](requirement-rules-29148.md) by default, whatever its Type. The requirement rows below are its Pohl check, run only on request. Read the rules file for its type in full:
 
 | Label | Template / path | Artefact | Rules |
 |---|---|---|---|
@@ -40,7 +40,9 @@ A scenario is judged against its goal. Read the goal issue its "Goal satisfied" 
 
 ## 2. Find the book and system context
 
-Check two required inputs before judging anything:
+For a requirement checked against 29148, find the standard as **Find the standard** in `requirement-rules-29148.md` says; it says when to stop. Skip the rest of this step and step 3. In step 4, apply every rule of `requirement-rules-29148.md` and nothing else. In step 5, take **Not judged** from that file, and add **Divergences**.
+
+For every other check, including a Pohl check of a requirement, check two required inputs before judging anything:
 
 1. **Pohl book transcription:** Check that `docs/books/pohl-2010-md/` holds every spread step 3 lists for the artefact's type. If any is missing, stop: say the check needs Pohl's transcription and point to `docs/books/README.md`, which says how to get it. Never check without the book.
 2. **System context (goals, scenarios, and requirements only):** When checking any goal, `REQ-STK`, scenario, `REQ-SYS`, or `REQ-QLT` (issue or draft), check that `docs/pohl/system-context.md` exists and read it in full. If `docs/pohl/system-context.md` is missing, stop: say the check needs the system context and point to the `write-system-context` skill (decision 10 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Never check a goal, scenario, or requirement without `docs/pohl/system-context.md`. *(When checking `docs/pohl/system-context.md` itself or a pre-write draft passed by `write-system-context`, this file-existence check does not apply.)*
@@ -109,12 +111,13 @@ For GitHub issues, when Pohl needs information that the template has no field fo
 
 Print, in chat:
 
-1. **Findings.** One row per defect; a defect that breaks several rules (vague words under Rule 3 and Verifiable, an empty Priority under Complete and Rated) is one row citing them all. Each row: the artefact (`#N ID`, the ID alone for an issue draft, or `system-context.md` for system context), the field or section, the rule with its page (`Rule 3, p. 117`; `Scenario rule 2, p. 179`; `Requirement rule 8, p. 302`; `Context rule 2, p. 66`; `Context alignment 2, §5.2 pp. 67–68`; `§16.3 Atomic, p. 301`), the problem with the words quoted from the artefact, and a suggested fix, rewritten text where the fix is wording (or the 3-way boundary/grey-zone choice when a context-alignment finding arises). Most severe first: a rule broken outright before a borderline one.
+1. **Findings.** One row per defect; a defect that breaks several rules (vague words under Rule 3 and Verifiable, an empty Priority under Complete and Rated) is one row citing them all. Each row: the artefact (`#N ID`, the ID alone for an issue draft, or `system-context.md` for system context), the field or section, the rule with its page (`Rule 8 [@iso29148, sec. 6.5.2.2, p. 43]`; `Rule 3, p. 117`; `Scenario rule 2, p. 179`; `Requirement rule 8, p. 302`; `Context rule 2, p. 66`; `Context alignment 2, §5.2 pp. 67–68`; `§16.3 Atomic, p. 301`), the problem with the words quoted from the artefact, and a suggested fix, rewritten text where the fix is wording (or the 3-way boundary/grey-zone choice when a context-alignment finding arises). Most severe first: a rule broken outright before a borderline one.
 2. **Met.** One line naming the rules that hold.
 3. **Scenario types** (scenarios only). One line per classification in [Scenario types](scenario-rules.md#scenario-types): the scenario's value, the words that show it, and the page. "Not shown" when the text doesn't decide it.
 4. **Template suggestion candidates** (issues only; omit for `docs/pohl/system-context.md`). For each: the Pohl passage and page, what our template lacks or defines differently, and the field it would take. When step 1 of `docs/agents/template-suggestions.md` finds it raised already, name its issue. These are candidates for the team; raising one as a `type:change` issue is a separate step, with Alef's OK, as `docs/agents/template-suggestions.md` describes.
 5. **Not judged.** The criteria one artefact can't show: *correct* and *agreed* (only stakeholders can confirm them, p. 300), *up to date* (whether it reflects current stakeholder wishes and regulations, p. 301), *traceable* and *consistent* across the set (the `check-traceability` and `check-consistency` skills). A lead for them that you noticed may go here, one line each. A contradiction inside the one artefact is still reported, as §16.3 Consistent, p. 301.
 6. **Map gaps.** Each passage cited that `docs/references/pohl-2010/map.md` doesn't list: its section, page and spread. Omit when none.
+7. **Divergences** (29148 checks only). Each place where the requirement, a template field or one of our rules differs from 29148, as [`requirement-rules-29148.md`](requirement-rules-29148.md#divergences) says: known ones by their register entry, new ones marked **new**.
 
 Pohl warns against over-polishing goals at the cost of eliciting new ones (p. 119). Report what a rule shows; leave out matters of taste.
 
