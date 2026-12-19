@@ -18,3 +18,5 @@ The ticket fixes the draft format:
 - [ ] It passes on a valid goal, scenario and requirement draft, and fails on each kind of error. Fixture tests cover both cases, in the style of the existing script tests.
 - [ ] A separate workflow runs it only on pull requests and pushes that touch `.scratch/**`.
 - [ ] The draft format is documented where the writing skills and Alef will find it.
+- [ ] A requirement draft's front matter holds spec (StRS or SRS), clause, verification method, risk and difficulty, and no type field. Type, label and Spec Section are derived from the clause at promotion through the clause-to-type table in `docs/agents/issue-tracker.md` (grilling record 2026-12-19, decisions 13 and 19).
+- [ ] The validator accepts the prose draft `srs-product-perspective.md`, which isn't a requirement and has no template (grilling record 2026-12-19, decision 7).
