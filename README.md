@@ -33,7 +33,12 @@ These folders support the work above; they are not part of the deliverable.
 ## Course material
 
 - [Lean Requirements Management with GitHub](docs/00.01-assets/Lean%20Requirements%20Management%20with%20GitHub.pdf), the course guide we followed to manage requirements on GitHub.
-- The [stakeholder interview lab brief](docs/00.01-assets/Stakeholder_Interview_Lab.pdf) and our [project presentation](docs/00.01-assets/group-6-project-presentation.pdf).
+- The [stakeholder interview lab brief](docs/00.01-assets/Stakeholder_Interview_Lab.pdf).
+
+## Presentations
+
+- [Final presentation](docs/00.01-assets/group-6-final-presentation.pdf) (18 December 2026): context and scope, the process we used, what we learnt from the workshops, the main results and our conclusions.
+- [Project presentation](docs/00.01-assets/group-6-project-presentation.pdf), from the start of the project.
 
 ## Team
 
