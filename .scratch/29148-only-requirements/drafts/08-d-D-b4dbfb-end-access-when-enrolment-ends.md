@@ -4,14 +4,14 @@ title: "End access once UPorto enrolment ends"
 spec: SRS
 clause: "9.6.18c"
 verification_method: [test]
-risk: "Feasibility in technology and politics: the platform learns that enrolment ended only if UPorto exposes the change, for example at each sign-in or through a status feed. If it learns only at sign-in, an active session outlives enrolment. The time limit is not set."
+risk: "Feasibility in technology and politics: the platform learns that enrolment ended only if UPorto exposes the change, for example at each sign-in or through a status feed. If it learns only at sign-in, an active session outlives enrolment. The time limit within which access must end is TBD: the open decision \"Enrolment verification protocol and revocation timing\" (docs/pohl/system-context.md, Section 3) sets it. Until then the test has no pass deadline."
 difficulty: Difficult
 derives_from: "#114"
 priority: high
 milestone: v0.2
 ---
 
-<!-- New issue split from #115 (29148-only-requirements/08). Name tag at posting: REQ-QLT-024 (highest REQ-QLT ID on 2026-12-19 was REQ-QLT-023). `#<D-145575>` stands for the other new issue's number. -->
+<!-- New issue split from #115 (29148-only-requirements/08). Name tag at posting: REQ-QLT-024 (highest REQ-QLT ID on 2026-12-19 was REQ-QLT-023). -->
 
 ### ID
 
@@ -45,12 +45,12 @@ The system shall end a person's access to platform actions once UPorto records t
 
 It was split from #115 REQ-SYS-028, which stated two requirements and so broke Singular [@iso29148, sec. 5.2.5, p. 12]. #115 keeps the check at sign-in. Students need everyone they deal with to be currently enrolled (#114 REQ-STK-011), and a check only at sign-in would let people keep taking part after they leave UPorto.
 
-How soon access must end is still to be set. Until it is, this requirement can't be verified. The open decision "Enrolment verification protocol and revocation timing" in `docs/pohl/system-context.md`, Section 3, settles it, through consultation with UPorto institutional IT and a team decision.
+How soon access must end is still to be set, so it stays out of the Statement and the Acceptance Criteria. The criteria check now that access ends without the person signing out or signing in again, but not how fast; until the limit is set, the requirement is only partly verifiable. The open decision "Enrolment verification protocol and revocation timing" in `docs/pohl/system-context.md`, Section 3, settles it, through consultation with UPorto institutional IT and a team decision.
 
 ### Acceptance Criteria
 
-- **Test:** once UPorto records a test account's enrolment as ended, and the time limit has passed, that account can no longer seek help, offer help or contact anyone on the platform, whether it signs in again or uses a session it already had.
-- **Test:** a test account whose enrolment is still current keeps its access over the same period.
+- **Test:** a test account signs in while UPorto records it as enrolled. Then UPorto records its enrolment as ended. With no sign-out and no new sign-in, the platform ends that session's access: the account can no longer seek help, offer help or contact anyone on the platform.
+- **Test:** over the same test run, a test account whose enrolment is still current keeps its session's access to seeking help, offering help and contacting other students.
 
 ### Dependencies / Related Links
 
