@@ -4,7 +4,7 @@ title: "Keep the platform available during the academic term"
 type: quality
 derives_from: "#9, #31"
 priority: medium
-labels: [type:req-quality, status:proposed, priority:medium, area:availability]
+labels: [type:req-quality, status:proposed, priority:medium]
 milestone: v0.2
 spec_section: "SRS: Software system attributes / Service availability"
 board_source: Team analysis
@@ -42,8 +42,7 @@ Quality attribute: service availability (ISO/IEC/IEEE 29148:2018 §9.6.18b). No 
 ### Acceptance Criteria
 
 - An availability check is an HTTPS request to the platform's home page, made every 5 minutes from outside the hosting network; it succeeds when the page returns HTTP 200 within 10 seconds.
-- For each calendar month of the academic term, at least 99% of the availability checks made in that month succeed, planned maintenance included.
-- The service availability target is one named parameter, stated once.
+- For each calendar month of the academic term, the share of availability checks made in that month that succeed is at least the service availability target, planned maintenance included.
 
 ### Dependencies / Related Links
 

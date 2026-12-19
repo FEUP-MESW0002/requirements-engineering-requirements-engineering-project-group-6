@@ -14,13 +14,13 @@ Decisions: [grilling record 2026-12-16](../../../docs/grilling/2026-12-16-requir
 
 **Blocked by:** None (can start immediately)
 
-**Status:** done
+**Status:** ready-for-human
 
-- [ ] Three requirements, one per section above, each with the team-analysis Source and a non-empty Rationale.
-- [ ] Each is verifiable: named browsers and versions, a measurable availability target, the WCAG level.
-- [ ] Each new requirement states its Source and Rationale (§6.4.3.3, p. 38), is verifiable, and traces to its parent (§6.4.3.5, pp. 40–41).
+- [x] Three requirements, one per section above, each with the team-analysis Source and a non-empty Rationale.
+- [x] Each is verifiable: named browsers and versions, a measurable availability target, the WCAG level.
+- [x] Each new requirement states its Source and Rationale (§6.4.3.3, p. 38), is verifiable, and traces to its parent (§6.4.3.5, pp. 40–41).
 - [ ] The built report shows each new requirement in its 29148 section, and the traceability matrix shows its parent. How to file and place it: see `docs/agents/issue-tracker.md`.
 
 ## Comments
 
-2026-12-19: Written as drafts, not issues (ADR 0008): `.scratch/drafts/D-71daa0-service-availability.md` (from #9 REQ-STK-001 and #31 REQ-STK-003), `D-28da7c-mobile-browsers.md` and `D-34b908-wcag-2-1-aa.md` (both straight from #54 G-001). Their values are D9 and D10 in `docs/meetings/2026-12-16-team-decisions-on-values.md`. `scripts/report-items.py` now places a system or quality requirement that derives from a goal in that goal's matrix row. The report and matrix criteria are met once the drafts are promoted to issues and put on the board.
+2026-12-19: Written as drafts, not issues (ADR 0008): `.scratch/drafts/D-71daa0-service-availability.md` (from #9 REQ-STK-001 and #31 REQ-STK-003), `D-28da7c-mobile-browsers.md` and `D-34b908-wcag-2-1-aa.md` (both straight from #54 G-001). Their values are D9 and D10 in `docs/meetings/2026-12-16-team-decisions-on-values.md`. `scripts/report-items.py` now places a system or quality requirement that derives from a goal in that goal's matrix row. The report and matrix criterion is met once the group agrees and the drafts are promoted to issues and put on the board, hence `ready-for-human`.

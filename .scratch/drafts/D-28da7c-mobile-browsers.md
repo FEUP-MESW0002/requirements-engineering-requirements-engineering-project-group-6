@@ -37,13 +37,12 @@ The system shall provide every function to a student using any of the supported 
 
 ### Rationale
 
-Quality attribute: portability (ISO/IEC/IEEE 29148:2018 §9.6.18e). This is a team proposal (grilling decision 10, 2026-12-16) without elicitation evidence, and review approves or rejects it. Its only, weak link: both interview personas arrange help through WhatsApp (F-I12-05, an open question), that is, from their phones, so a platform that only works on a computer would not reach students where they arrange help today (#54 G-001). The two browsers are the defaults of the two main phone systems; 360 CSS pixels is a common narrow phone width.
+Quality attribute: portability (ISO/IEC/IEEE 29148:2018 §9.6.18e). This is a team proposal (grilling decision 10, 2026-12-16) without elicitation evidence, and review approves or rejects it. Its only, weak link: both interview personas arrange help through WhatsApp (F-I12-05, an open question), that is, from their phones, so a platform that only works on a computer would not reach students where they arrange help today (#54 G-001). Safari is the browser built into iPhones and Chrome is Google's browser for Android; 360 CSS pixels is a common narrow phone width.
 
 ### Acceptance Criteria
 
-- On each supported mobile browser (four combinations: two browsers, two major versions each, the current ones on the test date), a tester completes every function in the SRS Functions section at a viewport 360 CSS pixels wide.
+- On each supported mobile browser (four combinations: two browsers, two major versions each, the current ones on the test date), a tester completes every function in the SRS Functions section on a screen of the stated width.
 - On every page visited in that test, no content or control lies outside the viewport horizontally, so no page needs horizontal scrolling.
-- The list of supported mobile browsers is stated once.
 
 ### Dependencies / Related Links
 
