@@ -5,7 +5,7 @@ Was: #265
 **What to build:** Define the system's external interfaces (§6.4.2 a), p. 35; SRS §9.6.11 Interface requirements) that the specification already depends on:
 
 - UPorto single sign-on, which #196 relies on;
-- the source of enrolment status, which #115 relies on.
+- the source of enrolment status, which #115 and #321 REQ-QLT-024 rely on.
 
 The notification channel stays an open issue under Interface requirements in the report, not a requirement: its evidence (F-I12-05, an open question) points to WhatsApp, which we cannot promise to integrate with.
 

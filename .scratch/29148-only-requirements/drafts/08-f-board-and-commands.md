@@ -40,7 +40,7 @@ gh issue create -R $R --title "REQ-QLT-024: End access once UPorto enrolment end
 # --parent is in the installed gh (2.107.0, `gh issue create --help`); on gh older than 2.94 use the sub_issues API in docs/agents/issue-tracker.md.
 # then: gh api -X PATCH repos/$R/issues/<n> -f type=Requirement; gh project item-add 24 --owner FEUP-MESW0002 --url <url>; set fields above
 
-# 2. Fill #<D-145575> / #<D-b4dbfb> in 08-a, 08-b, 08-e, 08-h; then revise the originals
+# 2. Fill #320 / #321 in 08-a, 08-b, 08-e, 08-h; then revise the originals
 gh issue edit 196 -R $R --body-file <(body $D/08-a-196-revised.md) --title "REQ-SYS-025: Authenticate every user only through UPorto single sign-on" \
   --remove-label type:req-system --add-label type:req-quality
 gh issue edit 115 -R $R --body-file <(body $D/08-b-115-revised.md) --title "REQ-SYS-028: Admit at sign-in only people currently enrolled at UPorto" \

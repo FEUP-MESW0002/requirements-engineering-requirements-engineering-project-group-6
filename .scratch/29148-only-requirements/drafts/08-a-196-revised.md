@@ -12,7 +12,7 @@ priority: high
 milestone: v0.2
 ---
 
-<!-- Revised body for #196 (29148-only-requirements/08). It keeps issue number 196 and name tag REQ-SYS-025. `#<D-145575>` and `#<D-b4dbfb>` stand for the new issues' numbers and are replaced at posting. -->
+<!-- Revised body for #196 (29148-only-requirements/08). It keeps issue number 196 and name tag REQ-SYS-025. `#320` and `#321` are the new issues (filled at posting, 2026-12-19). -->
 
 ### ID
 
@@ -41,9 +41,9 @@ The system shall authenticate each user, in each role (student, community modera
 
 ### Rationale
 
-§9.6.18c Security: "specify the requirements to protect the software from accidental or malicious access, use modification, destruction or disclosure" [@iso29148, sec. 9.6.18, p. 73]. Authenticating each user through UPorto protects the platform from access by people UPorto doesn't know. It gives the institutional identity that the enrolment check (#115 REQ-SYS-028) and the end of access (#<D-b4dbfb> REQ-QLT-024) rely on, without the platform managing its own credentials.
+§9.6.18c Security: "specify the requirements to protect the software from accidental or malicious access, use modification, destruction or disclosure" [@iso29148, sec. 9.6.18, p. 73]. Authenticating each user through UPorto protects the platform from access by people UPorto doesn't know. It gives the institutional identity that the enrolment check (#115 REQ-SYS-028) and the end of access (#321 REQ-QLT-024) rely on, without the platform managing its own credentials.
 
-The issue used to state two requirements: single sign-on, and no local passwords. That breaks Singular [@iso29148, sec. 5.2.5, p. 12], so the second one moved to #<D-145575> REQ-SYS-030, which derives from this issue. The acceptance criterion that banned local registration, password sign-in, password reset and password change moved with it.
+The issue used to state two requirements: single sign-on, and no local passwords. That breaks Singular [@iso29148, sec. 5.2.5, p. 12], so the second one moved to #320 REQ-SYS-030, which derives from this issue. The acceptance criterion that banned local registration, password sign-in, password reset and password change moved with it.
 
 Reclassification, 2026-12-19: no clause was named before. Reading §9.6.10 to §9.6.18 placed it in §9.6.18c Security, which the clause-to-type table in `docs/agents/issue-tracker.md` maps to Type `quality` and label `type:req-quality`. The name tag REQ-SYS-025 stays, because other issues cite it. Two clauses were read and not chosen:
 
@@ -60,9 +60,9 @@ Assumptions: UPorto lets the platform use its single sign-on (Risk in the draft)
 ### Dependencies / Related Links
 
 - Derives from: #114 REQ-STK-011 (under #15 G-005)
-- Refined by: #<D-145575> REQ-SYS-030 (no stored passwords), split from this issue
-- Related: #115 REQ-SYS-028, #<D-b4dbfb> REQ-QLT-024, #176 REQ-STK-013, #184 REQ-QLT-010
-- Supersedes, with #<D-145575> REQ-SYS-030, the local password requirements: #179 REQ-QLT-005, #180 REQ-QLT-006, #181 REQ-QLT-007, #182 REQ-QLT-008, #183 REQ-QLT-009
+- Refined by: #320 REQ-SYS-030 (no stored passwords), split from this issue
+- Related: #115 REQ-SYS-028, #321 REQ-QLT-024, #176 REQ-STK-013, #184 REQ-QLT-010
+- Supersedes, with #320 REQ-SYS-030, the local password requirements: #179 REQ-QLT-005, #180 REQ-QLT-006, #181 REQ-QLT-007, #182 REQ-QLT-008, #183 REQ-QLT-009
 - No scenario: none yet describes signing in.
 - Grilling records: `docs/grilling/2026-12-04-uporto-signin-and-password-requirements.md`, `docs/grilling/2026-12-19-29148-only-requirements.md` (decision 18)
 
@@ -79,4 +79,4 @@ high
 | Version | Date | Change | Author |
 |---|---|---|---|
 | v0.2 | 2026-12-04 | Created | Alef Keuffer |
-| v0.2 | 2026-12-19 | Split for §5.2.5 Singular: "no local passwords", with the criterion banning local registration and password sign-in, reset and change, moved to #<D-145575> REQ-SYS-030, which derives from this issue; the protocol's open decision named and the sign-on criterion made protocol-neutral; placed in §9.6.18c Security, so Type system to quality (name tag kept); Source's grilling record rewritten as a team decision line and #115 moved to Related | Alef Keuffer |
+| v0.2 | 2026-12-19 | Split for §5.2.5 Singular: "no local passwords", with the criterion banning local registration and password sign-in, reset and change, moved to #320 REQ-SYS-030, which derives from this issue; the protocol's open decision named and the sign-on criterion made protocol-neutral; placed in §9.6.18c Security, so Type system to quality (name tag kept); Source's grilling record rewritten as a team decision line and #115 moved to Related | Alef Keuffer |
