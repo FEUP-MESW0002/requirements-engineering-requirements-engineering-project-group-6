@@ -66,3 +66,19 @@ Pedro Monteiro's Definition of Ready review of #67 and #71 asked the team to doc
 After an agreed task, the exchange stays open (pending confirmation) until the student seeking help records one of two outcomes: **Completed as agreed** or **Not completed as agreed**. Both students see the outcome. A cancelled task is marked cancelled and needs no outcome. Workshop 2 validated completion history as a reliability signal, but not this rule or these two states.
 
 Used by: #67 REQ-STK-005, #71 REQ-SYS-010.
+
+## 2026-12-19
+
+Alef Keuffer chose the values for two of the team-analysis proposals of [grilling decision 10](../grilling/2026-12-16-requirements-from-srs.md#what-to-add-in-order), which no elicitation finding supports. Review approves or rejects them with their requirements.
+
+### D9. Service availability target
+
+The platform answers at least 99% of checks made every 5 minutes from outside the hosting network, in each calendar month of the UPorto academic term (lecture and exam periods).
+
+Used by: draft D-71daa0 (service availability).
+
+### D10. Supported mobile browsers
+
+Safari on iOS and Chrome on Android, each in its current and previous major version at the time of the test, at a viewport 360 CSS pixels wide.
+
+Used by: draft D-28da7c (mobile browsers).

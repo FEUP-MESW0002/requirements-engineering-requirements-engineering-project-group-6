@@ -439,7 +439,9 @@ def matrix(items, grades, wiki_commit=None):
                 refines.setdefault(int(sub), i)
             continue
         up = parent(i)
-        children.setdefault(up if kinds.get(up) == TRACE[type_label(i)][1] else None, []).append(i)
+        # A system or quality requirement may trace straight to a goal (ADR 0002): `—` in the goal's row.
+        placed = kinds.get(up) in {TRACE[type_label(i)][1]} | ({"type:goal"} if type_label(i) in software else set())
+        children.setdefault(up if placed else None, []).append(i)
 
     def links(group, *types):
         return ", ".join(f"[{item_id(i)}](#{anchor(i)})" for i in group if type_label(i) in types)
