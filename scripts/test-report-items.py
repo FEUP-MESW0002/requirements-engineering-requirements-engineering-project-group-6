@@ -87,35 +87,76 @@ def requirement(number, rid, section="SRS: Functions"):
     }
 
 
+def scenario(number, sid):
+    return {
+        "number": number,
+        "url": f"https://example.org/issues/{number}",
+        "title": f"{sid}: Seeker asks for help",
+        "labels": ["type:scenario", "status:draft"],
+        "spec_section": OPTIONS[1],
+        "body": f"### ID\n\n{sid}\n\n### Goal satisfied\n\n#42 G-003\n\n### Narrative\n\nA seeker asks.\n\n"
+                "### Pre-Conditions / Triggers\n\nLogged in.\n\n### Steps (optional)\n\n1. Ask.\n\n"
+                "### Post-Conditions\n\nHelp offered.\n\n### References\n\n- F-I1-01\n",
+    }
+
+
 class Fill(unittest.TestCase):
-    def test_item_is_rendered_under_its_spec_section(self):
+    def test_item_is_one_paragraph_with_its_linked_id_and_statement(self):
         out = fill(SECTION, [goal(42, "G-003")], OPTIONS)
         goals, rest = out.split("## Scenarios")
         self.assertIn("Hand-written prose.", goals)
-        self.assertIn("### G-003 — Students get help", goals)
-        for text in ["Students get help.", "Help arrives.", "W-01", "approved",
-                     "https://example.org/issues/42"]:
-            self.assertIn(text, goals)
+        self.assertIn("\n\n**[G-003](https://example.org/issues/42){#g-003}** Students get help.\n", goals)
+        for text in ["Help arrives.", "W-01", "approved", "[#42]", "#### ", "### G-003"]:
+            self.assertNotIn(text, goals)
         self.assertNotIn("G-003", rest)
         self.assertNotIn("<!-- items:", out)
         self.assertNotIn("Changelog", out)
 
-    def test_item_heading_has_the_anchor_github_gives_it(self):
-        item = goal(42, "G-003")
-        item["title"] = 'G-003: Students "new" to UPorto get help'
-        self.assertIn('### G-003 — Students "new" to UPorto get help {#g-003--students-new-to-uporto-get-help ',
-                      fill(SECTION, [item], OPTIONS))
+    def test_a_scenarios_statement_is_its_title(self):
+        out = fill(SECTION, [scenario(7, "SCN-001")], OPTIONS)
+        self.assertIn("**[SCN-001](https://example.org/issues/7){#scn-001}** Seeker asks for help\n", out)
+        self.assertNotIn("A seeker asks.", out)
 
     def test_id_comes_from_the_title(self):
         item = goal(54, "G-001")
         item["body"] = item["body"].replace("### ID\n\nG-001", "### ID\n\n001")  # as on issue #54
-        self.assertIn("### G-001 — Students get help", fill(SECTION, [item], OPTIONS))
+        self.assertIn("**[G-001](https://example.org/issues/54){#g-001}**", fill(SECTION, [item], OPTIONS))
 
     def test_items_in_a_subsection_are_sorted_by_id(self):
         out = fill(SECTION, [requirement(10, "REQ-SYS-001"), requirement(9, "REQ-QLT-002"),
                              requirement(8, "REQ-SYS-000")], OPTIONS)
-        ids = [line.split()[1] for line in out.splitlines() if line.startswith("### REQ-")]
+        ids = [line[3:].split("]")[0] for line in out.splitlines() if line.startswith("**[REQ-")]
         self.assertEqual(ids, ["REQ-QLT-002", "REQ-SYS-000", "REQ-SYS-001"])
+
+
+class Render(unittest.TestCase):
+    """Every part, as a marker showing them all will render them (ticket 02)."""
+    def test_every_part_of_a_goal_in_parts_order(self):
+        self.assertEqual(report_items.render(goal(42, "G-003"), set(report_items.PARTS)),
+                         "**[G-003](https://example.org/issues/42){#g-003}** *Students get help* Students get help.\n\n"
+                         "**Status:** approved\n\n**Success criteria**\n\n- Help arrives.\n\n"
+                         "**Source**\n\n- W-01\n")
+
+    def test_every_part_of_a_requirement_in_parts_order(self):
+        self.assertEqual(report_items.render(requirement(10, "REQ-SYS-001"), set(report_items.PARTS)),
+                         "**[REQ-SYS-001](https://example.org/issues/10){#req-sys-001}** *Notify the seeker* "
+                         "The system shall notify.\n\n**Status:** in-validation\n\n"
+                         "**Acceptance criteria**\n\n- Notified in 1 min.\n\n**Rationale**\n\nSeekers wait.\n\n"
+                         "**Source**\n\n- W-16\n")
+
+    def test_every_part_of_a_scenario_in_parts_order(self):
+        self.assertEqual(report_items.render(scenario(7, "SCN-001"), set(report_items.PARTS)),
+                         "**[SCN-001](https://example.org/issues/7){#scn-001}** Seeker asks for help\n\n"
+                         "**Status:** draft\n\n**Source**\n\n- F-I1-01\n\n**Narrative**\n\nA seeker asks.\n\n"
+                         "**Pre-conditions / triggers**\n\nLogged in.\n\n**Post-conditions**\n\nHelp offered.\n\n"
+                         "**Steps**\n\n1. Ask.\n\n**Goal satisfied**\n\n#42 G-003\n")
+
+    def test_an_empty_field_is_left_out(self):
+        item = requirement(10, "REQ-SYS-001")
+        item["body"] = item["body"].replace("Seekers wait.", "_No response_")
+        out = report_items.render(item, {"rationale", "source"})
+        self.assertEqual(out, "**[REQ-SYS-001](https://example.org/issues/10){#req-sys-001}**\n\n"
+                              "**Source**\n\n- W-16\n")
 
     def test_items_without_spec_section_fail_listing_each(self):
         with self.assertRaises(ValueError) as caught:
@@ -145,7 +186,7 @@ class Fill(unittest.TestCase):
 
 
 def traced(number, iid, link=None, status="in-validation", refined_by="", source="", rationale=""):
-    """An item titled `<iid>: T` (anchor `<iid lowercased>--t`) whose trace field points at issue `link`."""
+    """An item titled `<iid>: T` (anchor `<iid lowercased>`) whose trace field points at issue `link`."""
     kind = {"G": "goal", "SCN": "scenario", "REQ-STK": "req-stakeholder", "REQ-SYS": "req-system",
             "REQ-QLT": "req-quality"}[iid.rsplit("-", 1)[0]]
     field = "Goal satisfied" if kind == "scenario" else "Derives from"
@@ -167,8 +208,8 @@ class Matrix(unittest.TestCase):
                       traced(4, "REQ-SYS-001", 3), traced(5, "REQ-QLT-002", 3)], lookup)
         self.assertIn("| Goal | Scenarios | Stakeholder requirement | System and quality requirements | Evidence |",
                       out)
-        self.assertEqual(rows(out), ["| [G-003](#g-003--t) | [SCN-001](#scn-001--t) | [REQ-STK-001](#req-stk-001--t) "
-                                     "| [REQ-QLT-002](#req-qlt-002--t), [REQ-SYS-001](#req-sys-001--t) "
+        self.assertEqual(rows(out), ["| [G-003](#g-003) | [SCN-001](#scn-001) | [REQ-STK-001](#req-stk-001) "
+                                     "| [REQ-QLT-002](#req-qlt-002), [REQ-SYS-001](#req-sys-001) "
                                      "| G-003: team, assumption; SCN-001: team, assumption; "
                                      "REQ-STK-001: team, assumption; REQ-QLT-002: team, assumption; "
                                      "REQ-SYS-001: team, assumption |"])
@@ -177,18 +218,18 @@ class Matrix(unittest.TestCase):
         out = matrix([traced(1, "G-003"), traced(2, "SCN-001", 1), traced(3, "REQ-STK-002", 1),
                       traced(4, "REQ-STK-001", 1), traced(5, "REQ-SYS-001", 3), traced(6, "G-001")], lookup)
         self.assertEqual(rows(out), [
-            "| [G-001](#g-001--t) |  |  |  | G-001: team, assumption |",
-            "| [G-003](#g-003--t) | [SCN-001](#scn-001--t) | [REQ-STK-001](#req-stk-001--t) |  "
+            "| [G-001](#g-001) |  |  |  | G-001: team, assumption |",
+            "| [G-003](#g-003) | [SCN-001](#scn-001) | [REQ-STK-001](#req-stk-001) |  "
             "| G-003: team, assumption; SCN-001: team, assumption; REQ-STK-001: team, assumption |",
-            "|  |  | [REQ-STK-002](#req-stk-002--t) | [REQ-SYS-001](#req-sys-001--t) "
+            "|  |  | [REQ-STK-002](#req-stk-002) | [REQ-SYS-001](#req-sys-001) "
             "| REQ-STK-002: team, assumption; REQ-SYS-001: team, assumption |"])
 
     def test_a_sub_goal_names_the_goal_it_refines(self):
         out = matrix([traced(1, "G-001", refined_by="- #2 G-003: T (under it: #3 REQ-STK-001)\n- Some note"),
                       traced(2, "G-003"), traced(3, "REQ-STK-001", 2)], lookup)
         self.assertEqual(rows(out), [
-            "| [G-001](#g-001--t) |  |  |  | G-001: team, assumption |",
-            "| [G-003](#g-003--t), refines [G-001](#g-001--t) |  | [REQ-STK-001](#req-stk-001--t) |  "
+            "| [G-001](#g-001) |  |  |  | G-001: team, assumption |",
+            "| [G-003](#g-003), refines [G-001](#g-001) |  | [REQ-STK-001](#req-stk-001) |  "
             "| G-003: team, assumption; REQ-STK-001: team, assumption |"])
 
     def test_rejected_items_are_left_out_and_items_whose_parent_is_missing_go_last(self):
@@ -198,15 +239,15 @@ class Matrix(unittest.TestCase):
         self.assertNotIn("G-001", out)
         self.assertNotIn("REQ-STK-001", out)
         self.assertEqual(rows(out), [
-            "| [G-002](#g-002--t) |  |  |  | G-002: team, assumption |",
-            "| — | [SCN-001](#scn-001--t) | [REQ-STK-002](#req-stk-002--t) |  "
+            "| [G-002](#g-002) |  |  |  | G-002: team, assumption |",
+            "| — | [SCN-001](#scn-001) | [REQ-STK-002](#req-stk-002) |  "
             "| SCN-001: team, assumption; REQ-STK-002: team, assumption |",
-            "|  |  | — | [REQ-SYS-001](#req-sys-001--t) | REQ-SYS-001: team, assumption |"])
+            "|  |  | — | [REQ-SYS-001](#req-sys-001) | REQ-SYS-001: team, assumption |"])
 
     def test_evidence_is_graded_from_the_cited_ids(self):
         out = matrix([traced(1, "G-001", source="- W-08: Priority (R9)\n- Team decision, 4 Dec 2026: half")],
                      lookup)
-        self.assertEqual(rows(out), ["| [G-001](#g-001--t) |  |  |  | G-001: role-played, stated; value: team |"])
+        self.assertEqual(rows(out), ["| [G-001](#g-001) |  |  |  | G-001: role-played, stated; value: team |"])
 
     def test_a_legend_under_the_matrix_defines_every_value_of_both_axes(self):
         out = matrix([traced(1, "G-001")], lookup)

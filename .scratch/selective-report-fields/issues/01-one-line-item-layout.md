@@ -4,12 +4,16 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `PARTS` replaces `FIELDS` and `REQUIREMENT`, and one key covers the equivalent fields across types: `criteria` is a goal's `Success Criteria / KPIs` and a requirement's `Acceptance Criteria`, `statement` is a requirement's `Statement`, a goal's `Goal Statement` and a scenario's title, and `conditions` is a scenario's pre- and post-conditions.
-- [ ] A bare marker renders each item as one paragraph: the bold ID linked to the issue, then the statement. Items have no heading and no trailing `[#N](url)`.
-- [ ] Tests render every part for each type, in `PARTS` order. A part an item's type lacks, or whose field is empty, is left out.
-- [ ] The ID link carries `{#<lowercased id>}`, and the matrix links to it. The PDF build resolves every matrix link.
-- [ ] The `build-report.sh` wiki link rewrite still points matrix links at the right wiki page.
-- [ ] Sanitizer check: a wiki page built by `build-report.sh`, sent through `gh api markdown -f mode=gfm`, still has each item's id (as `user-content-<id>`), on or next to the ID link. If pandoc's gfm writer drops the id, find a form that keeps it.
-- [ ] The existing markers in `3-StRS.md` and `4-SRS.md` stay bare.
+- [x] `PARTS` replaces `FIELDS` and `REQUIREMENT`, and one key covers the equivalent fields across types: `criteria` is a goal's `Success Criteria / KPIs` and a requirement's `Acceptance Criteria`, `statement` is a requirement's `Statement`, a goal's `Goal Statement` and a scenario's title, and `conditions` is a scenario's pre- and post-conditions.
+- [x] A bare marker renders each item as one paragraph: the bold ID linked to the issue, then the statement. Items have no heading and no trailing `[#N](url)`.
+- [x] Tests render every part for each type, in `PARTS` order. A part an item's type lacks, or whose field is empty, is left out.
+- [x] The ID link carries `{#<lowercased id>}`, and the matrix links to it. The PDF build resolves every matrix link.
+- [x] The `build-report.sh` wiki link rewrite still points matrix links at the right wiki page.
+- [x] Sanitizer check: a wiki page built by `build-report.sh`, sent through `gh api markdown -f mode=gfm`, still has each item's id (as `user-content-<id>`), on or next to the ID link. If pandoc's gfm writer drops the id, find a form that keeps it.
+- [x] The existing markers in `3-StRS.md` and `4-SRS.md` stay bare.
+
+## Comments
+
+- 2026-12-19, implementing agent: a scenario has no `title` part in `PARTS`, since its `statement` is already its title; showing both would print the title twice. Verified with a real build: all 56 matrix links resolve to a `\label` in the LaTeX, every wiki matrix link names the page holding its id, and `gh api markdown -f mode=gfm` keeps all 56 ids as `user-content-<id>` on the ID link itself.

@@ -20,14 +20,31 @@ from urllib.parse import quote
 
 MARKER = re.compile(r"^<!-- items: (.+?) -->$", re.M)
 
-# Per type label: the issue-form sections shown, as (heading in the issue, label in the report).
-FIELDS = {
-    "type:goal": [("Goal Statement", "Statement"), ("Success Criteria / KPIs", "Success criteria"),
-                  ("Source", "Source")],
-    "type:scenario": [("Narrative", "Narrative"), ("Pre-Conditions / Triggers", "Pre-conditions / triggers"),
-                      ("Steps", "Steps"), ("Steps (optional)", "Steps"),
-                      ("Post-Conditions", "Post-conditions"), ("Goal satisfied", "Goal satisfied"),
-                      ("References", "Source")],
+GOAL, SCENARIO = "type:goal", "type:scenario"
+REQUIREMENTS = ("type:req-stakeholder", "type:req-system", "type:req-quality")
+# The parts of an item the report can show, in the order shown: each key's description and, per type label, the
+# issue-form sections it takes, as (heading in the issue, label in the report). A type not listed lacks the part.
+# `title` and `status` come from the issue's title and labels, and a scenario's `statement` from its title.
+PARTS = {
+    # A scenario has no `title`: its statement is its title.
+    "title": ("The issue's title, in italics after the ID.", dict.fromkeys((GOAL, *REQUIREMENTS), [])),
+    "status": ("The `status:` label, as `**Status:** <status>`.", dict.fromkeys((GOAL, SCENARIO, *REQUIREMENTS), [])),
+    "statement": ("A requirement's Statement, a goal's Goal Statement or a scenario's title, after the ID.",
+                  {GOAL: [("Goal Statement", "Statement")], SCENARIO: [],
+                   **dict.fromkeys(REQUIREMENTS, [("Statement", "Statement")])}),
+    "criteria": ("A goal's Success Criteria / KPIs or a requirement's Acceptance Criteria.",
+                 {GOAL: [("Success Criteria / KPIs", "Success criteria")],
+                  **dict.fromkeys(REQUIREMENTS, [("Acceptance Criteria", "Acceptance criteria")])}),
+    "rationale": ("A requirement's Rationale.", dict.fromkeys(REQUIREMENTS, [("Rationale", "Rationale")])),
+    "source": ("The Source, a scenario's References.",
+               {GOAL: [("Source", "Source")], SCENARIO: [("References", "Source")],
+                **dict.fromkeys(REQUIREMENTS, [("Source", "Source")])}),
+    "narrative": ("A scenario's Narrative.", {SCENARIO: [("Narrative", "Narrative")]}),
+    "conditions": ("A scenario's pre- and post-conditions.",
+                   {SCENARIO: [("Pre-Conditions / Triggers", "Pre-conditions / triggers"),
+                               ("Post-Conditions", "Post-conditions")]}),
+    "steps": ("A scenario's Steps.", {SCENARIO: [("Steps", "Steps"), ("Steps (optional)", "Steps")]}),
+    "goal": ("The goal a scenario satisfies.", {SCENARIO: [("Goal satisfied", "Goal satisfied")]}),
 }
 # Per type label other than a Goal: the issue-form field holding the parent's issue number, and the parent's type.
 TRACE = {"type:scenario": ("Goal satisfied", "type:goal"), "type:req-stakeholder": ("Derives from", "type:goal"),
@@ -38,8 +55,6 @@ RECORDS = "<!-- interview records -->"
 # The interview records, each folder's `03-transcript.md`, in folder order (I1, I2, I3).
 INTERVIEWS = "docs/11-requirements-elicitation/04-interviews"
 REPOSITORY = "https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6"
-REQUIREMENT = [("Statement", "Statement"), ("Acceptance Criteria", "Acceptance criteria"),
-               ("Rationale", "Rationale"), ("Source", "Source")]
 
 
 def sections(body):
@@ -66,24 +81,33 @@ def status(item):
     return next((label[len("status:"):] for label in item["labels"] if label.startswith("status:")), "unknown")
 
 
-def item_heading(item):
-    title = item["title"].split(":", 1)[1].strip() if ":" in item["title"] else item["title"]
-    return f"{item_id(item)} — {title}"
+def item_title(item):
+    return item["title"].split(":", 1)[1].strip() if ":" in item["title"] else item["title"]
 
 
 def anchor(item):
-    """The heading's anchor as GitHub makes it, so one link works in the PDF and on the wiki."""
-    return re.sub(r"[^\w\- ]", "", item_heading(item).lower()).replace(" ", "-")
+    """The id on the item's ID link, which the matrix links to."""
+    return item_id(item).lower()
 
 
-def render(item, level):
-    found = sections(item["body"])
-    out = [f"{'#' * level} {item_heading(item)} {{#{anchor(item)} .unnumbered .unlisted}}", "",
-           f"**Status:** {status(item)} · [#{item['number']}]({item['url']})", ""]
-    for heading, label in FIELDS.get(type_label(item), REQUIREMENT):
-        if heading in found:
-            out += [f"**{label}**", "", found[heading], ""]
-    return "\n".join(out)
+def render(item, parts):
+    """The item as a paragraph of its ID linked to its issue, then its title and statement if in `parts`, then each
+    other part in `parts` that its type has and its issue fills, in PARTS order."""
+    found, kind = sections(item["body"]), type_label(item)
+    lead = [f"**[{item_id(item)}]({item['url']}){{#{anchor(item)}}}**"]
+    blocks = []
+    for key, (_, by_type) in PARTS.items():
+        if key not in parts or kind not in by_type:
+            continue
+        if key == "title":
+            lead.append(f"*{item_title(item)}*")
+        elif key == "status":
+            blocks.append(f"**Status:** {status(item)}")
+        elif key == "statement":
+            lead += [found[h] for h, _ in by_type[kind] if h in found] if by_type[kind] else [item_title(item)]
+        else:
+            blocks += [f"**{label}**\n\n{found[h]}" for h, label in by_type[kind] if h in found]
+    return "\n\n".join([" ".join(lead)] + blocks) + "\n"
 
 
 def fill(text, items, options):
@@ -101,11 +125,9 @@ def fill(text, items, options):
         raise ValueError("No Spec Section on Project 24 for: " + ", ".join(unplaced))
 
     def replace(match):
-        headings = re.findall(r"^(#+) ", text[:match.start()], re.M)
-        level = min(6, len(headings[-1]) + 1 if headings else 2)
         here = sorted((i for i in items if i["spec_section"] == match.group(1)),
                       key=lambda i: (item_id(i), i["number"]))
-        return "\n".join(render(i, level) for i in here).rstrip("\n")
+        return "\n".join(render(i, {"statement"}) for i in here).rstrip("\n")
     return MARKER.sub(replace, text)
 
 
