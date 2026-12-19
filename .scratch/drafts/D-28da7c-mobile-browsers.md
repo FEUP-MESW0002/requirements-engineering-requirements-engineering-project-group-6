@@ -55,7 +55,7 @@ ISO/IEC/IEEE 29148:2018 §9.6.18e, Portability: "specify attributes of software 
 - Derives from: #54 G-001 (no stakeholder requirement covers it; traced straight to the goal, ADR 0002)
 - No scenario: a property of every function, not of one scenario's steps
 - Related: F-I12-05 (open question whether students want an app instead of messaging groups)
-- Described in: the SRS's §9.6.4.4 Software interfaces (report prose, added on promotion)
+- Described in: the SRS's §9.6.4.4 Software interfaces; proposed prose in [srs-product-perspective.md](srs-product-perspective.md)
 
 ### Wiki Link
 

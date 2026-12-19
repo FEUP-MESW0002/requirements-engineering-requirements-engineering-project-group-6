@@ -49,7 +49,7 @@ ISO/IEC/IEEE 29148:2018 §9.6.13, Usability requirements: "Define usability and 
 - No scenario: a property of every page, not of one scenario's steps
 - Related: #190 REQ-STK-018 (rejected), #194 REQ-QLT-015 (rejected), #193 REQ-QLT-016 (rejected)
 - WCAG 2.1: https://www.w3.org/TR/WCAG21/
-- Described in: the SRS's §9.6.4.2 User interfaces (report prose, added on promotion)
+- Described in: the SRS's §9.6.4.2 User interfaces; proposed prose in [srs-product-perspective.md](srs-product-perspective.md)
 
 ### Wiki Link
 
