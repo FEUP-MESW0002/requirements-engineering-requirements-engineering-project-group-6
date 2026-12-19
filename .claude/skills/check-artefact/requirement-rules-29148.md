@@ -20,7 +20,7 @@ Every finding cites 29148 only, in the Pandoc form with the section and printed 
 
 1. **Clause named and quoted** (ADR 0009; decision 4). The requirement names its 29148 clause with the printed page and quotes the clause's sentence that it answers. A missing clause, or a clause with no quote, is a finding. Check that the quote is the clause's own words.
 2. **Clause fits, or the misfit is recorded** (decision 4; `GLOSSARY.md` **Clause misfit**). Compare the Statement with the quoted sentence. When the text answers something the clause doesn't ask for, it is squeezed into that clause. That is a finding unless the requirement records the misfit. Name the clause whose text fits, when one does.
-3. **Derived fields agree with the clause** (decisions 19 and 20; `docs/agents/issue-tracker.md`, **Clause-to-type table**). Type, the `type:req-*` label and Spec Section each equal the table's row for the clause. Report each one that disagrees. A draft has no Type or label yet, so only its Spec Section is checked. The REQ-… prefix is a name tag, and a prefix that differs from the Type is met, not a finding (**Identification**).
+3. **Derived fields agree with the clause** (decisions 19 and 20; `docs/agents/issue-tracker.md`, **Clause-to-type table**). Type, the `type:req-*` label and Spec Section each equal the table's row for the clause. Report each one that disagrees. A draft has no Type, label or Spec Section yet: check that its `spec` field (StRS or SRS) is the one the clause's row names, and a `spec_section` an older draft still carries. The REQ-… prefix is a name tag, and a prefix that differs from the Type is met, not a finding (**Identification**).
 
 ## Well-formedness
 

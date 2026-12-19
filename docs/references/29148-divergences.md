@@ -6,7 +6,8 @@ Each entry gives our term or rule, what 29148 says, the consequence, and a statu
 
 - **kept as a convention**: we keep our term or rule on purpose, and say so wherever it matters;
 - **template suggestion raised**: we ask the group to change the issue template or board;
-- **fixed**: we changed our term or rule to match 29148.
+- **fixed**: we changed our term or rule to match 29148;
+- **not decided**: found, and waiting for Alef's decision.
 
 Quotations and pages are checked against the PDF. Pages are the printed page numbers.
 
@@ -65,3 +66,10 @@ Quotations and pages are checked against the PDF. Pages are the printed page num
 - **29148:** Risk and Difficulty are among the "important examples of requirements attributes" [@iso29148, sec. 5.2.8.2, pp. 14–15]. A verification method "should be documented", and is associated "as requirements are created" [@iso29148, sec. 6.5.2.2, p. 42].
 - **Consequence:** a posted issue loses these attributes at promotion, and a reviewer can't see them on the issue.
 - **Status:** template suggestion planned (ticket `29148-only-requirements/07`); not posted yet.
+
+## "A <stakeholder> needs …" as the REQ-STK Statement form
+
+- **Ours:** the template asks a stakeholder requirement's Statement to read "A <stakeholder> needs ..." (`.github/ISSUE_TEMPLATE/requirement.yaml`, Type description and Statement description). Its subject is the stakeholder, and it has no "shall".
+- **29148:** "Well-formed stakeholder requirements, system requirements and system element requirements shall be developed" [@iso29148, sec. 5.2.4, p. 10]. A well-formed requirement "defines the performance of the system when used by a specific stakeholder or the corresponding capability of the system, but not a capability of the user, operator or other stakeholder" [@iso29148, sec. 5.2.4, p. 10]. And "A requirement shall state the subject of the requirement (e.g., the system, the software, etc.), what shall be done (e.g., operate at a power level, provide a field for) or a constraint on the system" [@iso29148, sec. 5.2.4, p. 11]. The construct applies to stakeholder requirements too.
+- **Consequence:** a REQ-STK written as the template asks fails the requirements construct (`check-artefact`, `requirement-rules-29148.md`, rule 4), and a REQ-STK written in the §5.2.4 form fails the template's wording (§5.2.5 Conforming). `write-requirement` drafts a new REQ-STK in the §5.2.4 form, with the system as subject and the stakeholder named in the Statement.
+- **Status:** not decided. Found while implementing ticket `29148-only-requirements/04`; a template suggestion candidate for ticket `29148-only-requirements/07`.

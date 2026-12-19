@@ -23,7 +23,7 @@ A **flow** is a path through the skills. Most RE work travels along one **main f
 
 3. **Goals** (`type:goal` and `type:req-stakeholder` issues):
    - **`/add-requirements`**: the umbrella over steps 3–5. Takes one need (an elicitation finding, say), places it in the goal tree under an existing goal or as a new goal, then runs the skills below in Pohl's order: goal, scenarios, requirements. All writes go through those skills.
-   - **`/write-goal`**: draft or revise one goal or `REQ-STK` issue to Pohl's goal rules, check it against `docs/pohl/system-context.md`, and self-check with `check-artefact`.
+   - **`/write-goal`**: draft or revise one goal issue, or a `REQ-STK` in Pohl mode, to Pohl's goal rules, check it against `docs/pohl/system-context.md`, and self-check with `check-artefact`.
    - **`/decompose-goal`**: split an abstract or overloaded goal into sub-goals (AND/OR decomposition), assign goal levels, and find goal dependencies across issues. Delegates all issue writes to `write-goal` and `write-scenario`.
 
 4. **Scenarios** (`type:scenario` issues):
@@ -31,7 +31,7 @@ A **flow** is a path through the skills. Most RE work travels along one **main f
    - **`/elaborate-scenarios`**: start from one main scenario and find its missing alternative, exception, negative, and misuse scenarios under the same goal. Writes the ones Alef picks via `write-scenario`.
 
 5. **Solution-oriented requirements** (`type:req-system`, `type:req-quality` issues):
-   - **`/write-requirement`**: derive from a scenario or goal, draft or revise one `REQ-SYS` or `REQ-QLT` issue with verifiable acceptance criteria, check it against `docs/pohl/system-context.md`, and self-check with `check-artefact`.
+   - **`/write-requirement`**: draft or revise one requirement (`REQ-STK`, `REQ-SYS` or `REQ-QLT`) in ISO/IEC/IEEE 29148 terms, placed by its clause, and self-check with `check-artefact`; Pohl's frame and the system context only on request.
 
 6. **Quality checks** (read-only checks against Pohl, system context, and links):
    - **`/check-artefact`**: read-only quality check of one goal, `REQ-STK`, scenario, `REQ-SYS`, `REQ-QLT` issue, or `docs/pohl/system-context.md` against Pohl's rules, system context alignment, and §16.3 criteria. Writing skills also call it as their self-check.
