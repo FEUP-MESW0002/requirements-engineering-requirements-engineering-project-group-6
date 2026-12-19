@@ -232,8 +232,12 @@ _Avoid_: Status, validation status (those are the issue label and the findings' 
 A value or rule the team chose where elicitation gave the need but not the number, such as a reply limit, recorded in a grilling record, ADR or meeting note. A requirement holding one shows "value: team" beside its **Evidence**, because its evidence covers the need but not that value.
 _Avoid_: Team analysis (that is a requirement with no outside support at all)
 
+**Software requirement**:
+A requirement in the software requirements specification (SRS, ISO/IEC/IEEE 29148 §9.6): what the platform shall do, or how well. It is 29148's term for every requirement this project writes below the stakeholder level. The template splits it into REQ-SYS and REQ-QLT, a split 29148 does not make.
+_Avoid_: System requirement (in 29148 that is the SyRS level, which this project does not write)
+
 **System requirement**:
-What the platform does to meet a stakeholder requirement ("The system shall ..."), documented as a REQ-SYS issue. In Pohl's terms it is usually a functional requirement.
+What the platform does to meet a stakeholder requirement ("The system shall ..."), documented as a REQ-SYS issue. In Pohl's terms it is usually a functional requirement. It is the template's name for a software requirement. In ISO/IEC/IEEE 29148 a system requirement belongs to the SyRS, a different level.
 
 **Solution-oriented requirement**:
 A requirement that describes the platform as a solution, as opposed to a goal or scenario: a functional requirement, a quality requirement or a constraint.
@@ -242,7 +246,7 @@ A requirement that describes the platform as a solution, as opposed to a goal or
 A function the platform provides to its users.
 
 **Quality requirement**:
-A required quality property of the whole platform or of one of its parts, such as availability, usability or integrity. A REQ-QLT issue documents one.
+A required quality property of the whole platform or of one of its parts, such as availability, usability or integrity. A REQ-QLT issue documents one. In ISO/IEC/IEEE 29148 it is a software requirement; "Quality (Non-Functional)" there is only an example type for grouping.
 _Avoid_: Non-functional requirement
 
 **Constraint**:
@@ -251,6 +255,14 @@ An organisational or technological requirement that restricts how the platform i
 **Availability (of a student)**:
 When a student is free to give or receive help, as in "fits her availability".
 _Avoid_: Free time, schedule
+
+**Clause (of a requirement)**:
+The ISO/IEC/IEEE 29148 clause a requirement answers, such as §9.6.13 Usability or §9.6.18b Availability, chosen by reading the clause's text. It is how a requirement draft is classified. The template's Type is derived from it when the draft becomes an issue.
+_Avoid_: Type (on its own), category, Spec Section (that is the board field)
+
+**Clause misfit**:
+A requirement draft that no 29148 clause's text fits. It is recorded as such rather than placed in the nearest section.
+_Avoid_: No requirements identified (that is an outline section with nothing to propose)
 
 **Service availability**:
 The quality of the platform being up and usable when a student needs it.
