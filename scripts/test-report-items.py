@@ -284,9 +284,9 @@ class Matrix(unittest.TestCase):
     def test_a_software_requirement_deriving_from_a_goal_sits_in_its_row_with_no_stakeholder_requirement(self):
         out = matrix([traced(1, "G-001"), traced(2, "REQ-STK-001", 1), traced(3, "REQ-QLT-001", 1)], lookup)
         self.assertEqual(rows(out), [
-            "| [G-001](#g-001--t) |  | [REQ-STK-001](#req-stk-001--t) |  "
+            "| [G-001](#g-001) |  | [REQ-STK-001](#req-stk-001) |  "
             "| G-001: team, assumption; REQ-STK-001: team, assumption |",
-            "|  |  | — | [REQ-QLT-001](#req-qlt-001--t) | REQ-QLT-001: team, assumption |"])
+            "|  |  | — | [REQ-QLT-001](#req-qlt-001) | REQ-QLT-001: team, assumption |"])
 
     def test_rejected_items_are_left_out_and_items_whose_parent_is_missing_go_last(self):
         out = matrix([traced(1, "G-001", status="rejected"), traced(2, "REQ-STK-001", 1, status="rejected"),
