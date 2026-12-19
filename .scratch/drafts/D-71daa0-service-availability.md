@@ -38,7 +38,7 @@ During the UPorto academic term, the system shall be available for at least the 
 - **Recovery:** after a failure that loses the running service or its data, the system shall be restored from the latest backup and available again within the recovery time limit.
 - **Restart:** after a process of the system fails, the system shall restart it automatically and be available again within the restart time limit.
 
-The system is available in a minute when a student can sign in, publish a help request and see it among the open help requests during that minute. The service availability target is 99% of the minutes in each calendar month of the term. The checkpoint interval is 24 hours, the recovery time limit is 4 hours and the restart time limit is 5 minutes.
+The system is available in a minute when a student can sign in, publish a help request, and another student can find it among the open help requests and offer to help, during that minute. The service availability target is 99% of the minutes in each calendar month of the term. The checkpoint interval is 24 hours, the recovery time limit is 4 hours and the restart time limit is 5 minutes.
 
 ### Rationale
 
@@ -46,7 +46,7 @@ ISO/IEC/IEEE 29148:2018 §9.6.18b, Availability: "specify the factors required t
 
 ### Acceptance Criteria
 
-- An availability check is a scripted journey run once a minute from each of two locations outside the hosting network, in two different networks. A test student signs in through UPorto single sign-on, publishes a help request, and a second test student finds it among the open help requests; the check then deletes the request. It succeeds when every step finishes without error within 30 seconds.
+- An availability check is a scripted journey run once a minute from each of two locations outside the hosting network, in two different networks. A test student signs in through UPorto single sign-on, publishes a help request, and a second test student finds it among the open help requests and offers to help; the check then deletes the request. It succeeds when every step finishes without error within 30 seconds.
 - A minute counts as available only when the checks from both locations succeed in it. A failed, late or missing check counts as unavailable, whatever the cause, including UPorto single sign-on, the hosting provider and planned maintenance.
 - For each calendar month of the academic term, the share of available minutes is at least the service availability target.
 - Over any 7 days of the term, the backup log shows a completed backup of all stored data in every checkpoint interval.

@@ -73,7 +73,7 @@ Alef Keuffer chose the values for two of the team-analysis proposals of [grillin
 
 ### D9. Service availability target and its factors
 
-The platform is available in at least 99% of the minutes of each calendar month of the UPorto academic term (lecture and exam periods). A minute counts as available only when a scripted sign-in, publish and find journey, run once a minute from two outside locations, succeeds from both within 30 seconds. The factors that guarantee it (ISO/IEC/IEEE 29148:2018 §9.6.18b): a backup of all stored data at least every 24 hours, restore from the latest backup within 4 hours, and automatic restart after a process failure within 5 minutes.
+The platform is available in at least 99% of the minutes of each calendar month of the UPorto academic term (lecture and exam periods). A minute counts as available only when a scripted sign-in, publish, find and offer journey, run once a minute from two outside locations, succeeds from both within 30 seconds. The factors that guarantee it (ISO/IEC/IEEE 29148:2018 §9.6.18b): a backup of all stored data at least every 24 hours, restore from the latest backup within 4 hours, and automatic restart after a process failure within 5 minutes.
 
 Used by: draft D-71daa0 (service availability).
 
