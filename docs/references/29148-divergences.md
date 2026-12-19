@@ -16,14 +16,14 @@ Quotations and pages are checked against the PDF. Pages are the printed page num
 - **Ours:** a REQ-SYS issue is called a "system requirement" (`.github/ISSUE_TEMPLATE/requirement.yaml`, `GLOSSARY.md`). It is an item of our Software Requirements Specification (`report/4-SRS.md`).
 - **29148:** the specifications correspond to the requirement levels as "SyRS - System Requirements; and SRS - Software Requirements" [@iso29148, sec. 5.4, p. 19]. A requirement in the SRS is a software requirement. A system requirement belongs to the SyRS, a level this project doesn't write.
 - **Consequence:** a reader who knows 29148 expects a REQ-SYS issue in a SyRS. `GLOSSARY.md` uses **Software requirement** as the 29148 term and keeps **System requirement** as the template's name, with a note on the difference.
-- **Status:** kept as a convention. The planned template suggestion is in the next entry.
+- **Status:** kept as a convention. The template suggestion is in the next entry ([#316](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/issues/316)).
 
 ## The REQ-SYS/REQ-QLT split
 
 - **Ours:** the template splits SRS items into two types, `system` (REQ-SYS) and `quality` (REQ-QLT), each with its own ID prefix and `type:req-*` label. The type is derived from the item's clause through the clause-to-type table in [`docs/agents/issue-tracker.md`](../agents/issue-tracker.md).
 - **29148:** every SRS item is a software requirement [@iso29148, sec. 5.4, p. 19]. A type attribute is only an example attribute that "aids in identifying relevant requirements and categorizing requirements into groups for analysis and allocation" [@iso29148, sec. 5.2.8.2, p. 15]. 29148 doesn't prescribe our two types.
 - **Consequence:** the type adds nothing the clause doesn't already say. It must be derived again whenever the clause changes.
-- **Status:** kept as a convention until the group answers a template suggestion: replace REQ-SYS and REQ-QLT with one "software requirement" type. The suggestion isn't posted yet (ticket `29148-only-requirements/07`).
+- **Status:** template suggestion raised: [#316](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/issues/316), replace REQ-SYS and REQ-QLT with one "software requirement" type (ticket `29148-only-requirements/07`). Kept as a convention until the group answers.
 
 ## The rule that the ID prefix must agree with the Type
 
@@ -66,21 +66,21 @@ Quotations and pages are checked against the PDF. Pages are the printed page num
 - **Ours:** `requirement.yaml` has no field for a requirement's verification method, risk or difficulty. Drafts carry them in their front matter (decision 13 of the [grilling record](../grilling/2026-12-19-29148-only-requirements.md)).
 - **29148:** Risk and Difficulty are among the "important examples of requirements attributes" [@iso29148, sec. 5.2.8.2, pp. 14–15]. A verification method "should be documented", and is associated "as requirements are created" [@iso29148, sec. 6.5.2.2, p. 42].
 - **Consequence:** a posted issue loses these attributes at promotion, and a reviewer can't see them on the issue.
-- **Status:** template suggestion planned (ticket `29148-only-requirements/07`); not posted yet.
+- **Status:** template suggestion raised: [#317](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/issues/317) (ticket `29148-only-requirements/07`).
 
 ## "A <stakeholder> needs …" as the REQ-STK Statement form
 
 - **Ours:** the template asks a stakeholder requirement's Statement to read "A <stakeholder> needs ..." (`.github/ISSUE_TEMPLATE/requirement.yaml`, Type description and Statement description). Its subject is the stakeholder, and it has no "shall".
 - **29148:** "Well-formed stakeholder requirements, system requirements and system element requirements shall be developed" [@iso29148, sec. 5.2.4, p. 10]. A well-formed requirement "defines the performance of the system when used by a specific stakeholder or the corresponding capability of the system, but not a capability of the user, operator or other stakeholder" [@iso29148, sec. 5.2.4, p. 10]. And "A requirement shall state the subject of the requirement (e.g., the system, the software, etc.), what shall be done (e.g., operate at a power level, provide a field for) or a constraint on the system" [@iso29148, sec. 5.2.4, p. 11]. The construct applies to stakeholder requirements too.
 - **Consequence:** a REQ-STK written as the template asks fails the requirements construct (`check-artefact`, `requirement-rules-29148.md`, rule 4), and a REQ-STK written in the §5.2.4 form fails the template's wording (§5.2.5 Conforming). `write-requirement` drafts a new REQ-STK in the §5.2.4 form, with the system as subject and the stakeholder named in the Statement.
-- **Status:** not decided. Found while implementing ticket `29148-only-requirements/04`; a template suggestion candidate for ticket `29148-only-requirements/07`.
+- **Status:** template suggestion raised: [#319](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/issues/319) (ticket `29148-only-requirements/07`). Decided by Alef on 2026-12-19: a REQ-STK Statement takes the 29148 form, with the system as subject and "shall", naming the stakeholder whose need it serves. Found while implementing ticket `29148-only-requirements/04`.
 
 ## A goal issue as the parent of a requirement
 
 - **Ours:** a goal is its own issue (`.github/ISSUE_TEMPLATE/goal.yaml`) in a goal tree of sub-goals, written with Pohl's rules. A goal with its own Source counts as a documented stakeholder need, so a REQ-SYS or REQ-QLT may derive straight from it, with no REQ-STK between (decision 6 of the [grilling record](../grilling/2026-12-19-29148-only-requirements.md)). `check-traceability` accepts such a goal as a requirement's parent, and `add-requirements` plans requirements under it.
 - **29148:** goals appear only as StRS prose: §9.4.7 Mission, goals and objectives says to "Describe the business results to be obtained through or by the proposed system" [@iso29148, sec. 9.4.7, p. 62]. They are not requirement items, and 29148 has no goal tree. A requirement traces "upwards to the parent requirements from which it was derived or to the stakeholder needs from which it was transformed" [@iso29148, sec. 6.4.3.5, p. 40].
 - **Consequence:** a software requirement whose parent is a goal traces to a stakeholder need, not to a stakeholder requirement, so the StRS holds no stakeholder requirement for it. A goal without its own Source isn't a documented need, so a requirement under it has no 29148 parent and stays a traceability finding.
-- **Status:** kept as a convention. Found while implementing ticket `29148-only-requirements/05`. The "Derives from" wording is a planned template suggestion (ticket `29148-only-requirements/07`).
+- **Status:** kept as a convention. Found while implementing ticket `29148-only-requirements/05`. Template suggestion raised for the "Derives from" wording: [#318](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/issues/318) (ticket `29148-only-requirements/07`).
 
 ## Pohl's system context as the source of boundary facts
 
