@@ -12,7 +12,7 @@ The umbrella over the three checking skills (decision 14 of the [Pohl grilling](
 | `quality-check #N` | **One issue**, inline (decision 16): steps 1–4 below. |
 | `quality-check` (no issue) | **Full check** (decision 15): see [Full check](#full-check). |
 
-**Frame.** Requirements (REQ-STK, REQ-SYS, REQ-QLT, posted group issues included) are checked against ISO/IEC/IEEE 29148 by default, and goals and scenarios against Pohl ([ADR 0009](../../../docs/adr/0009-requirement-drafts-classified-by-29148-clause.md); decision 10 of the [29148 grilling](../../../docs/grilling/2026-12-19-29148-only-requirements.md)). When Alef asks for a Pohl check (`quality-check #N pohl`), pass that request to `check-artefact` and `check-consistency`, which then add Pohl's requirement rules.
+**Frame.** Requirements take 29148 and goals and scenarios take Pohl, as [`requirement-rules-29148.md`](../check-artefact/requirement-rules-29148.md) sets out. When Alef asks for a Pohl check (`quality-check #N pohl`), pass that request to `check-artefact` and `check-consistency`, which then add Pohl's requirement rules.
 
 For `docs/pohl/system-context.md`, run `check-artefact` on it directly: it has no links for the other checks to read.
 
@@ -48,7 +48,7 @@ Run none of the three skills in that case.
 
 ## 2. Run the checks
 
-Run each skill below on issue N in its single-issue mode, in this order. Follow each one's `SKILL.md` in full, including its hard stops: a missing Pohl transcription, a missing 29148 Markdown reference (`docs/books/iso-29148-md/`) for a requirement, or a missing `docs/pohl/system-context.md` for a goal or scenario stops the whole run. Keep each skill's rows and report sections for steps 3 and 4; the merged report in step 4 is the only one printed.
+Run each skill below on issue N in its single-issue mode, in this order. Follow each one's `SKILL.md` in full, including its hard stops: a missing Pohl transcription, no copy of 29148 for a requirement (see **Find the standard** in [`requirement-rules-29148.md`](../check-artefact/requirement-rules-29148.md)), or a missing `docs/pohl/system-context.md` for a goal or scenario stops the whole run. Keep each skill's rows and report sections for steps 3 and 4; the merged report in step 4 is the only one printed.
 
 1. **`check-artefact`** on issue N. A requirement: the 29148 rules of `requirement-rules-29148.md`. A goal or scenario: its template, Pohl's rules for its type, system context alignment, and the §16.3 criteria one artefact shows.
 2. **`check-traceability`** on issue N's links both ways: `python3 .claude/skills/check-traceability/check-links.py <N>`, then that skill's step 3 to confirm or drop each finding.
@@ -107,7 +107,7 @@ It never writes to GitHub: no comment, label or edit on any issue.
 
 ### Run it
 
-1. **Root.** `git rev-parse --show-toplevel`, the checkout you are in. The root decides which skills and workflow run and where the report lands, so it stays this checkout. It must hold `docs/pohl/system-context.md`, `docs/books/pohl-2010-md/` and `docs/books/iso-29148-md/`. The books are gitignored; `python3 scripts/setup-books.py` links them into a fresh worktree, and `docs/books/README.md` says how to get them the first time. Without a book, stop and point to that README.
+1. **Root.** `git rev-parse --show-toplevel`, the checkout you are in. The root decides which skills and workflow run and where the report lands, so it stays this checkout. It must hold `docs/pohl/system-context.md`, `docs/books/pohl-2010-md/`, and 29148 as **Find the standard** in [`requirement-rules-29148.md`](../check-artefact/requirement-rules-29148.md) describes it. The books are gitignored; `python3 scripts/setup-books.py` links them into a fresh worktree, and `docs/books/README.md` says how to get them the first time. Without Pohl's transcription or any copy of 29148, stop and point to that README.
 2. **Run** the `quality-check-full` workflow with `{root, snapshotFile}`, where `snapshotFile` is `issues-snapshot.json` in your scratchpad directory, never inside the repo. Wait for it.
 3. **Read the result.**
    - `stopped`: a required input is missing (a book, the system context, or the snapshot). Say which, and stop.

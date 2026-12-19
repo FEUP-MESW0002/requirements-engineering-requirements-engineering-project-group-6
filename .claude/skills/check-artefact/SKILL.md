@@ -5,7 +5,7 @@ description: Quality check of one goal, scenario, requirement (REQ-STK, REQ-SYS,
 
 # Check one artefact
 
-A **quality check** of one artefact: one goal, scenario or requirement (REQ-STK, REQ-SYS, REQ-QLT) issue made from `.github/ISSUE_TEMPLATE/goal.yaml`, `scenario.yaml` or `requirement.yaml`, or the system context document `docs/pohl/system-context.md` (decision 6 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Terms follow `GLOSSARY.md`. For goals and scenarios, the template decides the artefact's format and Pohl decides its quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). For requirements, ISO/IEC/IEEE 29148 decides, by default ([ADR-0009](../../../docs/adr/0009-requirement-drafts-classified-by-29148-clause.md)): follow [`requirement-rules-29148.md`](requirement-rules-29148.md). Pohl's requirement rules run only when Alef asks for a Pohl check. This skill only reads: it prints findings in chat and writes nothing to GitHub, to the issue or anywhere else.
+A **quality check** of one artefact: one goal, scenario or requirement (REQ-STK, REQ-SYS, REQ-QLT) issue made from `.github/ISSUE_TEMPLATE/goal.yaml`, `scenario.yaml` or `requirement.yaml`, or the system context document `docs/pohl/system-context.md` (decision 6 of the [system context grilling](../../../docs/grilling/2026-12-04-system-context-and-wiki.md)). Terms follow `GLOSSARY.md`. For goals and scenarios, the template decides the artefact's format and Pohl decides its quality ([ADR-0006](../../../docs/adr/0006-pohl-skills-work-on-the-issues.md)). For requirements, ISO/IEC/IEEE 29148 decides: follow [`requirement-rules-29148.md`](requirement-rules-29148.md), which also says when Pohl's requirement rules run. This skill only reads: it prints findings in chat and writes nothing to GitHub, to the issue or anywhere else.
 
 Every rule here is quoted from the book or the standard, not from memory. The page numbers say where to read; the text decides.
 
@@ -40,7 +40,7 @@ A scenario is judged against its goal. Read the goal issue its "Goal satisfied" 
 
 ## 2. Find the book and system context
 
-For a requirement checked against 29148, check that `docs/books/iso-29148-md/README.md` exists. If it is missing, run `python3 scripts/setup-books.py` from the repository root; if it is still missing, stop and point to `docs/books/README.md`. Never check without the standard. Skip the rest of this step and step 3. In step 4, apply every rule of `requirement-rules-29148.md` and nothing else. In step 5, take **Not judged** from that file, and add **Divergences**.
+For a requirement checked against 29148, find the standard as **Find the standard** in `requirement-rules-29148.md` says; it says when to stop. Skip the rest of this step and step 3. In step 4, apply every rule of `requirement-rules-29148.md` and nothing else. In step 5, take **Not judged** from that file, and add **Divergences**.
 
 For every other check, including a Pohl check of a requirement, check two required inputs before judging anything:
 

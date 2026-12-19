@@ -21,7 +21,7 @@ What other skills check, this one leaves alone. `quality-check` merges these ski
 | Clashes with `docs/pohl/system-context.md` | `check-artefact`, system context alignment |
 | Broken, stale or one-way links; a goal with no scenario; a requirement with no source | `check-traceability` and `.claude/skills/check-traceability/check-links.py` |
 
-**Which frame.** Goals and scenarios are compared with Pohl's rules. Requirements are compared in ISO/IEC/IEEE 29148 terms by default ([ADR 0009](../../../docs/adr/0009-requirement-drafts-classified-by-29148-clause.md); decisions 2 and 10 of the [29148 grilling](../../../docs/grilling/2026-12-19-29148-only-requirements.md)): a finding whose artefacts are all requirements cites only 29148, through Consistency rule 6. A finding that involves a goal or a scenario cites Pohl. When Alef asks for a Pohl check, requirements take Pohl's rules too.
+**Which frame.** Goals and scenarios take Pohl's rules; requirements take 29148, as [`requirement-rules-29148.md`](../check-artefact/requirement-rules-29148.md) sets out. A finding whose artefacts are all requirements cites only 29148, through Consistency rule 6. A finding that involves a goal or a scenario cites Pohl. When Alef asks for a Pohl check, requirements take Pohl's rules too.
 
 Every rule here is quoted from the book or the standard, not from memory. The page numbers below say where to read; the text decides.
 
@@ -40,7 +40,7 @@ Read `GLOSSARY.md` in full too.
 
 When the set holds a requirement, also read, in full:
 
-- §5.2.6 Characteristics of a set of requirements, p. 13, in `docs/books/iso-29148-md/05-concepts.md`. If `docs/books/iso-29148-md/README.md` is missing, run `python3 scripts/setup-books.py`; if it is still missing, stop and point to `docs/books/README.md`.
+- Characteristics of a set of requirements [@iso29148, sec. 5.2.6, p. 13], in `docs/books/iso-29148-md/05-concepts.md`. Find the standard as **Find the standard** in [`requirement-rules-29148.md`](../check-artefact/requirement-rules-29148.md) says.
 - The **Clause-to-type table**, **Reclassification** and **Identification** in `docs/agents/issue-tracker.md`.
 - The divergence register, `docs/references/29148-divergences.md`. A divergence it lists is known: name its entry, never report it as new.
 

@@ -7,7 +7,6 @@ Each entry gives our term or rule, what 29148 says, the consequence, and a statu
 - **kept as a convention**: we keep our term or rule on purpose, and say so wherever it matters;
 - **template suggestion raised**: we ask the group to change the issue template or board;
 - **fixed**: we changed our term or rule to match 29148;
-- **not decided**: found, and waiting for Alef's decision.
 
 Quotations and pages are checked against the PDF. Pages are the printed page numbers.
 
@@ -73,7 +72,7 @@ Quotations and pages are checked against the PDF. Pages are the printed page num
 - **Ours:** the template asks a stakeholder requirement's Statement to read "A <stakeholder> needs ..." (`.github/ISSUE_TEMPLATE/requirement.yaml`, Type description and Statement description). Its subject is the stakeholder, and it has no "shall".
 - **29148:** "Well-formed stakeholder requirements, system requirements and system element requirements shall be developed" [@iso29148, sec. 5.2.4, p. 10]. A well-formed requirement "defines the performance of the system when used by a specific stakeholder or the corresponding capability of the system, but not a capability of the user, operator or other stakeholder" [@iso29148, sec. 5.2.4, p. 10]. And "A requirement shall state the subject of the requirement (e.g., the system, the software, etc.), what shall be done (e.g., operate at a power level, provide a field for) or a constraint on the system" [@iso29148, sec. 5.2.4, p. 11]. The construct applies to stakeholder requirements too.
 - **Consequence:** a REQ-STK written as the template asks fails the requirements construct (`check-artefact`, `requirement-rules-29148.md`, rule 4), and a REQ-STK written in the §5.2.4 form fails the template's wording (§5.2.5 Conforming). `write-requirement` drafts a new REQ-STK in the §5.2.4 form, with the system as subject and the stakeholder named in the Statement.
-- **Status:** template suggestion raised: [#319](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/issues/319) (ticket `29148-only-requirements/07`). Decided by Alef on 2026-12-19: a REQ-STK Statement takes the 29148 form, with the system as subject and "shall", naming the stakeholder whose need it serves. Found while implementing ticket `29148-only-requirements/04`.
+- **Status:** template suggestion raised: [#319](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/issues/319) (ticket `29148-only-requirements/07`). Decided by Alef on 2026-12-19 ([follow-up decision (a) of the grilling record](../grilling/2026-12-19-29148-only-requirements.md#follow-up-decisions-2026-12-19)): a REQ-STK Statement takes the 29148 form, with the system as subject and "shall", naming the stakeholder whose need it serves. Found while implementing ticket `29148-only-requirements/04`.
 
 ## A goal issue as the parent of a requirement
 
@@ -84,7 +83,7 @@ Quotations and pages are checked against the PDF. Pages are the printed page num
 
 ## Pohl's system context as the source of boundary facts
 
-- **Ours:** the boundary check of a requirement (`.claude/skills/check-artefact/requirement-rules-29148.md`, rule 10) takes its facts from `docs/pohl/system-context.md`, a document built with Pohl's system boundary, context boundary and grey zones (Pohl §5.2–§5.3). Its Section 3 grey zone lists aspects not yet placed inside or outside the system. The rule replaces Pohl's system context alignment in a 29148 check (Alef's decision of 2026-12-19).
+- **Ours:** the boundary check of a requirement (`.claude/skills/check-artefact/requirement-rules-29148.md`, rule 10) takes its facts from `docs/pohl/system-context.md`, a document built with Pohl's system boundary, context boundary and grey zones (Pohl §5.2–§5.3). Its Section 3 grey zone lists aspects not yet placed inside or outside the system. The rule replaces Pohl's system context alignment in a 29148 check ([follow-up decision (b) of the grilling record](../grilling/2026-12-19-29148-only-requirements.md#follow-up-decisions-2026-12-19)).
 - **29148:** never mentions a system context document, a context boundary or a grey zone. It asks to "Define the functional boundary of the system [software system or element] in terms of the behaviour and properties to be provided" [@iso29148, sec. 6.4.3.2, p. 35]. The boundary is written in the specification: the StRS scope "includes assumptions on which business activities are supported by the system" [@iso29148, sec. 9.4.3, p. 61], and the SRS gives the software's scope and its relationship to other products [@iso29148, sec. 9.6.3, p. 67; @iso29148, sec. 9.6.4, p. 68]. An unsettled factor is an assumption or dependency: "any changes to these factors can affect the requirements in the SRS" [@iso29148, sec. 9.6.8, p. 70].
 - **Consequence:** the boundary lives in two places, `system-context.md` and the report's scope sections, and the two can drift. The check reads both and reports any disagreement. A grey-zone `open decision` is treated as an assumption in 29148's sense, so a requirement that depends on one names it in its Rationale or Risk.
 - **Status:** kept as a convention.

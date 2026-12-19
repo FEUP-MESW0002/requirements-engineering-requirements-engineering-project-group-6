@@ -1,7 +1,7 @@
 export const meta = {
   name: 'quality-check-full',
   description: 'Quality-check every goal, scenario and requirement issue from one snapshot and write the report docs/quality-checks/<date>.md',
-  whenToUse: 'The full check of /quality-check with no issue (decision 15). args: {root, snapshotFile} — root: a checkout holding docs/books/pohl-2010-md/ and docs/books/iso-29148-md/; snapshotFile: a JSON file outside the repo for the issue snapshot. Read-only on GitHub; writes only the report file, uncommitted.',
+  whenToUse: 'The full check of /quality-check with no issue (decision 15). args: {root, snapshotFile} — root: a checkout holding docs/books/pohl-2010-md/ and 29148 (docs/books/iso-29148-md/, or else docs/books/ISO-IEC-IEEE-29148-2018.pdf); snapshotFile: a JSON file outside the repo for the issue snapshot. Read-only on GitHub; writes only the report file, uncommitted.',
   phases: [
     { title: 'Snapshot', detail: 'read every issue once, check the inputs, group the artefacts by area' },
     { title: 'Check', detail: 'check-artefact per area, plus check-traceability and check-consistency on the whole set' },
@@ -53,13 +53,13 @@ const snap = await agent(
   `In ${ROOT}, run these commands in order and report what they print. Edit nothing in the repo.
 1. \`test -d docs/books/pohl-2010-md && ls docs/books/pohl-2010-md | wc -l\` — missing or 0 means Pohl's transcription is missing.
 2. \`test -f docs/pohl/system-context.md && echo present\` — no output means the system context is missing.
-2b. \`test -f docs/books/iso-29148-md/README.md && echo present\` — no output means the 29148 Markdown reference is missing.
-3. \`python3 .claude/skills/check-traceability/check-links.py --save-snapshot "${SNAP}"\` — it reads every issue from GitHub once (read-only).
-4. This command, verbatim:
+3. \`test -f docs/books/iso-29148-md/README.md && echo markdown || { test -f docs/books/ISO-IEC-IEEE-29148-2018.pdf && echo pdf; }\` — no output means 29148 is missing. \`pdf\` is enough: the checks then read the PDF, as **Find the standard** in \`.claude/skills/check-artefact/requirement-rules-29148.md\` says.
+4. \`python3 .claude/skills/check-traceability/check-links.py --save-snapshot "${SNAP}"\` — it reads every issue from GitHub once (read-only).
+5. This command, verbatim:
 \`\`\`sh
 ${GROUP}
 \`\`\`
-Report its JSON as taken and groups. If step 1, 2, 2b or 3 fails, say which in "missing" and skip the rest.`,
+Report its JSON as taken and groups. If step 1, 2, 3 or 4 fails, say which in "missing" and skip the rest.`,
   {
     label: 'snapshot', phase: 'Snapshot', effort: 'low',
     schema: {

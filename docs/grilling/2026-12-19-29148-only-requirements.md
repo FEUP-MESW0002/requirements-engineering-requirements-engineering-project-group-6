@@ -42,7 +42,7 @@ These supersede the placements in decision 10 of the [2026-12-16 record](2026-12
     - **Difficulty**: "Easy/Nominal/Difficult", which "helps with cost modelling" (§5.2.8.2, p. 15).
 
     Rationale and Acceptance Criteria keep their own content. §5.2.8.2 calls all of these "important examples", not mandatory attributes. We adopt them because each answers a question the review of ticket 07's drafts actually raised.
-14. **29148 citations use the Pandoc form `[@iso29148, sec. x, p. N]` everywhere**, drafts and issues included, so `citation-check` covers them. The "§x (printed p. N)" style is dropped. `cite.py list` currently FAILs on a citation that has both a section and a page, and that must be fixed.
+14. **29148 citations use the Pandoc form, such as `[@iso29148, sec. 5.2.5, p. 12]`, everywhere**, drafts and issues included, so `citation-check` covers them. The "§x (printed p. N)" style is dropped. `cite.py list` currently FAILs on a citation that has both a section and a page, and that must be fixed.
 
 15. **Divergences are also collected in one register**, `docs/references/29148-divergences.md`. Each entry gives our term or rule, what 29148 says (clause and page), the consequence, and its status: kept as a convention, template suggestion raised, or fixed. Skills read the register so a known divergence isn't reported as new. The first entries are:
     - our "system requirement" (decision 12);
@@ -92,3 +92,11 @@ These supersede the placements in decision 10 of the [2026-12-16 record](2026-12
 ## Next step
 
 Run `/to-tickets` on this record, then start a fresh session for each ticket with `/implement <ticket>`.
+
+## Follow-up decisions (2026-12-19)
+
+Alef decided three questions that came up while the tickets were implemented, after the session above.
+
+- **(a) REQ-STK Statement form.** A REQ-STK Statement takes the requirements construct form [@iso29148, sec. 5.2.4, p. 11]: the system as subject, with "shall", naming the stakeholder whose need it serves. The template's "A <stakeholder> needs …" form is a divergence, with a template suggestion in [#319](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/issues/319). Found in ticket `29148-only-requirements/04`.
+- **(b) Boundary check.** In a 29148 check, a boundary check in 29148 terms (`check-artefact`, `requirement-rules-29148.md`, rule 10) replaces Pohl's system context alignment. It still takes its boundary facts from `docs/pohl/system-context.md`, next to the report's scope sections; the divergence register records this.
+- **(c) Ticket 06 drafts.** The conformed `requirements-from-srs/07` drafts are accepted, including the risk and difficulty values the agent chose (ticket `29148-only-requirements/06`).

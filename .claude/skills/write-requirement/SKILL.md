@@ -20,7 +20,7 @@ Read, in full:
 - the divergence register, `docs/references/29148-divergences.md`;
 - in `docs/books/iso-29148-md/`: §5.2.4 to §5.2.8 (`05-concepts.md`), §6.4.3.5 and §6.5.2.2 (`06-processes.md`).
 
-If `docs/books/iso-29148-md/README.md` is missing, run `python3 scripts/setup-books.py` from the repository root. If it is still missing, stop and point to `docs/books/README.md`.
+If `docs/books/iso-29148-md/README.md` is missing, follow **Find the standard** in [`requirement-rules-29148.md`](../check-artefact/requirement-rules-29148.md).
 
 ## 2. Read the context
 

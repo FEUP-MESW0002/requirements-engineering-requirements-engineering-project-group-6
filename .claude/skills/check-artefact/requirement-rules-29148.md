@@ -4,6 +4,15 @@ Part of the `check-artefact` skill: read [`SKILL.md`](SKILL.md) for the steps. T
 
 Every finding cites 29148 only, in the Pandoc form with the section and printed page, such as `[@iso29148, sec. 5.2.5, p. 12]`. Read each clause in `docs/books/iso-29148-md/` before you apply its rule: the clause's text decides, and the summaries below only say where to look.
 
+## Find the standard
+
+Every skill that checks or writes a requirement in 29148 terms finds the standard this way.
+
+1. Read the clauses from `docs/books/iso-29148-md/`, through its `README.md`.
+2. If `docs/books/iso-29148-md/README.md` is missing, run `python3 scripts/setup-books.py` from the repository root.
+3. If it is still missing, read the clauses from `docs/books/ISO-IEC-IEEE-29148-2018.pdf` (PDF page = printed page + 8). Say that the Markdown reference was missing, and flag each conclusion you could not verify in the PDF.
+4. If the PDF is missing too, stop and point to `docs/books/README.md`. Never check without the standard.
+
 ## Read first
 
 1. **The clause-to-type table** in `docs/agents/issue-tracker.md` (**Spec Section**, **Reclassification**, **Identification**).
@@ -58,7 +67,7 @@ Every finding cites 29148 only, in the Pandoc form with the section and printed 
 
 ## Boundary
 
-10. **Inside the system boundary** [@iso29148, sec. 6.4.3.2, p. 35; @iso29148, sec. 5.2.4, p. 10]. The requirements definition starts by defining "the functional boundary of the system [software system or element] in terms of the behaviour and properties to be provided" (§6.4.3.2), and a well-formed requirement states a "capability of the system, but not a capability of the user, operator or other stakeholder" (§5.2.4). This rule replaces Pohl's system context alignment in a 29148 check (Alef's decision of 2026-12-19). Take the boundary facts from:
+10. **Inside the system boundary**. The requirements definition starts by defining "the functional boundary of the system [software system or element] in terms of the behaviour and properties to be provided" [@iso29148, sec. 6.4.3.2, p. 35], and a well-formed requirement states a "capability of the system, but not a capability of the user, operator or other stakeholder" [@iso29148, sec. 5.2.4, p. 10]. This rule replaces Pohl's system context alignment in a 29148 check ([follow-up decision (b) of the grilling record](../../../docs/grilling/2026-12-19-29148-only-requirements.md#follow-up-decisions-2026-12-19)). Take the boundary facts from:
     - `docs/pohl/system-context.md`: Section 2.1 (inside), 2.2 (outside), 2.3 (interfaces) and Section 3 (items still `open decision`);
     - the specification's own scope: `report/3-StRS.md` **Stakeholder scope** and **Overview** for a §9.4 clause [@iso29148, sec. 9.4.3, p. 61], `report/4-SRS.md` **Scope** and **Product perspective** for a §9.6 clause [@iso29148, sec. 9.6.3, p. 67; @iso29148, sec. 9.6.4, p. 68].
 
