@@ -6,8 +6,12 @@ The change belongs in the `citation-check` skill's own repository (Alef-Keuffer/
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `cite.py list` lists a citation that has both a section and a page, and no longer fails on it.
-- [ ] `cite.py` resolves 5.2.8.2 and 6.4.3.5 in the 29148 Markdown reference to their own clauses, not to a parent clause.
-- [ ] Tests in the skill's repository cover both cases, plus a citation with only a section and one with only a page.
+- [x] `cite.py list` lists a citation that has both a section and a page, and no longer fails on it.
+- [x] `cite.py` resolves 5.2.8.2 and 6.4.3.5 in the 29148 Markdown reference to their own clauses, not to a parent clause.
+- [x] Tests in the skill's repository cover both cases, plus a citation with only a section and one with only a page.
+
+## Comments
+
+Done in Alef-Keuffer/citation-check#5 (merged as a22f018). Sections resolve from the PDF (references.bib points there), with sub-outline sections found by number under their parent.
