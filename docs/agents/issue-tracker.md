@@ -55,34 +55,37 @@ An issue labelled `type:goal`, `type:req-*`, `type:scenario` or `type:task` is a
 - **Set its milestone** to the version in its newest changelog row (`gh issue edit <n> --milestone v0.1`).
 - **Put every new one on the board**, project 24 "Group 6: requirements" (`gh project item-add 24 --owner FEUP-MESW0002 --url <issue-url>`), and set its fields with `gh project item-edit`: Status to match the `status:*` label, Kind (Goal, Requirement, Scenario or Task), Source to the IDs in its Source section, comma-separated (e.g. `W-12, F-I12-03`; a regulation as cited, e.g. `GDPR Art. 17`; a standard as cited, e.g. `OWASP ASVS V2.1.1`; or `Team analysis`), and `Spec Section` (for every Kind except Task).
 - **Spec Section**: single-select field mapping each non-Task board item to its home section in either the Stakeholder Requirements Specification (StRS, ISO/IEC/IEEE 29148:2018 §9.4) or the Software Requirements Specification (SRS, §9.6). Set when the item is added to the board, and required before moving to `In validation` (team convention; no automation enforces it).
-  - **Viewpoint and prefix rules**: every item has one home document based on viewpoint, and its option prefix must match its type:
-    - **StRS** (`StRS:` prefix — stakeholder / problem-and-context-of-use viewpoint, validated with stakeholders): `Goal`, `REQ-STK`, and `Scenario`.
-    - **SRS** (`SRS:` prefix — software / solution viewpoint, `"The system shall …"`, verified by Inspection/Analysis/Demonstration/Test): `REQ-SYS` and `REQ-QLT`.
+  - **Viewpoint**: every item has one home document based on viewpoint. The option's `StRS:` or `SRS:` prefix names that document:
+    - **StRS** (stakeholder / problem-and-context-of-use viewpoint, validated with stakeholders): `Goal`, `REQ-STK` and `Scenario`.
+    - **SRS** (software / solution viewpoint, `"The system shall …"`, verified by Inspection/Analysis/Demonstration/Test): `REQ-SYS` and `REQ-QLT`.
     - **`Task`**: stays blank.
-  - **Options** (19 total — 6 `StRS:` options in ISO/IEC/IEEE 29148:2018 Figure 6 order, followed by 13 `SRS:` options in Figure 8 order):
+  - **Clause-to-type table** ([ADR 0009](../adr/0009-requirement-drafts-classified-by-29148-clause.md); decision 19 of the [grilling record](../grilling/2026-12-19-29148-only-requirements.md)): a requirement is classified by the 29148 clause it answers. Its Type, `type:req-*` label and Spec Section are derived from this table, never chosen on their own. §9.4 gives REQ-STK; §9.6.13, §9.6.14 and §9.6.18 give REQ-QLT; the rest of §9.6.10–§9.6.18 gives REQ-SYS. Each option allows exactly one type. The 19 options are the 6 `StRS:` options in ISO/IEC/IEEE 29148:2018 Figure 6 order, then the 13 `SRS:` options in Figure 8 order. Goals and scenarios have their own rows but stay with Pohl.
 
-    | Option | 29148:2018 clause | Allowed type(s) |
-    | --- | --- | --- |
-    | `StRS: Mission, goals & objectives` | §9.4.7 | `Goal` |
-    | `StRS: Operational policies & rules` | §9.4.11 | `REQ-STK` |
-    | `StRS: Operational constraints` | §9.4.12 | `REQ-STK` |
-    | `StRS: Operational quality` | §9.4.14 | `REQ-STK` |
-    | `StRS: User requirements` | §9.4.15 | `REQ-STK` |
-    | `StRS: Operational scenarios` | §9.4.17 | `Scenario` |
-    | `SRS: Functions` | §9.6.12 | `REQ-SYS`, `REQ-QLT` |
-    | `SRS: Performance` | §9.6.14 | `REQ-SYS`, `REQ-QLT` |
-    | `SRS: Usability` | §9.6.13 | `REQ-SYS`, `REQ-QLT` |
-    | `SRS: Interface requirements` | §9.6.11 | `REQ-SYS`, `REQ-QLT` |
-    | `SRS: Logical database` | §9.6.15 | `REQ-SYS`, `REQ-QLT` |
-    | `SRS: Design constraints` | §9.6.16 | `REQ-SYS`, `REQ-QLT` |
-    | `SRS: Standards compliance` | §9.6.17 | `REQ-SYS`, `REQ-QLT` |
-    | `SRS: Software system attributes / Reliability` | §9.6.18a | `REQ-SYS`, `REQ-QLT` |
-    | `SRS: Software system attributes / Service availability` | §9.6.18b | `REQ-SYS`, `REQ-QLT` |
-    | `SRS: Software system attributes / Security` | §9.6.18c | `REQ-SYS`, `REQ-QLT` |
-    | `SRS: Software system attributes / Maintainability` | §9.6.18d | `REQ-SYS`, `REQ-QLT` |
-    | `SRS: Software system attributes / Portability` | §9.6.18e | `REQ-SYS`, `REQ-QLT` |
-    | `SRS: Software system attributes / Other` | §9.6.18 | `REQ-SYS`, `REQ-QLT` |
+    | Option | 29148:2018 clause | Allowed type | Type field | Label |
+    | --- | --- | --- | --- | --- |
+    | `StRS: Mission, goals & objectives` | §9.4.7 | `Goal` | — | `type:goal` |
+    | `StRS: Operational policies & rules` | §9.4.11 | `REQ-STK` | `stakeholder` | `type:req-stakeholder` |
+    | `StRS: Operational constraints` | §9.4.12 | `REQ-STK` | `stakeholder` | `type:req-stakeholder` |
+    | `StRS: Operational quality` | §9.4.14 | `REQ-STK` | `stakeholder` | `type:req-stakeholder` |
+    | `StRS: User requirements` | §9.4.15 | `REQ-STK` | `stakeholder` | `type:req-stakeholder` |
+    | `StRS: Operational scenarios` | §9.4.17 | `Scenario` | — | `type:scenario` |
+    | `SRS: Functions` | §9.6.12 | `REQ-SYS` | `system` | `type:req-system` |
+    | `SRS: Performance` | §9.6.14 | `REQ-QLT` | `quality` | `type:req-quality` |
+    | `SRS: Usability` | §9.6.13 | `REQ-QLT` | `quality` | `type:req-quality` |
+    | `SRS: Interface requirements` | §9.6.11 | `REQ-SYS` | `system` | `type:req-system` |
+    | `SRS: Logical database` | §9.6.15 | `REQ-SYS` | `system` | `type:req-system` |
+    | `SRS: Design constraints` | §9.6.16 | `REQ-SYS` | `system` | `type:req-system` |
+    | `SRS: Standards compliance` | §9.6.17 | `REQ-SYS` | `system` | `type:req-system` |
+    | `SRS: Software system attributes / Reliability` | §9.6.18a | `REQ-QLT` | `quality` | `type:req-quality` |
+    | `SRS: Software system attributes / Service availability` | §9.6.18b | `REQ-QLT` | `quality` | `type:req-quality` |
+    | `SRS: Software system attributes / Security` | §9.6.18c | `REQ-QLT` | `quality` | `type:req-quality` |
+    | `SRS: Software system attributes / Maintainability` | §9.6.18d | `REQ-QLT` | `quality` | `type:req-quality` |
+    | `SRS: Software system attributes / Portability` | §9.6.18e | `REQ-QLT` | `quality` | `type:req-quality` |
+    | `SRS: Software system attributes / Other` | §9.6.18 | `REQ-QLT` | `quality` | `type:req-quality` |
 
+    The REQ-SYS/REQ-QLT split is our convention. 29148 calls every SRS item a software requirement [@iso29148, sec. 5.4, p. 19]. See the [divergence register](../references/29148-divergences.md).
+  - **Reclassification**: a requirement's clause may change at any time, before or after promotion. Record the reason and quote the new clause's sentence that the requirement answers. Then derive Type, label and Spec Section again from the table. A mismatch among them is a check finding. The name tag (REQ-… ID) stays unchanged, so its prefix may no longer match the Type.
+  - **Identification**: a posted requirement's identification, in the sense of [@iso29148, sec. 5.2.8.2, p. 14], is its GitHub issue number, which GitHub never changes or reuses. The REQ-… ID is a name tag that other issues cite, so don't rename it. A draft's `D-…` ID is provisional until promotion. The ID prefix doesn't have to match the Type.
   - **Constraints note**: ISO/IEC/IEEE 29148:2018 `Design constraints` (§9.6.16, software-level SRS constraints on system design) and `Operational constraints` (§9.4.12, stakeholder-level StRS conditions imposed in conducting the process) are specification sections, distinct from `GLOSSARY.md`'s stakeholder-level **Constraint requirement**.
 - **Reviewer**: the one team member who validates an item, deciding whether it moves from In validation to Approved or Rejected. It is the board's single-select `Validator` field (options are the team's GitHub logins; GitHub reserves the name `Reviewer`), not the built-in `Reviewers` column, which only shows reviewers of linked PRs. It applies to every Kind and is optional until the item moves to In validation; set it then. The reviewer must not be the item's author or assignee, and only the reviewer moves the item to Approved or Rejected. This is a team convention; nothing enforces it.
 

@@ -16,6 +16,7 @@ When drafting or reviewing requirements, structuring specifications, or assessin
 - Cite the clause and printed page when attributing guidance to the standard. Preserve the distinction between “shall”, “should” and “may”.
 - Verify quotations against the PDF. Treat AI figure notes and example outlines as explanatory material.
 - If the Markdown reference is missing, look for `docs/books/ISO-IEC-IEEE-29148-2018.pdf`. Flag any conclusions you could not verify.
+- Point out and explain every divergence from 29148. When a term, field, rule or structure of ours, existing or proposed, differs from the standard, say so in your output: name our term and what 29148 calls it, or say that 29148 never mentions it. Cite the clause and page, and explain the consequence. Check `docs/references/29148-divergences.md` first, and add any new divergence to it.
 
 ## Agent skills
 
