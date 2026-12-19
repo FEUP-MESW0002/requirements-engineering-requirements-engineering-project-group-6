@@ -28,4 +28,4 @@ What it would change: the board's Spec Section keeps the whole SRS classificatio
 
 ### Seen on
 
-#115 REQ-SYS-028 and #196 REQ-SYS-025: both are typed `system` but sit in §9.6.18c Security, which the clause-to-type table maps to `quality`. Also `docs/references/29148-divergences.md`, entries "System requirement for an SRS item" and "The REQ-SYS/REQ-QLT split".
+#115 REQ-SYS-028 and #196 REQ-SYS-025: both were typed `system` until 2026-12-19, though they sit in §9.6.18c Security, which the clause-to-type table maps to `quality`. On 2026-12-19, ticket 08 retyped them `quality` (`type:req-quality`) and they kept their REQ-SYS name tags. That retyping illustrates the suggestion: their ID prefix and their type now disagree. Also `docs/references/29148-divergences.md`, entries "System requirement for an SRS item" and "The REQ-SYS/REQ-QLT split".
