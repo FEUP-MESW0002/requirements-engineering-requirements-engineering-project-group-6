@@ -1,6 +1,7 @@
 """Tests for report-items.py at its fill() seam, with synthetic issues and board data."""
 from pathlib import Path
 import importlib.util
+import re
 import subprocess
 import sys
 import tempfile
@@ -126,40 +127,46 @@ class Fill(unittest.TestCase):
     def test_items_in_a_subsection_are_sorted_by_id(self):
         out = fill(SECTION, [requirement(10, "REQ-SYS-001"), requirement(9, "REQ-QLT-002"),
                              requirement(8, "REQ-SYS-000")], OPTIONS)
-        ids = [line[3:].split("]")[0] for line in out.splitlines() if line.startswith("**[REQ-")]
+        ids = re.findall(r"\[(REQ-[A-Z]+-\d+)\]", out)
         self.assertEqual(ids, ["REQ-QLT-002", "REQ-SYS-000", "REQ-SYS-001"])
 
 
 class Show(unittest.TestCase):
-    def shown(self, show, items):
+    def marker_output(self, show, items):
         return fill(SECTION.replace("SRS: Functions -->", f"SRS: Functions | show:{show} -->"), items, OPTIONS)
 
     def test_show_renders_exactly_those_parts_in_parts_order(self):
-        out = self.shown(" source, rationale", [requirement(10, "REQ-SYS-001")])
+        out = self.marker_output(" source, rationale", [requirement(10, "REQ-SYS-001")])
         self.assertIn("**[REQ-SYS-001](https://example.org/issues/10){#req-sys-001}**\n\n"
                       "**Rationale**\n\nSeekers wait.\n\n**Source**\n\n- W-16\n", out)
         self.assertNotIn("The system shall notify.", out)
 
     def test_show_all_renders_every_part(self):
         item = requirement(10, "REQ-SYS-001")
-        self.assertIn(report_items.render(item, set(report_items.PARTS)).rstrip("\n"), self.shown(" all", [item]))
+        self.assertIn(report_items.render(item, set(report_items.PARTS)).rstrip("\n"), self.marker_output(" all", [item]))
 
     def test_a_key_the_type_lacks_is_skipped(self):
-        out = self.shown(" narrative, statement", [requirement(10, "REQ-SYS-001")])
+        out = self.marker_output(" narrative, statement", [requirement(10, "REQ-SYS-001")])
         self.assertIn("{#req-sys-001}** The system shall notify.", out)
         self.assertNotIn("Narrative", out)
 
     def test_an_empty_show_fails_naming_the_marker(self):
         for show in ["", " ", " , "]:
             with self.assertRaises(ValueError) as caught:
-                self.shown(show, [])
+                self.marker_output(show, [])
             self.assertIn("SRS: Functions | show:", str(caught.exception))
 
     def test_an_unknown_key_fails_naming_it_and_printing_the_key_table(self):
         with self.assertRaises(ValueError) as caught:
-            self.shown(" statement, nonsense", [])
+            self.marker_output(" statement, nonsense", [])
         self.assertIn("nonsense", str(caught.exception))
         self.assertIn("Acceptance Criteria", str(caught.exception))
+
+    def test_all_with_other_parts_fails_saying_all_stands_alone(self):
+        with self.assertRaises(ValueError) as caught:
+            self.marker_output(" all, criteria", [])
+        self.assertIn("`all` must stand alone", str(caught.exception))
+        self.assertNotIn("unknown", str(caught.exception))
 
     def test_parts_prints_the_key_table(self):
         out = subprocess.run([sys.executable, spec.origin, "--parts"], check=True, capture_output=True,
