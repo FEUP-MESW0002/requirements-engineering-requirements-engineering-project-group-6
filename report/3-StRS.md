@@ -88,7 +88,7 @@ The platform has no business model in the commercial sense. Students give help v
 
 - **Project portfolio:** no other system pursues the same goals.
 - **Long-term system plan:** the platform builds on UPorto's single sign-on rather than keeping its own accounts (`REQ-SYS-025`).
-- **Organization data:** a student's enrolment status comes from UPorto, and the platform must follow it, so that access ends when enrolment ends (`REQ-SYS-028`). No other shared data was identified.
+- **Organization data:** a student's enrolment status comes from UPorto, and the platform must follow it, so that access ends when enrolment ends (`REQ-SYS-028`, `REQ-QLT-024`). No other shared data was identified.
 
 ## System operational requirements
 
