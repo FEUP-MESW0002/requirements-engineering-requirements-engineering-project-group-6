@@ -36,7 +36,7 @@ During the UPorto academic term, the system shall back up all stored data at lea
 
 ### Rationale
 
-ISO/IEC/IEEE 29148:2018 §9.6.18b, Availability: "specify the factors required to guarantee a defined availability level for the entire system such as checkpoint, recovery and restart" (printed p. 73). Checkpoint is the first factor the clause names. A backup bounds what a failure can lose: with the checkpoint interval, at most a day of help requests, offers and feedback. It guarantees the service availability level in D-71daa0. Split from D-71daa0 so each requirement states a single quality factor (§5.2.5 Singular, printed p. 13). No stakeholder named this factor or its value: this is a team proposal (grilling decision 10, 2026-12-16), and review approves or rejects it.
+ISO/IEC/IEEE 29148:2018 §9.6.18b, Availability: "specify the factors required to guarantee a defined availability level for the entire system such as checkpoint, recovery and restart" (printed p. 73). Checkpoint is the first factor the clause names. A backup bounds what a failure can lose: with the checkpoint interval, at most a day of help requests, offers and feedback. It guarantees the service availability level in D-71daa0. Split from D-71daa0 so each requirement states a single quality factor (§5.2.5 Singular, printed p. 12). No stakeholder named this factor or its value: this is a team proposal (grilling decision 10, 2026-12-16), and review approves or rejects it.
 
 ### Acceptance Criteria
 
