@@ -24,3 +24,5 @@ Decisions: [grilling record 2026-12-16](../../../docs/grilling/2026-12-16-requir
 ## Comments
 
 2026-12-19: Written as drafts, not issues (ADR 0008): `.scratch/drafts/D-71daa0-service-availability.md` (from #9 REQ-STK-001 and #31 REQ-STK-003), `D-28da7c-mobile-browsers.md` and `D-34b908-wcag-2-1-aa.md` (both straight from #54 G-001). Their values are D9 and D10 in `docs/meetings/2026-12-16-team-decisions-on-values.md`. `scripts/report-items.py` now places a system or quality requirement that derives from a goal in that goal's matrix row. The report and matrix criterion is met once the group agrees and the drafts are promoted to issues and put on the board, hence `ready-for-human`.
+
+2026-12-19 (later): Placed by 29148 clause text, not the template's type. Availability gained the §9.6.18b checkpoint, recovery and restart factors. Browsers moved to §9.6.4.4 Software interfaces, and WCAG 2.1 AA to §9.6.4.2 User interfaces. The board's Spec Section has no §9.6.4 option, so both drafts leave `spec_section` empty until a grilling session settles the schema.
