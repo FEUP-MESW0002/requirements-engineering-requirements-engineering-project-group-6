@@ -3,6 +3,7 @@
 and the appendix with their traceability matrix and the interview records.
 
 Usage: scripts/report-items.py <dir> <wiki>
+       scripts/report-items.py --parts   (the parts a marker's `show:` takes)
 Rewrites <dir>/3-StRS.md and <dir>/4-SRS.md (a copy of report/), replacing each `<!-- items: <option> -->`
 marker with the open issues whose Project 24 `Spec Section` is that option, and the `<!-- traceability matrix -->`
 line in <dir>/5-Appendices.md with the matrix, and its `<!-- interview records -->` line with the records from
@@ -18,7 +19,7 @@ import subprocess
 import sys
 from urllib.parse import quote
 
-MARKER = re.compile(r"^<!-- items: (.+?) -->$", re.M)
+MARKER = re.compile(r"^<!-- items: (.+?)(?: \| show:(.*?))? -->$", re.M)
 
 GOAL, SCENARIO = "type:goal", "type:scenario"
 REQUIREMENTS = ("type:req-stakeholder", "type:req-system", "type:req-quality")
@@ -90,6 +91,31 @@ def anchor(item):
     return item_id(item).lower()
 
 
+def parts_table():
+    """The keys a marker's `show:` takes, each with its description and its issue-form headings per type label."""
+    lines = []
+    for key, (description, by_type) in PARTS.items():
+        lines.append(f"{key}: {description}")
+        lines += [f"    {kind}: {', '.join(h for h, _ in fields) or '(no form field)'}"
+                  for kind, fields in by_type.items()]
+    return "\n".join(lines)
+
+
+def shown(marker, show):
+    """The parts a marker shows: `statement` if it has no `show:`, every part for `show: all`."""
+    if show is None:
+        return {"statement"}
+    keys = {k.strip() for k in show.split(",")} - {""}
+    if not keys:
+        raise ValueError(f"`{marker}` has an empty `show:`")
+    if keys == {"all"}:
+        return set(PARTS)
+    unknown = sorted(keys - set(PARTS))
+    if unknown:
+        raise ValueError(f"`{marker}` shows unknown parts {unknown}; the parts are:\n{parts_table()}")
+    return keys
+
+
 def render(item, parts):
     """The item as a paragraph of its ID linked to its issue, then its title and statement if in `parts`, then each
     other part in `parts` that its type has and its issue fills, in PARTS order."""
@@ -111,11 +137,12 @@ def render(item, parts):
 
 
 def fill(text, items, options):
-    """Replace each `<!-- items: <Spec Section option> -->` marker in a section file with its items.
+    """Replace each `<!-- items: <Spec Section option>[ | show: <parts>] -->` marker in a section file with its items.
 
     The markers must name exactly `options`, in their order. Rejected items are left out.
+    Raises ValueError for an empty `show:` or an unknown part.
     Raises ValueError listing every other item with no Spec Section."""
-    markers = MARKER.findall(text)
+    markers = [option for option, _ in MARKER.findall(text)]
     if markers != list(options):
         raise ValueError(f"Item markers {markers} don't match the Spec Section options {list(options)}")
     items = [i for i in items if status(i) != "rejected"]
@@ -125,9 +152,10 @@ def fill(text, items, options):
         raise ValueError("No Spec Section on Project 24 for: " + ", ".join(unplaced))
 
     def replace(match):
+        parts = shown(match.group(0), match.group(2))
         here = sorted((i for i in items if i["spec_section"] == match.group(1)),
                       key=lambda i: (item_id(i), i["number"]))
-        return "\n".join(render(i, {"statement"}) for i in here).rstrip("\n")
+        return "\n".join(render(i, parts) for i in here).rstrip("\n")
     return MARKER.sub(replace, text)
 
 
@@ -575,6 +603,9 @@ def main(directory, wiki):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--parts"]:
+        print(parts_table())
+        sys.exit()
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     main(*sys.argv[1:])

@@ -42,7 +42,9 @@ Pushing a `delivery-*` tag (for example `git tag delivery-1 && git push origin d
 
 ## Items from the issues
 
-Each item has one home, its issue; nothing is written to `docs/strs/` or `docs/srs/`. On every build, [`scripts/report-items.py`](../scripts/report-items.py) replaces each `<!-- items: <option> -->` line in `3-StRS.md` and `4-SRS.md` with the open Goal, `REQ-STK`, `SCN`, `REQ-SYS` and `REQ-QLT` issues whose Project 24 `Spec Section` is that option, sorted by ID. Each is one paragraph: its ID, linked to its issue, then its statement (a scenario's is its title). The parts an item can show are the `PARTS` table in `report-items.py`.
+Each item has one home, its issue; nothing is written to `docs/strs/` or `docs/srs/`. On every build, [`scripts/report-items.py`](../scripts/report-items.py) replaces each `<!-- items: <option> -->` line in `3-StRS.md` and `4-SRS.md` with the open Goal, `REQ-STK`, `SCN`, `REQ-SYS` and `REQ-QLT` issues whose Project 24 `Spec Section` is that option, sorted by ID. Each is one paragraph: its ID, linked to its issue, then its statement (a scenario's is its title).
+
+To show other parts, add `show:` to the marker: `<!-- items: SRS: Functions | show: statement, criteria, rationale -->`. `show:` replaces the default `statement`, and `show: all` gives every part. The parts follow a fixed order, whatever the order of the list, and a part an item's type lacks is skipped for that item. `python3 scripts/report-items.py --parts` prints the keys, what each shows and its issue-form heading per type. An empty `show:` or an unknown key fails the build.
 
 - Items labelled `status:rejected`, and closed issues (merged into or replaced by others), are left out.
 - The build fails, listing them, if any other item has no `Spec Section`, or isn't on the board.

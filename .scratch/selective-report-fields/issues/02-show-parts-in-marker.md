@@ -4,12 +4,12 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] A marker with `| show: <keys>` renders exactly those parts, in `PARTS` order. Its option still has to match the Spec Section options, as today.
-- [ ] `show: all` renders every part each item's type has.
-- [ ] A key that doesn't fit an item's type is skipped for that item, with no error.
-- [ ] An empty `show:` fails the build and names the marker.
-- [ ] An unknown key fails the build, names the key and prints the key table.
-- [ ] `--parts` prints the key table from `PARTS`, with no other arguments needed.
-- [ ] `report/README.md` and the outline comments in `3-StRS.md` and `4-SRS.md` describe `show:` and point to `--parts` instead of listing the keys.
+- [x] A marker with `| show: <keys>` renders exactly those parts, in `PARTS` order. Its option still has to match the Spec Section options, as today.
+- [x] `show: all` renders every part each item's type has.
+- [x] A key that doesn't fit an item's type is skipped for that item, with no error.
+- [x] An empty `show:` fails the build and names the marker.
+- [x] An unknown key fails the build, names the key and prints the key table.
+- [x] `--parts` prints the key table from `PARTS`, with no other arguments needed.
+- [x] `report/README.md` and the outline comments in `3-StRS.md` and `4-SRS.md` describe `show:` and point to `--parts` instead of listing the keys.
