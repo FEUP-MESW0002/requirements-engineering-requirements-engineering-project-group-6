@@ -3,6 +3,7 @@
 and the appendix with their traceability matrix and the interview records.
 
 Usage: scripts/report-items.py <dir> <wiki>
+       scripts/report-items.py --parts   (the parts a marker's `show:` takes)
 Rewrites <dir>/3-StRS.md and <dir>/4-SRS.md (a copy of report/), replacing each `<!-- items: <option> -->`
 marker with the open issues whose Project 24 `Spec Section` is that option, and the `<!-- traceability matrix -->`
 line in <dir>/5-Appendices.md with the matrix, and its `<!-- interview records -->` line with the records from
@@ -10,6 +11,7 @@ docs/11-requirements-elicitation/04-interviews/. The workshop IDs are graded fro
 clone of the repository's wiki, and the matrix names its commit. Needs `gh` with a token that can
 read the repository's issues and the organization's project (scopes `repo`, `read:org` and `read:project`).
 """
+from collections import namedtuple
 import json
 import posixpath
 from pathlib import Path
@@ -18,19 +20,37 @@ import subprocess
 import sys
 from urllib.parse import quote
 
-MARKER = re.compile(r"^<!-- items: (.+?) -->$", re.M)
+MARKER = re.compile(r"^<!-- items: (.+?)(?: \| show:(.*?))? -->$", re.M)
 
-# Per type label: the issue-form sections shown, as (heading in the issue, label in the report).
-FIELDS = {
-    "type:goal": [("Goal Statement", "Statement"), ("Success Criteria / KPIs", "Success criteria"),
-                  ("Source", "Source")],
-    "type:scenario": [("Narrative", "Narrative"), ("Pre-Conditions / Triggers", "Pre-conditions / triggers"),
-                      ("Steps", "Steps"), ("Steps (optional)", "Steps"),
-                      ("Post-Conditions", "Post-conditions"), ("Goal satisfied", "Goal satisfied"),
-                      ("References", "Source")],
-}
+GOAL, SCENARIO = "type:goal", "type:scenario"
+REQUIREMENTS = ("type:req-stakeholder", "type:req-system", "type:req-quality")
+# The parts of an item the report can show, in the order shown: each key's description and, per type label, the
+# issue-form sections it takes, as (heading in the issue, label in the report). A type not listed lacks the part.
+# `title` and `status` come from the issue's title and labels, and a scenario's `statement` from its title.
+Part = namedtuple("Part", "description by_type")
+PARTS = {k: Part(*v) for k, v in {
+    # A scenario has no `title`: its statement is its title.
+    "title": ("The issue's title, in italics after the ID.", dict.fromkeys((GOAL, *REQUIREMENTS), [])),
+    "status": ("The `status:` label, as `**Status:** <status>`.", dict.fromkeys((GOAL, SCENARIO, *REQUIREMENTS), [])),
+    "statement": ("A requirement's Statement, a goal's Goal Statement or a scenario's title, after the ID.",
+                  {GOAL: [("Goal Statement", "Statement")], SCENARIO: [],
+                   **dict.fromkeys(REQUIREMENTS, [("Statement", "Statement")])}),
+    "criteria": ("A goal's Success Criteria / KPIs or a requirement's Acceptance Criteria.",
+                 {GOAL: [("Success Criteria / KPIs", "Success criteria")],
+                  **dict.fromkeys(REQUIREMENTS, [("Acceptance Criteria", "Acceptance criteria")])}),
+    "rationale": ("A requirement's Rationale.", dict.fromkeys(REQUIREMENTS, [("Rationale", "Rationale")])),
+    "source": ("The Source, a scenario's References.",
+               {GOAL: [("Source", "Source")], SCENARIO: [("References", "Source")],
+                **dict.fromkeys(REQUIREMENTS, [("Source", "Source")])}),
+    "narrative": ("A scenario's Narrative.", {SCENARIO: [("Narrative", "Narrative")]}),
+    "conditions": ("A scenario's pre- and post-conditions.",
+                   {SCENARIO: [("Pre-Conditions / Triggers", "Pre-conditions / triggers"),
+                               ("Post-Conditions", "Post-conditions")]}),
+    "steps": ("A scenario's Steps.", {SCENARIO: [("Steps", "Steps"), ("Steps (optional)", "Steps")]}),
+    "goal": ("The goal a scenario satisfies.", {SCENARIO: [("Goal satisfied", "Goal satisfied")]}),
+}.items()}
 # Per type label other than a Goal: the issue-form field holding the parent's issue number, and the parent's type.
-TRACE = {"type:scenario": ("Goal satisfied", "type:goal"), "type:req-stakeholder": ("Derives from", "type:goal"),
+TRACE = {SCENARIO: ("Goal satisfied", GOAL), "type:req-stakeholder": ("Derives from", GOAL),
          "type:req-system": ("Derives from", "type:req-stakeholder"),
          "type:req-quality": ("Derives from", "type:req-stakeholder")}
 MATRIX = "<!-- traceability matrix -->"
@@ -38,8 +58,6 @@ RECORDS = "<!-- interview records -->"
 # The interview records, each folder's `03-transcript.md`, in folder order (I1, I2, I3).
 INTERVIEWS = "docs/11-requirements-elicitation/04-interviews"
 REPOSITORY = "https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6"
-REQUIREMENT = [("Statement", "Statement"), ("Acceptance Criteria", "Acceptance criteria"),
-               ("Rationale", "Rationale"), ("Source", "Source")]
 
 
 def sections(body):
@@ -66,32 +84,71 @@ def status(item):
     return next((label[len("status:"):] for label in item["labels"] if label.startswith("status:")), "unknown")
 
 
-def item_heading(item):
-    title = item["title"].split(":", 1)[1].strip() if ":" in item["title"] else item["title"]
-    return f"{item_id(item)} — {title}"
+def item_title(item):
+    return item["title"].split(":", 1)[1].strip() if ":" in item["title"] else item["title"]
 
 
 def anchor(item):
-    """The heading's anchor as GitHub makes it, so one link works in the PDF and on the wiki."""
-    return re.sub(r"[^\w\- ]", "", item_heading(item).lower()).replace(" ", "-")
+    """The id on the item's ID link, which the matrix links to."""
+    return item_id(item).lower()
 
 
-def render(item, level):
-    found = sections(item["body"])
-    out = [f"{'#' * level} {item_heading(item)} {{#{anchor(item)} .unnumbered .unlisted}}", "",
-           f"**Status:** {status(item)} · [#{item['number']}]({item['url']})", ""]
-    for heading, label in FIELDS.get(type_label(item), REQUIREMENT):
-        if heading in found:
-            out += [f"**{label}**", "", found[heading], ""]
-    return "\n".join(out)
+def parts_table():
+    """The keys a marker's `show:` takes, each with its description and its issue-form headings per type label."""
+    lines = []
+    for key, (description, by_type) in PARTS.items():
+        lines.append(f"{key}: {description}")
+        lines += [f"    {kind}: {', '.join(h for h, _ in fields) or '(no form field)'}"
+                  for kind, fields in by_type.items()]
+    return "\n".join(lines)
+
+
+def parse_show(marker, show):
+    """The parts a marker shows: `statement` if it has no `show:`, every part for `show: all`."""
+    if show is None:
+        return {"statement"}
+    keys = {k.strip() for k in show.split(",")} - {""}
+    if not keys:
+        raise ValueError(f"`{marker}` has an empty `show:`")
+    if keys == {"all"}:
+        return set(PARTS)
+    if "all" in keys:
+        raise ValueError(f"`{marker}` combines `all` with other parts; `all` must stand alone")
+    unknown = sorted(keys - set(PARTS))
+    if unknown:
+        raise ValueError(f"`{marker}` shows unknown parts {unknown}; the parts are:\n{parts_table()}")
+    return keys
+
+
+def render(item, parts):
+    """The item as a paragraph of its ID linked to its issue, then its title and statement if in `parts`, then each
+    other part in `parts` that its type has and its issue fills, in PARTS order."""
+    found, kind = sections(item["body"]), type_label(item)
+    lead = [f"**[{item_id(item)}]({item['url']}){{#{anchor(item)}}}**"]
+    blocks = []
+    for key, (_, by_type) in PARTS.items():
+        if key not in parts or kind not in by_type:
+            continue
+        if key == "title":
+            lead.append(f"*{item_title(item)}*")
+        elif key == "status":
+            blocks.append(f"**Status:** {status(item)}")
+        elif key == "statement" and not by_type[kind]:
+            lead.append(item_title(item))  # a scenario has no Statement field: its statement is its title
+        elif key == "statement":
+            lead += [found[h] for h, _ in by_type[kind] if h in found]
+        else:
+            blocks += [f"**{label}**\n\n{found[h]}" for h, label in by_type[kind] if h in found]
+    return "\n\n".join([" ".join(lead)] + blocks) + "\n"
 
 
 def fill(text, items, options):
-    """Replace each `<!-- items: <Spec Section option> -->` marker in a section file with its items.
+    """Replace each `<!-- items: <Spec Section option>[ | show: <parts>] -->` marker in a section file with its items.
 
     The markers must name exactly `options`, in their order. Rejected items are left out.
+    Raises ValueError for an empty `show:` or an unknown part.
     Raises ValueError listing every other item with no Spec Section."""
-    markers = MARKER.findall(text)
+    markers = [option for option, _ in MARKER.findall(text)]
     if markers != list(options):
         raise ValueError(f"Item markers {markers} don't match the Spec Section options {list(options)}")
     items = [i for i in items if status(i) != "rejected"]
@@ -101,11 +158,10 @@ def fill(text, items, options):
         raise ValueError("No Spec Section on Project 24 for: " + ", ".join(unplaced))
 
     def replace(match):
-        headings = re.findall(r"^(#+) ", text[:match.start()], re.M)
-        level = min(6, len(headings[-1]) + 1 if headings else 2)
+        parts = parse_show(match.group(0), match.group(2))
         here = sorted((i for i in items if i["spec_section"] == match.group(1)),
                       key=lambda i: (item_id(i), i["number"]))
-        return "\n".join(render(i, level) for i in here).rstrip("\n")
+        return "\n".join(render(i, parts) for i in here).rstrip("\n")
     return MARKER.sub(replace, text)
 
 
@@ -320,7 +376,9 @@ WHOLE = [(re.compile(r"Team analysis\b"), (TEAM, ASSUMPTION)), (re.compile(r"Sta
 
 
 def source(item):
-    return sections(item["body"]).get("References" if type_label(item) == "type:scenario" else "Source", "")
+    """The item's source text, from the form field PARTS["source"] names for its type (a scenario's References)."""
+    found = sections(item["body"])
+    return next((found[h] for h, _ in PARTS["source"].by_type.get(type_label(item), []) if h in found), "")
 
 
 def citations(text):
@@ -398,7 +456,7 @@ def evidence(items, lookup, out_of_scope=()):
         raise ValueError("Source cites an ID defined nowhere: " + "; ".join(undefined))
     warnings += [f"#{i['number']} {item_id(i)} is {found[i['number']][0]} evidence with no Rationale"
                  for i in items if found[i["number"]][0] in (TEAM, STANDARD)
-                 and type_label(i) != "type:scenario" and not sections(i["body"]).get("Rationale")]
+                 and type_label(i) != SCENARIO and not sections(i["body"]).get("Rationale")]
     return found, warnings
 
 
@@ -434,7 +492,7 @@ def matrix(items, grades, wiki_commit=None):
     software = ("type:req-system", "type:req-quality")
     children, refines = {}, {}
     for i in items:
-        if type_label(i) == "type:goal":
+        if type_label(i) == GOAL:
             for sub in re.findall(r"^- #(\d+)", sections(i["body"]).get("Refined by", ""), re.M):
                 refines.setdefault(int(sub), i)
             continue
@@ -454,11 +512,11 @@ def matrix(items, grades, wiki_commit=None):
                   for i in under if type_label(i) == "type:req-stakeholder"]
         unplaced = [i for i in under if type_label(i) in software]
         groups += [([], unplaced)] if unplaced else []
-        scenarios = [i for i in under if type_label(i) == "type:scenario"]
+        scenarios = [i for i in under if type_label(i) == SCENARIO]
         out = []
         for n, (stakeholder, below) in enumerate(groups or [([], [])]):
             shown = (goal + scenarios if n == 0 else []) + stakeholder + below
-            cells = [goal_cell, links(scenarios, "type:scenario")] if n == 0 else ["", ""]
+            cells = [goal_cell, links(scenarios, SCENARIO)] if n == 0 else ["", ""]
             cells += [links(stakeholder, "type:req-stakeholder") or ("—" if below else ""), links(below, *software),
                       "; ".join(f"{item_id(i)}: {evidence_text(grades[i['number']])}" for i in shown)]
             out.append(f"| {' | '.join(cells)} |")
@@ -466,9 +524,9 @@ def matrix(items, grades, wiki_commit=None):
 
     out = ["| Goal | Scenarios | Stakeholder requirement | System and quality requirements | Evidence |",
            "|---|---|---|---|---|"]
-    for g in (i for i in items if type_label(i) == "type:goal"):
+    for g in (i for i in items if type_label(i) == GOAL):
         above = refines.get(g["number"])
-        out += table_rows([g], links([g], "type:goal") + (f", refines {links([above], 'type:goal')}" if above else ""),
+        out += table_rows([g], links([g], GOAL) + (f", refines {links([above], GOAL)}" if above else ""),
                           children.get(g["number"], []))
     if None in children:
         out += table_rows([], "—", children[None])
@@ -478,7 +536,7 @@ def matrix(items, grades, wiki_commit=None):
 
 
 OWNER, PROJECT, LIMIT = "FEUP-MESW0002", "24", "1000"
-TYPES = {"type:goal", "type:req-stakeholder", "type:scenario", "type:req-system", "type:req-quality"}
+TYPES = {GOAL, SCENARIO, *REQUIREMENTS}
 FILES = {"3-StRS.md": "StRS:", "4-SRS.md": "SRS:"}
 
 
@@ -556,6 +614,9 @@ def main(directory, wiki):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--parts"]:
+        print(parts_table())
+        sys.exit()
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     main(*sys.argv[1:])

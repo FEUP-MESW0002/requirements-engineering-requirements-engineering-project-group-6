@@ -1,6 +1,6 @@
 # Part I: Stakeholder Requirements Specification (StRS) {#part-i-stakeholder-requirements-specification-strs}
 
-<!-- Outline: ISO/IEC/IEEE 29148:2018 Figure 6, as in the strs-generator template. Each `items:` marker is replaced at build time by the open issues whose Project 24 `Spec Section` is that option; see report/README.md. -->
+<!-- Outline: ISO/IEC/IEEE 29148:2018 Figure 6, as in the strs-generator template. Each `items:` marker is replaced at build time by the open issues whose Project 24 `Spec Section` is that option, each showing its statement; add `| show: <parts>` (or `| show: all`) to choose the parts, listed by `python3 scripts/report-items.py --parts`. See report/README.md. -->
 
 ## Introduction
 

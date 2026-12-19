@@ -56,7 +56,7 @@ done
 # The wiki's figures go in Report-figures/, since publish-wiki.sh touches only Report-* paths.
 cp -R "$src/figures" "$wiki/Report-figures"
 
-# A link to a heading's {#id} on another wiki page needs that page's name, e.g. the matrix's links to the items.
+# A link to an {#id} (an item's ID link, or a heading) on another wiki page needs that page's name, e.g. the matrix's links to the items.
 links="$(for f in "${sections[@]}"; do
   grep -o '{#[^ }]*' "$src/$f" | sed "s|^{#\(.*\)|s/](#\1)/](Report-${f%.md}#\1)/g|" || true
 done)"
