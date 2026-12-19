@@ -425,10 +425,10 @@ def legend():
 
 def matrix(items, grades, wiki_commit=None):
     """The traceability matrix: each Goal (and the goal it refines), its scenarios and stakeholder requirements, and the
-    system and quality requirements under each of those, as a table whose IDs link to the items, with the Evidence of
-    the items new in each row (`grades`, by issue number, from `evidence`), then its legend and the wiki commit the workshop
-    IDs were graded against. Rejected items are left out;
-    items whose parent isn't in the report go in the last rows, under `—`."""
+    system and quality requirements under each of those or straight under the goal, as a table whose IDs link to the
+    items, with the Evidence of the items new in each row (`grades`, by issue number, from `evidence`), then its legend
+    and the wiki commit the workshop IDs were graded against. Rejected items are left out; items whose parent isn't in
+    the report go in the last rows, under `—`."""
     items = sorted((i for i in items if status(i) != "rejected"), key=lambda i: (item_id(i), i["number"]))
     kinds = {i["number"]: type_label(i) for i in items}
     software = ("type:req-system", "type:req-quality")
@@ -439,7 +439,10 @@ def matrix(items, grades, wiki_commit=None):
                 refines.setdefault(int(sub), i)
             continue
         up = parent(i)
-        children.setdefault(up if kinds.get(up) == TRACE[type_label(i)][1] else None, []).append(i)
+        # A system or quality requirement may derive straight from a goal, with `—` for its stakeholder requirement.
+        expected = {TRACE[type_label(i)][1], "type:goal"} if type_label(i) in software else {TRACE[type_label(i)][1]}
+        has_row = kinds.get(up) in expected
+        children.setdefault(up if has_row else None, []).append(i)
 
     def links(group, *types):
         return ", ".join(f"[{item_id(i)}](#{anchor(i)})" for i in group if type_label(i) in types)

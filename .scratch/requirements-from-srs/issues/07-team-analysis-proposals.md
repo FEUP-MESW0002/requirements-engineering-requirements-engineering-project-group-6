@@ -14,9 +14,19 @@ Decisions: [grilling record 2026-12-16](../../../docs/grilling/2026-12-16-requir
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
-- [ ] Three requirements, one per section above, each with the team-analysis Source and a non-empty Rationale.
-- [ ] Each is verifiable: named browsers and versions, a measurable availability target, the WCAG level.
-- [ ] Each new requirement states its Source and Rationale (§6.4.3.3, p. 38), is verifiable, and traces to its parent (§6.4.3.5, pp. 40–41).
+- [x] Three requirements, one per section above, each with the team-analysis Source and a non-empty Rationale.
+- [x] Each is verifiable: named browsers and versions, a measurable availability target, the WCAG level.
+- [x] Each new requirement states its Source and Rationale (§6.4.3.3, p. 38), is verifiable, and traces to its parent (§6.4.3.5, pp. 40–41).
 - [ ] The built report shows each new requirement in its 29148 section, and the traceability matrix shows its parent. How to file and place it: see `docs/agents/issue-tracker.md`.
+
+## Comments
+
+2026-12-19: Written as drafts, not issues (ADR 0008): `.scratch/drafts/D-71daa0-service-availability.md` (from #9 REQ-STK-001 and #31 REQ-STK-003), `D-28da7c-mobile-browsers.md` and `D-34b908-wcag-2-1-aa.md` (both straight from #54 G-001). Their values are D9 and D10 in `docs/meetings/2026-12-16-team-decisions-on-values.md`. `scripts/report-items.py` now places a system or quality requirement that derives from a goal in that goal's matrix row. The report and matrix criterion is met once the group agrees and the drafts are promoted to issues and put on the board, hence `ready-for-human`.
+
+2026-12-19 (later): Placed by 29148 clause text, not the template's type. Availability gained the §9.6.18b checkpoint, recovery and restart factors. Browsers moved to §9.6.4.4 Software interfaces, and WCAG 2.1 AA to §9.6.4.2 User interfaces. The board's Spec Section has no §9.6.4 option, so both drafts leave `spec_section` empty until a grilling session settles the schema.
+
+2026-12-19 (later still): §9.6.4 Product perspective describes; §9.6.10–§9.6.18 hold the binding requirements (§9.6.10, §9.6.11). So the browsers are back in §9.6.18e and WCAG 2.1 AA in §9.6.13, each pointing to its §9.6.4.4 or §9.6.4.2 description, which goes into the report on promotion. Availability is split into four singular drafts (§5.2.5): the level D-71daa0, and the checkpoint D-399489, recovery D-a45e8a and restart D-8b13ff factors. Each acceptance criterion names its verification method (§6.5.2.2).
+
+2026-12-19: The §9.6.4.2 and §9.6.4.4 descriptions are written now as proposed report prose in `.scratch/requirements-from-srs/srs-product-perspective.md` (moved out of `.scratch/drafts/`, where the planned validator checks every file as a requirement draft), a companion to D-34b908 and D-28da7c, and go into `report/4-SRS.md` when those drafts are promoted.
