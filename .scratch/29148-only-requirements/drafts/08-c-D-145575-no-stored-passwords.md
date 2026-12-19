@@ -1,0 +1,74 @@
+---
+id: D-145575
+title: "Store no user passwords or password hashes"
+spec: SRS
+clause: "9.6.15"
+verification_method: [inspection]
+risk: "None known."
+difficulty: Easy
+derives_from: "#114"
+priority: high
+milestone: v0.2
+---
+
+<!-- New issue split from #196 (29148-only-requirements/08). Name tag at posting: REQ-SYS-030 (highest REQ-SYS ID on 2026-12-19 was REQ-SYS-029). `#<D-b4dbfb>` stands for the other new issue's number. -->
+
+### ID
+
+D-145575
+
+### Type
+
+_No response_
+
+### Derives from
+
+#114 REQ-STK-011
+
+### Source
+
+- #114 REQ-STK-011: A student needs everyone they deal with on the platform to be currently enrolled at UPorto
+- Team decision, 2026-12-04 (value not validated with stakeholders): [Grilling record: UPorto sign-in, password requirements, and UPorto student scope](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/blob/main/docs/grilling/2026-12-04-uporto-signin-and-password-requirements.md)
+
+### Author / Responsible
+
+Alef Keuffer
+
+### Statement
+
+The system shall exclude passwords and password hashes from the user information it stores.
+
+### Rationale
+
+§9.6.15 Logical database requirements: "Specify the logical requirements for any information that is to be placed into a database, including:" items that include "f) security; and g) data retention requirements" [@iso29148, sec. 9.6.15, p. 73]. This requirement says which information the platform never places in its data stores.
+
+It was split from #196 REQ-SYS-025, which stated two requirements and so broke Singular [@iso29148, sec. 5.2.5, p. 12]. #196 keeps single sign-on. Single sign-on alone doesn't stop the platform from keeping a password, for example for a fallback administrator sign-in. Without this requirement, the password rules rejected on 2026-12-04 (#179 REQ-QLT-005 to #183 REQ-QLT-009) would be needed again (decision 1 of the grilling record in Source).
+
+§9.6.18c Security was read and not chosen: "specify the requirements to protect the software from accidental or malicious access, use modification, destruction or disclosure" [@iso29148, sec. 9.6.18, p. 73]. Keeping no passwords serves that purpose. But the Statement says what information is stored, which is what §9.6.15 asks for.
+
+### Acceptance Criteria
+
+- **Inspection:** the platform's logical data model has no attribute that holds a password or a password hash, for any role.
+- **Inspection:** the platform's configuration, seed data and log formats hold no user password or password hash.
+
+### Dependencies / Related Links
+
+- Derives from: #114 REQ-STK-011 (under #15 G-005)
+- Split from: #196 REQ-SYS-025
+- Related: #176 REQ-STK-013; supersedes the rejected #179 REQ-QLT-005, #180 REQ-QLT-006, #181 REQ-QLT-007, #182 REQ-QLT-008, #183 REQ-QLT-009
+- No scenario: storing data has no user-visible flow.
+- Grilling records: `docs/grilling/2026-12-04-uporto-signin-and-password-requirements.md` (decision 1), `docs/grilling/2026-12-19-29148-only-requirements.md` (decision 18)
+
+### Wiki Link
+
+_No response_
+
+### Priority
+
+high
+
+### Changelog
+
+| Version | Date | Change | Author |
+|---|---|---|---|
+| v0.2 | 2026-12-19 | Created, split from #196 REQ-SYS-025 for §5.2.5 Singular | Alef Keuffer |
