@@ -7,6 +7,9 @@ labels: [status:proposed, priority:medium]
 milestone: v0.2
 spec_section: "SRS: Software system attributes / Service availability"
 board_source: Team analysis
+verification_method: [inspection, test]
+risk: "low. Its checks need no UPorto account and use mature backup technology [@iso29148, sec. 5.2.8.2, p. 15]."
+difficulty: easy
 ---
 
 ### ID
@@ -36,11 +39,11 @@ During the UPorto academic term, the system shall back up all stored data at lea
 
 ### Rationale
 
-ISO/IEC/IEEE 29148:2018 §9.6.18b, Availability: "specify the factors required to guarantee a defined availability level for the entire system such as checkpoint, recovery and restart" (printed p. 73). Checkpoint is the first factor the clause names. A backup bounds what a failure can lose: with the checkpoint interval, at most a day of help requests, offers and feedback. It guarantees the service availability level in D-71daa0. Split from D-71daa0 so each requirement states a single quality factor (§5.2.5 Singular, printed p. 12). No stakeholder named this factor or its value: this is a team proposal (grilling decision 10, 2026-12-16), and review approves or rejects it.
+ISO/IEC/IEEE 29148:2018 §9.6.18b, Availability: "specify the factors required to guarantee a defined availability level for the entire system such as checkpoint, recovery and restart" [@iso29148, sec. 9.6.18, p. 73]. Checkpoint is the first factor the clause names. A backup bounds what a failure can lose: with the checkpoint interval, at most a day of help requests, offers and feedback. It guarantees the service availability level in D-71daa0. Split from D-71daa0 so each requirement states a single quality factor (Singular [@iso29148, sec. 5.2.5, p. 12]). No stakeholder named this factor or its value: this is a team proposal (grilling decision 10, 2026-12-16), and review approves or rejects it.
 
 ### Acceptance Criteria
 
-- **Inspection** (§6.5.2.2, printed p. 43) of the backup log over any 7 days of the term: it shows a completed backup of all stored data in every checkpoint interval.
+- **Inspection** [@iso29148, sec. 6.5.2.2, p. 43] of the backup log over any 7 days of the term: it shows a completed backup of all stored data in every checkpoint interval.
 - **Test:** a file restored from the newest backup into an empty test environment holds every help request stored before that backup was taken.
 
 ### Dependencies / Related Links
@@ -61,3 +64,4 @@ medium
 | Version | Date | Change | Author |
 |---|---|---|---|
 | v0.2 | 2026-12-19 | Created, split from D-71daa0 so each requirement is singular (§5.2.5) | Alef Keuffer |
+| v0.2 | 2026-12-19 | Citations in Pandoc form; verification method, risk and difficulty added to the front matter (29148-only-requirements/06) | Alef Keuffer |
