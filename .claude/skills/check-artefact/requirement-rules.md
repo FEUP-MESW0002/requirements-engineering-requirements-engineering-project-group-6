@@ -1,6 +1,6 @@
 # Requirement rules (REQ-SYS and REQ-QLT)
 
-Part of the `check-artefact` skill: read [`SKILL.md`](SKILL.md) for the steps, the §16.3 criteria, and the system context alignment checks. These rules apply to a system requirement (`type:req-system`, `REQ-SYS`) or quality requirement (`type:req-quality`, `REQ-QLT`) issue.
+Part of the `check-artefact` skill: read [`SKILL.md`](SKILL.md) for the steps, the §16.3 criteria, and the system context alignment checks. These rules apply to a system requirement (`type:req-system`, `REQ-SYS`) or quality requirement (`type:req-quality`, `REQ-QLT`) issue. They run only when Alef asks for a Pohl check; by default a requirement is checked against [`requirement-rules-29148.md`](requirement-rules-29148.md) ([ADR 0009](../../../docs/adr/0009-requirement-drafts-classified-by-29148-clause.md)).
 
 ## Fields and §18.3 attributes
 

@@ -44,3 +44,24 @@ Quotations and pages are checked against the PDF. Pages are the printed page num
 - **29148:** once assigned, the identification "is never changed" [@iso29148, sec. 5.2.8.2, p. 14].
 - **Consequence:** a reference to a `D-…` ID goes stale at promotion. We treat a draft as not yet a requirement of the specification, so its ID is provisional and the identification is assigned at promotion.
 - **Status:** kept as a convention.
+
+## "Acceptance Criteria" field
+
+- **Ours:** every requirement issue has an Acceptance Criteria field (`.github/ISSUE_TEMPLATE/requirement.yaml`), and each bullet names its verification method (decision 9 of the [grilling record](../grilling/2026-12-19-29148-only-requirements.md)).
+- **29148:** never uses the term "acceptance criteria". It splits the content in two. Conditions "are measurable qualitative or quantitative attributes that are stipulated for a requirement" [@iso29148, sec. 5.2.4, p. 11]. A verification method "defines how (including success criteria and closure approach), where and when each requirement's compliance can be proven" [@iso29148, sec. 6.5.2.2, p. 42].
+- **Consequence:** one field holds both the conditions and the verification approach that the SRS gives in §9.6.19 Verification, "in a parallel manner with" §9.6.10 to §9.6.18 [@iso29148, sec. 9.6.19, p. 74]. Naming the method in each bullet keeps the two parts apart.
+- **Status:** kept as a convention.
+
+## Template names for the §5.2.8.2 attributes
+
+- **Ours:** the template's Author / Responsible, Priority and Changelog fields.
+- **29148:** calls these attributes Owner, Stakeholder Priority and Version Number [@iso29148, sec. 5.2.8.2, p. 15].
+- **Consequence:** only the names differ. A check maps each field to its attribute (`.claude/skills/check-artefact/requirement-rules-29148.md`, rule 7).
+- **Status:** kept as a convention.
+
+## No issue fields for verification method, risk and difficulty
+
+- **Ours:** `requirement.yaml` has no field for a requirement's verification method, risk or difficulty. Drafts carry them in their front matter (decision 13 of the [grilling record](../grilling/2026-12-19-29148-only-requirements.md)).
+- **29148:** Risk and Difficulty are among the "important examples of requirements attributes" [@iso29148, sec. 5.2.8.2, pp. 14–15]. A verification method "should be documented", and is associated "as requirements are created" [@iso29148, sec. 6.5.2.2, p. 42].
+- **Consequence:** a posted issue loses these attributes at promotion, and a reviewer can't see them on the issue.
+- **Status:** template suggestion planned (ticket `29148-only-requirements/07`); not posted yet.
