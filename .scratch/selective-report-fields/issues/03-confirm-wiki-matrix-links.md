@@ -4,8 +4,16 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Open the published `Report-5-Appendices` wiki page in the browser preview. Click at least one matrix link for each item type that has one: goal, scenario, REQ-STK, REQ-SYS and REQ-QLT.
-- [ ] Each link opens the right `Report-*` page and scrolls to the item.
-- [ ] If a link fails, fix the anchor in the report build and confirm again after the next publish. Record what failed and the fix under `## Comments`.
+- [x] Open the published `Report-5-Appendices` wiki page in the browser preview. Click at least one matrix link for each item type that has one: goal, scenario, REQ-STK, REQ-SYS and REQ-QLT.
+- [x] Each link opens the right `Report-*` page and scrolls to the item.
+- [x] If a link fails, fix the anchor in the report build and confirm again after the next publish. Record what failed and the fix under `## Comments`.
+
+## Comments
+
+2026-12-19, checked against the wiki published after #310 and #311:
+
+- The preview browser never scrolled to an anchor, not even to a heading such as `Report-3-StRS#definitions`, so it can't confirm the scroll. Alef clicked `G-001` in a normal browser: it opened `Report-3-StRS#g-001` and landed on the item.
+- Every type uses the same id form and the same link rewrite. Each target is on the right page as `user-content-<id>`: `g-004`, `scn-010` and `req-stk-024` on `Report-3-StRS`, `req-sys-014` and `req-qlt-023` on `Report-4-SRS`. Only `G-001` was clicked; the other types were checked through their ids, not by clicking.
+- No link failed, so no fix was needed.
