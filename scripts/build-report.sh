@@ -46,12 +46,17 @@ contents="$wiki/Report-0-Contents.md"
   echo "Generated from \`report/\` at version \`$version\`. Edit the files there, not these pages."
   echo
 } > "$contents"
+# Each link's text is the section's first heading as pandoc reads it, so its {#id} is dropped and its citations resolve.
+title_template="$out/title.template"
+echo '$title$' > "$title_template"
 for f in "${sections[@]}"; do
   page="Report-${f%.md}"
   pandoc "$src/$f" --citeproc --bibliography "$src/references.bib" \
     -M reference-section-title=References -M link-citations=true \
     --resource-path "$src" -t gfm -o "$wiki/$page.md"
-  echo "- [$(sed -n 's/^# //p' "$src/$f" | head -1)]($page)" >> "$contents"
+  title="$(pandoc "$src/$f" --shift-heading-level-by=-1 --template="$title_template" \
+    --citeproc --bibliography "$src/references.bib" -t gfm)"
+  echo "- [$title]($page)" >> "$contents"
 done
 # The wiki's figures go in Report-figures/, since publish-wiki.sh touches only Report-* paths.
 cp -R "$src/figures" "$wiki/Report-figures"
@@ -63,5 +68,11 @@ done)"
 # And each figure's path needs Report-figures/.
 links+=$'\ns|src="figures/|src="Report-figures/|g\ns|](figures/|](Report-figures/|g'
 for page in "$wiki"/Report-*.md; do sed "$links" "$page" > "$page.tmp" && mv "$page.tmp" "$page"; done
+
+if grep -qE '\{[#.]' "$contents"; then
+  echo "A pandoc attribute block leaked into the link text in $contents:" >&2
+  grep -E '\{[#.]' "$contents" >&2
+  exit 1
+fi
 
 echo "Wrote $out/$version.pdf and $((${#sections[@]} + 1)) wiki pages in $wiki"
