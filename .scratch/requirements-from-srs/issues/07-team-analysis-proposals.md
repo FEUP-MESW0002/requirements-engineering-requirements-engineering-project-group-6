@@ -14,12 +14,12 @@ Decisions: [grilling record 2026-12-16](../../../docs/grilling/2026-12-16-requir
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-human
+**Status:** done
 
 - [x] Three requirements, one per section above, each with the team-analysis Source and a non-empty Rationale.
 - [x] Each is verifiable: named browsers and versions, a measurable availability target, the WCAG level.
 - [x] Each new requirement states its Source and Rationale (§6.4.3.3, p. 38), is verifiable, and traces to its parent (§6.4.3.5, pp. 40–41).
-- [ ] The built report shows each new requirement in its 29148 section, and the traceability matrix shows its parent. How to file and place it: see `docs/agents/issue-tracker.md`.
+- [x] The built report shows each new requirement in its 29148 section, and the traceability matrix shows its parent. How to file and place it: see `docs/agents/issue-tracker.md`.
 
 ## Comments
 
@@ -30,3 +30,5 @@ Decisions: [grilling record 2026-12-16](../../../docs/grilling/2026-12-16-requir
 2026-12-19 (later still): §9.6.4 Product perspective describes; §9.6.10–§9.6.18 hold the binding requirements (§9.6.10, §9.6.11). So the browsers are back in §9.6.18e and WCAG 2.1 AA in §9.6.13, each pointing to its §9.6.4.4 or §9.6.4.2 description, which goes into the report on promotion. Availability is split into four singular drafts (§5.2.5): the level D-71daa0, and the checkpoint D-399489, recovery D-a45e8a and restart D-8b13ff factors. Each acceptance criterion names its verification method (§6.5.2.2).
 
 2026-12-19: The §9.6.4.2 and §9.6.4.4 descriptions are written now as proposed report prose in `.scratch/requirements-from-srs/srs-product-perspective.md` (moved out of `.scratch/drafts/`, where the planned validator checks every file as a requirement draft), a companion to D-34b908 and D-28da7c, and go into `report/4-SRS.md` when those drafts are promoted.
+
+2026-12-21: Daniel approved the promotion. The drafts are now #331 REQ-QLT-031 (level), #332 REQ-QLT-032 (checkpoint), #333 REQ-QLT-033 (recovery), #334 REQ-QLT-034 (restart), #335 REQ-QLT-035 (mobile browsers) and #336 REQ-QLT-036 (WCAG 2.1 AA), all `status:proposed`. The §9.6.4 prose moved to `report/4-SRS.md`, and its file here is deleted. The built report shows all six in their sections and in the matrix; the three factors are in the matrix row without a goal, like #320 REQ-SYS-030, because their parent is a software requirement. Decisions: [grilling record 2026-12-21](../../../docs/grilling/2026-12-21-promote-approved-drafts.md).
