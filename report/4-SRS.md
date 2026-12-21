@@ -22,7 +22,18 @@ Its application is voluntary peer help: students get timely help from a peer who
 
 The platform is a new, self-contained product. It replaces no existing system; students now arrange help in WhatsApp groups, which stay available to them. It is not part of a larger system, so no system specification allocates requirements to it.
 
-It depends on two UPorto services: the single sign-on, through which every user signs in (`REQ-SYS-025`), and the record of who is currently enrolled (`REQ-SYS-028`, `REQ-QLT-024`). It notifies students of new requests, offers, changes and cancellations; the channel for those notifications is not yet specified. The user, hardware and communications interfaces, the memory limits and the site adaptation are not yet specified, and no interface requirement exists yet.
+It depends on two UPorto services: the single sign-on, through which every user signs in (`REQ-SYS-025`), and the record of who is currently enrolled (`REQ-SYS-028`, `REQ-QLT-024`). It notifies students of new requests, offers, changes and cancellations; the channel for those notifications is not yet specified. The hardware and communications interfaces, the memory limits and the site adaptation are not yet specified, and no interface requirement exists yet.
+
+**User interfaces.** Students and moderators use the platform through web pages in a browser, mostly on their phones. A student signs in on UPorto's single sign-on page and then uses the platform's pages to publish help requests, browse and filter open help requests, offer help, agree, cancel and confirm tasks, and leave feedback. Moderators use pages for blocked and reported content. The pages follow one set of rules for how they are built and operated: WCAG 2.1 Level AA, which a usability requirement makes binding (`REQ-QLT-036`). The core journeys are offered in Portuguese and English (`REQ-QLT-028`). The layout and visual style of the pages are not yet specified.
+
+**Software interfaces.** The platform needs no software on the student's device other than a web browser. It requires the following software products, with no mnemonic or specification number:
+
+| Name | Version | Source |
+|---|---|---|
+| Safari on iOS | current and previous major version | Apple |
+| Chrome on Android | current and previous major version | Google |
+
+29148 notes that it is "rarely feasible to require a specific version" of such software [@iso29148, sec. 9.6.4, p. 69], so versions are counted back from the current one. Each browser displays the platform's pages and passes the student's input back to the platform. The interface is web content (HTML, CSS and JavaScript) as each browser's maker documents it. A portability requirement makes the browsers binding (`REQ-QLT-035`).
 
 #### Product functions
 
