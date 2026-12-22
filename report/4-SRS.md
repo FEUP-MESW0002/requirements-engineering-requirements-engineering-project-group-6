@@ -116,7 +116,7 @@ No design constraint was elicited beyond sign-in through UPorto single sign-on, 
 
 <!-- items: SRS: Standards compliance -->
 
-No standard or regulation has been made binding yet. EU data protection law applies (see Limitations), but no requirement addresses it.
+The one standard made binding so far, WCAG 2.1 Level AA, is specified under Usability requirements (`REQ-QLT-036`). EU data protection law applies (see Limitations), but no requirement addresses it.
 
 ### Software system attributes
 
