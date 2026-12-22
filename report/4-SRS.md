@@ -61,6 +61,17 @@ The software's major functions, with the operational scenarios of Part I that sh
 - **Safety and security:** tasks happen in person, sometimes in a student's home, so whom a student meets matters; this is why only enrolled students take part and why reliability can be judged before committing.
 - **Criticality:** the application is not safety-critical: when it fails, students fall back on the channels they use today.
 
+#### Assumptions and dependencies
+
+If any of these changes, the requirements that depend on it must be reviewed.
+
+- UPorto agrees to connect the platform to its single sign-on (`REQ-SYS-025`).
+- UPorto tells the platform who is currently enrolled and when an enrolment ends (`REQ-SYS-028`, `REQ-QLT-024`).
+- Enough community moderators are available to decide on reports within the moderation time limit (`REQ-QLT-027`).
+- Student associations supply their support initiatives, and a moderator keeps the active ones up to date (`REQ-SYS-012`, `REQ-QLT-030`).
+- Tasks are carried out in person, outside the platform.
+- The needs come from simulated and role-played stakeholders, so real students may change them.
+
 ### Definitions
 
 The definitions and acronyms of [Part I](#part-i-stakeholder-requirements-specification-strs) apply. As there, *service availability* is the platform being up and usable when a student needs it, and *availability* alone is when a student is free to give or receive help.
@@ -89,6 +100,8 @@ The definitions and acronyms of [Part I](#part-i-stakeholder-requirements-specif
 
 <!-- items: SRS: Interface requirements -->
 
+No interface requirement has been specified yet. The interfaces known so far are described under Product perspective.
+
 ### Logical database requirements
 
 <!-- items: SRS: Logical database -->
@@ -97,15 +110,21 @@ The definitions and acronyms of [Part I](#part-i-stakeholder-requirements-specif
 
 <!-- items: SRS: Design constraints -->
 
+No design constraint was elicited beyond sign-in through UPorto single sign-on, which is specified under Security (`REQ-SYS-025`).
+
 ### Standards compliance
 
 <!-- items: SRS: Standards compliance -->
+
+No standard or regulation has been made binding yet. EU data protection law applies (see Limitations), but no requirement addresses it.
 
 ### Software system attributes
 
 #### Reliability
 
 <!-- items: SRS: Software system attributes / Reliability -->
+
+No reliability requirement was elicited.
 
 #### Service availability
 
@@ -119,6 +138,8 @@ The definitions and acronyms of [Part I](#part-i-stakeholder-requirements-specif
 
 <!-- items: SRS: Software system attributes / Maintainability -->
 
+No maintainability requirement was elicited.
+
 #### Portability
 
 <!-- items: SRS: Software system attributes / Portability -->
@@ -126,6 +147,8 @@ The definitions and acronyms of [Part I](#part-i-stakeholder-requirements-specif
 #### Other attributes
 
 <!-- items: SRS: Software system attributes / Other -->
+
+No other attribute was elicited.
 
 ### Supporting information
 

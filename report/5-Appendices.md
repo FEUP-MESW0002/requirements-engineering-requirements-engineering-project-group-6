@@ -6,6 +6,41 @@ Each Goal, the Goal it refines, its operational scenarios and stakeholder requir
 
 <!-- traceability matrix -->
 
+## Process and use of AI {#process-and-use-of-ai}
+
+### Process followed
+
+We first framed the problem and wrote down our beliefs about it. We then ran three interviews with simulated stakeholders and synthesised their findings. An elicitation workshop followed, with fellow students playing our stakeholders. From the findings, each member wrote the goals, stakeholder requirements, scenarios and software requirements of one area as GitHub issues. A validation workshop accepted, changed or rejected the main goals and stakeholder requirements. The requirements were then rewritten in ISO/IEC/IEEE 29148 terms and approved through an internal review against the Definition of Ready, in which each member reviewed another member's area. The [Process](#process) chapter gives the details.
+
+### Use of AI
+
+| Step | Tool | What the AI did |
+|---|---|---|
+| Interviews I1 and I2 | ChatGPT | Played the simulated stakeholders, following setup prompts written by the team. |
+| Interview I3 | AI agents | One agent asked the questions from our interview plan and another filled in the observer's record. |
+| Workshops 1 and 2 | None | The stakeholders were fellow students, and the team ran and recorded the sessions. |
+| Writing goals, requirements and scenarios | Claude | Drafted goals, requirements and scenarios from the elicitation findings, using project skills that follow the team's templates, Pohl's rules and ISO/IEC/IEEE 29148. |
+| Checking requirements | Claude | Checked artefacts for quality, consistency and traceability, and compared them with the Definition of Ready to prepare the internal reviews. |
+| Report | Claude | Drafted the prose sections and wrote the scripts that build the report from the issues, publish it to the wiki and produce the PDF. |
+| Repository documentation | Claude | Drafted the README, the glossary, the architecture decision records and the records of design discussions. |
+
+How we controlled the AI output:
+
+- Every AI draft was reviewed and edited by a team member before it became an issue or entered the report.
+- Every requirement was approved by a team member other than its author, against the Definition of Ready.
+- The report build fails if a requirement cites an elicitation ID that is not defined, so the sources the AI cited can be traced.
+- Answers from the AI-simulated interviews are treated as hypotheses, not evidence, and the traceability matrix grades them as "AI-simulated".
+
+## Tasks and contributions {#tasks-and-contributions}
+
+| Member | Tasks and responsibilities | Contribution |
+|---|---|---|
+| João Cordeiro | Observer in Workshop 1. Availability and task-agreement area: G-003, G-006, their stakeholder, software and quality requirements, and SCN-001 and SCN-008. Internal review of the needs area. Record of the team decisions on requirement values. README, labels and final presentation. | 20% |
+| Alef Keuffer | Requirements analyst in Workshop 1. Cancellation, enrolment and access area: G-007, G-008, their requirements, and SCN-007 and SCN-009. Quality requirements for service availability, accessibility and mobile browsers. Report structure and the scripts that generate it and publish it to the wiki. AI skills used to write and check requirements. Rewriting the requirements in ISO/IEC/IEEE 29148 terms. Internal review of the availability area. | 20% |
+| Daniel Marques | Recorder in Workshop 1. Compensation area (G-002 and REQ-STK-004, rejected at Workshop 2) and task completion (REQ-STK-005, REQ-SYS-010). Workshop roles and agenda, and the Workshop 2 record and results. Wiki home page and first project presentation. Internal review of the cancellation, enrolment and access area. | 20% |
+| Pedro Monteiro | Facilitator in Workshop 1 and author of its agenda. Trust and moderation area: G-005, its stakeholder, software and quality requirements, and SCN-005 and SCN-006. Issue templates. Internal review of Daniel's requirements. | 20% |
+| Nádia Silva | Recorder in Workshop 1. Needs area: G-004, G-010, G-011, their stakeholder, software and quality requirements, and SCN-004 and SCN-010. Stakeholder Interview Lab report. Internal review of Pedro's requirements. The "Process and use of AI" and "Tasks and contributions" appendices, and the assumptions and dependencies of Part II. | 20% |
+
 ## Interview records {#interview-records}
 
 The records of the three interviews, I1 to I3, as kept in the repository's [interview folders](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/tree/main/docs/11-requirements-elicitation/04-interviews), which also hold each interview's setup prompt and plan, and the debriefs of I1 and I3. Each record has the transcript, whose messages the findings cite (`I1-M13` is message 13 of I1, `[I3-28]` message 28 of I3), and the observer's record. All three interviewees were simulated, so their answers are hypotheses, not evidence.

@@ -114,6 +114,8 @@ Every process is open only to students currently enrolled at UPorto (`REQ-STK-01
 
 <!-- items: StRS: Operational constraints -->
 
+No operational constraint was elicited beyond the policies and rules above.
+
 ### System operational modes and states
 
 The platform has one mode of operation. No peak, degraded or maintenance mode was elicited.
@@ -123,6 +125,8 @@ Each task has a status, set out in Part II (`REQ-SYS-010`): proposed, while no h
 ### System operational quality
 
 <!-- items: StRS: Operational quality -->
+
+No stakeholder quality requirement was elicited; the quality requirements derived from the stakeholder needs are in Part II.
 
 ## User requirements
 
