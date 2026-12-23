@@ -217,7 +217,7 @@ A stakeholder role that benefits from a requirements artefact, such as the stude
 _Avoid_: User, beneficiary
 
 **Stakeholder requirement**:
-A concrete need of a stakeholder, in their terms ("A student needs ..."), documented as a REQ-STK issue because the requirement template has it. Pohl has no such type and treats a concrete need as a usage-level goal; that difference is template suggestion #145.
+A concrete need of a stakeholder, in their terms ("A student needs ..."), documented as a REQ-STK issue because the requirement template has it. Pohl has no such type and treats a concrete need as a usage-level goal; that difference was template suggestion #145, closed as not planned on 2026-12-23.
 
 **Capability requirement**:
 A stakeholder requirement for a function or operation a student needs to solve a problem or reach an objective. Numerical limits on that one function, such as how fast it responds, are part of it.
