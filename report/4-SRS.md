@@ -6,13 +6,13 @@
 
 ### Purpose
 
-This part specifies the software of the Local Service & Errand Helper Network: what it must do, and how well, so that the stakeholder requirements of [Part I](#part-i-stakeholder-requirements-specification-strs) are met. It is the basis for designing and verifying the software.
+This part specifies the software of PeerUP: what it must do, and how well, so that the stakeholder requirements of [Part I](#part-i-stakeholder-requirements-specification-strs) are met. It is the basis for designing and verifying the software.
 
 There is no system requirements specification (SyRS): the standard notes one would typically state the interfaces between a larger system and its software [@iso29148, sec. 8.5.1, p. 56], but the platform is software only, so a SyRS would repeat this SRS.
 
 ### Scope
 
-The software product is the **Local Service & Errand Helper Network**, a platform for UPorto students. It lets a student publish a help request for an everyday task, lets other students find requests that fit their availability and the kinds of task they are willing to do, and supports offering help, agreeing the task, cancelling, confirming completion and leaving feedback. It admits only students currently enrolled at UPorto, blocks illegal and inappropriate content, and lists the active support initiatives of the student associations.
+The software product is **PeerUP**, a local service and errand helper network: a platform for UPorto students. It lets a student publish a help request for an everyday task, lets other students find requests that fit their availability and the kinds of task they are willing to do, and supports offering help, agreeing the task, cancelling, confirming completion and leaving feedback. It admits only students currently enrolled at UPorto, blocks illegal and inappropriate content, and lists the active support initiatives of the student associations.
 
 Its application is voluntary peer help: students get timely help from a peer who is free (`G-003`), agree what a task involves before committing (`G-006`), can judge whether a peer is reliable (`G-007`), and deal only with legal and appropriate requests (`G-008`) in an environment they can trust (`G-005`); and students new to UPorto are not left out (`G-004`, `G-011`). Together these serve `G-001`, in Part I.
 

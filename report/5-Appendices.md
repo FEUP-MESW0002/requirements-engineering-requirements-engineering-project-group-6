@@ -23,6 +23,7 @@ We first framed the problem and wrote down our beliefs about it. We then ran thr
 | Checking requirements | Claude | Checked artefacts for quality, consistency and traceability, and compared them with the Definition of Ready to prepare the internal reviews. |
 | Report | Claude | Drafted the prose sections and wrote the scripts that build the report from the issues, publish it to the wiki and produce the PDF. |
 | Repository documentation | Claude | Drafted the README, the glossary, the architecture decision records and the records of design discussions. |
+| Final presentation | Claude | Drafted the slide deck from our results; the team chose the content and edited it. |
 
 How we controlled the AI output:
 
@@ -35,7 +36,7 @@ How we controlled the AI output:
 
 | Member | Tasks and responsibilities | Contribution |
 |---|---|---|
-| João Cordeiro | Observer in Workshop 1. Availability and task-agreement area: G-003, G-006, SCN-001, SCN-008, and the stakeholder, software and quality requirements of both goals except those on cancellation and service availability. Internal review of the needs area. Record of the team decisions on requirement values. README, labels, wiki home page and final presentation. | 20% |
+| João Cordeiro | Observer in Workshop 1. Availability and task-agreement area: G-003, G-006, SCN-001, SCN-008, and the stakeholder, software and quality requirements of both goals except those on cancellation and service availability. Internal review of the needs area and of G-001. Record of the team decisions on requirement values. README, labels, wiki home page and final presentation. | 20% |
 | Alef Keuffer | Requirements analyst in Workshop 1. Cancellation, enrolment and access area: REQ-STK-010 and REQ-STK-011, the requirements derived from them, and SCN-007 and SCN-009. Goals G-007 and G-008, split from G-005. Quality requirements for service availability, accessibility and mobile browsers. Report structure and the scripts that generate it and publish it to the wiki. AI skills used to write and check requirements. Splitting and rewording the sign-in and enrolment requirements in ISO/IEC/IEEE 29148 terms. Internal review of the availability area (in progress). | 20% |
 | Daniel Marques | Recorder in Workshop 1. Compensation area (G-002 and REQ-STK-004, rejected at Workshop 2) and task completion (REQ-STK-005, REQ-SYS-010). Workshop roles and agenda, and the Workshop 2 record and results. Wiki pages of both workshops, and first project presentation. Internal review of the cancellation, enrolment and access area. | 20% |
 | Pedro Monteiro | Facilitator in Workshop 1 and author of its agenda. Trust and moderation area: G-005, SCN-005, SCN-006, and the requirements under its sub-goals G-007 and G-008 except REQ-STK-005 and REQ-SYS-010. Issue templates. Internal review of Daniel's requirements. | 20% |
