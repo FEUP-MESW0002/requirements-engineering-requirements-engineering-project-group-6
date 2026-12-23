@@ -43,8 +43,15 @@ The FEUP MESW0002 teaching staff member who defines course deliverables, rules, 
 What a student seeking help posts: what the task is, when it happens and how long it is expected to take. Before any offer is accepted, the student seeking help can withdraw it.
 _Avoid_: Request for help, post, task (the task is the work itself, not the post)
 
+**Time window**:
+When the task in a help request happens: a start and an end, each with a date and a time. It is the time of the task itself, not a longer period in which the task could happen.
+_Avoid_: Date (on its own), period
+
+**Open help request**:
+A published help request that the student seeking help has not withdrawn, that has no accepted offer, and whose time window has not started.
+
 **Offer**:
-A student providing help saying they will do the task in a help request. The student seeking help accepts or declines it.
+A student providing help saying they will do the task in a help request. The student seeking help accepts or declines it. An offer nobody has answered yet is pending.
 _Avoid_: Application, bid
 
 **Cancellation**:
