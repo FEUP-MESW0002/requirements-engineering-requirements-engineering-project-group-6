@@ -119,6 +119,13 @@ class Fill(unittest.TestCase):
         self.assertIn("**[SCN-001](https://example.org/issues/7){#scn-001}** Seeker asks for help\n", out)
         self.assertNotIn("A seeker asks.", out)
 
+    def test_a_statements_prohibited_content_rules_follow_it(self):
+        item = requirement(10, "REQ-SYS-001")
+        item["body"] = item["body"].replace(  # as on issue #37
+            "### Rationale", "### Prohibited-content rules\n\nAgreed rules.\n\n1. No sales.\n\n### Rationale")
+        self.assertIn("{#req-sys-001}** The system shall notify. Agreed rules.\n\n1. No sales.\n",
+                      fill(SECTION, [item], OPTIONS))
+
     def test_id_comes_from_the_title(self):
         item = goal(54, "G-001")
         item["body"] = item["body"].replace("### ID\n\nG-001", "### ID\n\n001")  # as on issue #54

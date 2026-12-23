@@ -34,7 +34,9 @@ PARTS = {k: Part(*v) for k, v in {
     "status": ("The `status:` label, as `**Status:** <status>`.", dict.fromkeys((GOAL, SCENARIO, *REQUIREMENTS), [])),
     "statement": ("A requirement's Statement, a goal's Goal Statement or a scenario's title, after the ID.",
                   {GOAL: [("Goal Statement", "Statement")], SCENARIO: [],
-                   **dict.fromkeys(REQUIREMENTS, [("Statement", "Statement")])}),
+                   # The Statement of #37 REQ-SYS-017 points at the rules "below", which have their own heading.
+                   **dict.fromkeys(REQUIREMENTS, [("Statement", "Statement"),
+                                                  ("Prohibited-content rules", "Statement")])}),
     "criteria": ("A goal's Success Criteria / KPIs or a requirement's Acceptance Criteria.",
                  {GOAL: [("Success Criteria / KPIs", "Success criteria")],
                   **dict.fromkeys(REQUIREMENTS, [("Acceptance Criteria", "Acceptance criteria")])}),
