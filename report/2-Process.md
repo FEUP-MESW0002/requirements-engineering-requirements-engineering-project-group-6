@@ -115,7 +115,7 @@ Every item is on the board [Group 6: requirements](https://github.com/orgs/FEUP-
 
 ### Baselines
 
-Each GitHub milestone (v0.1, v0.2, …) is a baseline. An issue's milestone is the newest baseline it changed in, the version in the newest row of its changelog. The guide suggests versioning requirements by tagging baselines and linking the issues they include [@leanrmgithub, sec. 5]; milestones give us that link. Each delivered version of this report is a `delivery-*` tag of the repository, whose version the title page prints.
+Each GitHub milestone (v0.1, v0.2, …) is a baseline. An issue's milestone is the newest baseline it changed in, the version in the newest row of its changelog. The guide suggests versioning requirements by tagging baselines and linking the issues they include [@leanrmgithub, sec. 5]; milestones give us that link. Each delivered version of this report is a `delivery-*` tag of the repository, whose version the title page prints. Version v1.0, the baseline after validation (the validation workshop and the internal review), is recorded in issue [BL-01](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering-project-group-6/issues/344) and delivered as the `delivery-final` tag.
 
 ### Definition of Ready and Done
 
