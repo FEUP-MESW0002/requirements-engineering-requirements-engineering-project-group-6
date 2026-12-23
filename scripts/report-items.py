@@ -34,9 +34,7 @@ PARTS = {k: Part(*v) for k, v in {
     "status": ("The `status:` label, as `**Status:** <status>`.", dict.fromkeys((GOAL, SCENARIO, *REQUIREMENTS), [])),
     "statement": ("A requirement's Statement, a goal's Goal Statement or a scenario's title, after the ID.",
                   {GOAL: [("Goal Statement", "Statement")], SCENARIO: [],
-                   # The Statement of #37 REQ-SYS-017 points at the rules "below", which have their own heading.
-                   **dict.fromkeys(REQUIREMENTS, [("Statement", "Statement"),
-                                                  ("Prohibited-content rules", "Statement")])}),
+                   **dict.fromkeys(REQUIREMENTS, [("Statement", "Statement")])}),
     "criteria": ("A goal's Success Criteria / KPIs or a requirement's Acceptance Criteria.",
                  {GOAL: [("Success Criteria / KPIs", "Success criteria")],
                   **dict.fromkeys(REQUIREMENTS, [("Acceptance Criteria", "Acceptance criteria")])}),
@@ -537,7 +535,7 @@ def matrix(items, grades, wiki_commit=None):
     return "\n".join(out) + "\n\n" + legend() + graded
 
 
-OWNER, PROJECT, LIMIT = "FEUP-MESW0002", "24", "1000"
+OWNER, PROJECT = "FEUP-MESW0002", "24"
 TYPES = {GOAL, SCENARIO, *REQUIREMENTS}
 FILES = {"3-StRS.md": "StRS:", "4-SRS.md": "SRS:"}
 
@@ -560,23 +558,31 @@ def records(text, paths, root):
     return text.replace(RECORDS, "\n\n".join(parts))
 
 
-def gh(*args):
-    return json.loads(subprocess.run(["gh", *args], check=True, stdout=subprocess.PIPE, text=True).stdout)
+def gh(path):
+    """Every entry of the list at `path` in GitHub's REST API, from all its pages.
+    REST, because GraphQL, which `gh project` and `gh issue` use, has a separate hourly limit per user, and the
+    token's owner can use that up outside the build."""
+    pages = json.loads(subprocess.run(["gh", "api", "--paginate", "--slurp", path], check=True,
+                                      stdout=subprocess.PIPE, text=True).stdout)
+    return [entry for page in pages for entry in page]
 
 
 def fetch():
     """The Spec Section options in board order, and the open Goal, requirement and scenario issues."""
-    fields = gh("project", "field-list", PROJECT, "--owner", OWNER, "--format", "json")["fields"]
-    options = [o["name"] for f in fields if f["name"] == "Spec Section" for o in f["options"]]
-    board = gh("project", "item-list", PROJECT, "--owner", OWNER, "--limit", LIMIT, "--format", "json")["items"]
-    # gh lowercases the first letter of a custom field's name in its JSON.
-    placed = {i["content"]["url"]: i.get("spec Section") for i in board if "url" in i["content"]}
+    project = f"orgs/{OWNER}/projectsV2/{PROJECT}"
+    field = next((f for f in gh(f"{project}/fields?per_page=100") if f["name"] == "Spec Section"), None)
+    if not field:
+        return [], []
+    options = [o["name"]["raw"] for o in field["options"]]
+    # Each entry then holds only this field, with a null value where the board has none.
+    board = gh(f"{project}/items?per_page=100&fields={field['id']}")
+    placed = {i["content"].get("html_url"): i["fields"][0]["value"]["name"]["raw"]
+              for i in board if i["fields"][0]["value"]}
     # Closed issues were merged into or replaced by others; the board's views hide them too.
-    issues = gh("issue", "list", "--state", "open", "--limit", LIMIT, "--json", "number,title,body,labels,url")
-    if max(len(board), len(issues)) >= int(LIMIT):
-        sys.exit(f"More than {LIMIT} board items or open issues; raise LIMIT in {__file__}")
-    items = [{**i, "labels": [l["name"] for l in i["labels"]], "spec_section": placed.get(i["url"])}
-             for i in issues if any(l["name"] in TYPES for l in i["labels"])]
+    issues = gh(f"repos/{REPOSITORY.removeprefix('https://github.com/')}/issues?state=open&per_page=100")
+    items = [{"number": i["number"], "title": i["title"], "body": i["body"] or "", "url": i["html_url"],
+              "labels": [l["name"] for l in i["labels"]], "spec_section": placed.get(i["html_url"])}
+             for i in issues if "pull_request" not in i and any(l["name"] in TYPES for l in i["labels"])]
     return options, items
 
 

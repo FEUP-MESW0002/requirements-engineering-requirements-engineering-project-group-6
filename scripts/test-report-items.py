@@ -1,4 +1,4 @@
-"""Tests for report-items.py at its fill() seam, with synthetic issues and board data."""
+"""Tests for report-items.py, mostly at its fill() seam, with synthetic issues and board data."""
 from pathlib import Path
 import importlib.util
 import re
@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.dont_write_bytecode = True  # importing report-items.py would otherwise leave scripts/__pycache__/
 
@@ -118,13 +119,6 @@ class Fill(unittest.TestCase):
         out = fill(SECTION, [scenario(7, "SCN-001")], OPTIONS)
         self.assertIn("**[SCN-001](https://example.org/issues/7){#scn-001}** Seeker asks for help\n", out)
         self.assertNotIn("A seeker asks.", out)
-
-    def test_a_statements_prohibited_content_rules_follow_it(self):
-        item = requirement(10, "REQ-SYS-001")
-        item["body"] = item["body"].replace(  # as on issue #37
-            "### Rationale", "### Prohibited-content rules\n\nAgreed rules.\n\n1. No sales.\n\n### Rationale")
-        self.assertIn("{#req-sys-001}** The system shall notify. Agreed rules.\n\n1. No sales.\n",
-                      fill(SECTION, [item], OPTIONS))
 
     def test_id_comes_from_the_title(self):
         item = goal(54, "G-001")
@@ -650,6 +644,43 @@ class Workshop(unittest.TestCase):
         self.assertIn("[`365e89f`](https://github.com/FEUP-MESW0002/requirements-engineering-requirements-engineering"
                       "-project-group-6/wiki/Workshop-1-%E2%80%90-Requirements-Elicitation/"
                       "365e89fdb337174dfc0da660f9f699e3e7e38c6b)", out[out.rindex("|"):])
+
+
+class Fetch(unittest.TestCase):
+    """fetch() on the shapes GitHub's REST API returns, by the endpoint each comes from."""
+    URL = f"{report_items.REPOSITORY}/issues/"
+
+    def fetch(self, fields):
+        def placed(number, value):
+            return {"content": {"html_url": f"{self.URL}{number}"}, "fields": [{"id": 7, "value": value}]}
+
+        def issue(number, label, **more):
+            return {"number": number, "title": f"Item {number}", "body": "Text", "labels": [{"name": label}],
+                    "html_url": f"{self.URL}{number}", **more}
+
+        replies = {
+            "fields": fields,
+            "items": [placed(1, {"name": {"raw": "StRS: Mission, goals & objectives",
+                                          "html": "StRS: Mission, goals &amp; objectives"}}),
+                      placed(2, None), {"content": {"title": "A draft"}, "fields": [{"id": 7, "value": None}]}],
+            "issues": [issue(1, "type:goal"), issue(2, "type:scenario", body=None), issue(3, "type:req-system"),
+                       issue(4, "type:goal", pull_request={}), issue(5, "documentation")]}
+        with mock.patch.object(report_items, "gh", lambda path: replies[path.split("?")[0].rsplit("/", 1)[1]]):
+            return report_items.fetch()
+
+    def test_the_open_items_get_their_spec_section(self):
+        options, items = self.fetch([{"id": 1, "name": "Title"}, {"id": 7, "name": "Spec Section", "options": [
+            {"name": {"raw": "StRS: Mission, goals & objectives", "html": "StRS: Mission, goals &amp; objectives"}}]}])
+        self.assertEqual(options, ["StRS: Mission, goals & objectives"])
+        # A pull request, which the issues endpoint also lists, and an issue of another type are left out.
+        self.assertEqual([(i["number"], i["spec_section"]) for i in items],
+                         [(1, "StRS: Mission, goals & objectives"), (2, None), (3, None)])
+        self.assertEqual(items[0]["labels"], ["type:goal"])
+        self.assertEqual(items[0]["url"], f"{self.URL}1")
+        self.assertEqual(items[1]["body"], "")
+
+    def test_a_board_without_the_field_has_no_options(self):
+        self.assertEqual(self.fetch([{"id": 1, "name": "Title"}]), ([], []))
 
 
 if __name__ == "__main__":
