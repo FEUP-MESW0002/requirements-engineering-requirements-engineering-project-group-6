@@ -20,14 +20,14 @@ For each one, write:
 - **Pohl:** §7.2, p. 107: "The successive decomposition (also called refinement) of these high-level goals into sub-goals (see Section 7.3) performed during the requirements engineering process results in more concrete goals which define the stakeholders' intention with regard to the use of the system and specific system properties"; Tab. 8-1, p. 115: "11 | Goal level | Identifier for the abstraction level at which the goal is defined".
 - **Template:** `goal.yaml` has no Goal level field; `requirement.yaml`, Type "stakeholder", documents a stakeholder's concrete need as a requirement (REQ-STK), where Pohl has a usage-level goal.
 - **Suggestion:** #145: a "Goal level" dropdown (product, system, usage) on `goal.yaml`.
-- **Outcome:** open.
+- **Outcome:** rejected: closed as not planned on 2026-12-23, with no reason recorded.
 
 ### Goal dependencies other than decomposition
 
 - **Pohl:** §7.4, p. 108: "In addition to the AND-decomposition and OR-decomposition we define the following types of goal dependencies", namely requires, support, obstruction, conflict and equivalence; Tab. 8-1, p. 115: "15 | Other goal dependencies | Further dependencies with other goals such as “requires”, “conflict”, etc.".
 - **Template:** `goal.yaml` holds only the AND/OR decomposition (Refinement, Refined by); it has no field for a goal's other dependencies. `requirement.yaml` holds them for a REQ-STK in "Dependencies / Related Links".
 - **Suggestion:** #149: an "Other goal dependencies" textarea on `goal.yaml`, after "Refined by", one dependency per line read from the goal's side.
-- **Outcome:** open.
+- **Outcome:** rejected: closed as not planned on 2026-12-23, with no reason recorded.
 
 ### Scenario Kind: goal satisfaction, variant and exception
 

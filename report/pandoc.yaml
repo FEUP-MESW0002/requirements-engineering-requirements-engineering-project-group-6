@@ -19,7 +19,7 @@ include-in-header: ${.}/preamble.tex
 number-sections: true
 table-of-contents: true
 metadata:
-  title: Local Service & Errand Helper Network
+  title: "PeerUP - Local Service & Errand Helper Network"
   subtitle: "Requirements Engineering — Group 6"
   author:
     - João Francisco Costa Cordeiro

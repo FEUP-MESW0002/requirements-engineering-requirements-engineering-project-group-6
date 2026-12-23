@@ -42,7 +42,7 @@ Work out each part below and give each decision its reason, with Pohl's page.
 
 ### Goal levels
 
-Give each goal in the plan its goal level (`GLOSSARY.md`): product, system or usage (§7.2, p. 107). A sub-goal sits on its super-goal's level or a more concrete one, and a REQ-STK is usage level (`GLOSSARY.md`, "Stakeholder requirement"). A sub-goal more abstract than its super-goal means the tree is upside down: swap them in the plan. The goal template has no field for the level, which is template suggestion #145, so the level shapes the wording of each statement and appears in the plan, never in a body.
+Give each goal in the plan its goal level (`GLOSSARY.md`): product, system or usage (§7.2, p. 107). A sub-goal sits on its super-goal's level or a more concrete one, and a REQ-STK is usage level (`GLOSSARY.md`, "Stakeholder requirement"). A sub-goal more abstract than its super-goal means the tree is upside down: swap them in the plan. The goal template has no field for the level, and template suggestion #145 for one was closed as not planned, so the level shapes the wording of each statement and appears in the plan, never in a body.
 
 ### Goal dependencies
 
@@ -71,8 +71,8 @@ Check every proposed sub-goal and regrouped sub-issue against `docs/pohl/system-
 
 Information Pohl's decomposition needs that the goal template can't hold is a template suggestion candidate, never a body section:
 
-- Goal level: #145, already raised. Name it.
-- Goal dependencies (Tab. 8-1 row 15, p. 115; §7.4, p. 108): the goal template has no field. #149, already raised. Name it, and list the goal dependencies the run found in the report of step 6, so they are kept until the team adds a field.
+- Goal level: #145, already raised and closed as not planned. Name it; don't raise it again unless Alef asks.
+- Goal dependencies (Tab. 8-1 row 15, p. 115; §7.4, p. 108): the goal template has no field. #149, already raised and closed as not planned. Name it; don't raise it again unless Alef asks. List the goal dependencies the run found in the report of step 6, since no field keeps them.
 - Any other the run turns up.
 
 ## 4. Show the plan
